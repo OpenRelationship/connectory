@@ -1,0 +1,68 @@
+-- Olostep — every call this API accepts, as data.
+--
+-- GENERATED from https://api.olostep.com/openapi.json
+-- Published on the vendor's own documentation site (https://api.olostep.com).
+-- 41 operations · do not edit
+--
+-- The credential is never in here. `auth.env` names an environment variable; the value
+-- stays in the environment, which is what makes this file safe to publish.
+return {
+  provider = "olostep",
+  name = "Olostep",
+  base = "https://api.olostep.com",
+  docs = "https://nango.dev/docs/api-integrations/olostep",
+  auth = {
+    kind = "key",
+    header = "authorization",
+    format = "Bearer {token}",
+    env = "OLOSTEP_API_KEY",
+    user_env = nil,
+    pass_env = nil,
+    param = nil,
+  },
+  config = {},
+  headers = {},
+  operations = {
+    ["olostep.delete_v1_files_fileId"] = { method = "DELETE", url = "https://api.olostep.com/v1/files/{fileId}", path = {"fileId"} },
+    ["olostep.delete_v1_monitors_monitorId"] = { method = "DELETE", url = "https://api.olostep.com/v1/monitors/{monitorId}", path = {"monitorId"} },
+    ["olostep.delete_v1_schedules_scheduleId"] = { method = "DELETE", url = "https://api.olostep.com/v1/schedules/{scheduleId}", path = {"scheduleId"} },
+    ["olostep.get_user_credits_info"] = { method = "GET", url = "https://api.olostep.com/user/credits/info" },
+    ["olostep.get_v1_answers_answerId"] = { method = "GET", url = "https://api.olostep.com/v1/answers/{answerId}", path = {"answerId"} },
+    ["olostep.get_v1_batches_batchId"] = { method = "GET", url = "https://api.olostep.com/v1/batches/{batchId}", path = {"batchId"} },
+    ["olostep.get_v1_batches_batchId_items"] = { method = "GET", url = "https://api.olostep.com/v1/batches/{batchId}/items", path = {"batchId"}, query = {"status", "cursor", "limit"} },
+    ["olostep.get_v1_crawls_crawlId"] = { method = "GET", url = "https://api.olostep.com/v1/crawls/{crawlId}", path = {"crawlId"} },
+    ["olostep.get_v1_crawls_crawlId_pages"] = { method = "GET", url = "https://api.olostep.com/v1/crawls/{crawlId}/pages", path = {"crawlId"}, query = {"cursor", "limit", "search_query", "formats"} },
+    ["olostep.get_v1_files"] = { method = "GET", url = "https://api.olostep.com/v1/files", query = {"purpose", "limit", "cursor"} },
+    ["olostep.get_v1_files_fileId"] = { method = "GET", url = "https://api.olostep.com/v1/files/{fileId}", path = {"fileId"} },
+    ["olostep.get_v1_files_fileId_content"] = { method = "GET", url = "https://api.olostep.com/v1/files/{fileId}/content", path = {"fileId"}, query = {"expires_in"} },
+    ["olostep.get_v1_maps_mapId"] = { method = "GET", url = "https://api.olostep.com/v1/maps/{mapId}", path = {"mapId"} },
+    ["olostep.get_v1_monitors"] = { method = "GET", url = "https://api.olostep.com/v1/monitors", query = {"include_deleted"} },
+    ["olostep.get_v1_monitors_monitorId"] = { method = "GET", url = "https://api.olostep.com/v1/monitors/{monitorId}", path = {"monitorId"}, query = {"include_total_count", "include-diagram"} },
+    ["olostep.get_v1_monitors_monitorId_agent_logs"] = { method = "GET", url = "https://api.olostep.com/v1/monitors/{monitorId}/agent-logs", path = {"monitorId"}, query = {"stream", "since"} },
+    ["olostep.get_v1_monitors_monitorId_events"] = { method = "GET", url = "https://api.olostep.com/v1/monitors/{monitorId}/events", path = {"monitorId"}, query = {"limit", "cursor", "count_only"} },
+    ["olostep.get_v1_monitors_monitorId_planning"] = { method = "GET", url = "https://api.olostep.com/v1/monitors/{monitorId}/planning", path = {"monitorId"} },
+    ["olostep.get_v1_monitors_monitorId_runs_runId"] = { method = "GET", url = "https://api.olostep.com/v1/monitors/{monitorId}/runs/{runId}", path = {"monitorId", "runId"} },
+    ["olostep.get_v1_retrieve"] = { method = "GET", url = "https://api.olostep.com/v1/retrieve", query = {"retrieve_id", "formats"} },
+    ["olostep.get_v1_schedules"] = { method = "GET", url = "https://api.olostep.com/v1/schedules", query = {"include_deleted"} },
+    ["olostep.get_v1_schedules_scheduleId"] = { method = "GET", url = "https://api.olostep.com/v1/schedules/{scheduleId}", path = {"scheduleId"} },
+    ["olostep.get_v1_scrapes_scrapeId"] = { method = "GET", url = "https://api.olostep.com/v1/scrapes/{scrapeId}", path = {"scrapeId"} },
+    ["olostep.get_v1_searches_searchId"] = { method = "GET", url = "https://api.olostep.com/v1/searches/{searchId}", path = {"searchId"} },
+    ["olostep.patch_v1_batches_batchId"] = { method = "PATCH", url = "https://api.olostep.com/v1/batches/{batchId}", path = {"batchId"}, body = {"metadata"} },
+    ["olostep.post_user_purchase_topup"] = { method = "POST", url = "https://api.olostep.com/user/purchase-topup", body = {"credits"} },
+    ["olostep.post_v1_answers"] = { method = "POST", url = "https://api.olostep.com/v1/answers", body = {"task", "json_format"} },
+    ["olostep.post_v1_batches"] = { method = "POST", url = "https://api.olostep.com/v1/batches", body = {"items", "country", "parser", "screen_size", "links_on_page", "metadata", "storage", "webhook"} },
+    ["olostep.post_v1_batches_batchId_cancel"] = { method = "POST", url = "https://api.olostep.com/v1/batches/{batchId}/cancel", path = {"batchId"} },
+    ["olostep.post_v1_crawls"] = { method = "POST", url = "https://api.olostep.com/v1/crawls", body = {"start_url", "include_urls", "exclude_urls", "max_pages", "max_depth", "include_external", "include_subdomain", "search_query", "top_n", "webhook", "timeout", "follow_robots_txt", "scrape_options"} },
+    ["olostep.post_v1_feedbacks"] = { method = "POST", url = "https://api.olostep.com/v1/feedbacks", body = {"category", "note", "issues", "affected_endpoint", "related_object_id", "url"} },
+    ["olostep.post_v1_files"] = { method = "POST", url = "https://api.olostep.com/v1/files", body = {"filename", "purpose"} },
+    ["olostep.post_v1_files_fileId_complete"] = { method = "POST", url = "https://api.olostep.com/v1/files/{fileId}/complete", path = {"fileId"} },
+    ["olostep.post_v1_maps"] = { method = "POST", url = "https://api.olostep.com/v1/maps", body = {"url", "search_query", "top_n", "include_subdomain", "include_urls", "exclude_urls", "cursor"} },
+    ["olostep.post_v1_monitors"] = { method = "POST", url = "https://api.olostep.com/v1/monitors", query = {"stream"}, body = {"query", "source_policy", "frequency", "notification", "webhook", "metadata", "output_schema"} },
+    ["olostep.post_v1_monitors_monitorId"] = { method = "POST", url = "https://api.olostep.com/v1/monitors/{monitorId}", path = {"monitorId"}, body = {"frequency", "metadata", "notification", "webhook"} },
+    ["olostep.post_v1_monitors_monitorId_pause"] = { method = "POST", url = "https://api.olostep.com/v1/monitors/{monitorId}/pause", path = {"monitorId"} },
+    ["olostep.post_v1_monitors_monitorId_resume"] = { method = "POST", url = "https://api.olostep.com/v1/monitors/{monitorId}/resume", path = {"monitorId"} },
+    ["olostep.post_v1_schedules"] = { method = "POST", url = "https://api.olostep.com/v1/schedules", body = {"method", "endpoint", "payload", "cron_expression", "execute_at", "expression_timezone", "text"} },
+    ["olostep.post_v1_scrapes"] = { method = "POST", url = "https://api.olostep.com/v1/scrapes", body = {"url_to_scrape", "formats", "wait_before_scraping", "country", "remove_css_selectors", "remove_images", "remove_class_names", "actions", "parser", "llm_extract", "links_on_page", "screenshot", "screen_size", "transformer", "metadata"} },
+    ["olostep.post_v1_searches"] = { method = "POST", url = "https://api.olostep.com/v1/searches", body = {"query", "category", "limit", "include_domains", "exclude_domains", "scrape_options", "zero_data_retention"} },
+  },
+}

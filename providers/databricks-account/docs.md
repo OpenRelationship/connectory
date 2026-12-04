@@ -13,70 +13,73 @@ vouches for**: read it, then read their reference.
 
 ---
 # Databricks Documentation
-> Comprehensive documentation for the Databricks Data Intelligence Platform, including guides for data engineering, machine learning, AI, analytics, governance, and administration across all supported cloud platforms.
+> Comprehensive documentation for the Databricks Data + AI Platform, including guides for data engineering, machine learning, AI, analytics, governance, and administration across all supported cloud platforms.
 
 ## Overview and getting started
-- [Main documentation index](https://docs.databricks.com/) - How-to guides and reference documentation for data teams using the Databricks Data Intelligence Platform to solve analytics and AI challenges in the Lakehouse.
-- [Load and transform data using Spark DataFrames](https://docs.databricks.com/getting-started/dataframes/) - Learn how to load and transform data using the Apache Spark Python (PySpark) DataFrame API, the Scala DataFrame API, and the SparkR SparkDataFrame API in Databricks.
+- [Main documentation index](https://docs.databricks.com/index.md): How-to guides and reference documentation for data teams using the Databricks Data + AI Platform to solve analytics and AI challenges in the Lakehouse.
+- [Load and transform data using Spark DataFrames](https://docs.databricks.com/getting-started/dataframes.md): Learn how to load and transform data using the Apache Spark Python (PySpark) DataFrame API, the Scala DataFrame API, and the SparkR SparkDataFrame API in Databricks.
 
 ## Core platform
-- [Compute configuration reference](https://docs.databricks.com/compute/configure) - Learn about the compute configuration settings available in Databricks.
+- [Compute configuration reference](https://docs.databricks.com/compute/configure.md): Learn about the compute configuration settings available in Databricks.
 
 ## Data sources and formats
-- [External access](https://docs.databricks.com/external-access/) - Learn how to access Databricks data from external systems using the Unity REST API and the Iceberg REST catalog.
+- [External access](https://docs.databricks.com/external-access/index.md): Learn how to access Databricks data from external systems using the Unity REST API and the Iceberg REST catalog.
 
 ## Data engineering
-- [Pipeline developer reference](https://docs.databricks.com/ldp/developer/) - Developer reference for Lakeflow pipelines: implement pipelines with the Python or SQL interface, manage dependencies, develop locally, and use metaprogramming.
+- [Pipeline developer reference](https://docs.databricks.com/ldp/developer/index.md): Developer reference for Lakeflow pipelines: implement pipelines with the Python or SQL interface, manage dependencies, develop locally, and use metaprogramming.
 
 ## Machine learning and AI
-- [Concepts: Generative AI on Databricks](https://docs.databricks.com/agents/concepts/) - Learn about key concepts for generative AI on Databricks, including agent systems, the GenAI developer workflow, and Retrieval-Augmented Generation (RAG).
-- [Foundation model APIs](https://docs.databricks.com/machine-learning/foundation-model-apis) - Learn which options are available to write query requests for supported foundation model types and how to send those requests to a model serving endpoint.
-- [AI governance guide](https://docs.databricks.com/ai-gateway/ai-governance/) - Govern AI on Databricks: control access to AI assets, route and cost-control traffic through Unity AI Gateway, apply service policies, and monitor usage.
-- [Ray on Databricks](https://docs.databricks.com/machine-learning/ray/) - Run Ray applications on Databricks to simplify scaling Python AI tasks. Benefit from seamless Apache Spark integration, robust data management, governance, and automated workflows.
+- [What is Agent Bricks?](https://docs.databricks.com/agents/concepts/index.md): Agent Bricks is the Databricks agent developer platform. Learn the components of an agent and how Agent Bricks deploys, connects, observes, and governs them.
+- [Foundation model APIs](https://docs.databricks.com/machine-learning/foundation-model-apis/index.md): Learn which options are available to write query requests for supported foundation model types and how to send those requests to a model serving endpoint.
+- [Unity Gateway](https://docs.databricks.com/unity-gateway/index.md): Unity Gateway is the developer entry point on Databricks to discover, use, and observe foundation models, coding agents, skills, MCPs, and tools.
+- [AI governance guide](https://docs.databricks.com/ai-gateway/ai-governance.md): Govern AI on Databricks: control access to AI assets, route and cost-control traffic through Unity Gateway, apply service policies, and monitor usage.
+- [Ray on Databricks](https://docs.databricks.com/machine-learning/ray/index.md): Run Ray applications on Databricks to simplify scaling Python AI tasks. Benefit from seamless Apache Spark integration, robust data management, governance, and automated workflows.
 
 ## SQL and analytics
-- [Dashboard tutorials](https://docs.databricks.com/dashboards/tutorials/) - Learn how to build and manage AI/BI dashboards using the Databricks UI and REST API.
-- [AI/BI](https://docs.databricks.com/ai-bi/) - Databricks AI/BI provides self-service data analysis with AI-powered dashboards, conversational Genie Agents, and seamless platform integration.
-- [AI/BI administration guide](https://docs.databricks.com/ai-bi/admin/) - Learn about available settings and controls for sharing and accessing AI/BI products.
+- [Dashboard tutorials](https://docs.databricks.com/dashboards/tutorials/index.md): Learn how to build and manage AI/BI dashboards using the Databricks UI and REST API.
+- [AI/BI](https://docs.databricks.com/ai-bi/index.md): Databricks AI/BI provides self-service data analysis with AI-powered dashboards, conversational Genie Agents, and seamless platform integration.
+- [AI/BI administration guide](https://docs.databricks.com/ai-bi/admin/index.md): Learn about available settings and controls for sharing and accessing AI/BI products.
 
 ## Data governance and security
-- [Unity Catalog setup guide](https://docs.databricks.com/data-governance/unity-catalog/setup-uc/) - Learn how to set up Unity Catalog in a new Databricks workspace, including admin roles, users, compute, and permissions.
-- [Access control](https://docs.databricks.com/security/auth/) - Learn how to manage authentication and access control your Databricks account and workspaces.
-- [Configure SSO](https://docs.databricks.com/security/auth/single-sign-on/) - Learn how to set up single sign-on (SSO) for the Databricks account console.
-- [Unity Catalog connections](https://docs.databricks.com/connect/uc-connections/) - Learn about Unity Catalog connections, the securable objects that store endpoint and credential information for accessing external systems from Databricks.
-- [Encryption](https://docs.databricks.com/security/keys/) - Protect your data with encryption at rest and in-transit. Configure customer-managed keys for more control over your data privacy.
+- [Unity Catalog setup guide](https://docs.databricks.com/data-governance/unity-catalog/setup-uc.md): Learn how to set up Unity Catalog in a new Databricks workspace, including admin roles, users, compute, and permissions.
+- [Access control](https://docs.databricks.com/security/auth/index.md): Learn how to manage authentication and access control your Databricks account and workspaces.
+- [Configure SSO](https://docs.databricks.com/security/auth/single-sign-on/index.md): Learn how to set up single sign-on (SSO) for the Databricks account console.
+- [Role-based access control (RBAC)](https://docs.databricks.com/security/auth/rbac/index.md): Learn about role-based access control (RBAC) in Databricks, which lets users assume a role with scoped permissions for the duration of a session.
+- [Unity Catalog connections](https://docs.databricks.com/connect/uc-connections.md): Learn about Unity Catalog connections, the securable objects that store endpoint and credential information for accessing external systems from Databricks.
+- [Encryption](https://docs.databricks.com/security/keys/index.md): Protect your data with encryption at rest and in-transit. Configure customer-managed keys for more control over your data privacy.
 
 ## Specialized features
 
 ## Administration
-- [Personal access tokens](https://docs.databricks.com/dev-tools/auth/pat) - Learn how to set up Databricks authentication by using Databricks personal access tokens (PATs).
+- [Starter Journey: Set up Databricks for production](https://docs.databricks.com/getting-started/starter-journey/index.md): A guide for account admins and platform teams to take a new Databricks account to production: workspaces, identity, catalogs, data access, a first pipeline, cost controls, and CI/CD.
+- [Personal access tokens](https://docs.databricks.com/dev-tools/auth/pat.md): Learn how to set up Databricks authentication by using Databricks personal access tokens (PATs).
 
 ## Developer tools
-- [CI/CD on Databricks](https://docs.databricks.com/dev-tools/ci-cd/) - Learn how to use continuous integration and continuous delivery (CI/CD) systems with Databricks.
-- [Enable workload identity federation in CI/CD](https://docs.databricks.com/dev-tools/auth/oauth-federation-provider/) - Learn how to enable workload identity federation, also known as OpenID Connect (OIDC), in your CI/CD pipeline in Databricks.
-- [REST API](https://docs.databricks.com/api/workspace/introduction) - Complete Databricks REST API reference documentation.
-- [Use the Genie Agents API](https://docs.databricks.com/genie-agents/conversation-api) - Use the Genie Agents API to integrate natural-language data querying into chatbots, agents, and apps, or to create, configure, and deploy Genie Agents programmatically across workspaces.
-- [SDK for JavaScript](https://docs.databricks.com/dev-tools/sdk-javascript) - Learn how to use the Databricks SDKs for JavaScript to automate Databricks operations with typed clients for the Databricks REST API.
-- [Git integration](https://docs.databricks.com/repos/) - Learn how to use Git to version control your notebooks and other files for development in Databricks workspaces.
-- [Terraform provider](https://docs.databricks.com/dev-tools/terraform/) - Learn how to manage entire Databricks workspaces along with the rest of cloud infrastructure using a flexible, powerful tool.
-- [Authorize access to Databricks resources](https://docs.databricks.com/dev-tools/auth/) - Learn how to authorize access to Databricks resources through the Databricks CLI or APIs.
+- [CI/CD on Databricks](https://docs.databricks.com/dev-tools/ci-cd/index.md): Learn how to use continuous integration and continuous delivery (CI/CD) systems with Databricks.
+- [Enable workload identity federation in CI/CD](https://docs.databricks.com/dev-tools/auth/oauth-federation-provider.md): Learn how to enable workload identity federation, also known as OpenID Connect (OIDC), in your CI/CD pipeline in Databricks.
+- [REST API](https://docs.databricks.com/api/workspace/introduction): Complete Databricks REST API reference documentation.
+- [Use the Genie Agents API](https://docs.databricks.com/genie-agents/conversation-api.md): Use the Genie Agents API to integrate natural-language data querying into chatbots, agents, and apps, or to create, configure, and deploy Genie Agents programmatically across workspaces.
+- [SDK for JavaScript](https://docs.databricks.com/dev-tools/sdk-javascript.md): Learn how to use the Databricks SDKs for JavaScript to automate Databricks operations with typed clients for the Databricks REST API.
+- [Git integration](https://docs.databricks.com/repos/index.md): Learn how to use Git to version control your notebooks and other files for development in Databricks workspaces.
+- [Terraform provider](https://docs.databricks.com/dev-tools/terraform/index.md): Learn how to manage entire Databricks workspaces along with the rest of cloud infrastructure using a flexible, powerful tool.
+- [Authorize access to Databricks resources](https://docs.databricks.com/dev-tools/auth/index.md): Learn how to authorize access to Databricks resources through the Databricks CLI or APIs.
 
 ## Reference and language-specific guides
-- [Reference overview](https://docs.databricks.com/reference/api) - Reference documentation overview
-- [REST API reference](https://docs.databricks.com/api/workspace/introduction) - Complete Databricks REST API reference documentation.
-- [Machine readable copy of the REST API reference](https://docs.databricks.com/api/llms.txt) - Machine readable copy of the REST API reference in markdown format intended for consumption by LLMs
-- [SQL reference](https://docs.databricks.com/sql/language-manual/) - Learn about the SQL language constructs supported in Databricks SQL.
-- [CLI reference](https://docs.databricks.com/dev-tools/cli/commands) - Get information about available command groups and commands for the Databricks CLI.
-- [PySpark reference](https://docs.databricks.com/pyspark/reference/) - Overview of the reference documentation available for PySpark, a Python API for Spark.
-- [PySpark on Databricks](https://docs.databricks.com/pyspark/) - Learn the fundamentals of PySpark, a Python API for Spark, on Databricks.
+- [Reference overview](https://docs.databricks.com/reference/api.md): Reference documentation overview
+- [REST API reference](https://docs.databricks.com/api/workspace/introduction): Complete Databricks REST API reference documentation.
+- [Machine readable copy of the REST API reference](https://docs.databricks.com/api/llms.txt): Machine readable copy of the REST API reference in markdown format intended for consumption by LLMs
+- [SQL reference](https://docs.databricks.com/sql/language-manual/index.md): Learn about the SQL language constructs supported in Databricks SQL.
+- [CLI reference](https://docs.databricks.com/dev-tools/cli/commands.md): Get information about available command groups and commands for the Databricks CLI.
+- [PySpark reference](https://docs.databricks.com/pyspark/reference/index.md): Overview of the reference documentation available for PySpark, a Python API for Spark.
+- [PySpark on Databricks](https://docs.databricks.com/pyspark/index.md): Learn the fundamentals of PySpark, a Python API for Spark, on Databricks.
 
 ## Troubleshooting and support
 
 ## Migration and best practices
-- [Developer best practices](https://docs.databricks.com/developers/best-practices) - Learn about development lifecycle and CI/CD best practices recommended by Databricks, including version control, environment management, developer tooling, and managed deployments recommendations.
+- [Developer best practices](https://docs.databricks.com/developers/best-practices.md): Learn about development lifecycle and CI/CD best practices recommended by Databricks, including version control, environment management, developer tooling, and managed deployments recommendations.
 
 ## Integrations and connectors
-- [Apache Airflow](https://docs.databricks.com/jobs/how-to/use-airflow-with-jobs) - Learn how to orchestrate Lakeflow Jobs in a data pipeline with Apache Airflow and how to set up the Airflow integration.
-- [dbt integration](https://docs.databricks.com/partners/prep/dbt) - Learn what is dbt, and how to connect your Databricks workspace to dbt Core, an open-source command line tool that enables data teams to transform data.
+- [Apache Airflow](https://docs.databricks.com/jobs/how-to/use-airflow-with-jobs.md): Learn how to orchestrate Lakeflow Jobs in a data pipeline with Apache Airflow and how to set up the Airflow integration.
+- [dbt integration](https://docs.databricks.com/partners/prep/dbt.md): Learn what dbt is, and how to connect your Databricks workspace to dbt Core, an open-source command line tool that enables data teams to transform data.
 
 ## Additional resources

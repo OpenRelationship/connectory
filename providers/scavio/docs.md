@@ -15,7 +15,7 @@ vouches for**: read it, then read their reference.
 # Scavio
 
 > Scavio is a real-time search API for AI agents. It gives LLMs and autonomous
-> agents structured JSON access to 50 platforms -- search, social, retail, real
+> agents structured JSON access to 50+ platforms -- search, social, retail, real
 > estate, travel, local, jobs, app stores, software reviews, ad libraries and
 > company filings -- plus Extract, which reads any URL as Markdown, plain text
 > or raw HTML. One REST API, one key: no HTML parsing, no browser automation,
@@ -43,12 +43,14 @@ below.
 
 <!-- BEGIN:endpoints -->
 
-Scavio serves 304 endpoints across 50 platforms, Extract included (39 platform families in the API, since Google's verticals share one).
-Every data endpoint is a POST returning structured JSON. Most cost 1 credit;
+Scavio serves 1734 endpoints across 224 platforms, Extract included (216 platform families in the API, since Google's verticals share one).
+Every data endpoint is a POST returning structured JSON (crawl and batch job status is a GET, cancel a DELETE; the Google Custom Search compatible endpoint is a GET). Most cost 1 credit;
 the exceptions are stated per platform below.
 
 ### Search
 #### Google Search (v2)
+- `GET /api/v1/google/customsearch`
+- `POST /api/v1/google/customsearch`
 - `POST /api/v2/google`
 - `POST /api/v2/google/ai-mode`
 - `POST /api/v2/google/flights`
@@ -64,6 +66,10 @@ the exceptions are stated per platform below.
 - `POST /api/v2/google/shopping/product/stores`
 - `POST /api/v2/google/trending`
 - `POST /api/v2/google/trends`
+- `GET /customsearch/v1`
+- `GET /customsearch/v1/siterestrict`
+
+### AI assistants
 
 ### Social
 
@@ -73,33 +79,34 @@ the exceptions are stated per platform below.
 - `POST /api/v1/tiktok/ads/top`
 - `POST /api/v1/tiktok/hashtag`
 - `POST /api/v1/tiktok/hashtag/videos`
+- `POST /api/v1/tiktok/music`
+- `POST /api/v1/tiktok/music/chart`
+- `POST /api/v1/tiktok/music/videos`
+- `POST /api/v1/tiktok/playlist/videos`
 - `POST /api/v1/tiktok/profile`
+- `POST /api/v1/tiktok/search/music`
+- `POST /api/v1/tiktok/search/suggestions`
 - `POST /api/v1/tiktok/search/users`
 - `POST /api/v1/tiktok/search/videos`
+- `POST /api/v1/tiktok/trending/searches`
+- `POST /api/v1/tiktok/trending/videos`
 - `POST /api/v1/tiktok/user/followers`
 - `POST /api/v1/tiktok/user/followings`
+- `POST /api/v1/tiktok/user/live`
+- `POST /api/v1/tiktok/user/playlists`
 - `POST /api/v1/tiktok/user/posts`
+- `POST /api/v1/tiktok/user/region`
+- `POST /api/v1/tiktok/user/similar`
 - `POST /api/v1/tiktok/video`
 - `POST /api/v1/tiktok/video/comments`
 - `POST /api/v1/tiktok/video/comments/replies`
 - `POST /api/v1/tiktok/video/transcript`
 
-#### Instagram (priced per endpoint: 10, 8 or 2)
-- `POST /api/v1/instagram/post`
-- `POST /api/v1/instagram/post/comments`
-- `POST /api/v1/instagram/post/comments/replies`
-- `POST /api/v1/instagram/profile`
-- `POST /api/v1/instagram/search/hashtags`
-- `POST /api/v1/instagram/search/users`
-- `POST /api/v1/instagram/user/followers`
-- `POST /api/v1/instagram/user/followings`
-- `POST /api/v1/instagram/user/posts`
-- `POST /api/v1/instagram/user/reels`
-- `POST /api/v1/instagram/user/stories`
-- `POST /api/v1/instagram/user/tagged`
-
 #### X (Twitter)
+- `POST /api/v1/x/community`
+- `POST /api/v1/x/community/tweets`
 - `POST /api/v1/x/search`
+- `POST /api/v1/x/search/communities`
 - `POST /api/v1/x/trending`
 - `POST /api/v1/x/tweet`
 - `POST /api/v1/x/tweet/comments`
@@ -117,6 +124,8 @@ the exceptions are stated per platform below.
 - `POST /api/v1/reddit/post/comments`
 - `POST /api/v1/reddit/post/comments/replies`
 - `POST /api/v1/reddit/search`
+- `POST /api/v1/reddit/search/comments`
+- `POST /api/v1/reddit/search/subreddits`
 - `POST /api/v1/reddit/search/suggestions`
 - `POST /api/v1/reddit/subreddit`
 - `POST /api/v1/reddit/subreddit/posts`
@@ -140,7 +149,6 @@ the exceptions are stated per platform below.
 - `POST /api/v1/pinterest/user/boards`
 
 #### Weibo
-- `POST /api/v1/weibo/channel-feed`
 - `POST /api/v1/weibo/hot-search`
 - `POST /api/v1/weibo/hot-search/index`
 - `POST /api/v1/weibo/post`
@@ -173,6 +181,12 @@ the exceptions are stated per platform below.
 - `POST /api/v1/weibo/user/videos`
 
 ### Retail
+#### Etsy (2 credits)
+- `POST /api/v1/etsy/product`
+- `POST /api/v1/etsy/reviews`
+- `POST /api/v1/etsy/search`
+- `POST /api/v1/etsy/shop`
+- `POST /api/v1/etsy/shop/products`
 
 ### Social
 
@@ -195,7 +209,7 @@ the exceptions are stated per platform below.
 ### Retail
 #### Amazon
 - `POST /api/v1/amazon/offers`
-- `POST /api/v1/amazon/options`
+- `GET /api/v1/amazon/options`
 - `POST /api/v1/amazon/product`
 - `POST /api/v1/amazon/search`
 
@@ -205,697 +219,137 @@ the exceptions are stated per platform below.
 - `POST /api/v1/ebay/seller`
 
 #### Target
+- `POST /api/v1/target/availability`
 - `POST /api/v1/target/category`
 - `POST /api/v1/target/product`
 - `POST /api/v1/target/reviews`
 - `POST /api/v1/target/search`
 
-#### Home Depot (2 credits)
-- `POST /api/v1/homedepot/product`
-- `POST /api/v1/homedepot/reviews`
-- `POST /api/v1/homedepot/search`
-
-#### TikTok Shop
-- `POST /api/v1/tiktok-shop/categories`
-- `POST /api/v1/tiktok-shop/category/products`
-- `POST /api/v1/tiktok-shop/product`
-- `POST /api/v1/tiktok-shop/product/reviews`
-- `POST /api/v1/tiktok-shop/resolve`
-- `POST /api/v1/tiktok-shop/search`
-- `POST /api/v1/tiktok-shop/search/suggestions`
-- `POST /api/v1/tiktok-shop/shop/products`
-
-### Real estate
-#### Zillow
-- `POST /api/v1/zillow/property`
-- `POST /api/v1/zillow/reviews`
-- `POST /api/v1/zillow/search`
-
-#### Redfin
-- `POST /api/v1/redfin/market`
-- `POST /api/v1/redfin/property`
-- `POST /api/v1/redfin/search`
-
-### Travel
-#### Booking.com
-- `POST /api/v1/booking/hotel`
-- `POST /api/v1/booking/reviews`
-- `POST /api/v1/booking/search`
-
-#### Airbnb
-- `POST /api/v1/airbnb/listing`
-- `POST /api/v1/airbnb/reviews`
-- `POST /api/v1/airbnb/search`
-
-#### Tripadvisor (2 credits)
-- `POST /api/v1/tripadvisor/location`
-- `POST /api/v1/tripadvisor/locations`
-- `POST /api/v1/tripadvisor/reviews`
-- `POST /api/v1/tripadvisor/search`
-
-### Local
-#### Yelp (2 credits)
-- `POST /api/v1/yelp/business`
-- `POST /api/v1/yelp/reviews`
-- `POST /api/v1/yelp/search`
-
-### Jobs
-#### Indeed (2 credits)
-- `POST /api/v1/indeed/company`
-- `POST /api/v1/indeed/company/reviews`
-- `POST /api/v1/indeed/job`
-- `POST /api/v1/indeed/search`
-
-#### Glassdoor
-- `POST /api/v1/glassdoor/companies`
-- `POST /api/v1/glassdoor/company`
-- `POST /api/v1/glassdoor/reviews`
-- `POST /api/v1/glassdoor/salaries`
-
-#### LinkedIn (1, 10 or 30 credits by endpoint)
-- `POST /api/v1/linkedin/ads/detail`
-- `POST /api/v1/linkedin/ads/search`
-- `POST /api/v1/linkedin/company`
-- `POST /api/v1/linkedin/company/posts`
-- `POST /api/v1/linkedin/job`
-- `POST /api/v1/linkedin/person`
-- `POST /api/v1/linkedin/person/about`
-- `POST /api/v1/linkedin/person/posts`
-- `POST /api/v1/linkedin/post`
-- `POST /api/v1/linkedin/post/comments`
-- `POST /api/v1/linkedin/search/jobs`
-
-### App stores
-#### Apple App Store
-- `POST /api/v1/appstore/app`
-- `POST /api/v1/appstore/reviews`
-- `POST /api/v1/appstore/search`
-
-#### Google Play (2 credits)
-- `POST /api/v1/googleplay/app`
-- `POST /api/v1/googleplay/reviews`
-- `POST /api/v1/googleplay/search`
-
-### Software reviews
-#### G2 (5 credits)
-- `POST /api/v1/g2/product`
-- `POST /api/v1/g2/reviews`
-- `POST /api/v1/g2/search`
-
-#### Capterra (2 credits)
-- `POST /api/v1/capterra/product`
-- `POST /api/v1/capterra/reviews`
-- `POST /api/v1/capterra/search`
-
-### Ad libraries
-#### Google Ads Transparency
-- `POST /api/v1/googleads/advertisers`
-- `POST /api/v1/googleads/creative`
-- `POST /api/v1/googleads/search`
-
-#### Meta Ad Library
-- `POST /api/v1/meta-ads/ad`
-- `POST /api/v1/meta-ads/advertiser`
-- `POST /api/v1/meta-ads/search`
-
-### Company filings
-#### SEC EDGAR
-- `POST /api/v1/sec/company`
-- `POST /api/v1/sec/concept`
-- `POST /api/v1/sec/facts`
-- `POST /api/v1/sec/filings`
-- `POST /api/v1/sec/lookup`
-- `POST /api/v1/sec/search`
-
-#### Companies House (UK)
-- `POST /api/v1/companieshouse/company`
-- `POST /api/v1/companieshouse/filing-history`
-- `POST /api/v1/companieshouse/officers`
-- `POST /api/v1/companieshouse/search`
-
-### Government
-
-## Search API Landing Pages
-
-<!-- BEGIN:landing-pages -->
-
-- [Search API for AI Agents](https://scavio.dev/search-api-for-ai-agents) -- category overview: one API for all platforms below
-- [Government & Public Data API](https://scavio.dev/government-data-api) -- municipal legislation, meetings, officials and committees from 1,800+ US cities via Legistar
-- [Screenshot API](https://scavio.dev/screenshot-api) -- full-page screenshot of any URL as a PNG data URI
-- [Google Search API](https://scavio.dev/google-api)
-- [Google Maps API](https://scavio.dev/google-maps-api)
-- [Google Shopping API](https://scavio.dev/google-shopping-api)
-- [Google News API](https://scavio.dev/google-news-api)
-- [Google Trends API](https://scavio.dev/google-trends-api)
-- [Google AI Mode API](https://scavio.dev/google-ai-mode-api)
-- [Google Flights API](https://scavio.dev/google-flights-api)
-- [Google Hotels API](https://scavio.dev/google-hotels-api)
-- [Amazon API](https://scavio.dev/amazon-api)
-- [YouTube API](https://scavio.dev/youtube-api)
-- [Walmart API](https://scavio.dev/walmart-api)
-- [Reddit API](https://scavio.dev/reddit-api)
-- [TikTok API](https://scavio.dev/tiktok-api)
-- [Instagram API](https://scavio.dev/instagram-api)
-- [Facebook API](https://scavio.dev/facebook-api) -- public pages, posts, reels, groups and events
-- [X (Twitter) API](https://scavio.dev/x-api)
-- [LinkedIn API](https://scavio.dev/linkedin-api)
-- [Threads API](https://scavio.dev/threads-api)
-- [Pinterest API](https://scavio.dev/pinterest-api) -- profiles, boards, pins and search
-- [Twitch API](https://scavio.dev/twitch-api) -- channel profiles, VODs, schedules and clips
-- [GitHub API](https://scavio.dev/github-api) -- profiles, repos, issues, search and a public email finder
-- [TikTok Shop API](https://scavio.dev/tiktok-shop-api)
-- [eBay API](https://scavio.dev/ebay-api)
-- [AliExpress API](https://scavio.dev/aliexpress-api) -- product search, category best-sellers and reviews
-- [Etsy API](https://scavio.dev/etsy-api) -- listing search, product detail, shop data and reviews
-- [Target API](https://scavio.dev/target-api)
-- [Home Depot API](https://scavio.dev/homedepot-api)
-- [Kuaishou API](https://scavio.dev/kuaishou-api)
-- [Douyin API](https://scavio.dev/douyin-api) -- videos, creators, comments, sounds, hashtags, live and search
-- [Weibo API](https://scavio.dev/weibo-api) -- hot-search board, user profiles, posts, comments and search
-- [Indeed API](https://scavio.dev/indeed-api)
-- [Glassdoor API](https://scavio.dev/glassdoor-api)
-- [Yelp API](https://scavio.dev/yelp-api)
-- [Tripadvisor API](https://scavio.dev/tripadvisor-api)
-- [Booking.com API](https://scavio.dev/booking-api)
-- [Airbnb API](https://scavio.dev/airbnb-api)
-- [Zillow API](https://scavio.dev/zillow-api)
-- [Redfin API](https://scavio.dev/redfin-api)
-- [App Store API](https://scavio.dev/app-store-api)
-- [Google Play API](https://scavio.dev/google-play-api)
-- [G2 API](https://scavio.dev/g2-api)
-- [Capterra API](https://scavio.dev/capterra-api)
-- [Google Ads Transparency API](https://scavio.dev/google-ads-transparency-api)
-- [Meta Ad Library API](https://scavio.dev/meta-ads-api)
-- [TikTok Ad Library API](https://scavio.dev/tiktok-ads-api) -- search TikTok's Top Ads and creative by keyword, industry and country
-- [LinkedIn Ad Library API](https://scavio.dev/linkedin-ads-api) -- search LinkedIn ads by keyword or advertiser with creative and copy
-- [SEC EDGAR API](https://scavio.dev/sec-edgar-api)
-- [Companies House API](https://scavio.dev/companies-house-api)
-- [Legistar API](https://scavio.dev/legistar-api) -- municipal legislation, meetings, officials and committees from 1,800+ US cities
-
-<!-- END:landing-pages -->
-## SDKs
-
-- Python: `pip install scavio` -- `ScavioClient` / `AsyncScavioClient`
-- JavaScript / TypeScript: `npm install scavio` -- `new Scavio({ apiKey })`
-- MCP server (191 tools across 31 platforms plus Extract, 106 by default): remote
-  at https://mcp.scavio.dev/mcp (sign in with OAuth, or send an x-api-key header),
-  or `npx -y @scavio/mcp-server`. Landing page: https://scavio.dev/mcp. In the
-  official MCP registry, Glama, PulseMCP.
-
-## Framework Integrations
-
-Native tool packages and docs for: LangChain (`langchain-scavio`), Pydantic AI
-(`pydantic-scavio`), Google ADK (`google-adk-scavio`), OpenAI Agents SDK
-(`openai-agents-scavio`), CrewAI (`crewai-scavio`), LlamaIndex
-(`llama-index-tools-scavio`), Vercel AI SDK (`@scavio/ai-sdk`), Mastra, Composio,
-Dify, n8n (`n8n-nodes-scavio`), Haystack (`scavio-haystack`), AutoGen, smolagents,
-Arcade, Agno (in core), and OpenClaw skills.
-
-## Documentation
-
-### Getting Started
-- [Introduction](https://scavio.dev/docs/api-reference)
-
-### SDKs
-- [SDK Reference](https://scavio.dev/docs/python-sdk-reference)
-- [SDK Reference](https://scavio.dev/docs/js-sdk-reference)
-
-<!-- BEGIN:docs-links -->
-
-### Google Search (v2)
-- https://scavio.dev/docs/search-api
-- https://scavio.dev/docs/google-ai-mode
-- https://scavio.dev/docs/google-maps
-- https://scavio.dev/docs/google-maps-place
-- https://scavio.dev/docs/google-maps-geo-grid
-- https://scavio.dev/docs/google-reviews
-- https://scavio.dev/docs/google-shopping
-- https://scavio.dev/docs/google-shopping-product
-- https://scavio.dev/docs/google-shopping-stores
-- https://scavio.dev/docs/google-flights
-- https://scavio.dev/docs/google-hotels
-- https://scavio.dev/docs/google-hotels-detail
-- https://scavio.dev/docs/google-news
-- https://scavio.dev/docs/google-trends
-- https://scavio.dev/docs/google-trending
-
-### Extract (any URL)
-- https://scavio.dev/docs/extract
-- https://scavio.dev/docs/screenshot
-
-### YouTube
-- https://scavio.dev/docs/youtube-api
-- https://scavio.dev/docs/youtube-shorts
-- https://scavio.dev/docs/youtube-suggestions
-- https://scavio.dev/docs/youtube-video
-- https://scavio.dev/docs/youtube-comments
-- https://scavio.dev/docs/youtube-comment-replies
-- https://scavio.dev/docs/youtube-transcript
-- https://scavio.dev/docs/youtube-related
-- https://scavio.dev/docs/youtube-channel-search
-- https://scavio.dev/docs/youtube-channel
-- https://scavio.dev/docs/youtube-channel-videos
-- https://scavio.dev/docs/youtube-channel-shorts
-- https://scavio.dev/docs/youtube-channel-community
-- https://scavio.dev/docs/youtube-channel-resolve
-- https://scavio.dev/docs/youtube-streams
-
-### TikTok
-- https://scavio.dev/docs/tiktok-api
-- https://scavio.dev/docs/tiktok-user-search
-- https://scavio.dev/docs/tiktok-profile
-- https://scavio.dev/docs/tiktok-user-posts
-- https://scavio.dev/docs/tiktok-video
-- https://scavio.dev/docs/tiktok-video-transcript
-- https://scavio.dev/docs/tiktok-ads-search
-- https://scavio.dev/docs/tiktok-ads-top
-- https://scavio.dev/docs/tiktok-ads-detail
-- https://scavio.dev/docs/tiktok-video-comments
-- https://scavio.dev/docs/tiktok-comment-replies
-- https://scavio.dev/docs/tiktok-hashtag
-- https://scavio.dev/docs/tiktok-hashtag-videos
-- https://scavio.dev/docs/tiktok-followers
-- https://scavio.dev/docs/tiktok-followings
-
-### Instagram
-- https://scavio.dev/docs/instagram-api
-- https://scavio.dev/docs/instagram-user-posts
-- https://scavio.dev/docs/instagram-user-reels
-- https://scavio.dev/docs/instagram-user-tagged
-- https://scavio.dev/docs/instagram-user-stories
-- https://scavio.dev/docs/instagram-post
-- https://scavio.dev/docs/instagram-post-comments
-- https://scavio.dev/docs/instagram-comment-replies
-- https://scavio.dev/docs/instagram-user-search
-- https://scavio.dev/docs/instagram-hashtag-search
-- https://scavio.dev/docs/instagram-followers
-- https://scavio.dev/docs/instagram-followings
-
-### X (Twitter)
-- https://scavio.dev/docs/x-search
-- https://scavio.dev/docs/x-tweet
-- https://scavio.dev/docs/x-tweet-comments
-- https://scavio.dev/docs/x-tweet-retweeters
-- https://scavio.dev/docs/x-user
-- https://scavio.dev/docs/x-user-tweets
-- https://scavio.dev/docs/x-user-replies
-- https://scavio.dev/docs/x-user-media
-- https://scavio.dev/docs/x-user-followers
-- https://scavio.dev/docs/x-user-followings
-- https://scavio.dev/docs/x-trending
-
-### Reddit
-- https://scavio.dev/docs/reddit-api
-- https://scavio.dev/docs/reddit-search-suggestions
-- https://scavio.dev/docs/reddit-post
-- https://scavio.dev/docs/reddit-post-comments
-- https://scavio.dev/docs/reddit-comment-replies
-- https://scavio.dev/docs/reddit-subreddit
-- https://scavio.dev/docs/reddit-subreddit-posts
-- https://scavio.dev/docs/reddit-user
-- https://scavio.dev/docs/reddit-user-posts
-- https://scavio.dev/docs/reddit-user-comments
-- https://scavio.dev/docs/reddit-popular
-- https://scavio.dev/docs/reddit-trending
-
-### Twitch
-- https://scavio.dev/docs/twitch-profile
-- https://scavio.dev/docs/twitch-user-videos
-- https://scavio.dev/docs/twitch-user-schedule
-- https://scavio.dev/docs/twitch-clip
-
-### Pinterest
-- https://scavio.dev/docs/pinterest-search
-- https://scavio.dev/docs/pinterest-pin
-- https://scavio.dev/docs/pinterest-profile
-- https://scavio.dev/docs/pinterest-user-boards
-- https://scavio.dev/docs/pinterest-board
-- https://scavio.dev/docs/pinterest-url-stats
-
-### Facebook
-- https://scavio.dev/docs/facebook-profile
-- https://scavio.dev/docs/facebook-profile-posts
-- https://scavio.dev/docs/facebook-profile-reels
-- https://scavio.dev/docs/facebook-profile-photos
-- https://scavio.dev/docs/facebook-post
-- https://scavio.dev/docs/facebook-post-comments
-- https://scavio.dev/docs/facebook-reel
-- https://scavio.dev/docs/facebook-group
-- https://scavio.dev/docs/facebook-group-posts
-- https://scavio.dev/docs/facebook-event
-- https://scavio.dev/docs/facebook-hashtag
-
-### Douyin
-- https://scavio.dev/docs/douyin-video
-- https://scavio.dev/docs/douyin-video-by-share-url
-- https://scavio.dev/docs/douyin-video-statistics
-- https://scavio.dev/docs/douyin-video-comments
-- https://scavio.dev/docs/douyin-video-comment-replies
-- https://scavio.dev/docs/douyin-related
-- https://scavio.dev/docs/douyin-user-profile
-- https://scavio.dev/docs/douyin-user-posts
-- https://scavio.dev/docs/douyin-user-likes
-- https://scavio.dev/docs/douyin-user-followers
-- https://scavio.dev/docs/douyin-user-following
-- https://scavio.dev/docs/douyin-user-live
-- https://scavio.dev/docs/douyin-hashtag
-- https://scavio.dev/docs/douyin-hashtag-videos
-- https://scavio.dev/docs/douyin-music
-- https://scavio.dev/docs/douyin-music-videos
-- https://scavio.dev/docs/douyin-live-room
-- https://scavio.dev/docs/douyin-trending
-- https://scavio.dev/docs/douyin-home-feed
-- https://scavio.dev/docs/douyin-resolve-video-id
-- https://scavio.dev/docs/douyin-resolve-user-id
-- https://scavio.dev/docs/douyin-search
-- https://scavio.dev/docs/douyin-search-videos
-- https://scavio.dev/docs/douyin-search-users
-- https://scavio.dev/docs/douyin-search-music
-- https://scavio.dev/docs/douyin-search-live
-- https://scavio.dev/docs/douyin-search-hashtags
-
-### Weibo
-- https://scavio.dev/docs/weibo-user-info
-- https://scavio.dev/docs/weibo-user-info-detail
-- https://scavio.dev/docs/weibo-user-posts
-- https://scavio.dev/docs/weibo-user-original-posts
-- https://scavio.dev/docs/weibo-user-fans
-- https://scavio.dev/docs/weibo-user-following
-- https://scavio.dev/docs/weibo-user-videos
-- https://scavio.dev/docs/weibo-user-video-collections
-- https://scavio.dev/docs/weibo-user-video-collection
-- https://scavio.dev/docs/weibo-user-search-posts
-- https://scavio.dev/docs/weibo-user-recommend-timeline
-- https://scavio.dev/docs/weibo-post
-- https://scavio.dev/docs/weibo-post-comments
-- https://scavio.dev/docs/weibo-post-sub-comments
-- https://scavio.dev/docs/weibo-post-likes
-- https://scavio.dev/docs/weibo-post-reposts
-- https://scavio.dev/docs/weibo-search-advanced
-- https://scavio.dev/docs/weibo-search-realtime
-- https://scavio.dev/docs/weibo-search-videos
-- https://scavio.dev/docs/weibo-search-users
-- https://scavio.dev/docs/weibo-search-topics
-- https://scavio.dev/docs/weibo-search-pics
-- https://scavio.dev/docs/weibo-search-similar
-- https://scavio.dev/docs/weibo-search-ai
-- https://scavio.dev/docs/weibo-hot-search
-- https://scavio.dev/docs/weibo-hot-search-index
-- https://scavio.dev/docs/weibo-rankings-hot-timeline
-- https://scavio.dev/docs/weibo-rankings-entertainment
-- https://scavio.dev/docs/weibo-rankings-life
-- https://scavio.dev/docs/weibo-rankings-social
-- https://scavio.dev/docs/weibo-channel-feed
-
-### Etsy
-- https://scavio.dev/docs/etsy-search
-- https://scavio.dev/docs/etsy-product
-- https://scavio.dev/docs/etsy-shop
-- https://scavio.dev/docs/etsy-shop-products
-- https://scavio.dev/docs/etsy-reviews
-
-### GitHub
-- https://scavio.dev/docs/github-profile
-- https://scavio.dev/docs/github-repo
-- https://scavio.dev/docs/github-profile-repos
-- https://scavio.dev/docs/github-repo-readme
-- https://scavio.dev/docs/github-repo-releases
-- https://scavio.dev/docs/github-repo-issues
-- https://scavio.dev/docs/github-issue
-- https://scavio.dev/docs/github-issue-comments
-- https://scavio.dev/docs/github-search
-- https://scavio.dev/docs/github-repo-top-issues
-- https://scavio.dev/docs/github-profile-velocity
-- https://scavio.dev/docs/github-repo-dossier
-- https://scavio.dev/docs/github-user-email
-
-### Threads
-- https://scavio.dev/docs/threads-profile
-- https://scavio.dev/docs/threads-user-posts
-- https://scavio.dev/docs/threads-user-replies
-- https://scavio.dev/docs/threads-post
-- https://scavio.dev/docs/threads-post-comments
-- https://scavio.dev/docs/threads-user-search
-
-### Kuaishou (China)
-- https://scavio.dev/docs/kuaishou-profile
-- https://scavio.dev/docs/kuaishou-user-posts
-- https://scavio.dev/docs/kuaishou-user-live
-- https://scavio.dev/docs/kuaishou-user-resolve
-- https://scavio.dev/docs/kuaishou-video
-- https://scavio.dev/docs/kuaishou-video-comments
-- https://scavio.dev/docs/kuaishou-comment-replies
-- https://scavio.dev/docs/kuaishou-videos-batch
-- https://scavio.dev/docs/kuaishou-search
-- https://scavio.dev/docs/kuaishou-video-search
-- https://scavio.dev/docs/kuaishou-user-search
-- https://scavio.dev/docs/kuaishou-live-search
-- https://scavio.dev/docs/kuaishou-tag-feed
-- https://scavio.dev/docs/kuaishou-trending
-
-### Amazon
-- https://scavio.dev/docs/amazon-api
-- https://scavio.dev/docs/amazon-product
-- https://scavio.dev/docs/amazon-offers
-- https://scavio.dev/docs/amazon-options
-
-### Walmart
-- https://scavio.dev/docs/walmart-api
-- https://scavio.dev/docs/walmart-product
-- https://scavio.dev/docs/walmart-reviews
-- https://scavio.dev/docs/walmart-category
-- https://scavio.dev/docs/walmart-offers
-- https://scavio.dev/docs/walmart-seller
-- https://scavio.dev/docs/walmart-seller-products
-
-### eBay
-- https://scavio.dev/docs/ebay-search
-- https://scavio.dev/docs/ebay-product
-- https://scavio.dev/docs/ebay-seller
-
-### Target
-- https://scavio.dev/docs/target-search
-- https://scavio.dev/docs/target-category
-- https://scavio.dev/docs/target-product
-- https://scavio.dev/docs/target-reviews
-
-### Home Depot
-- https://scavio.dev/docs/home-depot-search
-- https://scavio.dev/docs/home-depot-product
-- https://scavio.dev/docs/home-depot-reviews
-
-### TikTok Shop
-- https://scavio.dev/docs/tiktok-shop-search
-- https://scavio.dev/docs/tiktok-shop-suggestions
-- https://scavio.dev/docs/tiktok-shop-product
-- https://scavio.dev/docs/tiktok-shop-product-reviews
-- https://scavio.dev/docs/tiktok-shop-categories
-- https://scavio.dev/docs/tiktok-shop-category-products
-- https://scavio.dev/docs/tiktok-shop-shop-products
-- https://scavio.dev/docs/tiktok-shop-resolve
-
-### Zillow
-- https://scavio.dev/docs/zillow-search
-- https://scavio.dev/docs/zillow-property
-- https://scavio.dev/docs/zillow-agent-reviews
-
-### Redfin
-- https://scavio.dev/docs/redfin-search
-- https://scavio.dev/docs/redfin-property
-- https://scavio.dev/docs/redfin-market
-
-### Booking.com
-- https://scavio.dev/docs/booking-search
-- https://scavio.dev/docs/booking-hotel
-- https://scavio.dev/docs/booking-reviews
-
-### Airbnb
-- https://scavio.dev/docs/airbnb-search
-- https://scavio.dev/docs/airbnb-listing
-- https://scavio.dev/docs/airbnb-reviews
-
-### Tripadvisor
-- https://scavio.dev/docs/tripadvisor-locations
-- https://scavio.dev/docs/tripadvisor-search
-- https://scavio.dev/docs/tripadvisor-location
-- https://scavio.dev/docs/tripadvisor-reviews
-
-### Yelp
-- https://scavio.dev/docs/yelp-search
-- https://scavio.dev/docs/yelp-business
-- https://scavio.dev/docs/yelp-reviews
-
-### Indeed
-- https://scavio.dev/docs/indeed-search
-- https://scavio.dev/docs/indeed-job
-- https://scavio.dev/docs/indeed-company
-- https://scavio.dev/docs/indeed-company-reviews
-
-### Glassdoor
-- https://scavio.dev/docs/glassdoor-companies
-- https://scavio.dev/docs/glassdoor-company
-- https://scavio.dev/docs/glassdoor-reviews
-- https://scavio.dev/docs/glassdoor-salaries
-
-### LinkedIn
-- https://scavio.dev/docs/linkedin-person
-- https://scavio.dev/docs/linkedin-person-about
-- https://scavio.dev/docs/linkedin-person-posts
-- https://scavio.dev/docs/linkedin-person-contact
-- https://scavio.dev/docs/linkedin-company
-- https://scavio.dev/docs/linkedin-company-posts
-- https://scavio.dev/docs/linkedin-company-people
-- https://scavio.dev/docs/linkedin-company-jobs
-- https://scavio.dev/docs/linkedin-search-people
-- https://scavio.dev/docs/linkedin-search-jobs
-- https://scavio.dev/docs/linkedin-search-posts
-- https://scavio.dev/docs/linkedin-job
-- https://scavio.dev/docs/linkedin-post
-- https://scavio.dev/docs/linkedin-post-comments
-- https://scavio.dev/docs/linkedin-ads-search
-- https://scavio.dev/docs/linkedin-ads-detail
-
-### Apple App Store
-- https://scavio.dev/docs/app-store-search
-- https://scavio.dev/docs/app-store-app
-- https://scavio.dev/docs/app-store-reviews
-
-### Google Play
-- https://scavio.dev/docs/google-play-search
-- https://scavio.dev/docs/google-play-app
-- https://scavio.dev/docs/google-play-reviews
-
-### G2
-- https://scavio.dev/docs/g2-search
-- https://scavio.dev/docs/g2-product
-- https://scavio.dev/docs/g2-reviews
-
-### Capterra
-- https://scavio.dev/docs/capterra-search
-- https://scavio.dev/docs/capterra-product
-- https://scavio.dev/docs/capterra-reviews
-
-### Google Ads Transparency
-- https://scavio.dev/docs/google-ads-advertisers
-- https://scavio.dev/docs/google-ads-search
-- https://scavio.dev/docs/google-ads-creative
-
-### Meta Ad Library
-- https://scavio.dev/docs/meta-ads-search
-- https://scavio.dev/docs/meta-ads-advertiser
-- https://scavio.dev/docs/meta-ads-ad
-
-### SEC EDGAR
-- https://scavio.dev/docs/sec-edgar-lookup
-- https://scavio.dev/docs/sec-edgar-company
-- https://scavio.dev/docs/sec-edgar-filings
-- https://scavio.dev/docs/sec-edgar-concept
-- https://scavio.dev/docs/sec-edgar-facts
-- https://scavio.dev/docs/sec-edgar-search
-
-### Companies House (UK)
-- https://scavio.dev/docs/companies-house-search
-- https://scavio.dev/docs/companies-house-company
-- https://scavio.dev/docs/companies-house-officers
-- https://scavio.dev/docs/companies-house-filing-history
-
-### Legistar (Municipal)
-- https://scavio.dev/docs/legistar-matters
-- https://scavio.dev/docs/legistar-events
-- https://scavio.dev/docs/legistar-persons
-- https://scavio.dev/docs/legistar-bodies
-- https://scavio.dev/docs/legistar-matter-attachments
-- https://scavio.dev/docs/legistar-matter-sponsors
-- https://scavio.dev/docs/legistar-matter-history
-- https://scavio.dev/docs/legistar-event-items
-
-<!-- END:docs-links -->
-
-### Reference
-
-### MCP & Framework Integrations
-
-## Alternatives (Scavio vs a named tool)
-Browse all: https://scavio.dev/alternatives
-
-- [Bing Web Search API](https://scavio.dev/alternatives/bing-web-search-api)
-- ...and 21 more at https://scavio.dev/alternatives
-
-## Comparisons (Scavio vs alternatives)
-Browse all: https://scavio.dev/compare
-
-- [bing-web-search-api](https://scavio.dev/compare/bing-web-search-api)
-- ...and 21 more at https://scavio.dev/compare
-
-## Comparisons (tool vs tool)
-Browse all: https://scavio.dev/compare
-
-- [ahrefs-api-vs-raw-serp-api](https://scavio.dev/compare/ahrefs-api/vs-raw-serp-api)
-- [apify-tiktok-scraper-vs-scavio-tiktok-api](https://scavio.dev/compare/apify-tiktok-scraper/vs-scavio-tiktok-api)
-- [apify-vs-search-api](https://scavio.dev/compare/apify/vs-search-api)
-- [apollo-io-vs-search-api-scavio](https://scavio.dev/compare/apollo-io/vs-search-api-scavio)
-- [apollo-vs-api-first-enrichment](https://scavio.dev/compare/apollo/vs-api-first-enrichment)
-- ...and 135 more at https://scavio.dev/compare
-
-## Best-of Rankings
-Browse all: https://scavio.dev/best
-
-- [Best Search API for Local LLM Agents in 2026](https://scavio.dev/best/best-agent-search-local-llm-2026)
-- [Best AI Overview API in 2026](https://scavio.dev/best/best-ai-overview-api)
-- [Best Alternatives to Brave Search API in 2026](https://scavio.dev/best/best-alternatives-to-brave-search-api-2026)
-- [Best API for Agentic SEO in 2026](https://scavio.dev/best/best-api-for-agentic-seo)
-- [Best API for Claude Skills in 2026](https://scavio.dev/best/best-api-for-claude-skills)
-- [Best API for Competitor Research in 2026](https://scavio.dev/best/best-api-for-competitor-research)
-- ...and 90 more at https://scavio.dev/best
-
-## Tutorials & How-To Guides
-Browse all: https://scavio.dev/tutorials
-
-- [How to Automate Product Research for Dropshipping with APIs](https://scavio.dev/tutorials/automate-product-research-dropshipping-api)
-- [Build a Job Board With a Search API (No Career-Site Scraping)](https://scavio.dev/tutorials/build-job-board-with-search-api)
-- [How to Build a Multi-Source News Aggregator with APIs](https://scavio.dev/tutorials/build-multi-source-news-aggregator-api)
-- [How to Add API Search to Hermes Without Browser](https://scavio.dev/tutorials/how-to-add-api-search-to-hermes-no-browser)
-- [How to Add a Search API to OpenWebUI](https://scavio.dev/tutorials/how-to-add-search-api-to-openwebui)
-- ...and 83 more at https://scavio.dev/tutorials
-
-## Blog
-Browse all: https://scavio.dev/blog
-
-- [Amazon ASIN Bulk Check via API in 2026](https://scavio.dev/blog/amazon-asin-bulk-check-api-2026)
-- [Best Search API for LLM Pipelines With Extraction](https://scavio.dev/blog/best-search-api-llm-pipelines-with-extraction)
-- [Best Web Search API for AI Agents 2026: Scavio vs Tavily vs Exa vs Parallel vs You.com](https://scavio.dev/blog/best-web-search-api-for-ai-agents-2026-scavio-vs-tavily-exa-parallel-you)
-- [Brave Search API Free Credit: What the Fine Print Actually Means](https://scavio.dev/blog/brave-api-free-credit-fine-print-2026)
-- [Brave Search API Free Tier Killed: Best Alternatives (2026)](https://scavio.dev/blog/brave-search-api-killed-free-tier-what-now-2026)
-- ...and 83 more at https://scavio.dev/blog
-
-## Solutions
-Browse all: https://scavio.dev/solutions
-
-- [Reddit Data Without Direct API](https://scavio.dev/solutions/reddit-data-without-api-key)
-- [SearXNG with API Fallback](https://scavio.dev/solutions/searxng-api-fallback)
-
-## Use Cases
-Browse all: https://scavio.dev/for
-
-- [Gemini vs API Search Reliability](https://scavio.dev/for/gemini-tavily-search-reliability)
-- [OpenWebUI Search Integration with Search API](https://scavio.dev/for/openwebui-search-integration-2026)
-- [SearXNG API Migration](https://scavio.dev/for/searxng-api-migration)
-
-## Workflows
-Browse all: https://scavio.dev/workflows
-
-## Glossary
-Browse all: https://scavio.dev/glossary
-
-- [Google Maps Places API Cost](https://scavio.dev/glossary/google-maps-places-api-cost)
-- [Google Search API Deprecation 2027](https://scavio.dev/glossary/google-api-deprecation-2027)
-- [Local LLM MCP Integration](https://scavio.dev/glossary/local-llm-mcp-integration)
-- ...and 23 more at https://scavio.dev/glossary
-
-## Data Features
-Browse all: https://scavio.dev/features
-
-## Free Developer Tools
-Browse all: https://scavio.dev/tools
-
-## More
+#### Kroger (search and product 2 credits, prices 3, stores, category, deals, coupons and suggestions 1; banner kroger (kroger.com, default), qfc (QFC, qfc.com: Washington and Oregon), fred_meyer (Fred Meyer, fredmeyer.com: the Pacific Northwest and Alaska) or jaycfoods (Jay C Food Stores, jaycfoods.com: southern Indiana) on every endpoint, other Kroger banners (Ralphs, King Soopers, Fry's, Smith's, Harris Teeter...) not covered; prices = price, promo_price, promo_ends_at, on_sale, stock_level, in_stock (null without a stock record), quantity (the site's available estimate, not a shelf count), aisle {description, number, side, bay, shelf}, fulfillment and priced_at for 1-25 13-digit UPCs at one store_id (stores[].location_id; QFC ids start 705, Fred Meyer 701, Jay C Food Stores 024, a prefix shared with Kroger stores in that division), unknown UPCs in not_found, up to about a minute per call; search, product, category and deals price at a store the site chooses (returned in store, can change between calls; use prices for a specific store); search / category / deals return the first page only (up to 24 products; page > 1 = unbilled 400), total up to 1000, no sort; stores by zip, city / address query or store_id with hours, departments, pharmacy and fuel-center flags (fuel centers are their own locations; no fuel prices); deals = this week's weekly digital deals (no printed circular); coupons per store (store_id or zip), 24 per page, category / query filters, savings in cents, listed never clipped; suggestions for a partial query; product by UPC or URL with dietary flags, nutrition where listed and store_location; ratings are average, count and star distribution, no review text; prices in integer cents; failed calls are not charged, a not-found (UPC, store_id) is a charged 404)
+- `POST /api/v1/kroger/category`
+- `POST /api/v1/kroger/coupons`
+- `POST /api/v1/kroger/deals`
+- `POST /api/v1/kroger/prices`
+- `POST /api/v1/kroger/product`
+- `POST /api/v1/kroger/search`
+- `POST /api/v1/kroger/stores`
+- `POST /api/v1/kroger/suggestions`
+
+#### Publix (1 credit, every endpoint; publix.com (US: FL, GA, AL, SC, NC, TN, VA, KY), English; every price endpoint takes store_id (a Publix store number, stores[].store_id; 9999 is the site's placeholder = 400; an unknown store = charged 404) and echoes store { id, name }; THE KEY FACT: publix.com shows prices only for items on sale (weekly ad, BOGO, multi-buys, Extra Savings) and for order-ahead (In-Store Pickup) deli and bakery items, so price is null for everything else, never estimated (no regular shelf prices; delivery and curbside run through Instacart at prices Publix says are higher than in store); search (query) and category (category_url /c/<name>/<id> or category_id GUID) share one grid: 48 items/page, pages up to 100, total and total_pages, sorts relevance (default), featured, name_asc, name_desc, popularity, savings_amount, most_viewed, filters on_sale, bogo, brand, facets with counts; each item has item_code (Publix item code, not a UPC: Publix publishes no UPCs), base_product_id, title, brand, size, description, image, url, category_path, aisle (at that store, e.g. "Aisle 11 - Lunch Meat"), on_sale, price, price_unit (lb), bundle {quantity, price} (multi-buys, price null), starting_price ("Starts at" items), regular_price, price_text and regular_price_text as shown, promo {type single / bogo / multi, message, conditions, savings, valid_from, valid_through}, has_coupon, is_order_ahead; keywords the site sends to an order-ahead page set redirected_to (items may be empty); no match = empty 200; product by item_code: the card plus nutrition labels (one per component and size for deli subs) and, for order-ahead items, short_description, lead_time, serves, calories (no ingredients, allergens, UPC or reviews; Publix does not publish them online); categories = 16 departments, 382 nodes (id, name, url, parent_id, level, children; parent_id = a subtree; store_id optional); weekly-ad = the store's current English ad, about 700 items (store 1614 Miami: 691 incl. 229 BOGO and 20 B2G1, 2026-11-12 to 11-18), ad {start_date, end_date}, departments, filters department, bogo_only (BOGO and B2G1), query; items id, item_code, title, description, brand, department, categories, savings_text as shown, deal_type (bogo, b2g1, multi, price, percent_off, other), price (plain price only), price_unit, bundle, save_up_to, additional_savings, min_quantity, fine_print, stacked_with_coupon, promotion, valid_from, valid_to, image; ads run Thursday-Wednesday in Florida and Wednesday-Tuesday in Georgia and North Carolina (stores[].weekly_ad_break_day per store); some ad prices differ by store (24-pack Michelob Ultra $25.99 Miami, $28.49 Atlanta, $23.49 Charlotte on 2026-11-13); extra-savings = several hundred temporary price reductions (678 to 1,363 per store) with savings_text, savings, final_price as the site lists it, min_quantity, size, url and period {start_date, end_date}; coupons = the store's digital coupons (about 100-130) with value, min_quantity, limit_per_transaction, categories, valid dates, terms, read-only (never clipped, no account); savings-search = one query across the weekly ad, Extra Savings and coupons, items tagged saving_type weekly_ad / extra_savings / coupon; order-ahead = the deli and bakery order-ahead menu with the store's prices, section subs (default, Pub Subs) or all (about 1,150 items), 60/page up to 50 pages, plus lead_time, serves, calories, pay_online (Chicken Tender Sub $12.09 Miami, $11.99 Atlanta and Charlotte on 2026-11-13); stores by zip, city + state or store_id, limit up to 30, radius_miles up to 100: store_id, name, type, address, phone, 7 days of hours, departments, services, pharmacy {phone, hours}, liquor_store, coordinates, distance_miles, weekly_ad_break_day, opening_date; suggestions = up to 10 search-box suggestions and, with store_id, up to 4 products; no ratings or reviews, UPCs, ingredients, allergens, coupon clipping, Club Publix account data, cart, ordering, pharmacy data beyond phone and hours, Spanish ad or price history; failed calls are not charged, a not-found (unknown store, item code or category) is a charged 404)
+- `POST /api/v1/publix/categories`
+- `POST /api/v1/publix/category`
+- `POST /api/v1/publix/coupons`
+- `POST /api/v1/publix/extra-savings`
+- `POST /api/v1/publix/order-ahead`
+- `POST /api/v1/publix/product`
+- `POST /api/v1/publix/savings-search`
+- `POST /api/v1/publix/search`
+- `POST /api/v1/publix/stores`
+- `POST /api/v1/publix/suggestions`
+- `POST /api/v1/publix/weekly-ad`
+
+#### SportChek (1 credit per call on every endpoint (include_facets, any reviews page and a not-found included); credits_used reports the charge; a 400 and failed calls (502) are not charged; answers take about 10-90 seconds: allow up to 2 minutes (brands and categories a few seconds); SportChek = SportChek (sportchek.ca, Canada's sporting goods retailer, a Canadian Tire Corporation banner); Canada only, CAD, English only (any language but en = 400); every answer echoes market {banner, site, host, language, country, currency}; prices: price = SportChek's online price for a visitor without an account, before tax and shipping; price_max = top of a colour or size range; was_price = the site's was price as given, only where shown (clearance, some sale items); footnote = the site's own sentence: Was price reflects the last national regular price this product was sold for; sale_ends = the posted end date as given; price_message [{label, details}] = the site's promotion text as given; no percent off is returned (compute it from price and was_price, label it computed); in our checks prices were the same at every store sampled; search (q: keywords or a product code) and list (path of a /en/cat/ category page from categories or a /en/sale-clearance/ deals page such as clearance.html or black-friday/nike.html, or url): 24 a page (page_size says), page 1-500, sort relevance, price_high, price_low, rating; brand (the Brand Name facet value, e.g. BAUER), deals (sale, clearance, both; 400 on a deals page), filters [{facet, value}] up to 6, include_facets; items [{position, code, name, brand, url, image, price, price_max, was_price, currency, on_sale, sale_ends, price_message, badges, rating, review_count, sponsored, colours [{name, price, was_price, on_sale, sale_ends, units_online_max}]}]; product (code e.g. 84166659F or url): variants [{sku, colour, size, width, price, was_price, on_sale, sale_ends, price_message, badges, units_at_store, units_online, ship_to_home, store_pickup, sellable, max_per_order}], specifications, features, images, breadcrumbs, options, assigned_store {id, name, city, province} = the store the site assigns to the request's region: units_at_store are its units, a chosen store is not supported; no UPC shown; reviews (code or url): summary {average, count, distribution, recommended}, page 1 = first 8, pages 2-4 = 30 each (up to 98 per sort and star filter), sort newest, relevance, helpful, rating_high, rating_low, rating 1-5, syndicated_from, incentivized, no names; suggestions (q): terms, top_hit, categories, brands; store (store_id): address, phone, coordinates, timezone, hours, special_hours, curbside_pickup, nearby_stores up to 49 with distance_km; brands (letter optional): 164 brand pages; categories: 1,033 category pages as a tree, path = list input; measured 2026-11-25: winter jacket search 664 results, Columbia Women's Amaze Puff™ Down Jacket 84166659F = 206.24 CAD, 25% Off* - Discount Applied. See details., sale ends December 1, 2026, 29 variants, assigned store SC CORNWALL - BROOKDALE SQUARE; clearance page 4,656 products; not available: choosing a store for price or stock, stores near a postal code, questions, the flyer, Triangle Rewards and CT Money prices, UPC, price history, cart and checkout; SportChek publishes no public API (its affiliate programme runs on Impact: links, banners, reports))
+- `POST /api/v1/sportchek/brands`
+- `POST /api/v1/sportchek/categories`
+- `POST /api/v1/sportchek/list`
+- `POST /api/v1/sportchek/product`
+- `POST /api/v1/sportchek/reviews`
+- `POST /api/v1/sportchek/search`
+- `POST /api/v1/sportchek/store`
+- `POST /api/v1/sportchek/suggestions`
+
+#### Mark's (1 credit per call on every endpoint (French and include_facets included, a not-found charged); credits_used reports the charge; a 400 and failed calls (502) are not charged; answers take about 10-90 seconds: allow up to 2 minutes (brands and categories a few seconds); Mark's = Mark's (marks.com, the Canadian workwear, casual clothing and footwear retailer, a Canadian Tire Corporation banner; L'Equipeur in French); Canada only, CAD; language en (marks.com, default) or fr (L'Equipeur, lequipeur.com: the same product codes and CAD prices, French titles) on search, list, product, brands and categories; questions, suggestions and store are en; every answer echoes market {banner, site, host, language, country, currency}; prices: price = Mark's online price for a visitor without an account, before tax and shipping; was_price = the site's was price as given, only where shown; footnote = Was price reflects the last national regular price this product was sold for (null on L'Equipeur); sale_ends = the posted end date as given; price_message = the site's promotion text as given; no percent off is returned; in our checks prices were the same at every store sampled; search (q) and list (path of a /en/cat/ or /fr/cat/ category page, or a /en/sale-clearance/ deals page such as black-friday.html, or url): 24 a page (Mark's category pages 12), page 1-500, sort relevance, price_high, price_low, rating; brand (e.g. Dakota Workpro Series), deals (sale, clearance, both; 400 on a deals page), filters [{facet, value}] up to 6, include_facets; items as on SportChek; product (code e.g. 75983776F or url): variants with sku (Mark's 12-digit SKU), colour, size, width, price, was_price, sale_ends, units_at_store, units_online; style_code = the vendor's style number; assigned_store {id, name, city, province} = the store the site assigns to the request's region, a chosen store is not supported; no UPC shown; questions (code or url, en only): the newest 10 with answers [{text, date, brand_answer, best_answer, helpful_yes, helpful_no}], no names; suggestions (q); store (store_id): hours, special_hours, curbside_pickup, nearby_stores up to 49 with distance_km; brands: 113 brand pages; categories: 269 category pages as a tree, path = list input; measured 2026-11-25: work boots search 1,001 results (bottes de travail on L'Equipeur 707), Dakota WorkPro Series 6114 work boot 75983776F = 124.99 CAD, was 199.99, sale ends November 25, 2026, 15 sizes, the same price in en and fr, assigned store Marche Central (Montreal, QC) on en and Sherbrooke (QC) on fr; Black Friday page /en/sale-clearance/black-friday.html 1,808 products; not available: choosing a store for price or stock, stores near a postal code, reviews, the flyer, Triangle Rewards and CT Money prices, UPC, price history, cart and checkout; Mark's publishes no public API)
+- `POST /api/v1/marks/brands`
+- `POST /api/v1/marks/categories`
+- `POST /api/v1/marks/list`
+- `POST /api/v1/marks/product`
+- `POST /api/v1/marks/questions`
+- `POST /api/v1/marks/search`
+- `POST /api/v1/marks/store`
+- `POST /api/v1/marks/suggestions`
+
+#### RONA (prices, stores, store and categories 1 credit; search and deals 2 (3 with store_id; a search term RONA sends to another page, redirected_to, costs 2 more); product 3; stock 3; category 2 for the page (3 with store_id) or 1 for a family list (family_id with store_id, no sort, filters or facets); credits_used reports the charge; a not-found (unknown article, store or category) is a charged 404, a 400 and failed calls (502, 503) are not charged; RONA = RONA (rona.ca, the Canadian home improvement retailer: RONA+ and RONA stores, about 425 corporate and affiliated dealer stores per RONA inc.; RONA+ introduced 2023 for the converted Lowe's stores, corporate); Canada only, CAD before tax; language en or fr on every endpoint (same article numbers and prices); market {country ca, currency CAD, language}; store_id = a 5-digit store number from stores; prices (skus 1-60 article numbers as strings, store_id required): store {store_id, requested}, items [{sku, found, sold_at_store, name, brand, model, upc, format, unit, price, regular_price, rebate, on_sale, units (exact store units; null = no count shown, unknown, not zero), dc_units, parcel_units, parcel_units_on_hand, aisle, availability, price_shown, buyable, rating, review_count, url, image}], not_found; search (query), category (category path from categories, or family_id with store_id) and deals (type weekly or clearance; no sort): page, page_size 24/48/96, sort relevance, price_low_to_high, price_high_to_low, highest_rated, newest, best_sellers, filters (up to 10 facet values), on_sale, clearance, include_facets; without store_id priced at the store RONA's site picks for the visit (store.requested false), with store_id that store's prices and units; items [{sku, name, brand, model, url, image, price, regular_price, on_sale, unit, rating, review_count, units, availability, price_shown}], redirected_to on search; product (sku or url, store_id): price, regular_price, rebate, sale_ends_text as RONA shows it (e.g. until Dec 10th, 2026), sale_ends ISO when unambiguous, upc, model, specs, breadcrumb, units, aisle, dc_units, parcel_units, nearby_stores; stores: the 403 stores on the locator (101 RONA+, 302 RONA on 2026-11-26) by province, city, banner (rona, rona_plus) or nearest latitude/longitude, with banner, format, relationship (corporate, dealer, franchisee), services; store: hours, special hours, departments; stock (sku + store_id or latitude/longitude): RONA's list of nearby stores with exact units, nearest first, no list for some articles such as lumber, an empty list can be transient (retry once); categories: department tree, depth 1-3; measured 2026-11-26: 2x4x8 SPF Select 0971073 read 4.19 CAD at RONA+ Calgary NE 62860, 4.22 at RONA+ Toronto Stockyards 55130, 4.35 at RONA+ Brossard Dix/30 41460, while the DEWALT DCD793D1 kit read 118 (regular 219) at all three; not available: review text (rating and count only), search suggestions, postal-code store lookup, the printed flyer, price history, cart or checkout)
+- `POST /api/v1/rona/categories`
+- `POST /api/v1/rona/category`
+- `POST /api/v1/rona/deals`
+- `POST /api/v1/rona/prices`
+- `POST /api/v1/rona/product`
+- `POST /api/v1/rona/search`
+- `POST /api/v1/rona/stock`
+- `POST /api/v1/rona/store`
+- `POST /api/v1/rona/stores`
+
+#### Dermstore (1 credit per call on every endpoint (a mapped keyword and include_facets included); credits_used reports the charge; a not-found (an unknown SKU or product link, a list path Dermstore has no list page at or a page without a product list) is a charged 404, a 400 and failed calls (502, 503) are not charged; Dermstore = Dermstore (dermstore.com, the US skincare and beauty retailer, shipping to the US and Canada; founded in 1999, owned by THG plc since February 2021, bought from Target for $350m per THG's releases of Dec 29, 2020 and Feb 2, 2021; THG reports THG Beauty revenue, not Dermstore's); country (every endpoint, default us) = us (USD, shipping to the US) or ca (Dermstore's own Canadian dollar prices, shipping to Canada, not converted by Scavio; same catalogue and SKUs, English); anything else = 400, not charged; every answer echoes market {country, currency, shipping_destination}; prices: price = Dermstore's price for a visitor without an account; rrp = Dermstore's RRP as given; discount_percent computed by Scavio from price and rrp, only when the RRP is above the price, else null; price_from (lists) = the lowest variant price when below price; member (VIP) prices and cart-only code discounts are not included; offer {title, description, free_gift, url} = Dermstore's own promotion text, as given, dates only inside the text; offers differ by brand: on 2026-11-25 EltaMD 20% Off With Code JOY + $22 Gift, Medik8 30% Off With Code JOY + Gift, SkinCeuticals Earn 10% Back + $25 Gift (Dermstore's text: double points, 10% back in rewards); Scavio computes nothing from a label; measured 2026-11-25: EltaMD UV Clear Broad-Spectrum SPF 46 (1.7 fl. oz.) 11370303 = 46 USD (us) and 65.78 CAD (ca); the 10 EltaMD results of uv clear spf 46 all read CAD = 1.43 x USD; search (q: keywords or a Dermstore SKU) and list (path of a dermstore.com/c/ page or url: a category /skin-care, a brand /brands/eltamd, /sale, an offer page /shop/black-friday/30-off, /gift-sets, an ingredient page /ingredient/retinol; an editorial page without a product list is listed through its view-all page, listed_path): page_size 1-200 (default 60), page, at most 10,000 positions; sorts relevance (default), popularity, price_low, price_high, name, newest, discount; filters brand, skin_type, concern, spf, key_ingredient, preference, gender (one or a list of up to 10, names as Dermstore lists them), min_price, max_price, min_rating (1-5), min_discount, max_discount (percent off RRP); include_facets adds facets [{filter, label, type, options}]; returns total, total_pages, page, page_size, has_more, count, sort, filters_applied, items [{position, sku, name, brand, url, image, price, rrp, discount_percent, price_from, currency, in_stock, rating, review_count, offer, variants_count, options}], notes; search adds query, corrected_query and resolved_from {type (brand, ingredient, category, landing or product), path, listed_path, url, title, sku}: a keyword Dermstore maps to one of its pages answers that page's products (sunscreen -> landing /sunscreen, listed through /sunscreen/view-all, 488 products; uv clear spf 46 searched normally, 74); product (sku or a dermstore.com/p/ link): requested_sku, sku, product_sku, name, product_name, brand, url, price, rrp, discount_percent, currency, in_stock, availability_message, upc (as Dermstore gives it; null for sets), option_type, option, variants [{sku, name, option_type, option, shade_colour, price, rrp, discount_percent, in_stock, availability_message, upc, preorder, max_per_order, loyalty_points}], subtitle, description, key_benefits, directions, ingredients, at_a_glance, volume, faq, images, offer, auto_replenish [{discount_first, discount_recurring, price_first, price_recurring, frequencies}] (Dermstore's subscribe-and-save plans), loyalty_points, max_per_order, preorder, hsa_fsa (Dermstore's tag), rating, review_count, recent_reviews [{rating, date, text}] (the 10 latest the product page shows, no names), breadcrumbs; Medik8 Crystal Retinal 20 13806521 = 123 USD, 6 strengths 56-137 USD, 615 points, auto-replenish 30% first / 15% recurring; suggestions (q): terms, corrections, products (up to 5 each, priced); offers: Dermstore's coupon-codes page, offers [{title, description, code, gift, threshold, ends (ISO 8601 UTC, as Dermstore gives it), url, list_path}], no start date (10 offers on 2026-11-25, 9 with code JOY at 20-30% and a gift above a brand spend, ending 2026-12-01T08:00:00.000Z, one 2026-11-30T08:00:00.000Z); brands (letter optional): the A-Z directory, 235 brands, {name, path, url, letter}; categories: the navigation tree, 11 menus, 229 nodes, {name, path, url, children}; every path is the input of list; not available: a full review feed or review paging, Q&A, member (VIP) and rewards prices, cart and checkout prices, code redemption, coupon start dates, price history (poll and store your own); Dermstore publishes no public API (its affiliate programme runs on Awin and offers product feeds to approved publishers); most calls take about 1-7 s, a mapped keyword about 18 s (client timeout 180 s))
+- `POST /api/v1/dermstore/brands`
+- `POST /api/v1/dermstore/categories`
+- `POST /api/v1/dermstore/list`
+- `POST /api/v1/dermstore/offers`
+- `POST /api/v1/dermstore/product`
+- `POST /api/v1/dermstore/search`
+- `POST /api/v1/dermstore/suggestions`
+
+#### Notino (1 credit per call on 26 storefronts, 2 on gb (notino.co.uk); category, brand and promo page 1 unsorted and unfiltered 1 (gb 2), any other page, sort or filter 3 (gb 4); a search Notino answers with a brand or category page that is then read with the page, sort or filters 3 (gb 4); reviews: the newest 8 1 (gb 2; by order_code 1, gb 4), any other page, sort or star filter 1 on every storefront and slower (10-45 s, up to about 4 minutes); stores and store 1; credits_used reports the charge; a not-found is charged, a 400 and failed calls (502, 503) are not; Notino = Notino (notino.com, the Brno-based online perfume and cosmetics store founded in 2004; 27 country storefronts; its own stores in Central and Eastern Europe); market (default de; a product or listing link picks its own) = de at ch cz sk pl hu ro bg hr si ua fr be nl it es pt gr gb ie dk se fi lt lv ee, one language each (be French, ch German), its own currency (EUR, GBP, CZK, HUF, PLN, RON, UAH, DKK, SEK, CHF) and prices; answers echo market, shop, language, currency; names and texts in the storefront's language; search (query), category (a path in the storefront's language, e.g. /hautseren/), brand (a slug from brands, e.g. cerave) and promo (default black-friday, with terms: the banner's code and dates as written): 24 a page up to page 500, Notino's sponsored placements kept in place and flagged, sorts relevance (default), bestseller, price_asc, price_desc, top_rated, newest, filters = up to 10 facets[].values[].id; relevance search stops near 500 products (total_capped); item fields product_id, master_id, url, name, sub_name, brand, annotation, image, price, currency, rrp, unit_price, stock_level (more_than_20, more_than_5, last_1 ... last_5, out_of_stock), in_stock, product_code, rating, review_count, is_new, sponsored, free_delivery, deal {reason, voucher_code, discount_value, discount_type, discount_percent, discounted_price, basket_condition, free_delivery, tags, campaign_ids}, variant_count, variants, category; product (url or order_code): every variant with order_code, ean, price, vat_percent, rrp and rrp_type (where the storefront shows one, e.g. es), anchor_price, lowest_price_30d (the 30-day low Notino shows), unit_price, amount, availability {state, can_buy, stock_level, in_stock, max_order_quantity, pickup_store_count (how many Notino stores hold it)}, images, characteristics, ingredients; gift_campaigns, deliveries with dates, fragrance_notes, alternate_sites (the same product on other storefronts), reviews_url; measured 2026-11-26: Dior Sauvage EDP 100 ml CHD7137 EAN 3348901368247 = 120 EUR on de (30-day low 115.2), 519 PLN on pl (30-day low 515, 9 stores hold it); Estee Lauder Advanced Night Repair 75 ml on es = 134 EUR, RRP 179; notino.de Black Friday terms: 23-29 November 2026, code black; reviews (url or order_code; sort newest, oldest, highest_rating, lowest_rating, most_helpful; rating 1-5; page 1-8 of 8): rating, title, text, created_at, likes, verified_purchase, variant_id, from_shop, translation fields, rating_buckets, shops, aspects; no reviewer names; brands (query, letter, featured_only, page, limit 1-2,000; about 1,765 on notino.de); suggestions (query): sections of collections and brands, products; stores (market cz default, sk, pl, at, hu, ro, bg, hr; city): store id, address, coordinates, opening_hours, open_now (7 in cz); store (store id or link): services, 7 dated days of hours, phone, email; not available: per-store stock, price history (poll and store your own), cart, checkout, code redemption; Notino publishes no public API (its affiliate programme runs on CJ); client timeout 250 s)
+- `POST /api/v1/notino/brand`
+- `POST /api/v1/notino/brands`
+- `POST /api/v1/notino/category`
+- `POST /api/v1/notino/product`
+- `POST /api/v1/notino/promo`
+- `POST /api/v1/notino/reviews`
+- `POST /api/v1/notino/search`
+- `POST /api/v1/notino/store`
+- `POST /api/v1/notino/stores`
+- `POST /api/v1/notino/suggestions`
+
+#### Douglas (1 credit per call on 14 storefronts, 2 on it (douglas.it; its stores and store 1); product variants_ean adds 1 per variant looked up (2 on it), up to 10; a keyword redirect and the deals offers page stay 1; credits_used reports the charge; a not-found (an unknown category, brand, code or store, a place the store finder cannot place) is charged, a 400 and failed calls are not; Douglas = Douglas (douglas.de, the Dusseldorf-based beauty retailer with about 1,960 stores in Europe); market (default de) = de, at, ch-de, ch-fr, nl, be-nl, be-fr, es, it, pl, cz, sk, hu, ro, lt (own language, currency EUR, CHF, PLN, CZK, HUF or RON, prices and assortment); pt, hr, si, lv, ee, bg (other shop platforms) and fr (Nocibe) = 400, not charged; answers echo market, country, language, currency; search (query), category (a path ending in its code, e.g. parfum/01, the code or a link), brand (a code such as b0690, its path dior/b0690 or a link) and deals (collection sale (default) or beauty_friday, or a category's sale-badged products; include_promotions (default true) adds the offers page's promotions [{kind, headline, text, link_text, url, image, legal_text, labels, updated_at}] on de, at, ch-de, ch-fr and pl): 48 a page up to page 200, sponsored placements left out, sorts relevance, price_asc, price_desc, newest, top_rated, discount (where offered), brand_filter (brand codes), sale_only (Douglas' sale badge; not on ch-de or ch-fr = 400), filters [{facet, value}] up to 10 values; listing pages take 5-210 s; item fields code, base_code, name, base_name, brand, brand_line, product_family, url, image, price, currency, price_text, was_price (Douglas' struck-through price), discount_percent (as shown), lowest_price_30d (the 30-day low Douglas shows beside a reduction), rrp (the RRP / UVP Douglas shows), price_type, unit_price, content, sizes, colors_count, availability, in_stock, rating, rating_stars, flags, marketplace; product (code: base or variant, or url): every variant with the same price fields, stock_level, availability, plus ean of the variant answered, description, bullets, application, ingredients, scent_notes {top, heart, base}, attributes, rating, review_count, images, videos, categories; measured 2026-11-26: Yves Saint Laurent Libre EDP (base 5000005003) on de: 30 ml 52.99 EUR (was 59.99, 30-day low 52.99, RRP 87), 50 ml 76.95 (was 79.99, 30-day low 73.52, RRP 125), 150 ml 143.99 (was 222), 5,779 reviews at 4.8; Rouge Dior Sweet Nude lipstick on it 38.49 EUR (was 54.99, 30-day low 43.99, 2 credits); beauty_friday on de: 2,664 products, offers page legal text valid 25-30 November 2026; stores (query: city or postcode; page, page_size 1-50): store_id, name, operator, address, phone, coordinates, distance_km, hours, special_hours (dated holiday hours), features, temporarily_closed (28 near Berlin); store (store_id as a string, leading zeros count): plus parking, public_transport, top_brands, events, service_booking; review-summary (base code): summary = Douglas' own AI-generated summary of its customer reviews as the product page shows it (summary_type ai_generated; null when none), not written by Scavio; suggestions (query, max 1-10): products, trending_terms (the same for every query); brands (query, letter): about 1,890 on de, code, name, url, letter, logo; up to about 200 s; not available: review texts, review paging or star filters, per-store stock, store reservation, price history (poll and store your own), cart, checkout; Douglas publishes no public API (its affiliate programme runs on Awin); client timeout 250 s)
+- `POST /api/v1/douglas/brand`
+- `POST /api/v1/douglas/brands`
+- `POST /api/v1/douglas/category`
+- `POST /api/v1/douglas/deals`
+- `POST /api/v1/douglas/product`
+- `POST /api/v1/douglas/review-summary`
+- `POST /api/v1/douglas/search`
+- `POST /api/v1/douglas/store`
+- `POST /api/v1/douglas/stores`
+- `POST /api/v1/douglas/suggestions`
+
+#### Space NK (1 credit per call; a search, category or brand listing with full=true up to 5 (one more fetch per product filled); credits_used reports the charge; a not-found (an unknown category or brand id) is a charged 404; a 400 and failed calls (502, 503) are not charged; an unknown product id fails after about a minute with an uncharged 502; Space NK = spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty (purchase announced July 2025, per press); market (every endpoint, default uk) = uk (GBP), ie (EUR), nl (EUR, Dutch copy), au (AUD), each Space NK's own price list, nothing converted by Scavio; us, de, ca = 400, not charged (the US path shows UK prices in GBP; /de/ and /ca/ show the UK store); stores = uk only; offers = uk or ie (nl and au offers pages show the UK offers in GBP); every answer echoes market {code, country, name, language, currency}; prices: price = Space NK's price on the site; list_price = the price it shows struck through next to a reduced price (null when none); discount_badge, promo_badges, badges = Space NK's labels as given (25% OFF, -25% on nl, FREE GIFT, 146 sold today, Trending this week, worth £94 on a kit); stock_count = online stock of the shade or size shown, not store stock; measured 2026-11-26: Charlotte Tilbury Airbrush Flawless Foundation = 30 GBP (list 40, uk, shade UK200057805), 34.50 EUR (list 46, ie and nl), 59 AUD (list 78, au, MUK200057800, 44 shades, 43 in stock); Augustinus Bader The Vitamin C Serum MUK200058870 = 217.50 GBP (list 290) and 425 AUD (list 565); search (query, brand up to 10 names), category (category_id; black-friday = the Black Friday list, 7,607 products), brand (brand_id from brands): 36 products a page, page 1-300, the first 12 in full and the other 24 as ids in more_product_ids (full=true fills all 36), sorts relevance, best_sellers, new, our_favourites, price_high_to_low, price_low_to_high, rating, most_viewed, discount, brand; min_price / max_price = 400 (the site ignores a price filter); items [{product_id, sku, name, brand, url, image, price, list_price, currency, on_sale, discount_badge, promo_badges, badges, rating, review_count, in_stock, availability, stock_count}]; brands (letter A-Z or #): {id (brand_id), name (brand filter), url, letter}, 245 on uk; product (product_id: M... id or a shade / size id): product_id, master_id, type (master or variant), ean, name, brand, url, price, list_price, currency, in_stock, availability, stock_count (one shade or size; null on a master), size, description, key_benefits, how_to_use, ingredients, rating, review_count, images, variant_attribute, variant_counts, variants [{id, attribute, name, in_stock, availability, in_stock_date, selectable, selected, swatch_colour}], promotions [{id, name, callout, details, type, gift_product_id}] (no dates), badges {offers, gift, trade}; reviews (product_id, page, page_size 1-100, sort newest / most_helpful / highest_rating / lowest_rating, stars, search; skin_type = 400): total, rating_distribution, reviews [{id, rating, title, text, submitted_at, recommended, syndicated, syndication_source, helpful_votes, unhelpful_votes, context {skin_type, skin_tone, best_use, sensitive_skin}, tags}], one English pool on every site, no reviewer names, locations or photos (269 reviews on the foundation: 184 five-star); suggestions (query): brands, categories, articles (ids), products (tiles); stores (product_id + UK postcode or latitude / longitude, limit 1-20): store_id, name, address, city, postcode, phone, opening_hours, distance_miles, in_store_available (a flag, not a count), click_collect_available, click_collect_label (Click & Collect from Monday 7th December), express_available; offers: title, validity (the page's own line: Ends 30th November at 11.45pm (GMT) on uk), terms_url, offers [{brand, gift, condition, spend_threshold {amount, currency} or null, brand_url, image}] (70 on uk, 25-200 GBP; 47 on ie); not available: US prices, a price filter, store unit counts, price history, cart and checkout; Space NK publishes no public API or product feed (its affiliate programme runs on Awin); most calls about 1-5 s, a full listing about 8 s, listings up to about 30 s and products up to about 40 s (client timeout 240 s))
+- `POST /api/v1/spacenk/brand`
+- `POST /api/v1/spacenk/brands`
+- `POST /api/v1/spacenk/category`
+- `POST /api/v1/spacenk/offers`
+- `POST /api/v1/spacenk/product`
+- `POST /api/v1/spacenk/reviews`
+- `POST /api/v1/spacenk/search`
+- `POST /api/v1/spacenk/stores`
+- `POST /api/v1/spacenk/suggestions`
+
+#### Lookfantastic (1 credit per call on every endpoint (a mapped keyword and include_facets included); credits_used reports the charge; a not-found (an unknown SKU or product link, a list path Lookfantastic has no list page at or a page without a product list) is a charged 404, a 400 and failed calls (502, 503) are not charged; Lookfantastic = Lookfantastic (lookfantastic.com, THG's beauty retailer with 10 country sites; THG Beauty = LOOKFANTASTIC, Cult Beauty and Dermstore, GBP 500.2m revenue in THG plc's H1 2026 interim of 10 Sep 2026); market (every endpoint, default gb; the host name works too) = gb (www.lookfantastic.com, also uk), de, fr, es, it, nl, pl, at, ie, eu (eu.lookfantastic.com); currency = as the site's own selector offers it: gb 22 (GBP default, USD, EUR, AUD, CAD, CHF, SEK, DKK, NOK, JPY, KRW, HKD, SGD, AED, SAR, ILS, NZD, CNY, MYR, TWD, THB, IDR, each with the shipping country the selector pairs it with), pl PLN (default) or EUR, every other site EUR; a market or currency a site does not offer = 400, not charged; each site answers in its own language (titles, offer text, availability, facet names: en_ on gb, de_ on de) and its own price list, nothing converted by Scavio; SKUs are the same on every site; every answer echoes market {market, site, language, currency, shipping_destination}; prices: price = Lookfantastic's price for a visitor without an account; rrp = its RRP as given; discount_percent computed by Scavio from price and rrp, only when the RRP is above the price, else null; price_from (lists) = the lowest variant price when below price; cart-only code discounts not included; offer {title, description, free_gift, url} = Lookfantastic's own promotion text, as given, dates only inside the text; measured 2026-11-26: PIXI Glow Tonic 250ml 11200055 = 12.6 GBP, rrp 18 (gb, offer Save 30% + Extra 5% off | Use Code: EXTRA) and 14.49 EUR, rrp 20.7 (fr, offer Économisez -30%), barcode 885190821006 on both, 100ml 11537217 = 7 GBP / 8.05 EUR; search (q: keywords in the site's language or a SKU; page_size 1-40, default 40) and list (path of a /c/ page or url: a brand /brands/cerave, /black-friday, a category, an offer page such as /offers/auto/save-30; an editorial page without a product list is listed through its view-all page, listed_path; page_size 1-200, default 60): page, at most 10,000 positions; sorts relevance (default), popularity, price_low, price_high, name, newest, discount; filters brand, skin_type, concern, spf, key_ingredient, formulation (one or a list of up to 10, names as the site lists them), filters [{facet, value}] up to 10 more, min_price, max_price, min_rating (1-5), min_discount, max_discount (percent off RRP); include_facets adds facets [{facet, filter, label, type, options}]; returns total, total_pages, page, page_size, has_more, count, sort, filters_applied, items [{position, sku, name, brand, url, image, price, rrp, discount_percent, price_from, currency, in_stock, rating, review_count, offer, variants_count, options}], notes; search adds query, corrected_query and resolved_from {type (brand, category, landing or product), path, listed_path, url, title, sku}; glow tonic (gb) = 36 products, gesichtsreinigung (de) = 79 with German titles and offers (-25% Rabatt); /brands/cerave listed through /brands/cerave/view-all = 80; /black-friday through /black-friday/view-all = 13,665 (8 of the first 10 with the extra code EXTRA as offer text); product (sku or a /p/ link): requested_sku, sku, product_sku, name, product_name, brand, url, price, rrp, discount_percent, currency, in_stock, availability_message, barcode (EAN-13 or UPC as given; null for sets), option_type, option, variants [{sku, name, option_type, option, shade_colour, price, rrp, discount_percent, in_stock, availability_message, preorder, max_per_order, loyalty_points, barcode}], subtitle, description, key_benefits, directions, ingredients, at_a_glance, volume, faq, images, loyalty_points, max_per_order, preorder, offer, rating, review_count, recent_reviews [{rating, date, text}] (the 10 latest the product page shows, no names, each site its own), breadcrumbs; suggestions (q): terms, corrections, products (up to 5 each, priced); offers: each site's voucher-codes page, offers [{title, description, code, gift, threshold, ends (ISO 8601 UTC, as Lookfantastic gives it), url, list_path}], no start date (7 on gb on 2026-11-26, no codes, ending 2026-11-30 to 2027-01-31); brands (letter optional, A-Z or 0-9): the site's A-Z directory, 415 on gb, {name, path, url, letter}; categories: the navigation tree, 13 menus, 574 nodes on gb, {name, path, url, children}; every path is the input of list (same market); not available: a full review feed or review paging, Q&A, member prices, cart and checkout prices, code redemption, offer start dates, store stock, price history (poll and store your own); Lookfantastic publishes no public API (its affiliate programme runs on Awin and offers product feeds to approved publishers); captured calls took about 1.5-7.6 s (client timeout 240 s))
+- `POST /api/v1/lookfantastic/brands`
+- `POST /api/v1/lookfantastic/categories`
+- `POST /api/v1/lookfantastic/list`
+- `POST /api/v1/lookfantastic/offers`
+- `POST /api/v1/lookfantastic/product`
+- `POST /api/v1/lookfantastic/search`
+- `POST /api/v1/lookfantastic/suggestions`
+
+#### Cult Beauty (1 credit per call on every endpoint (a mapped keyword and include_facets included); credits_used reports the charge; a not-found (an unknown SKU or product link, a list path Cult Beauty has no list page at or a page without a product list) is a charged 404, a 400 and failed calls (502, 503) are not charged; Cult Beauty = Cult Beauty (cultbeauty.co.uk, THG's beauty retailer; THG plc reports it in THG Beauty with LOOKFANTASTIC and Dermstore, THG Beauty revenue GBP 500.2m in H1 2026 per THG's interim of Sep 10, 2026; THG reports no Cult Beauty figure); market (every endpoint, default gb) = gb (www.cultbeauty.co.uk, GBP by default) or intl (www.cultbeauty.com, the international site, EUR by default; the host name works too); currency (every endpoint, default the site's own) = GBP, EUR, USD, AUD, CHF, AED, SAR, ILS, HKD, SGD, JPY or CNY on either site, each Cult Beauty's own price list, not converted by Scavio; anything else = 400, not charged; same SKUs on both sites, English; every answer echoes market {market, site, language, currency, shipping_destination}; prices: price = Cult Beauty's price for a visitor without an account; rrp = Cult Beauty's RRP as given; discount_percent computed by Scavio from price and rrp, only when the RRP is above the price, else null; price_from (lists) = the lowest variant price when below price; account-only (Early Access) and cart-only code discounts are not included; offer {title, description, free_gift, url} = Cult Beauty's own promotion text, as given (30% OFF on PIXI, 25% OFF on Medik8, NEW SHADE on NARS on 2026-11-26), dates only inside the text; measured 2026-11-26: PIXI Glow Tonic 250ml 11200055 = 12.6 GBP (RRP 18, gb search) and 14.21 EUR (RRP 20.3, intl product), 100ml 11537217 = 7 GBP and 8.96 EUR, all 30% off; search (q: keywords or a Cult Beauty SKU; page_size 1-40, default 40) and list (path of a /c/ page or url: a category /skin-care, a brand /brands/cerave, /black-friday-cyber-monday and its percent-off pages /black-friday-cyber-monday/30, /25, /20; an editorial page without a product list is listed through its shop-all page, listed_path; page_size 1-200, default 60): page, at most 10,000 positions; sorts relevance (default), popularity, price_low, price_high, name, newest, discount; filters brand, skin_type, concern, spf, key_ingredient, formulation, range (one or a list of up to 10, names as Cult Beauty lists them), filters [{facet, value}] up to 10 by facets[].facet, min_price, max_price, min_rating (1-5), min_discount, max_discount (percent off RRP); include_facets adds facets [{facet, filter, label, type, options}]; returns total, total_pages, page, page_size, has_more, count, sort, filters_applied, items [{position, sku, name, brand, url, image, price, rrp, discount_percent, price_from, currency, in_stock, rating, review_count, offer, variants_count, options}], notes; search adds query, corrected_query and resolved_from {type (brand, category, landing or product), path, listed_path, url, title, sku} (glow tonic searched normally: 20 products); /black-friday-cyber-monday on 2026-11-26 = 10,050 products through /black-friday-cyber-monday/shop-all, Savings facet 720 up to 25% and 9,330 at 25-50% off, 271 brands; product (sku or a /p/ link): requested_sku, sku (the variant Cult Beauty selects), product_sku, name, product_name, brand, url, price, rrp, discount_percent, currency, in_stock, availability_message, barcode (EAN-13 or UPC as given; null for sets), option_type, option, variants [{sku, name, option_type, option, shade_colour, price, rrp, discount_percent, in_stock, availability_message, preorder, max_per_order, loyalty_points, barcode}], subtitle, description, key_benefits, directions, ingredients, at_a_glance, volume, faq, images, loyalty_points, max_per_order, preorder, offer, rating, review_count, recent_reviews [{rating, date, text}] (the 10 latest the product page shows, no names), breadcrumbs; NARS Afterglow Lip Balm 12436381 = 9 shades, RRP 29.5 GBP, six at 19.18 (35% off) and three at 20.65 (30% off), 4.61 from 1,280 reviews; suggestions (q): terms, corrections, products (up to 5 each, priced; olaplex: 5 terms, 5 products all 30% off); offers (market gb only; intl = 400, cultbeauty.com has no voucher-codes page): offers [{title, description, code, gift, threshold, ends (ISO 8601 UTC, as Cult Beauty gives it), url, list_path}], no start date (9 offers on 2026-11-26, no codes: Black Friday 10% and 20% OFF ending 2026-11-26T16:30:00.000Z, Early Access 15-30% OFF for signed-in shoppers ending 2026-11-26T12:00:00.000Z); brands (letter optional): the A-Z directory, 289 brands on gb, {name, path, url, letter}; categories: the navigation tree, 11 menus, 454 nodes on gb, {name, path, url, children}; every path is the input of list; not available: a full review feed or review paging, Q&A, store stock, account and early-access prices, cart and checkout prices, code redemption, coupon start dates, an offers page on cultbeauty.com, price history (poll and store your own); Cult Beauty publishes no public API (its affiliate programme runs on Awin for approved publishers); calls take about 1-6 s (client timeout 240 s))
+- `POST /api/v1/cultbeauty/brands`
+- `POST /api/v1/cultbeauty/categories`
+- `POST /api/v1/cultbeauty/list`
+- `POST /api/v1/cultbeauty/offers`
+- `POST /api/v1/cultbeauty/product`
+- `POST /api/v1/cultbeauty/search`
+- `POST /api/v1/cultbeauty/suggestions`
+
+#### YesStyle (search, category, brand, deals and product 2 credits, product with include_variants 3 (variants_status unavailable: that part not charged, 2), brands, reviews, suggestions and markets 1; credits_used reports the charge; a not-found (unknown category, brand, department or product) is charged, a 400, a failed call (502, 503) and a page that came back for another country are not; YesStyle = YesStyle (yesstyle.com, the Hong Kong-based online store for Asian beauty and fashion, shipping to 150+ countries; owned by YesAsia Holdings, HKEX 2209; 1H 2026 YesStyle B2C revenue US$215.07m per YesAsia's interim release of 28 Aug 2026); country (ISO-2, default us, uk read as gb): search, category, brand, deals and product serve 39 countries (ae, at, au, be, ca, ch, cl, cz, de, dk, es, fr, gb, gr, hk, hu, ie, il, in, it, jp, kr, kz, mx, my, nl, no, nz, ph, pl, pt, ro, sa, se, sg, th, tw, us, za), br held back (YesStyle answered for another country on every attempt), any other = 400 not charged; reviews and suggestions take any of the 153 countries YesStyle ships to; language en, fr, de, es, it, nl, pl, pt, ru, ar, zh_TW (default the country's own: de for Germany, ar for Saudi Arabia, zh_TW for Taiwan and Hong Kong); currency follows the country (no currency choice); every answer is checked for its country and echoes market {country, country_name, currency, language}; prices: price and list_price are YesStyle's own for the shipping country (regional price lists, not conversion), price_text / list_price_text as shown, discount_percent as the answer carries it; measured 2026-11-26: COSRX Advanced Snail 96 Mucin Power Essence 100ml = US$ 16.09 / list 25.00 (us), GBP 10.96 / 15.65 (gb), JPY 2,497 / 3,566 (jp); COSRX The Retinol 0.5 Oil 20ml = US$ 18.90 (us) and 17.56 EUR (de), three other COSRX products the same number in USD and EUR; coupon {code, name, tiers [{discount, min_order}], expires_at} = YesStyle's site code, never applied (BLACK26 8/10/15 percent above US$ 79/149/199 in the US, expiring 2026-11-27T08:00:00Z); lists (search, category, brand, deals): 100 a page, page 1-200; sorts bestsellers (default), newest, price_low_to_high, price_high_to_low, best_value, availability, discount (YesStyle may pin a few items on non-default sorts); featured = YesStyle's Featured filters by name (in_stock, just_arrived, new_this_week, trending_new, flash_sales, black_friday, clearance, rock_bottom_prices, price_drop, new_items_24hr_sale, value_gift_sets, twin_packs_bundles, mini_travel_sizes, mini_size_exclusives, korean_brands, japanese_brands, chinese_cosmetics, southeast_asian_beauty, western_beauty, korean_pharmacy, cruelty_free, vegan, yesstyle_awards_2026) or oc ids; min_price / max_price whole units of the country's currency; filters [{key, value}] any facet, at most 12 values; type, region, ingredients on category, brand and deals only (400 on search); include_facets adds facets, price_range, sorts; no per-item stock on lists; items [{product_id, name, brand, brand_id, url, image, price, list_price, discount_percent, currency, price_text, list_price_text, rating (0-5), review_count, size, status (YesStyle's label), badges (flash_sale, black_friday, clearance, high_discount, most_popular, trending_new, yesstyle_awards_2026 ...), brand_region, pack_label, child_product_ids, has_videos}], plus heading, description, breadcrumbs, category tree, coupon, notes; search (query, department): snail mucin = 422 products in the US, 62 of the first 100 flash_sale; category (id or link, e.g. 15556 Face Serums = 6,527 products); brand (id or link, e.g. 317041 COSRX = 271 products, brand {name, region, satisfaction_percent 96.6, total_reviews 264,080, star_counts}); deals (deal black_friday default, flash_sales, clearance, rock_bottom_prices, price_drop, new_items_24hr_sale, value_gift_sets, twin_packs_bundles; department default 15478 Beauty): Black Friday on Beauty = 151 products in the US; brands (query, page, page_size 1-5,000, default 500): YesStyle's brand list, 4,274 brands, {brand_id, slug, url, last_modified}; product (product_id or url; every shade and size has its own id): requested_product_id, product_id, parent_product_id, name, option, brand {name, brand_id, url, region}, price, list_price, discount_percent, sale_end_date, deal_claimed_percent, deal_claimed_text, badges, availability (In-Stock, Temporarily Out of Stock, Not available for your shipping destination; null on a family page), sellable, child_product_ids, rating, review_count, star_counts, brand_satisfaction, ingredients, bestseller_ranks, packs, product_information (Catalog No.), shipping {to, free_shipping_offer, delivery_days}, returns_days, warning, coupon; include_variants adds variants [{product_id, name, availability, sellable, price, price_text, currency, flash_sale}] and variants_status: LANEIGE Glaze Craze Tinted Lip Serum = US$ 15.06 (list 20.10), sale end 2026-12-01T00:00:00Z, Deal is 86% claimed, 9 of 11 shades In-Stock; reviews (product_id or url, any shade of the family; page 1-67, 15 reviewers a page; sorts relevant, highest_rating, newest, helpful; filter all, 1-5, positive, negative, photo, video; include_summary): summary {total_reviews, star_counts, satisfaction_percent}, reviews [{review_id, product_id, rating, title, text, date, helpful_count, helpful_text, images, skin_type, skin_tone, reviewer_country, translatable, reviewer_group}], no reviewer names, gender or age; COSRX essence = 30,843 reviews, 96.8 percent satisfaction; suggestions (query, 2-100 characters): suggestions (terms) and products priced for the country; markets (language): 153 countries {country, name, country_id, currency, language, page_endpoints, held_back}, 36 currencies, 12 languages; not available: stores or store stock, another currency, cart and checkout prices, price history (poll and store), EAN / UPC (YesStyle shows none); YesStyle publishes no public API (its affiliate programme runs through Commission Factory and Awin); listings about 2-5 s, product about 2 s, product with variants about 17 s, reviews, suggestions and markets 1-3 s, up to about 60 s under load (client timeout 240 s))
+- `POST /api/v1/yesstyle/brand`
+- `POST /api/v1/yesstyle/brands`
+- `POST /api/v1/yesstyle/category`
+- `POST /api/v1/yesstyle/deals`
+- `POST /api/v1/yesstyle/markets`
+- `POST /api/v1/yesstyle/product`
+- `POST /api/v1/yesstyle/reviews`
+- `POST /api/v1/yesstyle/search`
+- `POST /api/v1/yesstyle/suggestions`
+
+#### Boots (1 credit per call; 2 when a request is answered on its second attempt (3 for a product by product_id or a store by store_number or name); credits_used reports the charge; a not-found (a product not sold on the market's site, an unknown store) is charged, a 400 and failed calls are not; Boots = Boots (boots.com, the UK health and beauty retailer with over 1,800 stores, part of The Boots Group) and boots.ie (Ireland); market (default uk; a product link picks its own) = uk (boots.com, GBP) or ie (boots.ie, EUR, its own prices; some UK products are not sold there); Boots search is not available yet: start from a Boots product link or its 8-digit product id (no category, brand or deal lists, no reviews, ratings or type-ahead); product (url or product_id, looked up in Boots' product list first, 5-20 s more): name, brand, price, currency, was_price (Boots' was price), saving (Boots' Save amount), size, unit_price, unit_price_text, item_number, catentry_id (for store-stock), online_in_stock, has_variants, variants [{name (shade or size), item_code (for store-stock), catentry_id, online_in_stock}], offers [{text, code}] (e.g. SAVE20), advantage_card_offers, description, sections, ingredients; not on the 

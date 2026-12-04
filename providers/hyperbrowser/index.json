@@ -1,0 +1,4967 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "hyperbrowser",
+ "source": "https://docs.hyperbrowser.ai/openapi.json",
+ "operations": [
+  {
+   "slug": "hyperbrowser.add_secret_version",
+   "name": "Add a secret version",
+   "description": "Uploads a new value as the secret's next version. Encrypt the value on your side as a compact JWE (RSA-OAEP-256 and A256GCM) to the key from GET /api/secrets/public-key, with the protected header `{alg, enc, kid, ctx}`, where `ctx` is the secret's `encryptionContext`. The SDKs and CLI do this for you. A secret keeps at most 10 versions. Secrets are enabled for teams on request; please contact supp",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Secret ID."
+     },
+     "envelope": {
+      "type": "string",
+      "description": "The value, encrypted on your side as a compact JWE: five canonical, unpadded base64url segments. Wrap the content key with RSA-OAEP-256 using the key from GET /api/secrets/public-key, and encrypt the content with A256GCM. The protected header must hold exactly `alg` (`RSA-OAEP-256`), `enc` (`A256GCM`), `kid` (the public key's `kid`) and `ctx` (the secret's `encryptionContext`, copied verbatim). Th"
+     },
+     "innerDigest": {
+      "type": "string",
+      "description": "Customer-protected secrets only, and required for them: the unpadded base64url SHA-256 of the inner envelope's compact form."
+     },
+     "innerKid": {
+      "type": "string",
+      "description": "Customer-protected secrets only, and required for them: the `kid` of the platform public key the inner envelope was encrypted to. It must be the current key (otherwise 409 SECRET_KEY_OUTDATED)."
+     }
+    },
+    "required": [
+     "envelope",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/secrets/{id}/versions",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "envelope",
+     "innerDigest",
+     "innerKid"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.cancel_webmcp_invocation",
+   "name": "Cancel a web mcp invocation",
+   "description": "Request best-effort cancellation and return the current handle. Completion can win the race. This does not roll back page side effects. Continue result reads if still pending. Requires an active session created with enableWebMcp: true and an API key with browser.sessions.update permission.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Session ID."
+     },
+     "invocationId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "invocationId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/webmcp/invocations/{invocationId}/cancel",
+    "path": [
+     "id",
+     "invocationId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.create_secret",
+   "name": "Create a secret",
+   "description": "Creates a secret without a value. Then upload its value with POST /api/secrets/{id}/versions, encrypted with the `encryptionContext` this returns. A team can have at most 100 secrets. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.manage scope. When you're signed in rather than using an ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "1-128 letters, digits, `_` or `-`, starting with a letter or digit. Unique within your team."
+     },
+     "description": {
+      "type": "string",
+      "description": "Trimmed before it's stored."
+     },
+     "type": {
+      "type": "string",
+      "description": "What the value is. Fixed at creation. `secret`: any string, set as an environment variable and, once it has allowed origins, typed into browser pages. `totp`: an authenticator seed (base32, or an `otpauth://totp/` URI); environment variables get the code current when the process starts, and fills type the code current at fill time. `op_token`: a 1Password service account token, used only to read t",
+      "enum": [
+       "secret",
+       "totp",
+       "op_token"
+      ]
+     },
+     "metadata": {
+      "type": "object",
+      "description": "For `secret` and `totp`, you can set `browser.allowedOrigins` now or later with PATCH /api/secrets/{id}. `op_token` accepts only `{}`."
+     },
+     "protection": {
+      "type": "string",
+      "description": "`platform` (the default): the value is encrypted to the platform key. `customer`: each version is also wrapped with your own key, and each use passes the envelope you unwrapped. See [Customer-protected secrets](/sandboxes/customer-keys).",
+      "enum": [
+       "platform",
+       "customer"
+      ]
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/secrets",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "type",
+     "metadata",
+     "protection"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.create_vault",
+   "name": "Create a vault",
+   "description": "Creates a vault: a set of environment variables that point at your secrets. Pass the vault by name as `vault` to POST /api/sandbox and POST /api/sandbox/{id}/processes, or as `{\"vault\": name}` in a browser session's `credentials`. A team can have at most 100 vaults. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "1-128 letters, digits, `_` or `-`, starting with a letter or digit. Unique within your team."
+     },
+     "description": {
+      "type": "string",
+      "description": "Trimmed before it's stored."
+     },
+     "entries": {
+      "type": "object",
+      "description": "Environment variable name to secret. Keys are environment variable names: letters, digits and `_`, not starting with a digit, at most 256 characters. A vault holds at most 32 entries (otherwise 409 VAULT_ENTRY_LIMIT_REACHED)."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/vaults",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "entries"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.delete_api_images_key",
+   "name": "Delete sandbox image",
+   "description": "Delete sandbox image",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.hyperbrowser.ai/api/images/{key}",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.delete_api_profile_id",
+   "name": "Delete profile by id",
+   "description": "Delete profile by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.hyperbrowser.ai/api/profile/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.delete_api_snapshots_key",
+   "name": "Delete sandbox snapshot",
+   "description": "Delete sandbox snapshot",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.hyperbrowser.ai/api/snapshots/{key}",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.delete_api_volume_key",
+   "name": "Delete a volume",
+   "description": "Delete a volume",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.hyperbrowser.ai/api/volume/{key}",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.delete_secret",
+   "name": "Delete a secret",
+   "description": "Permanently deletes a secret and all its versions. A secret that a vault uses as an entry can't be deleted. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.manage scope. When you're signed in rather than using an API key, you must be a team owner or admin (otherwise 403 SECRETS_ADMIN_REQU",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Secret ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.hyperbrowser.ai/api/secrets/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.delete_secret_version",
+   "name": "Delete a secret version",
+   "description": "Permanently deletes an older version of a secret. You can't delete the latest version: add a new version or delete the secret instead. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.manage scope. When you're signed in rather than using an API key, you must be a team owner or admin (other",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Secret ID."
+     },
+     "version": {
+      "type": "integer",
+      "description": "Version number."
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.hyperbrowser.ai/api/secrets/{id}/versions/{version}",
+    "path": [
+     "id",
+     "version"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.delete_vault",
+   "name": "Delete a vault",
+   "description": "Permanently deletes a vault. The secrets it points at are kept. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.manage scope. When you're signed in rather than using an API key, you must be a team owner or admin (otherwise 403 SECRETS_ADMIN_REQUIRED).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Vault ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.hyperbrowser.ai/api/vaults/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.fill_session_credential",
+   "name": "Fill a credential",
+   "description": "Types a secret, a vault's entries, or fields read from 1Password into inputs on a page in the session. The values are decrypted on the session's host; neither the request nor the response contains them. Fill only types: it never submits, so click the submit button or press Enter afterwards. Nothing is typed unless the target frame is on an allowed origin of every secret being filled, or for `onePa",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Session ID."
+     },
+     "credential": {
+      "type": "string",
+      "description": "A secret's name or ID (names are matched first). It must have been attached to the session when the session was created, directly or through a vault. Each field then has only a `selector`."
+     },
+     "vault": {
+      "type": "string",
+      "description": "A vault's name. Each field's `field` names the entry whose secret is typed; the entry's secret must have been attached when the session was created."
+     },
+     "onePassword": {
+      "type": "object",
+      "description": "Fill fields read from 1Password with an `op_token` secret attached to the session as `{\"onePassword\": name}` in `credentials` (otherwise 403 CREDENTIAL_NOT_ATTACHED). Each field names its 1Password field in `ref`. The session's host reads the fields at fill time; nothing is stored. 1Password errors carry `details.tokenSecretId` and `details.tokenVersion`."
+     },
+     "fields": {
+      "type": "array",
+      "description": "The inputs to type into. Each selector may appear once."
+     },
+     "pageId": {
+      "type": "string",
+      "description": "CDP target ID of the tab to fill, at most 128 UTF-8 bytes. Pass it, or `pageUrl`, when more than one tab could be the target. Not with `pageUrl`."
+     },
+     "pageUrl": {
+      "type": "string",
+      "description": "Fill the tab whose URL starts with this prefix, at most 2048 UTF-8 bytes, instead of naming its `pageId`. Not with `pageId`."
+     },
+     "frame": {
+      "type": "object",
+      "description": "Target an iframe, such as an embedded login form. Without it, the tab's main frame is filled."
+     }
+    },
+    "required": [
+     "fields",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/credentials/fill",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "credential",
+     "vault",
+     "onePassword",
+     "fields",
+     "pageId",
+     "pageUrl",
+     "frame"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_crawl_id",
+   "name": "Get crawl job status and results",
+   "description": "Get crawl job status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "batchSize": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/crawl/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "page",
+     "batchSize"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_crawl_id_status",
+   "name": "Get crawl job status",
+   "description": "Get crawl job status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/crawl/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_extensions_list",
+   "name": "List all extensions",
+   "description": "List all extensions",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/extensions/list",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_extract_id",
+   "name": "Get extract job status and results",
+   "description": "Get extract job status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/extract/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_extract_id_status",
+   "name": "Get extract job status",
+   "description": "Get extract job status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/extract/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_images",
+   "name": "Get list of sandbox images",
+   "description": "Get list of sandbox images",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (max 100)"
+     },
+     "source": {
+      "type": "array",
+      "description": "Filter by image source. Repeat to include multiple sources."
+     },
+     "search": {
+      "type": "string",
+      "description": "Search by image name"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/images",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "source",
+     "search"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_images_builds",
+   "name": "Get list of image builds",
+   "description": "Get list of image builds",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Filter by build status",
+      "enum": [
+       "awaiting_upload",
+       "upload_verified",
+       "dispatching",
+       "building",
+       "verifying",
+       "completed",
+       "failed",
+       "canceled"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of builds to return"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/images/builds",
+    "path": [],
+    "query": [
+     "status",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_images_builds_buildId",
+   "name": "Get image build by id",
+   "description": "Get image build by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "buildId": {
+      "type": "string",
+      "description": "Image build ID"
+     }
+    },
+    "required": [
+     "buildId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/images/builds/{buildId}",
+    "path": [
+     "buildId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_profile_id",
+   "name": "Get profile by id",
+   "description": "Get profile by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/profile/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_profiles",
+   "name": "Get list of profiles",
+   "description": "Get list of profiles",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "number",
+      "description": ""
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/profiles",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "name"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_sandbox_id",
+   "name": "Get sandbox by id",
+   "description": "Get sandbox by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Sandbox ID"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/sandbox/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_sandboxes",
+   "name": "Get list of sandboxes",
+   "description": "Get list of sandboxes",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (max 100)"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by stored sandbox status. The active filter also includes GPU sandboxes that are provisioning; inspect each returned status. Provisioning is not accepted as a filter value.",
+      "enum": [
+       "active",
+       "stopping",
+       "closed",
+       "close-error",
+       "error"
+      ]
+     },
+     "start": {
+      "type": "number",
+      "description": "Filter by creation time (epoch milliseconds, inclusive lower bound)"
+     },
+     "end": {
+      "type": "number",
+      "description": "Filter by creation time (epoch milliseconds, inclusive upper bound)"
+     },
+     "search": {
+      "type": "string",
+      "description": "Search by sandbox ID"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/sandboxes",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "status",
+     "start",
+     "end",
+     "search"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_scrape_batch_id",
+   "name": "Get batch scrape job status and results",
+   "description": "Get batch scrape job status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/scrape/batch/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_scrape_batch_id_status",
+   "name": "Get batch scrape job status",
+   "description": "Get batch scrape job status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/scrape/batch/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_scrape_id",
+   "name": "Get scrape job status and result",
+   "description": "Get scrape job status and result",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/scrape/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_scrape_id_status",
+   "name": "Get scrape job status",
+   "description": "Get scrape job status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/scrape/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_session_id",
+   "name": "Get session by id",
+   "description": "Get session by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_session_id_downloads_url",
+   "name": "Get session downloads url",
+   "description": "Get session downloads URL",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/downloads-url",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_session_id_recording_url",
+   "name": "Get session recording url",
+   "description": "Get session recording URL",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/recording-url",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_session_id_video_recording_url",
+   "name": "Get session video recording url",
+   "description": "Get session video recording URL",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/video-recording-url",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_sessions",
+   "name": "Get list of sessions",
+   "description": "Get list of sessions",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "number",
+      "description": ""
+     },
+     "status": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "active",
+       "closed",
+       "error",
+       "close-error"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/sessions",
+    "path": [],
+    "query": [
+     "page",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_snapshots",
+   "name": "Get list of sandbox snapshots",
+   "description": "Get list of sandbox snapshots",
+   "input": {
+    "type": "object",
+    "properties": {
+     "imageName": {
+      "type": "string",
+      "description": "Filter by source image name"
+     },
+     "status": {
+      "type": "array",
+      "description": "Filter by snapshot status. Repeat to include multiple statuses."
+     },
+     "search": {
+      "type": "string",
+      "description": "Search by snapshot name"
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (max 100)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/snapshots",
+    "path": [],
+    "query": [
+     "imageName",
+     "status",
+     "search",
+     "page",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_snapshots_key",
+   "name": "Get sandbox snapshot",
+   "description": "Get sandbox snapshot",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/snapshots/{key}",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_browser_use_id",
+   "name": "Get browser use task status and results",
+   "description": "Get Browser Use task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/browser-use/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_browser_use_id_status",
+   "name": "Get browser use task status",
+   "description": "Get Browser Use task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/browser-use/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_claude_computer_use_id",
+   "name": "Get claude computer use task status and results",
+   "description": "Get claude computer use task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/claude-computer-use/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_claude_computer_use_id_status",
+   "name": "Get claude computer use task status",
+   "description": "Get claude computer use task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/claude-computer-use/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_cua_id",
+   "name": "Get cua task status and results",
+   "description": "Get CUA task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/cua/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_cua_id_status",
+   "name": "Get cua task status",
+   "description": "Get CUA task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/cua/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_gemini_computer_use_id",
+   "name": "Get gemini computer use task status and results",
+   "description": "Get gemini computer use task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/gemini-computer-use/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_gemini_computer_use_id_status",
+   "name": "Get gemini computer use task status",
+   "description": "Get gemini computer use task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/gemini-computer-use/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_grok_computer_use_id",
+   "name": "Get grok computer use task status and results",
+   "description": "Get grok computer use task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/grok-computer-use/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_grok_computer_use_id_status",
+   "name": "Get grok computer use task status",
+   "description": "Get grok computer use task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/grok-computer-use/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_hyper_agent_id",
+   "name": "Get hyper agent task status and results",
+   "description": "Get HyperAgent task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/hyper-agent/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_hyper_agent_id_status",
+   "name": "Get hyper agent task status",
+   "description": "Get HyperAgent task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/hyper-agent/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_jev_id",
+   "name": "Get jev computer use task status and results",
+   "description": "Get jev computer use task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/jev/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_jev_id_status",
+   "name": "Get jev computer use task status",
+   "description": "Get jev computer use task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/jev/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_meta_computer_use_id",
+   "name": "Get meta computer use task status and results",
+   "description": "Get meta computer use task status and results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/meta-computer-use/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_task_meta_computer_use_id_status",
+   "name": "Get meta computer use task status",
+   "description": "Get meta computer use task status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/task/meta-computer-use/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_volume",
+   "name": "Get list of volumes",
+   "description": "Get list of volumes",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (max 100)"
+     },
+     "search": {
+      "type": "string",
+      "description": "Search by volume name or ID"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/volume",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "search"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_volume_id",
+   "name": "Get volume by id",
+   "description": "Get volume by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Volume ID"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/volume/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_web_crawl_id",
+   "name": "Get web crawl job results",
+   "description": "Retrieves the status and results of a web crawl job. Results are paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "batchSize": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/web/crawl/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "page",
+     "batchSize"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_api_web_crawl_id_status",
+   "name": "Get web crawl job status",
+   "description": "Retrieves just the status of a web crawl job without the full results.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/web/crawl/{id}/status",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_secret",
+   "name": "Get a secret",
+   "description": "Returns a secret and its stored versions. Values are never returned. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.read scope. When you're signed in rather than using an API key, you must be a team owner or admin (otherwise 403 SECRETS_ADMIN_REQUIRED).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Secret ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/secrets/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_secrets_public_key",
+   "name": "Get the secrets public key",
+   "description": "Returns the RSA public key that you encrypt secret values to before uploading them with POST /api/secrets/{id}/versions. Doesn't require authentication. Don't cache the key: after a key rotation, uploads encrypted to the old key return 409 SECRET_KEY_OUTDATED, and you fetch the key again.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/secrets/public-key",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_vault",
+   "name": "Get a vault",
+   "description": "Returns a vault and its entries. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.read scope. When you're signed in rather than using an API key, you must be a team owner or admin (otherwise 403 SECRETS_ADMIN_REQUIRED).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Vault ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/vaults/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_webmcp_invocation_result",
+   "name": "Get a web mcp invocation result",
+   "description": "Read or long-poll a handle without re-invoking the tool. A running or awaiting_submission response is still pending. A waitSeconds timeout does not cancel the invocation. Requires an active session created with enableWebMcp: true and an API key with browser.sessions.update permission.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Session ID."
+     },
+     "invocationId": {
+      "type": "string",
+      "description": ""
+     },
+     "waitSeconds": {
+      "type": "integer",
+      "description": "Maximum wait for completion, in seconds. Returns the current pending state if the wait expires."
+     }
+    },
+    "required": [
+     "id",
+     "invocationId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/webmcp/invocations/{invocationId}",
+    "path": [
+     "id",
+     "invocationId"
+    ],
+    "query": [
+     "waitSeconds"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_wrapped_secret_version",
+   "name": "Get a wrapped secret version",
+   "description": "Returns a customer-protected version's wrapped envelope, for you to unwrap with your own key. Pass the result to a use as `{name, version, unwrapped}`. See [Customer-protected secrets](/sandboxes/customer-keys). Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.use scope. When you're signed",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Secret ID."
+     },
+     "version": {
+      "type": "string",
+      "description": "Version number, or `latest`."
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/secrets/{id}/versions/{version}/wrapped",
+    "path": [
+     "id",
+     "version"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_wrapped_vault",
+   "name": "Get a wrapped vault",
+   "description": "Returns the wrapped envelopes of a vault's customer-protected entries, each at the version its entry resolves to now. Unwrap them with your key and pass the vault to a sandbox or process as `{name, unwrapped}`. See [Customer-protected secrets](/sandboxes/customer-keys). Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restric",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Vault ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/vaults/{id}/wrapped",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.get_x402_session_id",
+   "name": "Get an x402 session",
+   "description": "Get the purchased session's status and original expiry without another payment. Authenticate with managementToken, not the browser token. Connection credentials are not reissued.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Purchased session ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/x402/session/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.invoke_webmcp_tool",
+   "name": "Invoke a web mcp tool",
+   "description": "Invoke once and wait for the result. A form may return awaiting_submission with an invocationId. Do not blindly retry if the response is lost; the tool may already have acted. Requires an active session created with enableWebMcp: true and an API key with browser.sessions.update permission.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Session ID."
+     },
+     "toolRef": {
+      "type": "string",
+      "description": ""
+     },
+     "input": {
+      "type": "object",
+      "description": "Arguments matching the tool inputSchema. At most 1 MiB when JSON encoded. Keys are passed through unchanged."
+     },
+     "timeoutSeconds": {
+      "type": "integer",
+      "description": "Tool execution budget in seconds. Expiration requests cancellation; it does not guarantee rollback."
+     }
+    },
+    "required": [
+     "id",
+     "toolRef"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/webmcp/invoke",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "toolRef",
+     "input",
+     "timeoutSeconds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.list_secrets",
+   "name": "List secrets",
+   "description": "Lists your team's secrets, sorted by name. Values are never returned. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.read scope. When you're signed in rather than using an API key, you must be a team owner or admin (otherwise 403 SECRETS_ADMIN_REQUIRED).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Secrets per page."
+     },
+     "search": {
+      "type": "string",
+      "description": "Only secrets whose name contains this text, ignoring case."
+     },
+     "type": {
+      "type": "string",
+      "description": "Only secrets of this type.",
+      "enum": [
+       "secret",
+       "totp",
+       "op_token"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/secrets",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "search",
+     "type"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.list_vaults",
+   "name": "List vaults",
+   "description": "Lists your team's vaults, sorted by name, with their entries. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.read scope. When you're signed in rather than using an API key, you must be a team owner or admin (otherwise 403 SECRETS_ADMIN_REQUIRED).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Vaults per page."
+     },
+     "search": {
+      "type": "string",
+      "description": "Only vaults whose name contains this text, ignoring case."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/vaults",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "search"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.list_webmcp_tools",
+   "name": "List web mcp tools",
+   "description": "Discover tools across open tabs and frames. Inspect source information as tool names can repeat. Tool references are bound to their original document. Requires an active session created with enableWebMcp: true and an API key with browser.sessions.update permission.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Session ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/webmcp/tools",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_crawl",
+   "name": "Start a crawl job",
+   "description": "Start a crawl job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": ""
+     },
+     "maxPages": {
+      "type": "integer",
+      "description": ""
+     },
+     "followLinks": {
+      "type": "boolean",
+      "description": ""
+     },
+     "ignoreSitemap": {
+      "type": "boolean",
+      "description": ""
+     },
+     "excludePatterns": {
+      "type": "array",
+      "description": ""
+     },
+     "includePatterns": {
+      "type": "array",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "scrapeOptions": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/crawl",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "maxPages",
+     "followLinks",
+     "ignoreSitemap",
+     "excludePatterns",
+     "includePatterns",
+     "sessionOptions",
+     "scrapeOptions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_extensions_add",
+   "name": "Add a new extension",
+   "description": "Add a new extension",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/extensions/add",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_extract",
+   "name": "Start an extract job",
+   "description": "Start an extract job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "urls": {
+      "type": "array",
+      "description": ""
+     },
+     "systemPrompt": {
+      "type": "string",
+      "description": ""
+     },
+     "maxLinks": {
+      "type": "number",
+      "description": ""
+     },
+     "prompt": {
+      "type": "string",
+      "description": ""
+     },
+     "schema": {
+      "type": "object",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "waitFor": {
+      "type": "number",
+      "description": ""
+     }
+    },
+    "required": [
+     "urls"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/extract",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "urls",
+     "systemPrompt",
+     "maxLinks",
+     "prompt",
+     "schema",
+     "sessionOptions",
+     "waitFor"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_images_builds",
+   "name": "Create an image build",
+   "description": "Create an image build",
+   "input": {
+    "type": "object",
+    "properties": {
+     "imageName": {
+      "type": "string",
+      "description": "Name for the resulting image. Letters, numbers, dashes, and underscores only."
+     },
+     "inputSha256": {
+      "type": "string",
+      "description": "SHA-256 of the image archive to upload."
+     },
+     "inputSizeBytes": {
+      "type": "integer",
+      "description": ""
+     },
+     "inputFormat": {
+      "type": "string",
+      "description": "Input archive or manifest format. GPU publication requires dockerfile_context_tar_gz or dockerfile_context_manifest_v1. Use the CLI to package the context and manage uploads.",
+      "enum": [
+       "rootfs_export_tar_gz",
+       "dockerfile_context_tar_gz",
+       "dockerfile_context_manifest_v1",
+       "docker_image_manifest_v1"
+      ]
+     },
+     "sourcePlatform": {
+      "type": "string",
+      "description": "Platform of the source image.",
+      "enum": [
+       "linux/amd64"
+      ]
+     },
+     "imageConfigUser": {
+      "type": "string",
+      "description": "Default user from the image config."
+     },
+     "imageInit": {
+      "type": "object",
+      "description": "Startup defaults to attach to the image."
+     },
+     "enableGPUBuilds": {
+      "type": "boolean",
+      "description": "Also publish an image for GPU sandboxes. Requires GPU access and a Dockerfile context input format. GPUs are attached only when a sandbox runs, not during image builds. Wait for gpuImageReady before GPU creation."
+     },
+     "dockerfilePath": {
+      "type": "string",
+      "description": "Dockerfile path relative to the build context for remote Dockerfile builds."
+     },
+     "contextManifest": {
+      "type": "object",
+      "description": "Build context manifest for dockerfile_context_manifest_v1. Generated by the CLI when packaging a remote build context."
+     },
+     "dockerImageManifest": {
+      "type": "object",
+      "description": "Docker image manifest for docker_image_manifest_v1. Generated by the CLI for local Docker image exports. This format does not support GPU publication."
+     }
+    },
+    "required": [
+     "imageName",
+     "inputSha256",
+     "inputSizeBytes"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/images/builds",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "imageName",
+     "inputSha256",
+     "inputSizeBytes",
+     "inputFormat",
+     "sourcePlatform",
+     "imageConfigUser",
+     "imageInit",
+     "enableGPUBuilds",
+     "dockerfilePath",
+     "contextManifest",
+     "dockerImageManifest"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_images_builds_buildId_cancel",
+   "name": "Cancel an image build",
+   "description": "Cancel an image build",
+   "input": {
+    "type": "object",
+    "properties": {
+     "buildId": {
+      "type": "string",
+      "description": "Image build ID"
+     }
+    },
+    "required": [
+     "buildId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/images/builds/{buildId}/cancel",
+    "path": [
+     "buildId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_images_builds_buildId_complete",
+   "name": "Complete an image build upload",
+   "description": "Complete an image build upload",
+   "input": {
+    "type": "object",
+    "properties": {
+     "buildId": {
+      "type": "string",
+      "description": "Image build ID"
+     },
+     "inputSha256": {
+      "type": "string",
+      "description": ""
+     },
+     "inputSizeBytes": {
+      "type": "integer",
+      "description": ""
+     },
+     "inputFormat": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "rootfs_export_tar_gz",
+       "dockerfile_context_tar_gz",
+       "dockerfile_context_manifest_v1",
+       "docker_image_manifest_v1"
+      ]
+     }
+    },
+    "required": [
+     "buildId",
+     "inputSha256",
+     "inputSizeBytes"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/images/builds/{buildId}/complete",
+    "path": [
+     "buildId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "inputSha256",
+     "inputSizeBytes",
+     "inputFormat"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_profile",
+   "name": "Creates a new profile",
+   "description": "Creates a new profile",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/profile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_profile_id_fork",
+   "name": "Fork profile by id",
+   "description": "Fork profile by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/profile/{id}/fork",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_sandbox",
+   "name": "Create new sandbox",
+   "description": "Create a CPU, GPU, or macOS sandbox. For GPU creation, set gpu and use a GPU-ready team image with region us. GPU access must be enabled for your team; contact info@hyperbrowser.ai. GPU requests return HTTP 202 with status provisioning and null runtime and token. Poll GET /api/sandbox/{id} until active. A stopped or failed sandbox has a terminal status; inspect closeReason. macOS is in beta; see i",
+   "input": {
+    "type": "object",
+    "properties": {
+     "runtimeClass": {
+      "type": "string",
+      "description": "Runtime selection. Requests without GPU or macOS options create CPU sandboxes (firecracker). Setting gpu selects gvisor-cpu automatically; omit runtimeClass for GPU creation. Set macos explicitly for a Mac sandbox.",
+      "enum": [
+       "firecracker",
+       "gvisor-cpu",
+       "macos"
+      ]
+     },
+     "gpu": {
+      "type": "string",
+      "description": "GPU product to allocate. Requires GPU access, region us, and a GPU-ready image built by your team. GPU sandboxes return HTTP 202 with status provisioning. Poll GET /api/sandbox/{id} until active before using the runtime. Availability depends on capacity and requested resources.",
+      "enum": [
+       "L4",
+       "A10G",
+       "L40S",
+       "A100-40GB",
+       "A100-80GB",
+       "RTX-PRO-6000",
+       "H100",
+       "H200",
+       "B200",
+       "B300"
+      ]
+     },
+     "gpuCount": {
+      "type": "integer",
+      "description": "Number of whole GPUs of the requested type, on one host. Requires gpu. Supported counts depend on the GPU product and available host sizes."
+     },
+     "diskId": {
+      "type": "string",
+      "description": "Existing persistent Mac disk to boot. Requires runtimeClass macos. Use instead of imageName or snapshotName. The disk must be ready and detached; each disk can run in only one sandbox at a time."
+     },
+     "imageName": {
+      "type": "string",
+      "description": "Image name to launch from. CPU sandboxes can use a base image such as node or python, or a custom image. GPU sandboxes require a GPU-ready image built by your team; wait for gpuImageReady on its build. For macOS, use macos-base with runtimeClass macos; each image launch creates a new writable disk."
+     },
+     "imageId": {
+      "type": "string",
+      "description": "Pin a specific image revision. Requires imageName."
+     },
+     "snapshotName": {
+      "type": "string",
+      "description": "CPU sandbox memory snapshot to restore. GPU sandboxes do not support snapshots; macOS uses diskId instead."
+     },
+     "snapshotId": {
+      "type": "string",
+      "description": "Pin a specific snapshot revision. Requires snapshotName."
+     },
+     "region": {
+      "type": "string",
+      "description": "Region to run the session in. The asia-south region is only available on Enterprise and Select plans. Get in touch at https://calendly.com/shri-hyperbrowser/demo.",
+      "enum": [
+       "us",
+       "us-central",
+       "us-west",
+       "us-east",
+       "asia-south",
+       "europe-west"
+      ]
+     },
+     "enableRecording": {
+      "type": "boolean",
+      "description": "Enable recording. For macOS, captures an HLS desktop recording available in the dashboard Recording tab."
+     },
+     "exposedPorts": {
+      "type": "array",
+      "description": "Ports to expose at launch."
+     },
+     "mounts": {
+      "type": "object",
+      "description": "Volume mounts, keyed by absolute mount path inside a CPU sandbox. GPU and macOS sandboxes do not support shared volume mounts."
+     },
+     "vcpus": {
+      "type": "integer",
+      "description": "vCPU count for image launches or macOS disk launches. macOS requires at least 2 vCPUs; available sizes depend on your plan and host capacity."
+     },
+     "memMiB": {
+      "type": "integer",
+      "description": "System memory (RAM) in MiB for image launches or macOS disk launches. For GPU sandboxes this is separate from GPU memory (VRAM), which is determined by gpu. macOS requires at least 4096 MiB, in multiples of 1024 MiB. Plan and host limits apply."
+     },
+     "diskSizeMiB": {
+      "type": "integer",
+      "description": "Disk size in MiB for image launches. GPU sandboxes default to and require at least 12288 MiB (12 GiB), with a maximum of 65536 MiB (64 GiB), subject to plan and host limits. GPU disk is ephemeral and files are deleted when the sandbox stops. For macOS, omit this field to use the source disk size; resizing is not supported."
+     },
+     "timeoutMinutes": {
+      "type": "integer",
+      "description": "Maximum sandbox lifetime in minutes, measured from when it starts running. For GPU sandboxes, provisioning time is excluded."
+     },
+     "allowInternetAccess": {
+      "type": "boolean",
+      "description": "Outbound internet access policy."
+     },
+     "allowOut": {
+      "type": "array",
+      "description": "Outbound allow rules (IPv4 address, CIDR range, or domain). macOS supports IPv4 addresses and CIDRs only."
+     },
+     "denyOut": {
+      "type": "array",
+      "description": "Outbound deny rules (IPv4 address or CIDR range). macOS supports IPv4 addresses and CIDRs only."
+     },
+     "secrets": {
+      "type": "object",
+      "description": "CPU image launches only; GPU and macOS sandboxes do not support secret injection. Secrets to set as environment variables for the image's startup command only, merged over `vault`'s variables; they aren't added to the sandbox's default environment. Supported for image launches of images that have a startup command; otherwise you get 400 SECRET_STARTUP_UNSUPPORTED (to run your own command with secr"
+     },
+     "vault": {
+      "type": "string",
+      "description": "A vault whose variables to set for the image's startup command, before `secrets`. The same rules as `secrets` apply, and together with `secrets` and `onePassword` they set at most 32 variables. Pass `{name, unwrapped}` for a vault with customer-protected entries; by name alone it returns 400 SECRET_REQUIRES_CUSTOMER_UNWRAP."
+     },
+     "onePassword": {
+      "type": "object",
+      "description": "1Password fields to set as environment variables for the image's startup command, read from 1Password when it starts. The same rules as `secrets` apply. If 1Password can't provide a value, the sandbox is stopped and you get 422 SECRET_ONEPASSWORD_REFERENCE_FAILED or SECRET_ONEPASSWORD_AUTH_FAILED, 429 SECRET_ONEPASSWORD_RATE_LIMITED, or 502 or 503 SECRET_ONEPASSWORD_FAILED; all but the 422s are re"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/sandbox",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "runtimeClass",
+     "gpu",
+     "gpuCount",
+     "diskId",
+     "imageName",
+     "imageId",
+     "snapshotName",
+     "snapshotId",
+     "region",
+     "enableRecording",
+     "exposedPorts",
+     "mounts",
+     "vcpus",
+     "memMiB",
+     "diskSizeMiB",
+     "timeoutMinutes",
+     "allowInternetAccess",
+     "allowOut",
+     "denyOut",
+     "secrets",
+     "vault",
+     "onePassword"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_sandbox_id_expose",
+   "name": "Expose a sandbox port",
+   "description": "Expose a sandbox port",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Sandbox ID"
+     },
+     "port": {
+      "type": "integer",
+      "description": "Port inside the sandbox to expose."
+     }
+    },
+    "required": [
+     "id",
+     "port"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/sandbox/{id}/expose",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "port"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_sandbox_id_snapshot",
+   "name": "Create a sandbox memory snapshot",
+   "description": "Create a sandbox memory snapshot",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Sandbox ID"
+     },
+     "snapshotName": {
+      "type": "string",
+      "description": "Name for the snapshot. Auto-generated when omitted."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/sandbox/{id}/snapshot",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "snapshotName"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_sandbox_id_unexpose",
+   "name": "Remove an exposed sandbox port",
+   "description": "Remove an exposed sandbox port",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Sandbox ID"
+     },
+     "port": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "port"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/sandbox/{id}/unexpose",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "port"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_scrape",
+   "name": "Create new scrape job",
+   "description": "Create new scrape job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "scrapeOptions": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/scrape",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "sessionOptions",
+     "scrapeOptions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_scrape_batch",
+   "name": "Start a batch scrape job",
+   "description": "Start a batch scrape job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "urls": {
+      "type": "array",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "scrapeOptions": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "urls"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/scrape/batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "urls",
+     "sessionOptions",
+     "scrapeOptions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_session",
+   "name": "Create new session",
+   "description": "Create new session",
+   "input": {
+    "type": "object",
+    "properties": {
+     "useUltraStealth": {
+      "type": "boolean",
+      "description": ""
+     },
+     "useStealth": {
+      "type": "boolean",
+      "description": ""
+     },
+     "useProxy": {
+      "type": "boolean",
+      "description": ""
+     },
+     "proxyServer": {
+      "type": "string",
+      "description": "Custom proxy server host."
+     },
+     "proxyServerPassword": {
+      "type": "string",
+      "description": "Password for authenticating with the custom proxy server."
+     },
+     "proxyServerUsername": {
+      "type": "string",
+      "description": "Username for authenticating with the custom proxy server."
+     },
+     "proxyCountry": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "AD",
+       "AE",
+       "AF",
+       "AL",
+       "AM",
+       "AO",
+       "AR",
+       "AT",
+       "AU",
+       "AW",
+       "AZ",
+       "BA"
+      ]
+     },
+     "proxyState": {
+      "type": "string",
+      "description": "Optional state code for proxies to US states. Is mutually exclusive with proxyCity. Takes in two letter state code.",
+      "enum": [
+       "AL",
+       "AK",
+       "AZ",
+       "AR",
+       "CA",
+       "CO",
+       "CT",
+       "DE",
+       "FL",
+       "GA",
+       "HI",
+       "ID"
+      ]
+     },
+     "proxyCity": {
+      "type": "string",
+      "description": "Desired city. Is mutually exclusive with proxyState. Some cities might not be supported, so before using a new city, we recommend trying it out"
+     },
+     "region": {
+      "type": "string",
+      "description": "Region to run the session in. The asia-south region is only available on Enterprise and Select plans. Get in touch at https://calendly.com/shri-hyperbrowser/demo.",
+      "enum": [
+       "us",
+       "us-central",
+       "us-west",
+       "us-east",
+       "asia-south",
+       "europe-west"
+      ]
+     },
+     "operatingSystems": {
+      "type": "array",
+      "description": ""
+     },
+     "device": {
+      "type": "array",
+      "description": ""
+     },
+     "platform": {
+      "type": "array",
+      "description": ""
+     },
+     "locales": {
+      "type": "array",
+      "description": ""
+     },
+     "screen": {
+      "type": "object",
+      "description": ""
+     },
+     "solveCaptchas": {
+      "type": "boolean",
+      "description": ""
+     },
+     "solverType": {
+      "type": "string",
+      "description": "Optional CAPTCHA solver mode. Set to visual to use the visual reCAPTCHA solver.",
+      "enum": [
+       "visual"
+      ]
+     },
+     "adblock": {
+      "type": "boolean",
+      "description": ""
+     },
+     "trackers": {
+      "type": "boolean",
+      "description": ""
+     },
+     "annoyances": {
+      "type": "boolean",
+      "description": ""
+     },
+     "enableWebRecording": {
+      "type": "boolean",
+      "description": ""
+     },
+     "enableVideoWebRecording": {
+      "type": "boolean",
+      "description": "enableWebRecording must also be true for this to work"
+     },
+     "profile": {
+      "type": "object",
+      "description": ""
+     },
+     "acceptCookies": {
+      "type": "boolean",
+      "description": ""
+     },
+     "staticIpId": {
+      "type": "string",
+      "description": ""
+     },
+     "saveDownloads": {
+      "type": "boolean",
+      "description": ""
+     },
+     "extensionIds": {
+      "type": "array",
+      "description": ""
+     },
+     "urlBlocklist": {
+      "type": "array",
+      "description": ""
+     },
+     "browserArgs": {
+      "type": "array",
+      "description": ""
+     },
+     "imageCaptchaParams": {
+      "type": "array",
+      "description": ""
+     },
+     "timeoutMinutes": {
+      "type": "number",
+      "description": ""
+     },
+     "browserMemorySize": {
+      "type": "string",
+      "description": "Set the memory allocation for a browser session. If you omit this option, the standard allocation is 4 GiB (`small`). You can explicitly set `small` on any plan. The `medium` (8 GiB) and `large` (16 GiB) sizes require a paid plan. In the Python SDK, use `browser_memory_size`. See [browser session pricing](/pricing#browser-sessions).",
+      "enum": [
+       "small",
+       "medium",
+       "large"
+      ]
+     },
+     "enableWindowManager": {
+      "type": "boolean",
+      "description": ""
+     },
+     "enableWindowManagerTaskbar": {
+      "type": "boolean",
+      "description": ""
+     },
+     "viewOnlyLiveView": {
+      "type": "boolean",
+      "description": ""
+     },
+     "disablePasswordManager": {
+      "type": "boolean",
+      "description": ""
+     },
+     "enableAlwaysOpenPdfExternally": {
+      "type": "boolean",
+      "description": ""
+     },
+     "disablePostQuantumKeyAgreement": {
+      "type": "boolean",
+      "description": ""
+     },
+     "enableWebMcp": {
+      "type": "boolean",
+      "description": "Enable discovery and invocation of WebMCP tools exposed by pages in this browser session. Must be set when creating the session; disabled by default."
+     },
+     "credentials": {
+      "type": "array",
+      "description": "Secrets the session may fill with POST /api/session/{id}/credentials/fill: a secret's name, `{\"secret\": name}`, `{\"vault\": name}` for a vault, attached by reference so each fill uses its entries as they are then, or `{\"onePassword\": name}` for an `op_token` secret that 1Password fills read with. You can only attach them when you create the session; an empty list is the same as none. Only `secret` "
+     },
+     "webBotAuth": {
+      "type": "string",
+      "description": "Sign the session's requests with [Web Bot Auth](/sessions/web-bot-auth) so websites can verify that they come from Hyperbrowser. Pass `{\"onlyDomains\": [...]}` to sign only for those hosts. Available on request: contact info@hyperbrowser.ai to get access. Supported when creating a session and for agent tasks; scrape, crawl, and extract reject it. Cannot be combined with `useUltraStealth` or `startF"
+     },
+     "proxyRoutes": {
+      "type": "array",
+      "description": "Choose, per host, whether traffic goes through the session's proxy or straight out. The first route that matches a host decides; hosts that no route matches use the proxy. At most 128 patterns across all routes. Requires `useProxy`. Available on request: contact info@hyperbrowser.ai to get access. See [proxy routes](/sessions/proxy-routes). Only supported when creating a session; cannot be combine"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/session",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "useUltraStealth",
+     "useStealth",
+     "useProxy",
+     "proxyServer",
+     "proxyServerPassword",
+     "proxyServerUsername",
+     "proxyCountry",
+     "proxyState",
+     "proxyCity",
+     "region",
+     "operatingSystems",
+     "device",
+     "platform",
+     "locales",
+     "screen",
+     "solveCaptchas",
+     "solverType",
+     "adblock",
+     "trackers",
+     "annoyances",
+     "enableWebRecording",
+     "enableVideoWebRecording",
+     "profile",
+     "acceptCookies",
+     "staticIpId",
+     "saveDownloads",
+     "extensionIds",
+     "urlBlocklist",
+     "browserArgs",
+     "imageCaptchaParams",
+     "timeoutMinutes",
+     "browserMemorySize",
+     "enableWindowManager",
+     "enableWindowManagerTaskbar",
+     "viewOnlyLiveView",
+     "disablePasswordManager",
+     "enableAlwaysOpenPdfExternally",
+     "disablePostQuantumKeyAgreement",
+     "enableWebMcp",
+     "credentials",
+     "webBotAuth",
+     "proxyRoutes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_session_id_captcha_evaluate",
+   "name": "Run manual captcha evaluation",
+   "description": "Trigger a bounded CAPTCHA evaluation on an active browser session. Supported CAPTCHA targets are turnstile, cloudflare-challenge, aliexpress, recaptcha, and amazon.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "captcha": {
+      "type": "string",
+      "description": "CAPTCHA target to evaluate manually.",
+      "enum": [
+       "turnstile",
+       "cloudflare-challenge",
+       "aliexpress",
+       "recaptcha",
+       "amazon"
+      ]
+     },
+     "captchaType": {
+      "type": "string",
+      "description": "CAPTCHA target to evaluate manually.",
+      "enum": [
+       "turnstile",
+       "cloudflare-challenge",
+       "aliexpress",
+       "recaptcha",
+       "amazon"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "description": "CAPTCHA target to evaluate manually.",
+      "enum": [
+       "turnstile",
+       "cloudflare-challenge",
+       "aliexpress",
+       "recaptcha",
+       "amazon"
+      ]
+     },
+     "iterations": {
+      "type": "integer",
+      "description": ""
+     },
+     "maxIterations": {
+      "type": "integer",
+      "description": ""
+     },
+     "solverType": {
+      "type": "string",
+      "description": "Optional CAPTCHA solver mode. Set to visual to use the visual reCAPTCHA solver.",
+      "enum": [
+       "visual"
+      ]
+     },
+     "imageCaptchaParams": {
+      "type": "array",
+      "description": ""
+     },
+     "useUltraStealth": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/captcha/evaluate",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "captcha",
+     "captchaType",
+     "text",
+     "iterations",
+     "maxIterations",
+     "solverType",
+     "imageCaptchaParams",
+     "useUltraStealth"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_browser_use",
+   "name": "Start a browser use task",
+   "description": "Start a Browser Use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "version": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "0.1.40",
+       "0.7.10",
+       "latest"
+      ]
+     },
+     "llm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "gpt-4o",
+       "gpt-4o-mini",
+       "gpt-4.1",
+       "gpt-4.1-mini",
+       "claude-sonnet-5",
+       "claude-sonnet-4-6",
+       "claude-haiku-5-5",
+       "gemini-2.0-flash",
+       "gemini-2.5-flash",
+       "gemini-4-hydrogen",
+       "gemini-3.8-flash"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "validateOutput": {
+      "type": "boolean",
+      "description": ""
+     },
+     "useVision": {
+      "type": "boolean",
+      "description": ""
+     },
+     "useVisionForPlanner": {
+      "type": "boolean",
+      "description": ""
+     },
+     "maxActionsPerStep": {
+      "type": "number",
+      "description": ""
+     },
+     "maxInputTokens": {
+      "type": "number",
+      "description": ""
+     },
+     "plannerLlm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "gpt-4o",
+       "gpt-4o-mini",
+       "gpt-4.1",
+       "gpt-4.1-mini",
+       "claude-sonnet-5",
+       "claude-sonnet-4-6",
+       "claude-haiku-5-5",
+       "gemini-2.0-flash",
+       "gemini-2.5-flash",
+       "gemini-4-hydrogen",
+       "gemini-3.8-flash"
+      ]
+     },
+     "pageExtractionLlm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "gpt-4o",
+       "gpt-4o-mini",
+       "gpt-4.1",
+       "gpt-4.1-mini",
+       "claude-sonnet-5",
+       "claude-sonnet-4-6",
+       "claude-haiku-5-5",
+       "gemini-2.0-flash",
+       "gemini-2.5-flash",
+       "gemini-4-hydrogen",
+       "gemini-3.8-flash"
+      ]
+     },
+     "plannerInterval": {
+      "type": "number",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "maxFailures": {
+      "type": "number",
+      "description": ""
+     },
+     "initialActions": {
+      "type": "array",
+      "description": ""
+     },
+     "sensitiveData": {
+      "type": "object",
+      "description": ""
+     },
+     "messageContext": {
+      "type": "string",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/browser-use",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "version",
+     "llm",
+     "sessionId",
+     "validateOutput",
+     "useVision",
+     "useVisionForPlanner",
+     "maxActionsPerStep",
+     "maxInputTokens",
+     "plannerLlm",
+     "pageExtractionLlm",
+     "plannerInterval",
+     "maxSteps",
+     "maxFailures",
+     "initialActions",
+     "sensitiveData",
+     "messageContext",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_claude_computer_use",
+   "name": "Start a claude computer use task",
+   "description": "Start a claude computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "llm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "claude-opus-5-5",
+       "claude-fable-5-2",
+       "claude-fable-5-1",
+       "claude-opus-5",
+       "claude-opus-4-5",
+       "claude-opus-4-6",
+       "claude-opus-4-7",
+       "claude-opus-4-8",
+       "claude-haiku-5-5",
+       "claude-haiku-4-5-20251001",
+       "claude-sonnet-5-5",
+       "claude-sonnet-5"
+      ]
+     },
+     "reasoningEffort": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "maxFailures": {
+      "type": "number",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     },
+     "useComputerAction": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/claude-computer-use",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "llm",
+     "reasoningEffort",
+     "sessionId",
+     "maxFailures",
+     "maxSteps",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys",
+     "useComputerAction"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_cua",
+   "name": "Start a cua task",
+   "description": "Start a CUA task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "llm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "computer-use-preview",
+       "gpt-6.2-astra",
+       "gpt-6.2-sol",
+       "gpt-6-astra",
+       "gpt-6.1-sol",
+       "gpt-6.1-terra",
+       "gpt-6-sol",
+       "gpt-6-luna",
+       "gpt-5.6-sol",
+       "gpt-5.6-terra",
+       "gpt-5.6-luna",
+       "gpt-5.5"
+      ]
+     },
+     "reasoningEffort": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "none",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "maxFailures": {
+      "type": "number",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     },
+     "useComputerAction": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/cua",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "llm",
+     "reasoningEffort",
+     "sessionId",
+     "maxFailures",
+     "maxSteps",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys",
+     "useComputerAction"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_gemini_computer_use",
+   "name": "Start a gemini computer use task",
+   "description": "Start a gemini computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "llm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "gemini-4-neon",
+       "gemini-4-hydrogen",
+       "gemini-4-carbon",
+       "gemini-4-argon",
+       "gemini-3.8-flash",
+       "gemini-3.7-flash",
+       "gemini-3.6-flash",
+       "gemini-3.5-flash",
+       "gemini-3.5-flash-lite",
+       "gemini-3-flash-preview",
+       "gemini-2.5-computer-use-preview-10-2025"
+      ]
+     },
+     "reasoningEffort": {
+      "type": "string",
+      "description": "Optional reasoning effort for Gemini. Omit to use the model's default. gemini-4-neon and gemini-4-hydrogen support low, medium, high, and xhigh. gemini-4-carbon, gemini-4-argon, gemini-3.8-flash, and gemini-3.7-flash support low, medium, and high. gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite, and gemini-3-flash-preview also support minimal.",
+      "enum": [
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "maxFailures": {
+      "type": "number",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     },
+     "useComputerAction": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/gemini-computer-use",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "llm",
+     "reasoningEffort",
+     "sessionId",
+     "maxFailures",
+     "maxSteps",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys",
+     "useComputerAction"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_grok_computer_use",
+   "name": "Start a grok computer use task",
+   "description": "Start a grok computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "llm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "grok-4.7",
+       "grok-4.6",
+       "grok-4.5"
+      ]
+     },
+     "reasoningEffort": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "maxFailures": {
+      "type": "number",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     },
+     "useComputerAction": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/grok-computer-use",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "llm",
+     "reasoningEffort",
+     "sessionId",
+     "maxFailures",
+     "maxSteps",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys",
+     "useComputerAction"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_hyper_agent",
+   "name": "Start a hyper agent task",
+   "description": "Start a HyperAgent task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "version": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "0.8.0",
+       "1.1.0"
+      ]
+     },
+     "llm": {
+      "type": "string",
+      "description": "Older model names automatically select replacements, including gpt-4.1-nano to gpt-6-luna. See [HyperAgent model mappings](/agents/model-mappings#hyperagent).",
+      "enum": [
+       "gpt-6.2-sol",
+       "gpt-6.1-terra",
+       "gpt-6-luna",
+       "gpt-5.6-luna",
+       "gpt-5.5",
+       "gpt-5.2",
+       "gpt-5.1",
+       "gpt-5",
+       "gpt-5-mini",
+       "gpt-4o",
+       "gpt-4o-mini",
+       "gpt-4.1"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/hyper-agent",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "version",
+     "llm",
+     "sessionId",
+     "maxSteps",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_jev",
+   "name": "Start a jev computer use task",
+   "description": "Start a jev computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "llm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "jev-1.13.0",
+       "jev-latest"
+      ]
+     },
+     "textLlm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "gemini-3.5-flash-lite"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "maxFailures": {
+      "type": "number",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/jev",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "llm",
+     "textLlm",
+     "sessionId",
+     "maxFailures",
+     "maxSteps",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_task_meta_computer_use",
+   "name": "Start a meta computer use task",
+   "description": "Start a meta computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string",
+      "description": ""
+     },
+     "llm": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "muse-spark-1.1",
+       "muse-spark-1.2",
+       "muse-spark-1.3",
+       "muse-wonder-1.0"
+      ]
+     },
+     "reasoningEffort": {
+      "type": "string",
+      "description": "Reasoning effort for Muse Spark and Muse Wonder. The max effort is only supported by muse-spark-1.3 and muse-wonder-1.0.",
+      "enum": [
+       "minimal",
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     },
+     "sessionId": {
+      "type": "string",
+      "description": ""
+     },
+     "maxFailures": {
+      "type": "number",
+      "description": ""
+     },
+     "maxSteps": {
+      "type": "number",
+      "description": ""
+     },
+     "keepBrowserOpen": {
+      "type": "boolean",
+      "description": ""
+     },
+     "sessionOptions": {
+      "type": "object",
+      "description": ""
+     },
+     "useCustomApiKeys": {
+      "type": "boolean",
+      "description": ""
+     },
+     "apiKeys": {
+      "type": "object",
+      "description": ""
+     },
+     "useComputerAction": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/task/meta-computer-use",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "task",
+     "llm",
+     "reasoningEffort",
+     "sessionId",
+     "maxFailures",
+     "maxSteps",
+     "keepBrowserOpen",
+     "sessionOptions",
+     "useCustomApiKeys",
+     "apiKeys",
+     "useComputerAction"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_volume",
+   "name": "Create a volume",
+   "description": "Create a volume",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/volume",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_web_crawl",
+   "name": "Start a web crawl job",
+   "description": "Starts an asynchronous crawl job that follows links from a starting URL and returns content from each page in the specified formats.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": ""
+     },
+     "stealth": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "none",
+       "auto",
+       "ultra"
+      ]
+     },
+     "outputs": {
+      "type": "object",
+      "description": ""
+     },
+     "browser": {
+      "type": "object",
+      "description": ""
+     },
+     "navigation": {
+      "type": "object",
+      "description": ""
+     },
+     "cache": {
+      "type": "object",
+      "description": ""
+     },
+     "crawlOptions": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/web/crawl",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "stealth",
+     "outputs",
+     "browser",
+     "navigation",
+     "cache",
+     "crawlOptions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_web_fetch",
+   "name": "Fetch a web page",
+   "description": "Fetches a web page and returns the content in various formats (HTML, Markdown, JSON, screenshot, etc.)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": ""
+     },
+     "stealth": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "none",
+       "auto",
+       "ultra"
+      ]
+     },
+     "outputs": {
+      "type": "object",
+      "description": ""
+     },
+     "browser": {
+      "type": "object",
+      "description": ""
+     },
+     "navigation": {
+      "type": "object",
+      "description": ""
+     },
+     "cache": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/web/fetch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "stealth",
+     "outputs",
+     "browser",
+     "navigation",
+     "cache"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_api_web_search",
+   "name": "Search the web",
+   "description": "Performs a web search and returns search results with titles, URLs, and descriptions",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": ""
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "maxAgeSeconds": {
+      "type": "integer",
+      "description": ""
+     },
+     "location": {
+      "type": "object",
+      "description": ""
+     },
+     "filters": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/web/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "query",
+     "page",
+     "maxAgeSeconds",
+     "location",
+     "filters"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_x402_session",
+   "name": "Create a session with x402 payment",
+   "description": "Purchase one browser session at 0.10 USDC per hour, paid upfront for timeoutMinutes (5\u201360, default 30). No Hyperbrowser account or API key is required. A valid unpaid request returns 402 with payment requirements. Retry with a signed PAYMENT-SIGNATURE authorization. Payment is settled before connection credentials and a managementToken are returned. One authorization can create only one session. I",
+   "input": {
+    "type": "object",
+    "properties": {
+     "PAYMENT-SIGNATURE": {
+      "type": "string",
+      "description": "Base64-encoded payment authorization generated by an X402 client from the advertised PAYMENT-REQUIRED requirements. Omit on the initial request to obtain a quote."
+     },
+     "screen": {
+      "type": "object",
+      "description": "Browser screen dimensions. An omitted dimension uses its default."
+     },
+     "viewOnlyLiveView": {
+      "type": "boolean",
+      "description": "Make the live-view link read-only. CDP, WebDriver, and the computer action endpoint still allow browser control."
+     },
+     "timeoutMinutes": {
+      "type": "integer",
+      "description": "Maximum session lifetime in minutes, from 5 through 60. Defaults to 30. Determines the session duration and upfront price at 0.10 USDC per hour. Connection token lifetimes and expiresAt follow this value."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/x402/session",
+    "path": [],
+    "query": [],
+    "header": [
+     "PAYMENT-SIGNATURE"
+    ],
+    "body": [
+     "screen",
+     "viewOnlyLiveView",
+     "timeoutMinutes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_x402_web_fetch",
+   "name": "Fetch a web page with x402 payment",
+   "description": "X402 payment endpoint. First request returns 402 with payment requirements. Retry with PAYMENT-SIGNATURE header containing cryptographic proof to get the actual data. See https://x402.gitbook.io/x402 for protocol details.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "PAYMENT-SIGNATURE": {
+      "type": "string",
+      "description": "Base64-encoded JSON containing payment proof (x402Version, resource, accepted payment method, and cryptographic payload with signature and payer address)"
+     },
+     "url": {
+      "type": "string",
+      "description": ""
+     },
+     "stealth": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "none",
+       "auto",
+       "ultra"
+      ]
+     },
+     "outputs": {
+      "type": "object",
+      "description": ""
+     },
+     "browser": {
+      "type": "object",
+      "description": ""
+     },
+     "navigation": {
+      "type": "object",
+      "description": ""
+     },
+     "cache": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/x402/web/fetch",
+    "path": [],
+    "query": [],
+    "header": [
+     "PAYMENT-SIGNATURE"
+    ],
+    "body": [
+     "url",
+     "stealth",
+     "outputs",
+     "browser",
+     "navigation",
+     "cache"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.post_x402_web_search",
+   "name": "Search the web with x402 payment",
+   "description": "X402 payment endpoint. First request returns 402 with payment requirements. Retry with PAYMENT-SIGNATURE header containing cryptographic proof to get search results. See https://x402.gitbook.io/x402 for protocol details.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "PAYMENT-SIGNATURE": {
+      "type": "string",
+      "description": "Base64-encoded JSON containing payment proof (x402Version, resource, accepted payment method, and cryptographic payload with signature and payer address)"
+     },
+     "query": {
+      "type": "string",
+      "description": ""
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "maxAgeSeconds": {
+      "type": "integer",
+      "description": ""
+     },
+     "location": {
+      "type": "object",
+      "description": ""
+     },
+     "filters": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/x402/web/search",
+    "path": [],
+    "query": [],
+    "header": [
+     "PAYMENT-SIGNATURE"
+    ],
+    "body": [
+     "query",
+     "page",
+     "maxAgeSeconds",
+     "location",
+     "filters"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_sandbox_id_network",
+   "name": "Update sandbox network policy",
+   "description": "Update sandbox network policy",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Sandbox ID"
+     },
+     "allowInternetAccess": {
+      "type": "boolean",
+      "description": ""
+     },
+     "allowOut": {
+      "type": "array",
+      "description": "Outbound allow rules (IPv4 address, CIDR range, or domain)."
+     },
+     "denyOut": {
+      "type": "array",
+      "description": "Outbound deny rules (IPv4 address or CIDR range)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/sandbox/{id}/network",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "allowInternetAccess",
+     "allowOut",
+     "denyOut"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_sandbox_id_stop",
+   "name": "Stop a sandbox",
+   "description": "Stop a sandbox",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Sandbox ID"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/sandbox/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_session_id_stop",
+   "name": "Stop a session",
+   "description": "Stop a session",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_session_id_update",
+   "name": "Update a running session",
+   "description": "Update supported settings on an active browser session. Supported update types are profile, proxy, screen, and solveCaptchas.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/update",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_browser_use_id_stop",
+   "name": "Stop a browser use task",
+   "description": "Stop a Browser Use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/browser-use/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_claude_computer_use_id_stop",
+   "name": "Stop a claude computer use task",
+   "description": "Stop a claude computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/claude-computer-use/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_cua_id_stop",
+   "name": "Stop a cua task",
+   "description": "Stop a CUA task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/cua/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_gemini_computer_use_id_stop",
+   "name": "Stop a gemini computer use task",
+   "description": "Stop a gemini computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/gemini-computer-use/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_grok_computer_use_id_stop",
+   "name": "Stop a grok computer use task",
+   "description": "Stop a grok computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/grok-computer-use/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_hyper_agent_id_stop",
+   "name": "Stop a hyper agent task",
+   "description": "Stop a HyperAgent task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/hyper-agent/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_jev_id_stop",
+   "name": "Stop a jev computer use task",
+   "description": "Stop a jev computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/jev/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_api_task_meta_computer_use_id_stop",
+   "name": "Stop a meta computer use task",
+   "description": "Stop a meta computer use task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/task/meta-computer-use/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.put_x402_session_id_stop",
+   "name": "Stop an x402 session",
+   "description": "Stop the purchased browser without another payment. Authenticate with managementToken, not the browser token. An already closed or errored session also succeeds.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Purchased session ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/x402/session/{id}/stop",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.replace_secret_version_wrapping",
+   "name": "Replace a secret version's wrapping",
+   "description": "Replaces a customer-protected version's wrapped envelope with one wrapped with another of your keys, to rotate your key. The value and version number don't change. The SDKs' `rewrap` does this for every version. See [Customer-protected secrets](/sandboxes/customer-keys). Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restri",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Secret ID."
+     },
+     "version": {
+      "type": "integer",
+      "description": "Version number."
+     },
+     "envelope": {
+      "type": "string",
+      "description": "The version's inner envelope, wrapped with your new key, in the same form as a customer-protected version upload."
+     },
+     "innerDigest": {
+      "type": "string",
+      "description": "The version's `innerDigest`. It must match: only the wrapping changes, never the value (otherwise 409 SECRET_DIGEST_MISMATCH)."
+     }
+    },
+    "required": [
+     "envelope",
+     "id",
+     "innerDigest",
+     "version"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.hyperbrowser.ai/api/secrets/{id}/versions/{version}/wrapping",
+    "path": [
+     "id",
+     "version"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "envelope",
+     "innerDigest"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.start_sandbox_secret_process",
+   "name": "Start a sandbox process with secrets",
+   "description": "Starts a process in a running sandbox with secrets as environment variables for that process only. Pass `secrets`, a `vault`, `onePassword` fields, or any of them together: the vault's variables come first and `secrets` is merged over them, while a 1Password variable can't also come from another source. Values are decrypted on the sandbox's host and never returned; a `totp` secret sets the code cu",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Sandbox ID."
+     },
+     "command": {
+      "type": "string",
+      "description": "Shell command to run."
+     },
+     "cwd": {
+      "type": "string",
+      "description": "Working directory."
+     },
+     "env": {
+      "type": "object",
+      "description": "Plain environment variables. A variable that `vault`, `secrets` or `onePassword` sets can't also be in `env` (400 SECRET_SOURCES_INVALID)."
+     },
+     "timeoutMs": {
+      "type": "integer",
+      "description": "Process timeout in milliseconds."
+     },
+     "runAs": {
+      "type": "string",
+      "description": "User to run the process as."
+     },
+     "vault": {
+      "type": "string",
+      "description": "A vault whose variables to set. Applied before `secrets`. Together with `secrets` and `onePassword` they set at most 32 variables. A vault without entries returns 400 SECRET_SOURCES_INVALID, and an unknown one 404 VAULT_NOT_FOUND. Pass `{name, unwrapped}` for a vault with customer-protected entries; by name alone it returns 400 SECRET_REQUIRES_CUSTOMER_UNWRAP."
+     },
+     "secrets": {
+      "type": "object",
+      "description": "Secrets to set as environment variables for this process only, merged over the vault's variables, so `secrets` wins on a clash. They aren't added to the sandbox's default environment."
+     },
+     "onePassword": {
+      "type": "object",
+      "description": "1Password fields to set as environment variables for this process only, read from 1Password when it starts."
+     }
+    },
+    "required": [
+     "command",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/sandbox/{id}/processes",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "command",
+     "cwd",
+     "env",
+     "timeoutMs",
+     "runAs",
+     "vault",
+     "secrets",
+     "onePassword"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.start_webmcp_invocation",
+   "name": "Start a web mcp invocation",
+   "description": "Start once and return a handle without waiting for completion. Acceptance does not guarantee success; inspect the handle later. A lost response may mean losing the handle to a tool that already acted. Do not blindly retry. Requires an active session created with enableWebMcp: true and an API key with browser.sessions.update permission.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Session ID."
+     },
+     "toolRef": {
+      "type": "string",
+      "description": ""
+     },
+     "input": {
+      "type": "object",
+      "description": "Arguments matching the tool inputSchema. At most 1 MiB when JSON encoded. Keys are passed through unchanged."
+     },
+     "timeoutSeconds": {
+      "type": "integer",
+      "description": "Tool execution budget in seconds. Expiration requests cancellation; it does not guarantee rollback."
+     }
+    },
+    "required": [
+     "id",
+     "toolRef"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.hyperbrowser.ai/api/session/{id}/webmcp/invocations",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "toolRef",
+     "input",
+     "timeoutSeconds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.update_secret",
+   "name": "Update a secret",
+   "description": "Updates a secret's description or metadata, such as its allowed origins, without uploading a new value. Metadata is merged by top-level member: each member you send replaces the stored one, and `null` removes it. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.manage scope. When you're si",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Secret ID."
+     },
+     "description": {
+      "type": "string",
+      "description": "Replaces the description. Trimmed before it's stored."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Merged into the stored metadata by top-level member: each member you send replaces the stored one, `null` removes it, and members you don't send are kept. So `{\"browser\": {\"allowedOrigins\": [...]}}` replaces the allowed origins, and `{\"browser\": null}` clears them. `op_token` secrets accept only `{}`."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.hyperbrowser.ai/api/secrets/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "description",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hyperbrowser.update_vault",
+   "name": "Update a vault",
+   "description": "Changes a vault's description or entries. Entries you pass replace those variables and `null` removes one; others are kept. Processes that already started keep the values they received. Secrets are enabled for teams on request; please contact support to enable them (otherwise 403 SECRETS_FEATURE_DISABLED). Restricted API keys need the secrets.manage scope. When you're signed in rather than using a",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Vault ID."
+     },
+     "description": {
+      "type": "string",
+      "description": "Replaces the description. Trimmed before it's stored."
+     },
+     "entries": {
+      "type": "object",
+      "description": "Entries to change: each one given replaces that variable, `null` removes it, and variables not given are kept. Keys are environment variable names: letters, digits and `_`, not starting with a digit, at most 256 characters. A vault holds at most 32 entries (otherwise 409 VAULT_ENTRY_LIMIT_REACHED)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.hyperbrowser.ai/api/vaults/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "description",
+     "entries"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

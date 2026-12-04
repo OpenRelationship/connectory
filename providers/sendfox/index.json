@@ -1,0 +1,2854 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "sendfox",
+ "source": "https://sendfox.com/openapi.yaml",
+ "operations": [
+  {
+   "slug": "sendfox.add_contact_to_list",
+   "name": "Add a contact to a list",
+   "description": "Adds an existing contact to a list. If the contact is already in the list, no duplicate is created.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "contact_id": {
+      "type": "integer",
+      "description": "ID of the contact to add"
+     }
+    },
+    "required": [
+     "contact_id",
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/lists/{list_id}/contacts",
+    "path": [
+     "list_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "contact_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.attach_contact_tag",
+   "name": "Attach a tag to a contact",
+   "description": "Idempotent. Returns the contact's tags after the change.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contact_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "tag_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_id",
+     "tag_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/contacts/{contact_id}/tags/{tag_id}",
+    "path": [
+     "contact_id",
+     "tag_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.batch_import_contacts",
+   "name": "Batch import contacts",
+   "description": "Import up to 1,000 contacts in a single request. Creates new contacts or updates existing ones.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contacts": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "contacts"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/contacts/batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "contacts"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_automation",
+   "name": "Create an automation",
+   "description": "Create an automation",
+   "input": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "trigger_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "apply_list",
+       "apply_tag",
+       "open_campaign",
+       "click_campaign"
+      ]
+     },
+     "trigger_list_id": {
+      "type": "integer",
+      "description": "Required when trigger_type is apply_list"
+     },
+     "trigger_contact_tag_id": {
+      "type": "integer",
+      "description": "Required when trigger_type is apply_tag"
+     },
+     "trigger_campaign_id": {
+      "type": "integer",
+      "description": "Required when trigger_type is open_campaign or click_campaign. Any campaign you own, sent or not yet sent, including an email inside another automation."
+     },
+     "active": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "title"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/automations",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "trigger_type",
+     "trigger_list_id",
+     "trigger_contact_tag_id",
+     "trigger_campaign_id",
+     "active"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_automation_email",
+   "name": "Add an email to an automation",
+   "description": "Add an email to an automation",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "subject": {
+      "type": "string",
+      "description": "Can use personalization tags, such as `{{contact.first_name | there}}`."
+     },
+     "preview_text": {
+      "type": "string",
+      "description": "Inbox preview text"
+     },
+     "html": {
+      "type": "string",
+      "description": "Can use personalization tags. SendFox adds the unsubscribe footer. Paragraphs are spaced on save the same way as when creating a campaign."
+     },
+     "from_name": {
+      "type": "string",
+      "description": "Required unless the account has saved a default sender in Account Settings."
+     },
+     "from_email": {
+      "type": "string",
+      "description": "Required unless the account has saved a default sender in Account Settings."
+     },
+     "reply_to_email": {
+      "type": "string",
+      "description": "Where replies go. Empty uses the account's default reply-to, then `from_email`."
+     },
+     "delay_hours": {
+      "type": "integer",
+      "description": "Hours to wait before sending (default 24, first email defaults to 0)"
+     }
+    },
+    "required": [
+     "html",
+     "id",
+     "subject"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/automations/{id}/emails",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "subject",
+     "preview_text",
+     "html",
+     "from_name",
+     "from_email",
+     "reply_to_email",
+     "delay_hours"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_automation_email_action",
+   "name": "Add an action to an automation email",
+   "description": "Adds or removes a tag or list when a contact is sent, opens, or clicks this email, and can also take them out of the automation. Set exactly one of contact_tag_id and list_id.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "event": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "send",
+       "open",
+       "click"
+      ]
+     },
+     "action": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "add",
+       "remove"
+      ]
+     },
+     "contact_tag_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "list_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "link_url": {
+      "type": "string",
+      "description": "Click event only. Run for this link, as written in the email. Omit for any link."
+     },
+     "ends_automation": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "action",
+     "event",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/automation-emails/{id}/actions",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "event",
+     "action",
+     "contact_tag_id",
+     "list_id",
+     "link_url",
+     "ends_automation"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_bulk_contact_action",
+   "name": "Apply a tag or list change to every contact matching a filter",
+   "description": "Queues one action against every contact the filter matches, applied in chunks in the background. Returns immediately with an id to poll. **Run with `dry_run: true` first.** A dry run reports how many contacts match and changes nothing \u2014 it is the only way to catch a filter that matches more than intended, and a bulk write is not undoable. An empty filter (which would match the whole account) is re",
+   "input": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "apply_tag",
+       "remove_tag",
+       "add_to_list",
+       "remove_from_list"
+      ]
+     },
+     "target_id": {
+      "type": "integer",
+      "description": "The tag id (apply_tag/remove_tag) or list id (add_to_list/remove_from_list)"
+     },
+     "dry_run": {
+      "type": "boolean",
+      "description": "When true, only count the matches \u2014 nothing is modified"
+     },
+     "filter": {
+      "type": "object",
+      "description": "An engagement filter over the account's contacts. Every condition is AND-ed. Omitting the object entirely means \"all contacts\"."
+     }
+    },
+    "required": [
+     "action",
+     "target_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/contacts/bulk-actions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "action",
+     "target_id",
+     "dry_run",
+     "filter"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_campaign",
+   "name": "Create a new campaign",
+   "description": "Creates a campaign as a draft. To send it, use the send endpoint or provide scheduled_at. Subject lines cannot start with \"RE:\" or \"FWD:\". At least one list is required if scheduled_at is provided.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "subject": {
+      "type": "string",
+      "description": ""
+     },
+     "preview_text": {
+      "type": "string",
+      "description": "Inbox preview snippet shown beneath the subject line. Optional."
+     },
+     "html": {
+      "type": "string",
+      "description": "Email body HTML content. Unless the campaign uses the Code Your Own layout, tags outside the editor's set are removed on save, along with event-handler attributes (such as onclick) and javascript: links. Paragraphs, images and lists have no margin in the email. If the body has no blank paragraph (``) at all, one is added between adjacent paragraphs, images, lists and headings, as the editor writes"
+     },
+     "from_name": {
+      "type": "string",
+      "description": "Required unless the account has saved a default sender in Account Settings. Omitted, it uses that default's name, else the last name sent from, else the account name."
+     },
+     "from_email": {
+      "type": "string",
+      "description": "Required unless the account has saved a default From email in Account Settings, which is used when this is omitted."
+     },
+     "reply_to_email": {
+      "type": "string",
+      "description": "Where replies go. Empty uses the account's default reply-to, then `from_email`."
+     },
+     "scheduled_at": {
+      "type": "string",
+      "description": "Schedule send time (omit for draft). Must include at least one list."
+     },
+     "lists": {
+      "type": "array",
+      "description": "Array of list IDs to send to"
+     },
+     "excluded_lists": {
+      "type": "array",
+      "description": "List IDs whose contacts should be excluded from the send. Exclusion wins over inclusion."
+     },
+     "to_contact_tags": {
+      "type": "array",
+      "description": "Tag IDs whose contacts should receive the campaign. Can be combined with lists."
+     },
+     "excluded_contact_tags": {
+      "type": "array",
+      "description": "Tag IDs whose contacts should be excluded from the send. Exclusion wins over inclusion."
+     },
+     "web_publish": {
+      "type": "boolean",
+      "description": "Publish the email to the web on your primary Smart Page once it sends. Requires a Smart Page. Omit it to list the email on every Smart Page whose Newsletters tab is on; send false to keep it off the web."
+     },
+     "web_gate": {
+      "type": "boolean",
+      "description": "On a published email, ask new readers for their email address to read past the opening. The account-wide signup requirement in Settings overrides this choice when enabled, including when false is sent or this field is omitted."
+     }
+    },
+    "required": [
+     "html",
+     "subject",
+     "title"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/campaigns",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "subject",
+     "preview_text",
+     "html",
+     "from_name",
+     "from_email",
+     "reply_to_email",
+     "scheduled_at",
+     "lists",
+     "excluded_lists",
+     "to_contact_tags",
+     "excluded_contact_tags",
+     "web_publish",
+     "web_gate"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_contact",
+   "name": "Create a new contact",
+   "description": "Creates the contact, or updates the existing one when the address is already in the account. An existing contact keeps its status: this endpoint never resubscribes anyone. Check `created` and `subscription_status` in the response to tell the cases apart without a lookup first. A contact you deleted is restored with its history and returned with `created: false`. To tag the contact, use `contact_ta",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     },
+     "first_name": {
+      "type": "string",
+      "description": ""
+     },
+     "last_name": {
+      "type": "string",
+      "description": ""
+     },
+     "ip_address": {
+      "type": "string",
+      "description": ""
+     },
+     "lists": {
+      "type": "array",
+      "description": "Array of list IDs to add the contact to"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Legacy alias for `lists`. These are list IDs, not contact tag IDs. Use `contact_tags` to tag a contact."
+     },
+     "contact_tags": {
+      "type": "array",
+      "description": "IDs of contact tags (see `/contact-tags`) to add, up to 100. Applies to existing and unsubscribed contacts too; a tag the contact already has is left alone. An ID the account doesn't own returns 400 and nothing is written."
+     },
+     "contact_fields": {
+      "type": "array",
+      "description": ""
+     },
+     "resubscribe": {
+      "type": "boolean",
+      "description": "Set only when this person just asked to rejoin, such as on your own signup form. Never set it on a sync or import. If they unsubscribed from your account or from one of the given lists, they get a consent email and stay unsubscribed until they confirm it. Confirming covers your account-wide opt-out and the given lists, not other lists they left. Someone unsubscribed from your account joins the giv"
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/contacts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email",
+     "first_name",
+     "last_name",
+     "ip_address",
+     "lists",
+     "tags",
+     "contact_tags",
+     "contact_fields",
+     "resubscribe"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_contact_field",
+   "name": "Create a custom contact field",
+   "description": "Creates a custom field for contacts. The `name` is auto-generated from the `label` as a slug. Provide `type` (`text`, `number`, or `date`) or the existing `contact_field_type_id` UUID. If both are provided, they must identify the same type. UUIDs are the same for every account: | Type | `contact_field_type_id` | | ------ | -------------------------------------- | | text | `0abe5601-7738-43c8-858f-",
+   "input": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string",
+      "description": "Human-readable field label"
+     },
+     "contact_field_type_id": {
+      "type": "string",
+      "description": "UUID of the field's data type. Required unless type is provided; must match type if both are provided.",
+      "enum": [
+       "0abe5601-7738-43c8-858f-81911ecf89ee",
+       "e43c6471-b3ff-4541-80c5-964c62decd15",
+       "fe7dd76c-5113-4159-bc7c-0dbf0ed8d404"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "description": "Readable data type; required unless contact_field_type_id is provided.",
+      "enum": [
+       "text",
+       "number",
+       "date"
+      ]
+     }
+    },
+    "required": [
+     "label"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/contact-fields",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "label",
+     "contact_field_type_id",
+     "type"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_contact_list",
+   "name": "Create a new contact list",
+   "description": "Create a new contact list",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/lists",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_contact_tag",
+   "name": "Create a contact tag",
+   "description": "Creates a tag. A brand color is auto-assigned when none is provided. Tag names are unique per account.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "color": {
+      "type": "string",
+      "description": "Optional brand palette hex color; auto-assigned when omitted."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/contact-tags",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "color"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_domain",
+   "name": "Add a sender domain",
+   "description": "Adds a new sender domain and creates the corresponding SendGrid whitelabel domain. Requires a provisioned SendGrid subuser; accounts get one shortly after signup.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "Domain name (e.g., example.com). Do not include @ or protocol."
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/domains",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "domain"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.create_form",
+   "name": "Create a new form",
+   "description": "Creates a subscription form linked to one or more lists. Free users are limited to 1 form.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "lists": {
+      "type": "array",
+      "description": "Array of list IDs to attach"
+     },
+     "redirect_url": {
+      "type": "string",
+      "description": "URL to redirect to after subscription"
+     },
+     "gdpr_required": {
+      "type": "boolean",
+      "description": "Whether GDPR consent checkbox is required"
+     }
+    },
+    "required": [
+     "lists",
+     "title"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/forms",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "lists",
+     "redirect_url",
+     "gdpr_required"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_automation",
+   "name": "Delete an automation",
+   "description": "Soft-deletes the automation and cancels all scheduled deliverables",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/automations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_automation_email",
+   "name": "Remove an email from an automation",
+   "description": "Remove an email from an automation",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/automation-emails/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_automation_email_action",
+   "name": "Remove an action from an automation email",
+   "description": "Tags and lists contacts already got from this action stay as they are.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/automation-email-actions/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_campaign",
+   "name": "Delete a draft campaign",
+   "description": "Only draft campaigns (not yet sent) can be deleted. Uses soft delete.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/campaigns/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_contact",
+   "name": "Delete a contact",
+   "description": "Soft-deletes a contact and cancels any scheduled deliverables",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/contacts/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_contact_field",
+   "name": "Delete a contact field",
+   "description": "Permanently deletes the contact field",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/contact-fields/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_contact_list",
+   "name": "Delete a contact list",
+   "description": "Soft-deletes a list. Returns 409 if the list is used by forms, landing pages, or automations.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/lists/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_contact_tag",
+   "name": "Delete a contact tag",
+   "description": "Deletes the tag. Tagged contacts are kept \u2014 only the tag and its attachments (including campaign audience use) are removed. Returns 409 if an automation starts on the tag or adds/removes it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/contact-tags/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_domain",
+   "name": "Delete a sender domain",
+   "description": "Removes the domain from SendGrid and soft-deletes locally",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/domains/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.delete_form",
+   "name": "Delete a form",
+   "description": "Soft-deletes the form",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/forms/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.detach_contact_tag",
+   "name": "Remove a tag from a contact",
+   "description": "Remove a tag from a contact",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contact_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "tag_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_id",
+     "tag_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/contacts/{contact_id}/tags/{tag_id}",
+    "path": [
+     "contact_id",
+     "tag_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_automation",
+   "name": "Get a specific automation",
+   "description": "Returns automation with triggers, items, and campaign stats",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/automations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_batch_campaign_stats",
+   "name": "Get statistics for multiple campaigns",
+   "description": "Returns stored counts and rates for one to 100 distinct owned campaigns in request order. The entire request fails with the same validation error for missing, deleted or foreign IDs. Does not return link stats or query individual delivery events.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaign_ids[]": {
+      "type": "array",
+      "description": "Repeat campaign_ids[] for each campaign ID."
+     }
+    },
+    "required": [
+     "campaign_ids[]"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaigns/stats",
+    "path": [],
+    "query": [
+     "campaign_ids[]"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_bulk_contact_action",
+   "name": "Check the progress of a bulk contact action",
+   "description": "For a dry run, matched_count is the answer and nothing was modified. A run whose match set exceeds the per-request ceiling fails without applying anything.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contacts/bulk-actions/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_campaign",
+   "name": "Get a specific campaign",
+   "description": "Get a specific campaign",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaigns/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_campaign_section",
+   "name": "Get a saved campaign section",
+   "description": "Returns only content owned by the authenticated account, including saved HTML. Shared gallery content is not included. This endpoint does not publish, modify or send content.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaign-sections/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_campaign_stats",
+   "name": "Get campaign performance statistics",
+   "description": "Returns sent count and open/click/bounce/unsubscribe/spam counts and rates, all read from stored counters. Pass `include_link_stats=true` to also get `link_stats` \u2014 the campaign's links ranked by click count. That part is opt-in because it counts rows in `email_link_clicks` once per link rather than reading a counter, so leaving it off keeps this endpoint as cheap as it has always been.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "include_link_stats": {
+      "type": "boolean",
+      "description": "When true, include the link_stats breakdown in the response"
+     },
+     "link_limit": {
+      "type": "integer",
+      "description": "How many links to return in link_stats, most-clicked first. Ignored unless include_link_stats is true."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaigns/{id}/stats",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "include_link_stats",
+     "link_limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_campaign_template",
+   "name": "Get a saved campaign template",
+   "description": "Returns only content owned by the authenticated account, including saved HTML. Shared gallery content is not included. This endpoint does not publish, modify or send content.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaign-templates/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_contact",
+   "name": "Get a specific contact",
+   "description": "Get a specific contact",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contacts/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_contact_activity",
+   "name": "Get email activity for a contact",
+   "description": "Returns paginated email deliverables and contact-level engagement summary",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contacts/{id}/activity",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_contact_field",
+   "name": "Get a specific contact field",
+   "description": "Get a specific contact field",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contact-fields/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_contact_list",
+   "name": "Get a specific contact list",
+   "description": "Returns list details including average open and click rates",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/lists/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_contact_tag",
+   "name": "Get a contact tag",
+   "description": "Get a contact tag",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contact-tags/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_current_user",
+   "name": "Get current user information",
+   "description": "Get current user information",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_domain",
+   "name": "Get domain with dns records",
+   "description": "Returns domain details including DNS records needed for verification",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/domains/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_form",
+   "name": "Get a specific form",
+   "description": "Get a specific form",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/forms/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.get_transactional_email",
+   "name": "Get an email",
+   "description": "The message without its bodies, plus its event timeline.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/transactional/emails/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_automations",
+   "name": "List automations",
+   "description": "List automations",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/automations",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_campaign_engagement",
+   "name": "List the contacts behind a campaign's engagement",
+   "description": "Returns the contacts in one of a sent campaign's engagement groups. non_openers covers contacts the campaign actually sent to who did not open it \u2014 queued and cancelled deliverables are excluded, since they never had the chance.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "type": {
+      "type": "string",
+      "description": "Which engagement group to list",
+      "enum": [
+       "openers",
+       "clickers",
+       "non_openers",
+       "bounced",
+       "unsubscribed"
+      ]
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Records per page"
+     }
+    },
+    "required": [
+     "id",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaigns/{id}/engagement",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "type",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_campaign_sections",
+   "name": "List saved campaign sections",
+   "description": "Returns only content owned by the authenticated account, including saved HTML. Shared gallery content is not included. This endpoint does not publish, modify or send content. Results are ordered by descending ID, 20 per page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "q": {
+      "type": "string",
+      "description": "Filter by name using the existing library search (SQL LIKE wildcards are supported)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaign-sections",
+    "path": [],
+    "query": [
+     "page",
+     "q"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_campaign_templates",
+   "name": "List saved campaign templates",
+   "description": "Returns only content owned by the authenticated account, including saved HTML. Shared gallery content is not included. This endpoint does not publish, modify or send content. Results are ordered by descending ID, 20 per page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "q": {
+      "type": "string",
+      "description": "Filter by name using the existing library search (SQL LIKE wildcards are supported)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaign-templates",
+    "path": [],
+    "query": [
+     "page",
+     "q"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_campaigns",
+   "name": "List campaigns",
+   "description": "Returns a paginated list of campaigns (100 per page), newest first. Each campaign carries the `id` and `name` of its recipient `lists`; `GET /campaigns/{id}` returns those lists in full, along with exclusions and tags.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "description": "Only campaigns addressed to this list, archived lists included. An ID that isn't one of your lists returns an empty page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/campaigns",
+    "path": [],
+    "query": [
+     "list_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_contact_fields",
+   "name": "List user contact fields",
+   "description": "Returns custom contact fields defined by the user (20 per page)",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contact-fields",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_contact_lists",
+   "name": "List contact lists",
+   "description": "List contact lists",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query for filtering lists"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/lists",
+    "path": [],
+    "query": [
+     "query"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_contact_tags",
+   "name": "List contact tags",
+   "description": "Lists the account's tags, newest first, each with its contact count. Distinct from the legacy /tags endpoints, which operate on lists.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contact-tags",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_contact_tags_for_contact",
+   "name": "List a contact's tags",
+   "description": "List a contact's tags",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contact_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contacts/{contact_id}/tags",
+    "path": [
+     "contact_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_contacts",
+   "name": "List contacts",
+   "description": "Returns a paginated list of contacts (100 per page by default, up to 1000 via `per_page`). Supports engagement filtering through `filter[...]` query parameters, so you can answer questions like \"who last opened over a year ago\" without paging the whole account. All filter conditions are AND-ed. Pass `count_only=true` to get just the number of matches \u2014 the cheapest way to size an audience before a",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query for filtering contacts"
+     },
+     "unsubscribed": {
+      "type": "boolean",
+      "description": "Filter unsubscribed contacts"
+     },
+     "email": {
+      "type": "string",
+      "description": "Filter by specific email"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Contacts per page"
+     },
+     "count_only": {
+      "type": "boolean",
+      "description": "Return only the number of matching contacts, with no contact records"
+     },
+     "filter[status]": {
+      "type": "string",
+      "description": "Engagement status",
+      "enum": [
+       "active",
+       "engaged",
+       "inactive",
+       "new",
+       "unconfirmed",
+       "unsubscribed",
+       "bounced",
+       "bounce_paused",
+       "invalid"
+      ]
+     },
+     "filter[last_opened_after]": {
+      "type": "string",
+      "description": "Contacts whose most recent open is on or after this date"
+     },
+     "filter[last_opened_before]": {
+      "type": "string",
+      "description": "Contacts whose most recent open is before this date. Excludes contacts who never opened \u2014 use filter[never_opened] for those."
+     },
+     "filter[last_clicked_after]": {
+      "type": "string",
+      "description": "Contacts whose most recent click is on or after this date"
+     },
+     "filter[last_clicked_before]": {
+      "type": "string",
+      "description": "Contacts whose most recent click is before this date"
+     },
+     "filter[last_sent_after]": {
+      "type": "string",
+      "description": "Contacts last sent to on or after this date"
+     },
+     "filter[last_sent_before]": {
+      "type": "string",
+      "description": "Contacts last sent to before this date"
+     },
+     "filter[created_after]": {
+      "type": "string",
+      "description": "Contacts created on or after this date"
+     },
+     "filter[created_before]": {
+      "type": "string",
+      "description": "Contacts created before this date"
+     },
+     "filter[never_opened]": {
+      "type": "boolean",
+      "description": "Only contacts who have never opened an email"
+     },
+     "filter[never_clicked]": {
+      "type": "boolean",
+      "description": "Only contacts who have never clicked a link"
+     },
+     "filter[never_sent]": {
+      "type": "boolean",
+      "description": "Only contacts who have never been sent an email"
+     },
+     "filter[in_list_ids]": {
+      "type": "array",
+      "description": "Only contacts still subscribed to any of these lists. Members who unsubscribed from the list are not matched, so results may be smaller than before per-list unsubscribe shipped."
+     },
+     "filter[not_in_list_ids]": {
+      "type": "array",
+      "description": "Exclude contacts who are members of any of these lists, whether or not they unsubscribed from it."
+     },
+     "filter[tag_ids]": {
+      "type": "array",
+      "description": "Only contacts still subscribed to any of these tags. Somebody who opted out of the tag keeps it but is not matched. Same rule as filter[in_list_ids]; see the tag_ids note in the bulk-action filter schema."
+     },
+     "filter[not_tag_ids]": {
+      "type": "array",
+      "description": "Exclude contacts carrying any of these tags"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contacts",
+    "path": [],
+    "query": [
+     "query",
+     "unsubscribed",
+     "email",
+     "per_page",
+     "count_only",
+     "filter[status]",
+     "filter[last_opened_after]",
+     "filter[last_opened_before]",
+     "filter[last_clicked_after]",
+     "filter[last_clicked_before]",
+     "filter[last_sent_after]",
+     "filter[last_sent_before]",
+     "filter[created_after]",
+     "filter[created_before]",
+     "filter[never_opened]",
+     "filter[never_clicked]",
+     "filter[never_sent]",
+     "filter[in_list_ids]",
+     "filter[not_in_list_ids]",
+     "filter[tag_ids]",
+     "filter[not_tag_ids]"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_contacts_in_list",
+   "name": "Get contacts in a list",
+   "description": "Returns every contact on the list. This is membership, not subscription: someone who unsubscribed from the list is still a member and is still returned, so that an integration mirroring this endpoint can tell \"removed from the list\" apart from \"asked to stop receiving it\". Each row carries `list_unsubscribed_at` to tell them apart. Pass `status` to narrow it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "query": {
+      "type": "string",
+      "description": "Search query for filtering contacts"
+     },
+     "status": {
+      "type": "string",
+      "description": "Optional. Omit for every member, which is the long-standing behaviour of this endpoint. `subscribed` returns members who can still be mailed from this list; `unsubscribed` returns members who have stopped it, whether by leaving this list or by unsubscribing from the account. The two do not sum to the unfiltered total, because an address flagged invalid is in neither. A hard bounce counts as unsubs",
+      "enum": [
+       "subscribed",
+       "unsubscribed"
+      ]
+     }
+    },
+    "required": [
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/lists/{list_id}/contacts",
+    "path": [
+     "list_id"
+    ],
+    "query": [
+     "query",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_domains",
+   "name": "List sender domains",
+   "description": "Returns a paginated list of the user's whitelabel/sender domains. Sending domains are shared by marketing campaigns and transactional email. Every Domains endpoint accepts a paid-plan API key or a transactional key that carries the `transactional:domains` scope. A transactional key without that scope gets a 403 in the transactional error shape (`insufficient_scope`), and one on an account without ",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/domains",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_forms",
+   "name": "List forms",
+   "description": "List forms",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query for filtering forms"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/forms",
+    "path": [],
+    "query": [
+     "query"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_list_unsubscribes",
+   "name": "Get everyone who has stopped this list",
+   "description": "Members who no longer receive this list, and when they stopped. Each row is a Contact with two extra fields. The two timestamps are never merged. `list_unsubscribed_at` is this list only. `unsubscribed_at` keeps the meaning it has everywhere else in this API: the account-wide opt-out. Treating a per-list timestamp as an account-wide one would suppress that person across your whole integration beca",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "query": {
+      "type": "string",
+      "description": "Search query for filtering contacts"
+     }
+    },
+    "required": [
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/lists/{list_id}/unsubscribes",
+    "path": [
+     "list_id"
+    ],
+    "query": [
+     "query"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_transactional_emails",
+   "name": "List emails",
+   "description": "Newest first. Standard SendFox paginator; bodies are never included.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "queued",
+       "sent",
+       "delivered",
+       "bounced",
+       "complained",
+       "failed",
+       "suppressed"
+      ]
+     },
+     "tag": {
+      "type": "string",
+      "description": ""
+     },
+     "to": {
+      "type": "string",
+      "description": "Exact match on the first `to` address."
+     },
+     "mode": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "live",
+       "test"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "per_page": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/transactional/emails",
+    "path": [],
+    "query": [
+     "status",
+     "tag",
+     "to",
+     "mode",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.list_unsubscribed_contacts",
+   "name": "List unsubscribed contacts",
+   "description": "List unsubscribed contacts",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query for filtering contacts"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.sendfox.com/contacts/unsubscribed",
+    "path": [],
+    "query": [
+     "query"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.remove_contact_from_list",
+   "name": "Remove a contact from a list",
+   "description": "Remove a contact from a list",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "contact_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_id",
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.sendfox.com/lists/{list_id}/contacts/{contact_id}",
+    "path": [
+     "list_id",
+     "contact_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.resend_campaign",
+   "name": "Clone a sent campaign at part of its original audience",
+   "description": "Creates a new draft with the original's content, sender, and exclusions, aimed at the chosen slice of the original audience. Omit scheduled_at to leave it as a draft. The source campaign's lists are deliberately not carried over \u2014 the engagement segment is the audience.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "audience": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "non_openers",
+       "openers",
+       "clickers"
+      ]
+     },
+     "subject": {
+      "type": "string",
+      "description": "Optional new subject line; defaults to the original's"
+     },
+     "title": {
+      "type": "string",
+      "description": "Optional internal name; defaults to \"Resend: \""
+     },
+     "scheduled_at": {
+      "type": "string",
+      "description": "Optional send time; omit to leave the resend as a draft"
+     }
+    },
+    "required": [
+     "audience",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/campaigns/{id}/resend",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "audience",
+     "subject",
+     "title",
+     "scheduled_at"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.send_campaign",
+   "name": "Send a campaign immediately",
+   "description": "Schedules a draft campaign for immediate sending. The campaign must: - Not already be sent or scheduled - Have at least one list assigned - Not be a confirmation (double opt-in) email \u2014 those are delivered to each contact as they subscribe, never as a broadcast - The user must not be in a warmup/throttle period All existing abuse prevention applies automatically: content approval workflow, sending",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/campaigns/{id}/send",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.send_test_campaign",
+   "name": "Send a test of a campaign",
+   "description": "Delivers the rendered campaign to the addresses given so it can be checked in a real inbox. This is a real send to those addresses only: the campaign's audience is untouched and the campaign stays a draft. Recipients are added to the account's \"My Test Contacts\" list. Limits: up to 30 addresses per call (1 on the free plan) and 30 test sends per account per day, shared with Send Test in the SendFo",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "emails": {
+      "type": "array",
+      "description": "Addresses to deliver the test to. Trimmed and de-duplicated."
+     }
+    },
+    "required": [
+     "emails",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/campaigns/{id}/send-test",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "emails"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.send_transactional_email",
+   "name": "Send an email",
+   "description": "Queues one email. The response is immediate; delivery happens in the background and is reported through `GET /transactional/emails/{id}` and your webhook. **Idempotency.** Send an `Idempotency-Key` header (1 to 256 characters) to make retries safe. Within 24 hours, the same key with the same body returns the original message (with an `idempotent-replayed: true` header); the same key with a differe",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": ""
+     },
+     "from": {
+      "type": "string",
+      "description": "Sender. Either an address or a display name followed by one in angle brackets. The domain must be plain ASCII (for an internationalized domain, use its punycode form, starting xn--) and verified under Account > Domains (a subdomain of a verified domain also works), or be the sandbox sender `onboarding@sendfoxmail.com`, which needs no DNS but only delivers to your own account email and the test add"
+     },
+     "to": {
+      "type": "array",
+      "description": "1 to 10 addresses. to, cc and bcc together may hold at most 10, and every address counts as one email against your plan's sends, so a message to three people uses three."
+     },
+     "cc": {
+      "type": "array",
+      "description": ""
+     },
+     "bcc": {
+      "type": "array",
+      "description": "At most 2 addresses; counts toward the 10-address total."
+     },
+     "reply_to": {
+      "type": "string",
+      "description": ""
+     },
+     "subject": {
+      "type": "string",
+      "description": ""
+     },
+     "html": {
+      "type": "string",
+      "description": "HTML body, at most 500 KB (UTF-8 bytes). Send html, text, or both."
+     },
+     "text": {
+      "type": "string",
+      "description": "Plain-text body, at most 100 KB (UTF-8 bytes). Send html, text, or both."
+     },
+     "tag": {
+      "type": "string",
+      "description": "A label for grouping in the dashboard, for per-tag open/click tracking switches, and for per-tag alerts. Lowercase letters, digits, dots, dashes and underscores. Messages without a tag are grouped by subject. Tags that look like authentication mail (`login_code`, `password_reset`, `otp`, ...) can never have tracking turned on. An account may hold at most 200 distinct tags, so tag by kind of email "
+     },
+     "headers": {
+      "type": "object",
+      "description": "Custom headers, at most 20, as `{\"Name\": \"value\"}`. Allowed: `List-Unsubscribe`, `List-Unsubscribe-Post`, `List-Id`, `X-Entity-Ref-ID`, `References`, `In-Reply-To`, and any other `X-*` header except `X-SendFox-*` and `X-SG-*`. Headers SendFox or SendGrid set (`From`, `To`, `Cc`, `Bcc`, `Reply-To`, `Subject`, `Content-*`, `MIME-Version`, `Date`, `Message-ID`, `Return-Path`, `DKIM-Signature`, `Recei"
+     },
+     "attachments": {
+      "type": "array",
+      "description": "Files to attach, at most 10 and 5 MB in total once decoded. Each is `{filename, content, content_type?}` with `content` the file in base64 (line breaks are fine). `content_type` is guessed from the extension when omitted and may carry parameters, like `text/calendar; method=REQUEST` for a calendar invite. Executable and script files (`.exe`, `.js`, `.bat`, `.scr`, ...) are refused, as are URLs (`p"
+     }
+    },
+    "required": [
+     "from",
+     "subject",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/transactional/emails",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "from",
+     "to",
+     "cc",
+     "bcc",
+     "reply_to",
+     "subject",
+     "html",
+     "text",
+     "tag",
+     "headers",
+     "attachments"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.send_transactional_email_batch",
+   "name": "Send a batch of emails",
+   "description": "Queues up to 100 emails in one request and reports a result per item. Items are independent: one invalid address, unverified sender or suppressed recipient is reported at its `index` and the rest are queued. The response is `200` whenever the batch itself was accepted, even if every item was refused; read each entry's `error`. **Limits.** The whole batch's sends (one per `to`, `cc` and `bcc` addre",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": ""
+     },
+     "emails": {
+      "type": "array",
+      "description": "1 to 100 emails. Each item takes the same fields as `POST /transactional/emails` plus an optional `idempotency_key`. The `html` and `text` of all items together may total at most 5 MB."
+     }
+    },
+    "required": [
+     "emails"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/transactional/emails/batch",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "emails"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.unsubscribe_contact",
+   "name": "Unsubscribe a contact by email",
+   "description": "Unsubscribe a contact by email",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/unsubscribe",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.unsubscribe_contact_from_list",
+   "name": "Unsubscribe a contact from one list",
+   "description": "Stops this one list for this one contact. Their other lists and their account-wide status are untouched, which is what distinguishes this from `PATCH /unsubscribe` \u2014 that endpoint is account-wide and is unchanged. Idempotent. Repeating the request returns the original timestamp rather than moving it, so a retry never loses the date the person actually asked. The opt-out is recorded durably, so it ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address of a contact already on this list"
+     }
+    },
+    "required": [
+     "email",
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/lists/{list_id}/unsubscribe",
+    "path": [
+     "list_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_automation",
+   "name": "Update an automation",
+   "description": "Update title, trigger, or active status. Activating reschedules stale deliverables.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "active": {
+      "type": "boolean",
+      "description": ""
+     },
+     "trigger_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "apply_list",
+       "apply_tag",
+       "open_campaign",
+       "click_campaign"
+      ]
+     },
+     "trigger_list_id": {
+      "type": "integer",
+      "description": "Required when trigger_type is apply_list"
+     },
+     "trigger_contact_tag_id": {
+      "type": "integer",
+      "description": "Required when trigger_type is apply_tag"
+     },
+     "trigger_campaign_id": {
+      "type": "integer",
+      "description": "Required when trigger_type is open_campaign or click_campaign"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/automations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "active",
+     "trigger_type",
+     "trigger_list_id",
+     "trigger_contact_tag_id",
+     "trigger_campaign_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_automation_email",
+   "name": "Update an automation email",
+   "description": "Update an automation email",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "subject": {
+      "type": "string",
+      "description": "Can use personalization tags, such as `{{contact.first_name | there}}`."
+     },
+     "preview_text": {
+      "type": "string",
+      "description": "Inbox preview text"
+     },
+     "html": {
+      "type": "string",
+      "description": "Can use personalization tags. SendFox adds the unsubscribe footer. Paragraphs are spaced on save the same way as when creating a campaign."
+     },
+     "from_name": {
+      "type": "string",
+      "description": ""
+     },
+     "from_email": {
+      "type": "string",
+      "description": ""
+     },
+     "reply_to_email": {
+      "type": "string",
+      "description": "Where replies go. Empty uses the account's default reply-to, then `from_email`."
+     },
+     "delay_hours": {
+      "type": "integer",
+      "description": ""
+     },
+     "send_order": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/automation-emails/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "subject",
+     "preview_text",
+     "html",
+     "from_name",
+     "from_email",
+     "reply_to_email",
+     "delay_hours",
+     "send_order"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_campaign",
+   "name": "Update a draft campaign",
+   "description": "Only draft campaigns (not yet sent) can be updated. All fields are optional.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "subject": {
+      "type": "string",
+      "description": ""
+     },
+     "preview_text": {
+      "type": "string",
+      "description": "Inbox preview snippet. Pass null to clear."
+     },
+     "html": {
+      "type": "string",
+      "description": "Email body HTML content. Filtered and spaced on save the same way as when creating a campaign, unless it is the body the campaign already has."
+     },
+     "from_name": {
+      "type": "string",
+      "description": ""
+     },
+     "from_email": {
+      "type": "string",
+      "description": ""
+     },
+     "reply_to_email": {
+      "type": "string",
+      "description": "Where replies go. Empty uses the account's default reply-to, then `from_email`."
+     },
+     "scheduled_at": {
+      "type": "string",
+      "description": "Set to null to unschedule, or a datetime to schedule"
+     },
+     "lists": {
+      "type": "array",
+      "description": "Replaces all list assignments"
+     },
+     "excluded_lists": {
+      "type": "array",
+      "description": "Replaces the excluded lists (contacts in these lists are removed from the send)."
+     },
+     "to_contact_tags": {
+      "type": "array",
+      "description": "Replaces the included tag audience (contacts carrying these tags receive the campaign)."
+     },
+     "excluded_contact_tags": {
+      "type": "array",
+      "description": "Replaces the excluded tag audience (contacts carrying these tags are removed from the send)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/campaigns/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "subject",
+     "preview_text",
+     "html",
+     "from_name",
+     "from_email",
+     "reply_to_email",
+     "scheduled_at",
+     "lists",
+     "excluded_lists",
+     "to_contact_tags",
+     "excluded_contact_tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_contact",
+   "name": "Update a contact",
+   "description": "Update contact details including name, list memberships, and custom fields",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "first_name": {
+      "type": "string",
+      "description": ""
+     },
+     "last_name": {
+      "type": "string",
+      "description": ""
+     },
+     "lists": {
+      "type": "array",
+      "description": "Array of list IDs (replaces all current list memberships)"
+     },
+     "contact_fields": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/contacts/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "first_name",
+     "last_name",
+     "lists",
+     "contact_fields"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_contact_field",
+   "name": "Update a contact field label",
+   "description": "Updates the label and auto-regenerates the name slug. Note: `contact_field_type_id` is immutable and cannot be changed after creation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "label"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/contact-fields/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "label"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_contact_list",
+   "name": "Update a contact list",
+   "description": "Update a contact list",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "public_description": {
+      "type": "string",
+      "description": "The name subscribers see on the unsubscribe and preference pages. Blank uses the list's own name."
+     },
+     "subscriber_description": {
+      "type": "string",
+      "description": "What subscribers can expect from this list, shown below its name on those pages. Blank clears it."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/lists/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "public_description",
+     "subscriber_description"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_contact_tag",
+   "name": "Update a contact tag",
+   "description": "Update a contact tag",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "color": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/contact-tags/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "color"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.update_form",
+   "name": "Update a form",
+   "description": "Update a form",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "lists": {
+      "type": "array",
+      "description": "Replaces all list assignments"
+     },
+     "redirect_url": {
+      "type": "string",
+      "description": ""
+     },
+     "gdpr_required": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.sendfox.com/forms/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "lists",
+     "redirect_url",
+     "gdpr_required"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "sendfox.validate_domain",
+   "name": "Validate domain dns records",
+   "description": "Triggers DNS validation for the domain via SendGrid. Returns whether validation passed and any errors for specific DNS records.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.sendfox.com/domains/{id}/validate",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

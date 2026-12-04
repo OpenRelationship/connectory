@@ -1,0 +1,1519 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "ideal-postcodes",
+ "source": "https://raw.githubusercontent.com/ideal-postcodes/openapi/main/openapi.json",
+ "operations": [
+  {
+   "slug": "ideal-postcodes.address_cleanse",
+   "name": "Cleanse address",
+   "description": "Returns the closest matching address for a freeform address input, with Match Level indicators describing how closely each element of the suggested address matches the input. The more impaired the input address, the harder it is to cleanse. A cleanse that returns a match costs a lookup. A no-match response is free. ## Countries Cleanse defaults to the UK. Pass `context` with an ISO 3166-1 alpha-3 ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     },
+     "remove_organisation": {
+      "type": "string",
+      "description": "**Remove Organisation** Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, S",
+      "enum": [
+       "true"
+      ]
+     },
+     "context": {
+      "type": "string",
+      "description": "Identify the country of the address to cleanse. Defaults to UK (GBR)"
+     },
+     "query": {
+      "type": "string",
+      "description": "Freeform address input to cleanse"
+     },
+     "postcode": {
+      "type": "string",
+      "description": "Optionally specify the postal code for the address."
+     },
+     "post_town": {
+      "type": "string",
+      "description": "Optionally specify the city or town of the address. This should be the \"post town\" of the address."
+     },
+     "county": {
+      "type": "string",
+      "description": "Optionally specify the county of the address. We recommend omitting this field as county data is unreliable."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.ideal-postcodes.co.uk/v1/cleanse/addresses",
+    "path": [],
+    "query": [
+     "tags",
+     "remove_organisation",
+     "context"
+    ],
+    "header": [],
+    "body": [
+     "query",
+     "postcode",
+     "post_town",
+     "county"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.addresses",
+   "name": "Extract addresses",
+   "description": "Returns a list of UK addresses matching the query, ordered by relevance score. `limit` defaults to 10 and caps at 100. `page` defaults to 0. You may only extract a single address from each request. To extract multiple addresses, you must perform an individual request for each address. If the query is a valid postcode, the API returns the whole address list for that postcode and raises the limit to",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Specifies the address to query."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "**Limit** Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error."
+     },
+     "page": {
+      "type": "integer",
+      "description": "**Page** 0-indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. A small number of Multiple Residence postcodes may need pagination (i.e. have more than 100 premises)."
+     },
+     "filter": {
+      "type": "string",
+      "description": "**Restrict Result Fields** Comma separated whitelist of address elements to return. E.g. `filter=line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response."
+     },
+     "lon": {
+      "type": "number",
+      "description": "**Longitude** Longitude query for reverse geocoding. A valid reverse geocode query also needs a latitude (lat=) query."
+     },
+     "lat": {
+      "type": "number",
+      "description": "**Latitude** Latitude query for reverse geocoding. A valid reverse geocode query also needs a longitude (lon=) query."
+     },
+     "postcode_outward": {
+      "type": "string",
+      "description": "**Filter by Outward Code** Restrict result set to addresses with a matching outward code. The outward code is the first half of a postcode. E.g. the outward code for `SW1A 2AA` is `SW1A`."
+     },
+     "postcode": {
+      "type": "string",
+      "description": "**Filter by postcode** Restrict result set to matching postcodes only. Can be combined with query to perform a postcode and building number or name search."
+     },
+     "postcode_area": {
+      "type": "string",
+      "description": "**Filter by Postcode Area** Postcode area represents the first one or two non-numeric characters of a postcode. E.g. the postcode area of `SW1A 2AA` is `SW`. Can be combined with query to perform a postcode and building search."
+     },
+     "postcode_sector": {
+      "type": "string",
+      "description": "**Filter by Postcode Sector** Postcode sector is the outward code plus first numeric of the inward code. E.g. postcode sector of `SW1A 2AA` is `SW1A 2`"
+     },
+     "post_town": {
+      "type": "string",
+      "description": "**Filter by Town or City** Restrict addresses to matching town, city or other locality identifier."
+     },
+     "uprn": {
+      "type": "integer",
+      "description": "**Filter by UPRN** Does not accept comma separated terms. Only a single term is permitted."
+     },
+     "country": {
+      "type": "string",
+      "description": "**Filter by country** Filters by country name. In the GBR context, the country is never United Kingdom. It is England, Scotland, Wales, Northern Ireland, Jersey, Guernsey or Isle of Man."
+     },
+     "postcode_type": {
+      "type": "string",
+      "description": "**Filter by Postcode Type** Useful for separating organisational and residential addresses."
+     },
+     "su_organisation_indicator": {
+      "type": "string",
+      "description": "**Filter by Organisation Indicator** Useful for separating organisational and residential addresses."
+     },
+     "box": {
+      "type": "string",
+      "description": "**Filter by Bounding Box** Restrict search to a geospatial box determined by the \"top-left\" and \"bottom-right\" geolocations. Supply 4 comma separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ign"
+     },
+     "bias_postcode_outward": {
+      "type": "string",
+      "description": "**Bias by Outward Code** Boosts addresses with a matching outward code. The outward code is the first half of a postcode. For instance, the outward code of `SW1A 2AA` is `SW1A`."
+     },
+     "bias_postcode": {
+      "type": "string",
+      "description": "**Bias by postcode** Boost addresses which match postcode. Can be combined with query to perform a postcode and building number or name search."
+     },
+     "bias_postcode_area": {
+      "type": "string",
+      "description": "**Bias by Postcode Area** Boosts if the first one or two non-numeric characters of a postcode match The postcode areas of SW1A 2AA and N1 6RT are SW and N respectively."
+     },
+     "bias_postcode_sector": {
+      "type": "string",
+      "description": "**Bias by Postcode Sector** Boost postcode sector matches. The postcode sector comprises the outward code plus first numeric of the inward code."
+     },
+     "bias_post_town": {
+      "type": "string",
+      "description": "**Bias by Town or City** Biases results to matching town, city or other locality name."
+     },
+     "bias_thoroughfare": {
+      "type": "string",
+      "description": "**Bias by Street** Bias by street or thoroughfare name."
+     },
+     "bias_country": {
+      "type": "string",
+      "description": "**Bias by Country** Possible values are England, Scotland, Wales, Northern Ireland, Jersey, Guernsey and Isle of Man."
+     },
+     "bias_lonlat": {
+      "type": "string",
+      "description": "**Bias by Geolocation** Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided."
+     },
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     },
+     "remove_organisation": {
+      "type": "string",
+      "description": "**Remove Organisation** Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, S",
+      "enum": [
+       "true"
+      ]
+     },
+     "dataset": {
+      "type": "array",
+      "description": "**Filter by Dataset** Comma-separated list of datasets to search within. Filters results to only include addresses from the specified datasets. Useful for keys with multiple overlapping datasets enabled (e.g. `paf` and `abp`)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/addresses",
+    "path": [],
+    "query": [
+     "query",
+     "limit",
+     "page",
+     "filter",
+     "lon",
+     "lat",
+     "postcode_outward",
+     "postcode",
+     "postcode_area",
+     "postcode_sector",
+     "post_town",
+     "uprn",
+     "country",
+     "postcode_type",
+     "su_organisation_indicator",
+     "box",
+     "bias_postcode_outward",
+     "bias_postcode",
+     "bias_postcode_area",
+     "bias_postcode_sector",
+     "bias_post_town",
+     "bias_thoroughfare",
+     "bias_country",
+     "bias_lonlat",
+     "tags",
+     "remove_organisation",
+     "dataset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.create_config",
+   "name": "Create",
+   "description": "Creates a named configuration on a key and returns it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "name": {
+      "type": "string",
+      "description": "A unique name to identify the configuration payload"
+     },
+     "payload": {
+      "type": "string",
+      "description": "A serialised payload of up to `65536` characters"
+     }
+    },
+    "required": [
+     "name",
+     "payload"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/configs",
+    "path": [],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "payload"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.create_licensee",
+   "name": "Create",
+   "description": "Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sublicensing.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "name": {
+      "type": "string",
+      "description": "Licensee individual or organisation name"
+     },
+     "address": {
+      "type": "string",
+      "description": "Licensee's first, second and third line address as well as post town concatenated by commas"
+     },
+     "postcode": {
+      "type": "string",
+      "description": "Licensee's postcode"
+     },
+     "whitelist": {
+      "type": "array",
+      "description": "A list of allowed URLs. An empty list disables the check. A request is allowed when its `Origin` or `Referer` header matches an entry. Use one of these formats: - `https://www.example.com` allows one site. Scheme and host must match - `*.example.com` allows the domain and all its subdomains"
+     },
+     "daily": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/licensees",
+    "path": [],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "address",
+     "postcode",
+     "whitelist",
+     "daily"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.delete_config",
+   "name": "Delete",
+   "description": "Permanently deletes a configuration object.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "config": {
+      "type": "string",
+      "description": "**Configuration Name** User-provided configuration object name."
+     },
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     }
+    },
+    "required": [
+     "config"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/configs/{config}",
+    "path": [
+     "config"
+    ],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.delete_licensee",
+   "name": "Cancel",
+   "description": "Cancels a licensee. Its key stops working and it drops out of the licensee list. Contact us to reverse it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "licensee": {
+      "type": "string",
+      "description": "**Licensee Key** Uniquely identifies a licensee."
+     },
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     }
+    },
+    "required": [
+     "licensee"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/licensees/{licensee}",
+    "path": [
+     "licensee"
+    ],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.email_validation",
+   "name": "Email validation",
+   "description": "Validates an email address and reports whether it is deliverable. Requires an API Key licensed for email validation. A query over 320 characters is rejected. A validated address decrements your lookup balance. An address the API cannot check returns `unknown` and costs no lookup. An address whose domain does not resolve, or publishes no MX records, returns `not_deliverable` and also costs no looku",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Specifies the email address to validate"
+     },
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/emails",
+    "path": [],
+    "query": [
+     "query",
+     "tags"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.find_address",
+   "name": "Find address",
+   "description": "Returns address suggestions for a partial address, ordered by relevance. Use it to power real-time address autofill. Consider our address autocomplete JavaScript libraries, which add address lookup to a form without calling this API directly. ## API Usage Implementing our Address Autocomplete API involves: 1. Fetch address suggestions with `/autocomplete/addresses` 2. Acquire the complete address ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "**Address Query** The partial address string entered by the user to autocomplete."
+     },
+     "dataset": {
+      "type": "array",
+      "description": "**Filter by Dataset** Comma-separated list of datasets to search within. Filters results to only include addresses from the specified datasets. Useful for keys with multiple overlapping datasets enabled (e.g. `paf` and `abp`)."
+     },
+     "context": {
+      "type": "string",
+      "description": "**Context** Limits search results, typically within a country."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "**Limit** Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error."
+     },
+     "bias_lonlat": {
+      "type": "string",
+      "description": "**Bias by Geolocation** Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided."
+     },
+     "bias_ip": {
+      "type": "string",
+      "description": "**Bias by Geolocation of IP** Biases search based on approximate geolocation of IP address. Set to `true` to enable.",
+      "enum": [
+       "true"
+      ]
+     },
+     "box": {
+      "type": "string",
+      "description": "**Filter by Bounding Box** Restrict search to a geospatial box determined by the \"top-left\" and \"bottom-right\" geolocations. Supply 4 comma separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ign"
+     },
+     "postcode_outward": {
+      "type": "string",
+      "description": "**Filter by Outward Code** Restrict result set to addresses with a matching outward code. The outward code is the first half of a postcode. E.g. the outward code for `SW1A 2AA` is `SW1A`."
+     },
+     "postcode": {
+      "type": "string",
+      "description": "**Filter by postcode** Restrict result set to matching postcodes only. Can be combined with query to perform a postcode and building number or name search."
+     },
+     "postcode_area": {
+      "type": "string",
+      "description": "**Filter by Postcode Area** Postcode area represents the first one or two non-numeric characters of a postcode. E.g. the postcode area of `SW1A 2AA` is `SW`. Can be combined with query to perform a postcode and building search."
+     },
+     "postcode_sector": {
+      "type": "string",
+      "description": "**Filter by Postcode Sector** Postcode sector is the outward code plus first numeric of the inward code. E.g. postcode sector of `SW1A 2AA` is `SW1A 2`"
+     },
+     "post_town": {
+      "type": "string",
+      "description": "**Filter by Town or City** Restrict addresses to matching town, city or other locality identifier."
+     },
+     "uprn": {
+      "type": "integer",
+      "description": "**Filter by UPRN** Does not accept comma separated terms. Only a single term is permitted."
+     },
+     "country": {
+      "type": "string",
+      "description": "**Filter by country** Filters by country name. In the GBR context, the country is never United Kingdom. It is England, Scotland, Wales, Northern Ireland, Jersey, Guernsey or Isle of Man."
+     },
+     "postcode_type": {
+      "type": "string",
+      "description": "**Filter by Postcode Type** Useful for separating organisational and residential addresses."
+     },
+     "su_organisation_indicator": {
+      "type": "string",
+      "description": "**Filter by Organisation Indicator** Useful for separating organisational and residential addresses."
+     },
+     "bias_postcode_outward": {
+      "type": "string",
+      "description": "**Bias by Outward Code** Boosts addresses with a matching outward code. The outward code is the first half of a postcode. For instance, the outward code of `SW1A 2AA` is `SW1A`."
+     },
+     "bias_postcode": {
+      "type": "string",
+      "description": "**Bias by postcode** Boost addresses which match postcode. Can be combined with query to perform a postcode and building number or name search."
+     },
+     "bias_postcode_area": {
+      "type": "string",
+      "description": "**Bias by Postcode Area** Boosts if the first one or two non-numeric characters of a postcode match The postcode areas of SW1A 2AA and N1 6RT are SW and N respectively."
+     },
+     "bias_postcode_sector": {
+      "type": "string",
+      "description": "**Bias by Postcode Sector** Boost postcode sector matches. The postcode sector comprises the outward code plus first numeric of the inward code."
+     },
+     "bias_post_town": {
+      "type": "string",
+      "description": "**Bias by Town or City** Biases results to matching town, city or other locality name."
+     },
+     "bias_thoroughfare": {
+      "type": "string",
+      "description": "**Bias by Street** Bias by street or thoroughfare name."
+     },
+     "bias_country": {
+      "type": "string",
+      "description": "**Bias by Country** Possible values are England, Scotland, Wales, Northern Ireland, Jersey, Guernsey and Isle of Man."
+     },
+     "postal_code": {
+      "type": "string",
+      "description": "**Filter by postal code** Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP."
+     },
+     "postal_code_2": {
+      "type": "string",
+      "description": "**Filter by postal code prefix** Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three digit ZIP prefix (sectional center), e.g. `941` for San Francisco."
+     },
+     "postal_code_3": {
+      "type": "string",
+      "description": "**Filter by short postal code** Restrict results to addresses with a matching short postal code. For US addresses this is the five digit ZIP code."
+     },
+     "city": {
+      "type": "string",
+      "description": "**Filter by city** Restrict results to addresses in the named city, town or locality. Case, spaces and accents are ignored, so `San Francisco` and `sanfrancisco` match the same addresses."
+     },
+     "state": {
+      "type": "string",
+      "description": "**Filter by state** Restrict results to addresses in the named state, province or region, e.g. `California`. Case and spaces are ignored."
+     },
+     "state_code": {
+      "type": "string",
+      "description": "**Filter by state code** Restrict results to addresses with a matching state or region code, e.g. the two letter USPS state abbreviation `CA`. Case is ignored."
+     },
+     "bias_postal_code": {
+      "type": "string",
+      "description": "**Bias by postal code** Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower."
+     },
+     "bias_postal_code_2": {
+      "type": "string",
+      "description": "**Bias by postal code prefix** Boost addresses whose postal code starts with the given segment (three digit ZIP prefix for US addresses)."
+     },
+     "bias_postal_code_3": {
+      "type": "string",
+      "description": "**Bias by short postal code** Boost addresses with a matching short postal code (five digit ZIP for US addresses)."
+     },
+     "bias_city": {
+      "type": "string",
+      "description": "**Bias by city** Boost addresses in the named city, town or locality. Case, spaces and accents are ignored."
+     },
+     "bias_state": {
+      "type": "string",
+      "description": "**Bias by state** Boost addresses in the named state, province or region."
+     },
+     "bias_state_code": {
+      "type": "string",
+      "description": "**Bias by state code** Boost addresses with a matching state or region code, e.g. `CA`."
+     },
+     "is_pobox": {
+      "type": "string",
+      "description": "**Filter by PO Box** `true` restricts results to PO Box addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`P`).",
+      "enum": [
+       "true",
+       "false"
+      ]
+     },
+     "is_business": {
+      "type": "string",
+      "description": "**Filter by business address** `true` restricts results to business addresses; `false` excludes them. For US addresses this is derived from the USPS record type (`F`, a firm record).",
+      "enum": [
+       "true",
+       "false"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/autocomplete/addresses",
+    "path": [],
+    "query": [
+     "query",
+     "dataset",
+     "context",
+     "limit",
+     "bias_lonlat",
+     "bias_ip",
+     "box",
+     "postcode_outward",
+     "postcode",
+     "postcode_area",
+     "postcode_sector",
+     "post_town",
+     "uprn",
+     "country",
+     "postcode_type",
+     "su_organisation_indicator",
+     "bias_postcode_outward",
+     "bias_postcode",
+     "bias_postcode_area",
+     "bias_postcode_sector",
+     "bias_post_town",
+     "bias_thoroughfare",
+     "bias_country",
+     "postal_code",
+     "postal_code_2",
+     "postal_code_3",
+     "city",
+     "state",
+     "state_code",
+     "bias_postal_code",
+     "bias_postal_code_2",
+     "bias_postal_code_3",
+     "bias_city",
+     "bias_state",
+     "bias_state_code",
+     "is_pobox",
+     "is_business"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.find_place",
+   "name": "Find place",
+   "description": "Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas, capitals and other administrative seats. ## Implementing Place Autocomplete Retrieving a full place takes two requests: 1. Fetch suggestions from `/places` 2. Fetch the place using the `id` on a suggestion A query returns at most 10 suggestions. An empty query returns an empty result set. Show",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Specifies the place to query. `q` is accepted as an alias."
+     },
+     "country_iso": {
+      "type": "string",
+      "description": "**Filter by Country** Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard. Filter by multiple countries with a comma separated list. E.g. `GBR,IRL`"
+     },
+     "bias_country_iso": {
+      "type": "string",
+      "description": "**Bias by country ISO code** Boost addresses in the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`."
+     },
+     "bias_lonlat": {
+      "type": "string",
+      "description": "**Bias by Geolocation** Bias search to a geospatial circle determined by an origin and radius in metres. Max radius is `50000`. Uses the format bias_lonlat=[longitude],[latitude],[radius in metres]. Only one geospatial bias may be provided."
+     },
+     "bias_ip": {
+      "type": "string",
+      "description": "**Bias by Geolocation of IP** Biases search based on approximate geolocation of IP address. Set to `true` to enable.",
+      "enum": [
+       "true"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/places",
+    "path": [],
+    "query": [
+     "query",
+     "country_iso",
+     "bias_country_iso",
+     "bias_lonlat",
+     "bias_ip"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.key_availability",
+   "name": "Availability",
+   "description": "Returns public information on an API Key: whether it can be used right now (`available`), the search contexts the key is licensed for (`contexts`) and the context that best matches the caller's IP address (`context`). The endpoint accepts API Keys (beginning `ak_`) and sub-licensed keys (beginning `sl_`), and needs no Management Key. A key that exists but cannot be used, because it has no lookups ",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.key_details",
+   "name": "Details",
+   "description": "Returns private data on a key: remaining lookups, licensed datasets, usage limits, notification settings and the search contexts the key can serve.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/details",
+    "path": [],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.key_logs",
+   "name": "Logs (csv)",
+   "description": "Returns a CSV of the paid lookups made on a key, with the information recorded against each one. This method requires your Management Key, which can be found on your [accounts page](https://account.ideal-postcodes.co.uk/account). You can request a maximum interval of 90 days. Without a start or end date, the interval defaults to the last 21 days. The `Content-Type` returned is CSV (text/csv). For ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "start": {
+      "type": "integer",
+      "description": "**Start Timestamp** A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651`"
+     },
+     "end": {
+      "type": "integer",
+      "description": "**End Timestamp** An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882`"
+     },
+     "licensee": {
+      "type": "string",
+      "description": "**Licensee Key** Uniquely identifies a licensee."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/lookups",
+    "path": [],
+    "query": [
+     "user_token",
+     "start",
+     "end",
+     "licensee"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.key_usage",
+   "name": "Usage stats",
+   "description": "Reports the number of lookups a key consumed over a date range, as a total and a daily breakdown. The range defaults to the last 21 days. `start` and `end` take UNIX timestamps in milliseconds, and `end` defaults to the current time. The maximum range is 90 days. Query at most three tags at once.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "start": {
+      "type": "integer",
+      "description": "**Start Timestamp** A start date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556452651`"
+     },
+     "end": {
+      "type": "integer",
+      "description": "**End Timestamp** An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882`"
+     },
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     },
+     "licensee": {
+      "type": "string",
+      "description": "**Licensee Key** Uniquely identifies a licensee."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/usage",
+    "path": [],
+    "query": [
+     "user_token",
+     "start",
+     "end",
+     "tags",
+     "licensee"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.list_configs",
+   "name": "List",
+   "description": "Returns every configuration stored against a key, oldest first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/configs",
+    "path": [],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.list_licensees",
+   "name": "List",
+   "description": "Returns a key's licensees, oldest first, up to 100 per request. The list omits cancelled licensees. The key must be enabled for sublicensing.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "starting_after": {
+      "type": "string",
+      "description": "ID of the licensee after which to list results. Pass the `id` of the last licensee on the previous page."
+     },
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "**Limit** Specifies the maximum number of records to retrieve. By default the limit is 10. Requesting a larger result set adds latency. A value above 100 is reduced to 100 without an error."
+     },
+     "query": {
+      "type": "string",
+      "description": "Filter results by licensee name. `q` is accepted as an alias."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/licensees",
+    "path": [],
+    "query": [
+     "starting_after",
+     "user_token",
+     "limit",
+     "query"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.phone_number_validation",
+   "name": "Phone number validation",
+   "description": "Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to. Requires an API Key licensed for phone validation. Every query other than the test numbers below decrements your lookup balance, including a number that fails to parse and a number reported as invalid. Use a test number to test your integration. Each always retur",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Specifies the phone number to validate. Phone number must include a country code in an acceptable format. For instance, UK phone numbers should be prefixed with `+44`, `44` or `0044`."
+     },
+     "current_carrier": {
+      "type": "string",
+      "description": "When set to `true`, the API retrieves and populates the current network of the phone number. This operation can be slow, depending on the network and local conditions.",
+      "enum": [
+       "true"
+      ]
+     },
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/phone_numbers",
+    "path": [],
+    "query": [
+     "query",
+     "current_carrier",
+     "tags"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.postcodes",
+   "name": "Lookup postcode",
+   "description": "Returns the complete list of addresses for a postcode. Postcode searches are space and case insensitive. Each request looks up one postcode. To extract the addresses for several postcodes, send one request per postcode. Use it to power postcode-driven address searches, like [Postcode Lookup](https://docs.ideal-postcodes.co.uk/docs/postcode-lookup). Postcode lookup covers the United Kingdom, the Re",
+   "input": {
+    "type": "object",
+    "properties": {
+     "postcode": {
+      "type": "string",
+      "description": "Postcode to retrieve"
+     },
+     "filter": {
+      "type": "string",
+      "description": "**Restrict Result Fields** Comma separated whitelist of address elements to return. E.g. `filter=line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response."
+     },
+     "page": {
+      "type": "integer",
+      "description": "**Page** 0-indexed indicator of the page of results to receive. Virtually all postcode results are returned on page 0. A small number of Multiple Residence postcodes may need pagination (i.e. have more than 100 premises)."
+     },
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     },
+     "remove_organisation": {
+      "type": "string",
+      "description": "**Remove Organisation** Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, S",
+      "enum": [
+       "true"
+      ]
+     },
+     "dataset": {
+      "type": "array",
+      "description": "**Filter by Dataset** Comma-separated list of datasets to search within. Filters results to only include addresses from the specified datasets. Useful for keys with multiple overlapping datasets enabled (e.g. `paf` and `abp`)."
+     },
+     "context": {
+      "type": "string",
+      "description": "**Context** Limits search results, typically within a country."
+     }
+    },
+    "required": [
+     "postcode"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/postcodes/{postcode}",
+    "path": [
+     "postcode"
+    ],
+    "query": [
+     "filter",
+     "page",
+     "tags",
+     "remove_organisation",
+     "dataset",
+     "context"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.regenerate_licensee_key",
+   "name": "Regenerate key",
+   "description": "Regenerates a licensee's key and returns the licensee with the new key. The previous key stops working immediately, so update any integration that uses it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "licensee": {
+      "type": "string",
+      "description": "**Licensee Key** Uniquely identifies a licensee."
+     },
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     }
+    },
+    "required": [
+     "licensee"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/licensees/{licensee}/regenerate-key",
+    "path": [
+     "licensee"
+    ],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.resolve_address",
+   "name": "Resolve address",
+   "description": "Returns the complete address for an autocomplete suggestion, identified by its address ID. This is the step of the autocomplete flow that costs a lookup. Fetching suggestions does not draw on your balance. The API returns resolved addresses, including addresses outside the UK, in a UK format (up to 3 address lines) using UK nomenclature such as postcode and county. An ID that matches no address re",
+   "input": {
+    "type": "object",
+    "properties": {
+     "address": {
+      "type": "string",
+      "description": "**ID of address suggestion** ID of address suggestion provided by the API to fully resolve."
+     },
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     },
+     "remove_organisation": {
+      "type": "string",
+      "description": "**Remove Organisation** Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, S",
+      "enum": [
+       "true"
+      ]
+     }
+    },
+    "required": [
+     "address"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/autocomplete/addresses/{address}/gbr",
+    "path": [
+     "address"
+    ],
+    "query": [
+     "tags",
+     "remove_organisation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.resolve_place",
+   "name": "Resolve place",
+   "description": "Returns the full place for a place ID taken from a `/places` suggestion. On top of the fields carried by the suggestion, the response adds coordinates, language and the underlying dataset record. Each request decrements your lookup balance. An unknown ID returns `404`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "place": {
+      "type": "string",
+      "description": "ID of place suggestion"
+     },
+     "tags": {
+      "type": "string",
+      "description": "**Tags** A comma separated list of tags to query over. Useful if you want to specify the circumstances in which the request was made. If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `\"foo,bar\"` queries only requests tagged both `\"foo\"` and `\"bar\"`."
+     }
+    },
+    "required": [
+     "place"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/places/{place}",
+    "path": [
+     "place"
+    ],
+    "query": [
+     "tags"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.retrieve_config",
+   "name": "Retrieve",
+   "description": "Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "config": {
+      "type": "string",
+      "description": "**Configuration Name** User-provided configuration object name."
+     }
+    },
+    "required": [
+     "config"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/configs/{config}",
+    "path": [
+     "config"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.retrieve_licensee",
+   "name": "Retrieve",
+   "description": "Returns a licensee by its `sl_` key. A cancelled or unknown licensee returns `404`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "licensee": {
+      "type": "string",
+      "description": "**Licensee Key** Uniquely identifies a licensee."
+     },
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     }
+    },
+    "required": [
+     "licensee"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/licensees/{licensee}",
+    "path": [
+     "licensee"
+    ],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.sign_up_claim",
+   "name": "Poll cli signup token",
+   "description": "Returns the account credentials for a minted `cli_token` once signup has completed, and `202 Accepted` until then. The CLI calls this endpoint repeatedly after sending the user to the `signup_url` returned by `POST /sign_up`. - `202 Accepted`. The accounts service has not propagated the user yet, or has propagated the user but not minted the first API key. Keep polling. An unknown token also retur",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cli_token": {
+      "type": "string",
+      "description": "The token returned by `POST /sign_up`."
+     }
+    },
+    "required": [
+     "cli_token"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/sign_up/{cli_token}",
+    "path": [
+     "cli_token"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.sign_up_mint_token",
+   "name": "Mint cli signup token",
+   "description": "Mints a one-shot `cli_token` and returns a prefilled signup URL. The user opens the URL, clears the captcha, accepts the Terms of Service and creates the account. The CLI then polls `GET /sign_up/{cli_token}` until the accounts service has propagated the new user and its first API key, at which point the API returns the credentials exactly once. The API does not store the `cli_token` when it mints",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "Account holder's email address."
+     },
+     "name": {
+      "type": "string",
+      "description": "Account holder's full name."
+     },
+     "org_name": {
+      "type": "string",
+      "description": "Organisation name."
+     },
+     "org_address_line_one": {
+      "type": "string",
+      "description": ""
+     },
+     "org_address_line_two": {
+      "type": "string",
+      "description": ""
+     },
+     "org_address_line_three": {
+      "type": "string",
+      "description": ""
+     },
+     "org_post_town": {
+      "type": "string",
+      "description": ""
+     },
+     "org_postcode": {
+      "type": "string",
+      "description": ""
+     },
+     "org_country_code": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code."
+     }
+    },
+    "required": [
+     "email",
+     "name",
+     "org_address_line_one",
+     "org_country_code",
+     "org_name",
+     "org_post_town",
+     "org_postcode"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.ideal-postcodes.co.uk/v1/sign_up",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email",
+     "name",
+     "org_name",
+     "org_address_line_one",
+     "org_address_line_two",
+     "org_address_line_three",
+     "org_post_town",
+     "org_postcode",
+     "org_country_code"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.udprn",
+   "name": "Retrieve by udprn",
+   "description": "Returns the full address for a Unique Delivery Point Reference Number (UDPRN). Storing the UDPRN lets you retrieve the most recent information for an address, and test whether an address has been deleted. UDPRNs are an eight-digit unique numeric code (e.g. `25962203`) for any premise on the Postcode Address File, Royal Mail's database of UK addresses. The API searches PAF first, then Not Yet Built",
+   "input": {
+    "type": "object",
+    "properties": {
+     "udprn": {
+      "type": "string",
+      "description": "UDPRN to retrieve"
+     },
+     "filter": {
+      "type": "string",
+      "description": "**Restrict Result Fields** Comma separated whitelist of address elements to return. E.g. `filter=line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response."
+     },
+     "remove_organisation": {
+      "type": "string",
+      "description": "**Remove Organisation** Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, S",
+      "enum": [
+       "true"
+      ]
+     }
+    },
+    "required": [
+     "udprn"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/udprn/{udprn}",
+    "path": [
+     "udprn"
+    ],
+    "query": [
+     "filter",
+     "remove_organisation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.umprn",
+   "name": "Retrieve by umprn",
+   "description": "Returns the address for a multiple occupancy household, identified by its UMPRN (Multiple Residence Unique ID). UMPRNs are a unique numeric code for any Multiple Residence household on the optional Multiple Residence dataset. Your key needs that dataset enabled. Without it, and for any UMPRN we cannot find, the API returns `404`. ## Pricing Per-lookup charges apply. We do not charge for empty resp",
+   "input": {
+    "type": "object",
+    "properties": {
+     "umprn": {
+      "type": "string",
+      "description": "UMPRN to retrieve"
+     },
+     "filter": {
+      "type": "string",
+      "description": "**Restrict Result Fields** Comma separated whitelist of address elements to return. E.g. `filter=line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response."
+     },
+     "remove_organisation": {
+      "type": "string",
+      "description": "**Remove Organisation** Removes organisation and department names from the address lines (`line_1`, `line_2`, ...). Remaining lines move up. Useful when delivering to people rather than businesses. Set to `true` to enable. `organisation_name`, `department_name` and the `native` record are unchanged. If removing the organisation and department would leave no address lines (e.g. `Asda PLC, London, S",
+      "enum": [
+       "true"
+      ]
+     }
+    },
+    "required": [
+     "umprn"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.ideal-postcodes.co.uk/v1/umprn/{umprn}",
+    "path": [
+     "umprn"
+    ],
+    "query": [
+     "filter",
+     "remove_organisation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.update_config",
+   "name": "Update",
+   "description": "Replaces a configuration's payload and returns the updated configuration. The name is fixed at creation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "config": {
+      "type": "string",
+      "description": "**Configuration Name** User-provided configuration object name."
+     },
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "payload": {
+      "type": "string",
+      "description": "A serialised payload of up to `65536` characters"
+     }
+    },
+    "required": [
+     "config"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/configs/{config}",
+    "path": [
+     "config"
+    ],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [
+     "payload"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.update_key_details",
+   "name": "Update details",
+   "description": "Updates a key's settings and returns its private details. Only the fields you send change. A key on an unlimited plan ignores changes to `datasets`, `daily_limit` and `monthly_limit`. Datasets set by your plan cannot be changed here: sending one with a different value returns a 400.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "name": {
+      "type": "string",
+      "description": "A name for the key"
+     },
+     "daily_limit": {
+      "type": "object",
+      "description": ""
+     },
+     "monthly_limit": {
+      "type": "object",
+      "description": ""
+     },
+     "individual_limit": {
+      "type": "object",
+      "description": ""
+     },
+     "allowed_urls": {
+      "type": "array",
+      "description": "A list of allowed URLs. An empty list disables the check. Up to 10 allowed. A request is allowed when its `Origin` or `Referer` header matches an entry. Use one of these formats: - `https://www.example.com` allows one site. Scheme and host must match - `*.example.com` allows the domain and all its subdomains See [Allowed URLs](https://docs.ideal-postcodes.co.uk/docs/guides/allowed-urls)."
+     },
+     "redact_days": {
+      "type": "integer",
+      "description": "Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage"
+     },
+     "notifications": {
+      "type": "object",
+      "description": ""
+     },
+     "ip_forwarding": {
+      "type": "boolean",
+      "description": "Accept IP addresses forwarded in the `IDPC-Source-IP` header"
+     },
+     "datasets": {
+      "type": "object",
+      "description": "Datasets you can switch on or off for this key. Datasets set by your plan (`paf`, `mr`, `nyb`, `ecad`, `ecaf`) cannot be changed here: sending one with a different value returns a 400."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/details",
+    "path": [],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "daily_limit",
+     "monthly_limit",
+     "individual_limit",
+     "allowed_urls",
+     "redact_days",
+     "notifications",
+     "ip_forwarding",
+     "datasets"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ideal-postcodes.update_licensee",
+   "name": "Update",
+   "description": "Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "licensee": {
+      "type": "string",
+      "description": "**Licensee Key** Uniquely identifies a licensee."
+     },
+     "user_token": {
+      "type": "string",
+      "description": "**Management Key** A secret key used to manage your account and API Keys. It was previously called the user token. Your management key can be retrieved and managed from your [accounts page](https://account.ideal-postcodes.co.uk/account). Typically begins `uk_`. Prefer sending it in the `Authorization` header as `Bearer uk_...` instead of this query parameter. The `Authorization: user_token=\"uk_..."
+     },
+     "name": {
+      "type": "string",
+      "description": "Licensee individual or organisation name"
+     },
+     "address": {
+      "type": "string",
+      "description": "Licensee's first, second and third line address as well as post town concatenated by commas"
+     },
+     "postcode": {
+      "type": "string",
+      "description": "Licensee's postcode"
+     },
+     "whitelist": {
+      "type": "array",
+      "description": "A list of allowed URLs. An empty list disables the check. A request is allowed when its `Origin` or `Referer` header matches an entry. Use one of these formats: - `https://www.example.com` allows one site. Scheme and host must match - `*.example.com` allows the domain and all its subdomains"
+     },
+     "daily": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "licensee"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.ideal-postcodes.co.uk/v1/keys/{key}/licensees/{licensee}",
+    "path": [
+     "licensee"
+    ],
+    "query": [
+     "user_token"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "address",
+     "postcode",
+     "whitelist",
+     "daily"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

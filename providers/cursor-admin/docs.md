@@ -12,458 +12,196 @@ vouches for**: read it, then read their reference.
 - Source: https://cursor.com/llms.txt
 
 ---
-# Cursor Documentation
+# SpaceXSI Docs
 
-## Get Started
+> Official SpaceXSI (xAI) developer documentation at https://docs.grok.com — Grok models, REST API reference, SDKs, guides, pricing, and app docs. The API is served at https://api.x.ai.
 
-- https://cursor.com/docs.md
-- https://cursor.com/docs/get-started/quickstart.md
-- https://cursor.com/docs/models-and-pricing.md
-  - https://cursor.com/docs/cursor-router.md
-  - https://cursor.com/docs/models/claude-sonnet-5.md
-  - https://cursor.com/docs/models/claude-opus-5.md
-  - https://cursor.com/docs/models/claude-fable-5-1.md
-  - https://cursor.com/docs/models/gemini-3-1-pro.md
-  - https://cursor.com/docs/models/gemini-3-8-flash.md
-  - https://cursor.com/docs/models/muse-spark-1-3.md
-  - https://cursor.com/docs/models/gpt-5-6-sol.md
-  - https://cursor.com/docs/models/gpt-5-6-terra.md
-  - https://cursor.com/docs/models/gpt-5-6-luna.md
-  - https://cursor.com/docs/models/grok-4-6.md
-  - https://cursor.com/docs/models/grok-4-5.md
-  - https://cursor.com/docs/models/cursor-composer-2-5.md
-- https://cursor.comhttps://cursor.com/changelog.md
+Every documentation page is available as markdown: append `.md` to its URL, or request the page URL with an `Accept: text/markdown` header.
 
-## Agent
+Add the programming language you want code examples in to the `Accept-Language` header (for example `Accept-Language: en, python`) to receive only that language’s examples. Pin an SDK with a subtag: `python-xai`, `python-openai`, `javascript-ai-sdk`, `javascript-openai`.
 
-- https://cursor.com/docs/agent/overview.md
-- https://cursor.com/docs/agent/agents-window.md
-- https://cursor.com/docs/agent/projects.md
-- https://cursor.com/docs/agent/agent-review.md
-- https://cursor.com/docs/agent/plan-mode.md
-- https://cursor.com/docs/agent/prompting.md
-- https://cursor.com/docs/agent/debug-mode.md
-- https://cursor.com/docs/agent/design-mode.md
-- https://cursor.com/docs/agent/tools/terminal.md
-  - https://cursor.com/docs/agent/tools/browser.md
-  - https://cursor.com/docs/agent/tools/search.md
-  - https://cursor.com/docs/agent/tools/canvas.md
-  - https://cursor.com/docs/configuration/worktrees.md
-- https://cursor.com/docs/agent/security.md
-  - https://cursor.com/docs/agent/security/run-modes.md
+## API
 
-## grok-bot
+- [Text — Best Practices Guide](https://docs.grok.com/developers/model-capabilities/text/best-practices.md)
+- [Image & Video — Image Prompting Guide](https://docs.grok.com/developers/model-capabilities/images/prompting-guide.md)
+- [Image & Video — Reference-to-Video](https://docs.grok.com/developers/model-capabilities/video/reference-to-video.md)
+- [Voice — Speech to Speech — Prompting Guide](https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech/prompting-guide.md)
+- [Files & Collections — Collections via API](https://docs.grok.com/developers/files/collections/api.md)
+- [Advanced API Usage](https://docs.grok.com/developers/rate-limits.md)
+- [Advanced API Usage — Prompt Caching](https://docs.grok.com/developers/advanced-api-usage/prompt-caching.md)
+- [Advanced API Usage — Prompt Caching — How It Works](https://docs.grok.com/developers/advanced-api-usage/prompt-caching/how-it-works.md)
+- [Advanced API Usage — Prompt Caching — Maximizing Cache Hits](https://docs.grok.com/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits.md)
+- [Advanced API Usage — Prompt Caching — What Breaks Caching](https://docs.grok.com/developers/advanced-api-usage/prompt-caching/multi-turn.md)
+- [Advanced API Usage — Prompt Caching — Usage & Pricing](https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing.md)
+- [Advanced API Usage — Prompt Caching — Best Practices & FAQ](https://docs.grok.com/developers/advanced-api-usage/prompt-caching/best-practices.md)
+- [Advanced API Usage — Context Compaction](https://docs.grok.com/developers/advanced-api-usage/context-compaction.md)
+- [Advanced API Usage — Priority Processing](https://docs.grok.com/developers/advanced-api-usage/priority-processing.md)
+- [Advanced API Usage — Custom Moderation Controls](https://docs.grok.com/developers/advanced-api-usage/custom-moderation-controls.md)
+- [Advanced API Usage — Batch API](https://docs.grok.com/developers/advanced-api-usage/batch-api.md)
+- [Advanced API Usage — Deferred Completions](https://docs.grok.com/developers/advanced-api-usage/deferred-chat-completions.md)
+- [Advanced API Usage — Async Requests](https://docs.grok.com/developers/advanced-api-usage/async.md)
+- [Advanced API Usage — WebSocket Mode](https://docs.grok.com/developers/advanced-api-usage/websocket-mode.md)
+- [Advanced API Usage — mTLS Authentication](https://docs.grok.com/developers/advanced-api-usage/mtls.md)
+- [Advanced API Usage — Regional Endpoints](https://docs.grok.com/developers/advanced-api-usage/regions.md)
+- [Advanced API Usage — Output Watermarking](https://docs.grok.com/developers/advanced-api-usage/watermarking.md)
+- [Advanced API Usage — Cost Tracking](https://docs.grok.com/developers/cost-tracking.md)
+- [Advanced API Usage — Debugging Errors](https://docs.grok.com/developers/debugging.md)
+- [Advanced API Usage — Troubleshooting Reasoning](https://docs.grok.com/developers/advanced-api-usage/troubleshooting-reasoning.md)
+- [Advanced API Usage — Troubleshooting Tool Call IDs](https://docs.grok.com/developers/advanced-api-usage/troubleshooting-tool-call-ids.md)
+- [Advanced API Usage — TypeScript SDK](https://docs.grok.com/developers/sdk/typescript.md)
+- [Advanced API Usage — TypeScript SDK — Responses & Streaming](https://docs.grok.com/developers/sdk/typescript/responses.md)
+- [Advanced API Usage — TypeScript SDK — Structured Outputs](https://docs.grok.com/developers/sdk/typescript/structured-outputs.md)
+- [Advanced API Usage — TypeScript SDK — Tools](https://docs.grok.com/developers/sdk/typescript/tools.md)
+- [Advanced API Usage — TypeScript SDK — Images & Video](https://docs.grok.com/developers/sdk/typescript/images-and-video.md)
+- [Advanced API Usage — TypeScript SDK — Files & Batch](https://docs.grok.com/developers/sdk/typescript/files-and-batch.md)
+- [Advanced API Usage — TypeScript SDK — Voice](https://docs.grok.com/developers/sdk/typescript/voice.md)
+- [Advanced API Usage — TypeScript SDK — Models & Account](https://docs.grok.com/developers/sdk/typescript/models-and-account.md)
+- [Advanced API Usage — TypeScript SDK — Configuration & Errors](https://docs.grok.com/developers/sdk/typescript/configuration.md)
+- [Advanced API Usage — Cookbook](https://docs.grok.com/cookbook.md)
+- [Migration Guides — Migrating to Responses API](https://docs.grok.com/developers/model-capabilities/text/comparison.md)
 
-- https://cursor.com/docs/grok-bot.md
-- https://cursor.com/docs/grok-bot/get-started.md
-- https://cursor.com/docs/grok-bot/use-cases.md
-- https://cursor.com/docs/grok-bot/work.md
-- https://cursor.com/docs/grok-bot/settings.md
-- https://cursor.com/docs/grok-bot/teams.md
-  - https://cursor.com/docs/grok-bot/identity.md
-  - https://cursor.com/docs/grok-bot/private-networks.md
-  - https://cursor.com/docs/grok-bot/proxies.md
-  - https://cursor.com/docs/grok-bot/computers.md
-  - https://cursor.com/docs/grok-bot/security.md
-    - https://cursor.com/docs/grok-bot/security-faq.md
+## API Reference
 
-## customizing
+- [Inference API](https://docs.grok.com/developers/rest-api-reference/inference.md)
+- [Inference API — Responses](https://docs.grok.com/developers/rest-api-reference/inference/responses.md)
+- [Inference API — Chat Completions](https://docs.grok.com/developers/rest-api-reference/inference/chat-completions.md)
+- [Inference API — Images](https://docs.grok.com/developers/rest-api-reference/inference/images.md)
+- [Inference API — Videos](https://docs.grok.com/developers/rest-api-reference/inference/videos.md)
+- [Inference API — Voice](https://docs.grok.com/developers/rest-api-reference/inference/voice.md)
+- [Inference API — Files](https://docs.grok.com/developers/rest-api-reference/files.md)
+- [Inference API — Files — Upload a file](https://docs.grok.com/developers/rest-api-reference/files/upload.md)
+- [Inference API — Files — List files](https://docs.grok.com/developers/rest-api-reference/files/manage.md)
+- [Inference API — Files — Get file content](https://docs.grok.com/developers/rest-api-reference/files/download.md)
+- [Inference API — Batches](https://docs.grok.com/developers/rest-api-reference/inference/batches.md)
+- [Inference API — Models](https://docs.grok.com/developers/rest-api-reference/inference/models.md)
+- [Inference API — Account](https://docs.grok.com/developers/rest-api-reference/inference/other.md)
+- [Inference API — Legacy & Deprecated](https://docs.grok.com/developers/rest-api-reference/inference/legacy.md)
+- [Collections API](https://docs.grok.com/developers/rest-api-reference/collections.md)
+- [Collections API — Collection Management](https://docs.grok.com/developers/rest-api-reference/collections/collection.md)
+- [Collections API — Search in Collections](https://docs.grok.com/developers/rest-api-reference/collections/search.md)
+- [Management API](https://docs.grok.com/developers/rest-api-reference/management.md)
+- [Management API — Using Management API](https://docs.grok.com/developers/management-api-guide.md)
+- [Management API — Accounts and Authorization](https://docs.grok.com/developers/rest-api-reference/management/auth.md)
+- [Management API — Billing Management](https://docs.grok.com/developers/rest-api-reference/management/billing.md)
+- [Management API — Audit Logs](https://docs.grok.com/developers/rest-api-reference/management/audit.md)
 
-- https://cursor.com/docs/customize-cursor.md
-- https://cursor.com/docs/plugins.md
-- https://cursor.com/docs/rules.md
-- https://cursor.com/docs/skills.md
-- https://cursor.com/docs/subagents.md
-- https://cursor.com/docs/hooks.md
-- https://cursor.com/docs/mcp.md
+## Grok Build — Agents Window
 
-## cloud-agents
+- [Customize — Extension API](https://docs.grok.com/build/agents-window/extension-api.md)
+- [Reference](https://docs.grok.com/build/agents-window/reference/permissions.md)
+- [Reference — Sandbox](https://docs.grok.com/build/agents-window/reference/sandbox.md)
+- [Reference — Ignore files](https://docs.grok.com/build/agents-window/reference/ignore-file.md)
+- [Reference — Plugins manifest](https://docs.grok.com/build/agents-window/reference/plugins.md)
+- [Reference — Third-party hooks](https://docs.grok.com/build/agents-window/reference/third-party-hooks.md)
+- [Reference — Keyboard shortcuts](https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts.md)
 
-- https://cursor.com/docs/cloud-agent.md
-- https://cursor.com/docs/cloud-agent/setup.md
-- https://cursor.com/docs/cloud-agent/builds.md
-- https://cursor.com/docs/cloud-agent/capabilities.md
-  - https://cursor.com/docs/cloud-agent/metadata.md
-- https://cursor.com/docs/cloud-agent/best-practices.md
-- https://cursor.com/docs/cloud-agent/self-hosted/choose-runtime.md
-- https://cursor.com/docs/cloud-agent/automations.md
-- https://cursor.com/docs/bugbot.md
-- https://cursor.com/docs/security-agents.md
-- https://cursor.com/docs/approval-agents.md
-- https://cursor.com/docs/cloud-agent/mobile.md
-- https://cursor.com/docs/cloud-agent/security.md
-  - https://cursor.com/docs/cloud-agent/security-network.md
-  - https://cursor.com/docs/cloud-agent/private-connectivity.md
-  - https://cursor.com/docs/cloud-agent/identity.md
-- https://cursor.com/docs/cloud-agent/self-hosted.md
-  - https://cursor.com/docs/cloud-agent/self-hosted/pool.md
-  - https://cursor.com/docs/cloud-agent/self-hosted/my-machines.md
-  - https://cursor.com/docs/cloud-agent/self-hosted/computer-use.md
-  - https://cursor.com/docs/cloud-agent/self-hosted/integrations.md
-  - https://cursor.com/docs/cloud-agent/api/endpoints.md#workers-and-pools
-- https://cursor.com/docs/cloud-agent/settings.md
-- https://cursor.com/docs/cloud-agent/api/endpoints.md
+## Grok Build — Terminal UI
 
-## origin
+- [Reference](https://docs.grok.com/build/settings.md)
+- [Reference — Terminal UI settings reference](https://docs.grok.com/build/settings/reference.md)
+- [Reference — CLI reference](https://docs.grok.com/build/cli/reference.md)
+- [Reference — Terminal support](https://docs.grok.com/build/cli/terminal-support.md)
 
-- https://cursor.com/docs/origin.md
-- https://cursor.com/docs/origin/cli.md
-  - https://cursor.com/docs/origin/cli/reference/commands.md
-  - https://cursor.com/docs/origin/cli/reference/pull-requests.md
-- https://cursor.com/docs/origin/create-repository.md
-- https://cursor.com/docs/origin/git.md
-- https://cursor.com/docs/origin/clonekit-ci.md
-- https://cursor.com/docs/origin/mirror-github.md
-- https://cursor.com/docs/origin/pull-requests.md
-- https://cursor.com/docs/origin/browse.md
-- https://cursor.com/docs/origin/settings.md
-- https://cursor.com/docs/origin/codebase-settings.md
-- https://cursor.com/docs/origin/integrations.md
+## Grok Build — Cloud Agents
 
-## Integrations
+- [Cloud Agents — Self-hosted machines — Worker command reference](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference.md)
+- [Cloud Agents — API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints.md)
+- [Cloud Agents — API — Webhooks](https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks.md)
+- [Cloud Agents — API — v0 API](https://docs.grok.com/build/agents-window/cloud-agent/api/v0.md)
+- [Integrations — Deeplinks](https://docs.grok.com/build/agents-window/reference/deeplinks.md)
 
-- https://cursor.com/docs/integrations/slack.md
-- https://cursor.com/docs/integrations/microsoft-teams.md
-- https://cursor.com/docs/integrations/jira.md
-- https://cursor.com/docs/integrations/linear.md
-- https://cursor.com/docs/integrations/notion.md
-- https://cursor.com/docs/integrations/github.md
-- https://cursor.com/docs/integrations/gitlab.md
-- https://cursor.com/docs/integrations/azure-devops.md
-- https://cursor.com/docs/integrations/bitbucket.md
-- https://cursor.com/docs/integrations/jetbrains.md
-- https://cursor.com/docs/integrations/xcode.md
-- https://cursor.com/docs/reference/deeplinks.md
+## Grok Build — Code review
 
-## SDK
+## Grok Build — Origin
 
-- https://cursor.com/docs/sdk/typescript.md
-- https://cursor.com/docs/sdk/python.md
-- https://cursor.com/docs/sdk/bridge.md
-- https://cursor.com/docs/sdk/changelog.md
+- [Origin — CLI — Commands](https://docs.grok.com/build/agents-window/origin/cli/reference/commands.md)
+- [Origin — CLI — Pull requests](https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests.md)
+- [Origin — CLI — Stacks](https://docs.grok.com/build/agents-window/origin/cli/reference/stacks.md)
+- [API](https://docs.grok.com/build/agents-window/api/origin/migrations.md)
+- [API — Origin API](https://docs.grok.com/build/agents-window/api/origin.md)
+- [API — API changelog](https://docs.grok.com/build/agents-window/api/origin/changelog.md)
+- [API — Acting as users](https://docs.grok.com/build/agents-window/api/origin/acting-as-users.md)
+- [API — Grants API](https://docs.grok.com/build/agents-window/api/origin/grants-api.md)
+- [API — Origin MCP](https://docs.grok.com/build/agents-window/api/origin/mcp.md)
+- [API — Origin MCP — Tools](https://docs.grok.com/build/agents-window/api/origin/mcp/tools.md)
 
-## cli
+## Grok Build — SDK and API
 
-- https://cursor.com/docs/cli/overview.md
-- https://cursor.com/docs/cli/installation.md
-- https://cursor.com/docs/cli/using.md
-- https://cursor.com/docs/cli/changelog.md
-- https://cursor.com/docs/cli/shell-mode.md
-- https://cursor.com/docs/cli/acp.md
-- https://cursor.com/docs/cli/headless.md
-- https://cursor.com/docs/cli/reference/slash-commands.md
-  - https://cursor.com/docs/cli/reference/parameters.md
-  - https://cursor.com/docs/cli/reference/authentication.md
-  - https://cursor.com/docs/cli/reference/permissions.md
-  - https://cursor.com/docs/cli/reference/configuration.md
+- [API](https://docs.grok.com/build/agents-window/api.md)
 
-## Account
+## Grok Build — Admin & Ent
 
-- https://cursor.com/docs/account/teams/setup.md
-  - https://cursor.com/docs/account/teams/pricing.md
-  - https://cursor.com/docs/account/teams/members.md
-  - https://cursor.com/docs/account/teams/sso.md
-  - https://cursor.com/docs/account/teams/dashboard.md
-  - https://cursor.com/docs/account/teams/analytics.md
-- https://cursor.com/docs/enterprise.md
-  - https://cursor.com/docs/enterprise/admin-setup-guide.md
-  - https://cursor.com/docs/enterprise/organizations.md
-  - https://cursor.com/docs/enterprise/organization-groups.md
-  - https://cursor.com/docs/enterprise/identity-and-access-management.md
-    - https://cursor.com/docs/account/teams/scim.md
-  - https://cursor.com/docs/enterprise/privacy-and-data-governance.md
-  - https://cursor.com/docs/enterprise/network-configuration.md
-  - https://cursor.com/docs/enterprise/endpoint-security.md
-  - https://cursor.com/docs/enterprise/llm-safety-and-controls.md
-  - https://cursor.com/docs/enterprise/model-and-integration-management.md
-  - https://cursor.com/docs/account/enterprise/cyber-safeguards.md
-  - https://cursor.com/docs/enterprise/pooled-usage.md
-  - https://cursor.com/docs/enterprise/compliance-and-monitoring.md
-  - https://cursor.com/docs/enterprise/opentelemetry-export.md
-    - https://cursor.com/docs/enterprise/opentelemetry-export/wire.md
-  - https://cursor.com/docs/enterprise/baa.md
-  - https://cursor.com/docs/enterprise/deployment-patterns.md
-  - https://cursor.com/docs/account/enterprise/service-accounts.md
-  - https://cursor.com/docs/account/enterprise/billing-groups.md
-  - https://cursor.com/docs/enterprise/security-hardening.md
-  - https://cursor.com/docs/integrations/cursor-blame.md
+- [Enterprise — Admin setup guide](https://docs.grok.com/build/agents-window/enterprise/admin-setup-guide.md)
+- [Enterprise — Endpoint security](https://docs.grok.com/build/agents-window/enterprise/endpoint-security.md)
+- [Enterprise — Models & integrations](https://docs.grok.com/build/agents-window/enterprise/model-and-integration-management.md)
+- [Enterprise — OpenTelemetry export — Wire reference](https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export/wire.md)
+- [Security — API keys & service tokens](https://docs.grok.com/build/agents-window/security/api-keys.md)
+- [Admin API](https://docs.grok.com/build/agents-window/account/teams/admin-api.md)
+- [Admin API — Organization API](https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api.md)
+- [Admin API — Analytics API](https://docs.grok.com/build/agents-window/account/teams/analytics-api.md)
+- [Admin API — AI Code Tracking API](https://docs.grok.com/build/agents-window/account/teams/ai-code-tracking-api.md)
 
-# CLI Documentation
+## Grok Build — Models & pricing
 
-## Get Started
+## Grok Build — Learn
 
-- https://cursor.com/docs/cli/overview.md
-- https://cursor.com/docs/cli/installation.md
-- https://cursor.com/docs/cli/using.md
-- https://cursor.com/docs/cli/changelog.md
-- https://cursor.com/docs/cli/shell-mode.md
-- https://cursor.com/docs/cli/acp.md
+## Grok Build — Help
 
-## Headless
-
-- https://cursor.com/docs/cli/headless.md
-- https://cursor.com/docs/cli/github-actions.md
-
-## Reference
-
-- https://cursor.com/docs/cli/reference/slash-commands.md
-- https://cursor.com/docs/cli/reference/parameters.md
-- https://cursor.com/docs/cli/reference/authentication.md
-- https://cursor.com/docs/cli/reference/permissions.md
-- https://cursor.com/docs/cli/reference/configuration.md
-- https://cursor.com/docs/cli/reference/output-format.md
-- https://cursor.com/docs/cli/reference/terminal-setup.md
-
-# API Documentation
-
-## API Overview
-
-- https://cursor.com/docs/api.md
-- https://cursor.com/docs/api.md#authentication
-- https://cursor.com/docs/api.md#rate-limits
-- https://cursor.com/docs/api.md#best-practices
-
-## Cloud Agents API
-
-- https://cursor.com/docs/cloud-agent/api/endpoints.md
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#create-an-agent
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-agents
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#get-an-agent
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#create-a-run
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-runs
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#get-a-run
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#stream-a-run
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#cancel-a-run
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-artifacts
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#download-an-artifact
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#archive-an-agent
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#unarchive-an-agent
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#delete-an-agent-permanently
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#worker-tokens
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-workers
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#get-worker-summary
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#get-worker-by-id
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-pools
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#register-a-pool
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#deregister-a-pool
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-pending-pool-requests
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#watch-pending-pool-requests
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#claim-a-pending-request
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#release-a-claim
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#api-key-info
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-models
-- https://cursor.com/docs/cloud-agent/api/endpoints.md#list-github-repositories
-- https://cursor.com/docs/cloud-agent/api/webhooks.md
-
-## Admin API
-
-- https://cursor.com/docs/account/teams/admin-api.md
-- https://cursor.com/docs/account/organizations/organization-admin-api.md
-- https://cursor.com/docs/account/organizations/organization-admin-api.md#list-organization-members
-- https://cursor.com/docs/account/organizations/organization-admin-api.md#organization-groups
-- https://cursor.com/docs/account/organizations/organization-admin-api.md#get-pooled-usage
-- https://cursor.com/docs/account/organizations/organization-admin-api.md#get-usage-events
-- https://cursor.com/docs/account/organizations/organization-admin-api.md#get-daily-usage-data
-- https://cursor.com/docs/account/organizations/organization-admin-api.md#get-spending-data
-- https://cursor.com/docs/account/organizations/organization-admin-api.md#model-access
-- https://cursor.com/docs/account/teams/admin-api.md#get-team-members
-- https://cursor.com/docs/account/teams/admin-api.md#get-audit-logs
-- https://cursor.com/docs/account/teams/admin-api.md#get-daily-usage-data
-- https://cursor.com/docs/account/teams/admin-api.md#get-spending-data
-- https://cursor.com/docs/account/teams/admin-api.md#get-usage-events-data
-- https://cursor.com/docs/account/teams/admin-api.md#set-user-spend-limit
-- https://cursor.com/docs/account/teams/admin-api.md#set-user-spend-limits-in-bulk-preview
-- https://cursor.com/docs/account/teams/admin-api.md#remove-team-member
-- https://cursor.com/docs/account/teams/admin-api.md#get-team-repo-blocklists
-- https://cursor.com/docs/account/teams/admin-api.md#upsert-repo-blocklists
-- https://cursor.com/docs/account/teams/admin-api.md#delete-repo-blocklist
-- https://cursor.com/docs/account/teams/admin-api.md#team-directory-groups
-- https://cursor.com/docs/account/teams/admin-api.md#list-team-directory-groups
-- https://cursor.com/docs/account/teams/admin-api.md#get-team-directory-group
-- https://cursor.com/docs/account/teams/admin-api.md#create-team-directory-group
-- https://cursor.com/docs/account/teams/admin-api.md#update-team-directory-group
-- https://cursor.com/docs/account/teams/admin-api.md#delete-team-directory-group
-- https://cursor.com/docs/account/teams/admin-api.md#list-team-directory-group-members
-- https://cursor.com/docs/account/teams/admin-api.md#add-team-directory-group-members
-- https://cursor.com/docs/account/teams/admin-api.md#remove-team-directory-group-members
-- https://cursor.com/docs/account/teams/admin-api.md#billing-groups
-- https://cursor.com/docs/account/teams/admin-api.md#list-groups
-- https://cursor.com/docs/account/teams/admin-api.md#get-group
-- https://cursor.com/docs/account/teams/admin-api.md#create-group
-- https://cursor.com/docs/account/teams/admin-api.md#update-group
-- https://cursor.com/docs/account/teams/admin-api.md#delete-group
-- https://cursor.com/docs/account/teams/admin-api.md#add-members-to-group
-- https://cursor.com/docs/account/teams/admin-api.md#remove-members-from-group
-- https://cursor.com/docs/account/teams/admin-api.md#model-access
-- https://cursor.com/docs/account/teams/admin-api.md#grok-bot
-
-## Analytics API
-
-- https://cursor.com/docs/account/teams/analytics-api.md
-- https://cursor.com/docs/account/teams/analytics-api.md#agent-edits
-- https://cursor.com/docs/account/teams/analytics-api.md#tab-usage
-- https://cursor.com/docs/account/teams/analytics-api.md#daily-active-users-dau
-- https://cursor.com/docs/account/teams/analytics-api.md#client-versions
-- https://cursor.com/docs/account/teams/analytics-api.md#model-usage
-- https://cursor.com/docs/account/teams/analytics-api.md#top-file-extensions
-- https://cursor.com/docs/account/teams/analytics-api.md#mcp-adoption
-- https://cursor.com/docs/account/teams/analytics-api.md#commands-adoption
-- https://cursor.com/docs/account/teams/analytics-api.md#plans-adoption
-- https://cursor.com/docs/account/teams/analytics-api.md#skills-adoption
-- https://cursor.com/docs/account/teams/analytics-api.md#ask-mode-adoption
-- https://cursor.com/docs/account/teams/analytics-api.md#conversation-insights
-- https://cursor.com/docs/account/teams/analytics-api.md#leaderboard
-- https://cursor.com/docs/account/teams/analytics-api.md#bugbot-analytics
-- https://cursor.com/docs/account/teams/analytics-api.md#by-user-endpoints
-
-## AI Code Tracking API
-
-- https://cursor.com/docs/account/teams/ai-code-tracking-api.md
-- https://cursor.com/docs/account/teams/ai-code-tracking-api.md#get-ai-commit-metrics-json-paginated
-- https://cursor.com/docs/account/teams/ai-code-tracking-api.md#download-ai-commit-metrics-csv-streaming
-- https://cursor.com/docs/account/teams/ai-code-tracking-api.md#get-ai-code-change-metrics-json-paginated
-- https://cursor.com/docs/account/teams/ai-code-tracking-api.md#download-ai-code-change-metrics-csv-streaming
-
-## Origin API
-
-- https://cursor.com/docs/api/origin/llms-full.txt
-- https://cursor.com/docs/api/origin/llms.txt
-- https://cursor.com/docs/api/origin/openapi.yaml
-- https://cursor.com/docs/api/origin/changelog
-- https://cursor.com/docs/api/origin/grants-api
-
-# Help Center
-
-## Getting started
-
-- https://cursor.com/help/getting-started/install.md
-- https://cursor.com/help/getting-started/first-project.md
-- https://cursor.com/help/getting-started/build-ai-coding-agent.md
-- https://cursor.com/help/getting-started/migrate-vscode.md
-- https://cursor.com/help/getting-started/migrate-jetbrains.md
-
-## AI features
-
-- https://cursor.com/help/ai-features/agent.md
-- https://cursor.com/help/ai-features/coding-agents.md
-- https://cursor.com/help/ai-features/agentic-coding.md
-- https://cursor.com/help/ai-features/ai-pair-programming.md
-- https://cursor.com/help/ai-features/multi-agent.md
-- https://cursor.com/help/ai-features/side-chats.md
-- https://cursor.com/help/ai-features/conversation-search.md
-- https://cursor.com/help/ai-features/vibe-coding.md
-- https://cursor.com/help/ai-features/plan-mode.md
-- https://cursor.com/help/ai-features/ask-mode.md
-- https://cursor.com/help/ai-features/debug-mode.md
-- https://cursor.com/help/ai-features/tab.md
-- https://cursor.com/help/ai-features/inline-edit.md
-- https://cursor.com/help/ai-features/max-mode.md
-- https://cursor.com/help/ai-features/terminal.md
-- https://cursor.com/help/ai-features/browser.md
-- https://cursor.com/help/ai-features/cloud-agents.md
-- https://cursor.com/help/ai-features/self-hosted-machines.md
-- https://cursor.com/help/ai-features/background-agents.md
-- https://cursor.com/help/ai-features/mobile-app.md
-- https://cursor.com/help/ai-features/automations.md
-- https://cursor.com/help/ai-features/shared-transcripts.md
-- https://cursor.com/help/ai-features/bugbot.md
-
-## Customization
-
-- https://cursor.com/help/customization/rules.md
-- https://cursor.com/help/customization/context.md
-- https://cursor.com/help/customization/mcp.md
-- https://cursor.com/help/customization/skills.md
-- https://cursor.com/help/customization/ignore-files.md
-- https://cursor.com/help/customization/extensions.md
-- https://cursor.com/help/customization/plugins.md
-- https://cursor.com/help/customization/keyboard-shortcuts.md
-- https://cursor.com/help/customization/themes.md
-
-## Models and usage
-
-- https://cursor.com/help/models-and-usage/available-models.md
-- https://cursor.com/help/models-and-usage/cursor-router.md
-- https://cursor.com/help/models-and-usage/grok-4-6.md
-- https://cursor.com/help/models-and-usage/grok-4-5.md
-- https://cursor.com/help/models-and-usage/api-keys.md
-- https://cursor.com/help/models-and-usage/usage-limits.md
-- https://cursor.com/help/models-and-usage/token-rate.md
-
-## Security and privacy
-
-- https://cursor.com/help/security-and-privacy/privacy.md
-- https://cursor.com/help/security-and-privacy/regions.md
-- https://cursor.com/help/security-and-privacy/compliance.md
-- https://cursor.com/help/security-and-privacy/sso.md
-- https://cursor.com/help/security-and-privacy/account-compromised.md
-- https://cursor.com/help/security-and-privacy/marketplace-security.md
-
-## Account and billing
-
-- https://cursor.com/help/account-and-billing/pricing.md
-- https://cursor.com/help/account-and-billing/billing.md
-- https://cursor.com/help/account-and-billing/cursor-start.md
-- https://cursor.com/help/account-and-billing/app-store-subscription.md
-- https://cursor.com/help/account-and-billing/google-play-subscription.md
-- https://cursor.com/help/account-and-billing/on-demand-usage-for-mobile-subscriptions.md
-- https://cursor.com/help/account-and-billing/teams-setup.md
-- https://cursor.com/help/account-and-billing/teams-management.md
-- https://cursor.com/help/account-and-billing/invoices.md
-- https://cursor.com/help/account-and-billing/overages.md
-- https://cursor.com/help/account-and-billing/bugbot-usage-based-billing.md
-- https://cursor.com/help/account-and-billing/spend-alerts.md
-- https://cursor.com/help/account-and-billing/spend-limits.md
-- https://cursor.com/help/account-and-billing/enterprise.md
-- https://cursor.com/help/account-and-billing/profiles.md
-- https://cursor.com/help/account-and-billing/change-email.md
-- https://cursor.com/help/account-and-billing/payment-issues.md
-- https://cursor.com/help/account-and-billing/payment-not-applied.md
-- https://cursor.com/help/account-and-billing/cancel.md
-- https://cursor.com/help/account-and-billing/refunds.md
-- https://cursor.com/help/account-and-billing/delete-account.md
-- https://cursor.com/help/account-and-billing/referral-program.md
-- https://cursor.com/help/account-and-billing/student-discount.md
-
-## Integrations
-
-- https://cursor.com/help/integrations/git.md
-- https://cursor.com/help/integrations/github-gitlab.md
-- https://cursor.com/help/integrations/cli.md
-- https://cursor.com/help/integrations/third-party.md
+- [AI features — Terminal integration](https://docs.grok.com/build/agents-window/help/ai-features/terminal.md)
+- [Models and usage — Bring your own API key](https://docs.grok.com/build/agents-window/help/models-and-usage/api-keys.md)
 
 ## Grok Bot
 
-- https://cursor.com/help/grok-bot/onboarding.md
-- https://cursor.com/help/grok-bot/how-to.md
-- https://cursor.com/help/grok-bot/sign-in.md
-- https://cursor.com/help/grok-bot/mobile.md
-- https://cursor.com/help/grok-bot/plans.md
-- https://cursor.com/help/grok-bot/supergrok.md
-- https://cursor.com/help/grok-bot/mobile-purchase.md
-- https://cursor.com/help/grok-bot/delete-account.md
-- https://cursor.com/help/grok-bot/connect-plugins.md
-- https://cursor.com/help/grok-bot/routines.md
-- https://cursor.com/help/grok-bot/computer-recovery.md
-- https://cursor.com/help/grok-bot/secrets.md
-- https://cursor.com/help/grok-bot/get-help.md
+- [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)
+- [Reference — Routine triggers](https://docs.grok.com/grok-bot/routine-triggers.md)
+- [Reference — MCP support](https://docs.grok.com/grok-bot/mcp.md)
+- [Reference — Deep links](https://docs.grok.com/grok-bot/deep-links.md)
+- [Reference — Troubleshooting](https://docs.grok.com/grok-bot/troubleshooting.md)
+- [Reference — FAQ](https://docs.grok.com/grok-bot/faq.md)
 
-## Troubleshooting
+## Grok
 
-- https://cursor.com/help/troubleshooting/agent-issues.md
-- https://cursor.com/help/troubleshooting/tab-issues.md
-- https://cursor.com/help/troubleshooting/install-issues.md
-- https://cursor.com/help/troubleshooting/network.md
-- https://cursor.com/help/troubleshooting/extensions.md
-- https://cursor.com/help/troubleshooting/performance.md
-- https://cursor.com/help/troubleshooting/reporting-bugs.md
+- [Business & Enterprise](https://docs.grok.com/grok/user-guide.md)
 
-## Internationalization
+## The X Subscription
 
-All documentation is available in multiple languages. To access a specific language version, prepend the language code to the path. For example:
+## Agent SDK
 
-- Spanish: `https://cursor.com/es/docs/bugbot.md`
-- Japanese: `https://cursor.com/ja/docs/bugbot.md`
-- Simplified Chinese: `https://cursor.com/cn/docs/bugbot.md`
+- [Build a PR reviewer](https://docs.grok.com/build/agents-window/agent-sdk/quickstart.md): Create an Agent SDK bot or agent that reviews pull requests by complexity, approves safe changes, and handles GitHub webhook events.
+- [Extensions](https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions.md): Mount a namespaced package of tools, skills, connections, and other agent capabilities, then inspect or override what it adds.
+- [Project layout](https://docs.grok.com/build/agents-window/agent-sdk/reference/project-layout.md): The canonical bot/ folder layout and its path-derived naming rules.
+- [Agent config](https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config.md): defineAgent at bot/agent.ts: the model, local workspace, and programmatic serving.
+- [Instructions](https://docs.grok.com/build/agents-window/agent-sdk/reference/instructions.md): The always-on system prompt: authoring forms, how a local turn and a turn in the cloud receive it, and what makes instructions hold up.
+- [Tools](https://docs.grok.com/build/agents-window/agent-sdk/reference/tools.md): Define typed actions the model can call, control their dry-run effects, and call any server tool without a model turn.
+- [Skills](https://docs.grok.com/build/agents-window/agent-sdk/reference/skills.md): On-demand procedures the model loads only when relevant, in three authoring forms.
+- [MCP connections](https://docs.grok.com/build/agents-window/agent-sdk/reference/connections.md): Pull in tools from MCP servers: remote, stdio, the signed-in Grok Build account's connectors, and peer agents.
+- [Subagents](https://docs.grok.com/build/agents-window/agent-sdk/reference/subagents.md): Specialist child agents the model delegates to mid-turn, each its own directory under bot/subagents/.
+- [Channels](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels.md): Define custom channel routes, schemas, state, events, and authentication.
+- [Schedules & reminders](https://docs.grok.com/build/agents-window/agent-sdk/reference/schedules.md): Cron-driven runs defined at deploy time, and per-session durable wakes created at runtime.
+- [Hooks](https://docs.grok.com/build/agents-window/agent-sdk/reference/hooks.md): Run code after session events for audit logs, metrics, and transcript mirrors.
+- [Memory](https://docs.grok.com/build/agents-window/agent-sdk/reference/memory.md): Journal every turn so later sessions can read what earlier ones did.
+- [Evals](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals.md): Define eval cases, drive turns, assert trajectories, and interpret results.
+- [Artifacts](https://docs.grok.com/build/agents-window/agent-sdk/reference/artifacts.md): Declare, tag, list, stream, and download durable agent outputs.
+- [Sessions, events, and streaming](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions.md): Understand how conversations continue, how events stream, and where session data lives.
+- [Playground](https://docs.grok.com/build/agents-window/agent-sdk/reference/playground.md): The built-in web UI: chat with streaming, Try buttons and slash commands, session replay, and dev-mode dispatch.
+- [CLI](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli.md): Look up Agent SDK commands, targets, flags, outputs, and exit status.
+- [HTTP API](https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api.md): Public session, discovery, and channel routes callers use.
+- [Access](https://docs.grok.com/build/agents-window/agent-sdk/reference/access.md): Who can view, deploy, and manage a deployed bot.
+- [Limits](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits.md): How many deployments and deploys a team can have on Grok Build-managed hosting, and the error a deploy returns at the cap.
 
-Available languages: cn, ru, ja, pt-BR, es
+## Cookbook
+
+- [Live Interpreter](https://docs.grok.com/cookbook/examples/live-interpreter.md): Speak one language and hear Grok say it in another a moment later, from a page that connects straight to the realtime voice API with a short-lived token.
+- [Photo to Talking Character](https://docs.grok.com/cookbook/examples/photo-to-talking-character.md): Make a drawing, a mascot, or a pet photo talk in a voice you pick, and have a second character answer, using reference-to-video from Grok image & video models.
+- [Reviews to Themes](https://docs.grok.com/cookbook/examples/reviews-to-themes.md): Turn a thousand app reviews into ranked themes with counts, trends, and quotes by labeling every review in one Batch API job.
+- [Web Voice Agent](https://docs.grok.com/cookbook/examples/voice-agent-web.md): A React client with swappable Python and Node.js backends that talk to the Voice Agent API over WebSocket.
+- [WebRTC Voice Agent](https://docs.grok.com/cookbook/examples/voice-agent-webrtc.md): A low-latency browser voice agent that uses WebRTC between the browser and a server, which connects to the Grok API over WebSocket.
+
+## Machine-readable resources
+
+- [OpenAPI specification](https://docs.grok.com/openapi.json): OpenAPI schema for the Grok API (https://api.x.ai)
+- [API catalog](https://docs.grok.com/.well-known/api-catalog): RFC 9727 linkset for the Grok API
+- [MCP server](https://docs.grok.com/api/mcp): Model Context Protocol server with docs search and retrieval tools
+- [Authentication reference](https://docs.grok.com/developers/rest-api-reference/management/auth.md): API keys and short-lived management-API tokens
+
+## Optional

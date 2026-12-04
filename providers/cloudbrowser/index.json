@@ -1,0 +1,1359 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "cloudbrowser",
+ "source": "https://cloudbrowser.tv/openapi.json",
+ "operations": [
+  {
+   "slug": "cloudbrowser.accept_shared_browser",
+   "name": "Accept a shared browser into my account",
+   "description": "Requires signed-in account and a valid invitation. Reusable share links can be accepted by multiple accounts. Direct one-time invitations atomically bind to the first accepting account; subsequent redemption receives 409, including by the same account; use the saved library entry instead. Validate link expiration, revocation, revision and owner authority before accepting. Save an account-to-browse",
+   "input": {
+    "type": "object",
+    "properties": {
+     "linkId": {
+      "type": "string",
+      "description": ""
+     },
+     "shareToken": {
+      "type": "string",
+      "description": ""
+     },
+     "ticket": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "linkId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/library/shares/accept",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "linkId",
+     "shareToken",
+     "ticket"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.change_plan",
+   "name": "Upgrade after payment or schedule changes for renewal",
+   "description": "Only the workspace billing owner can modify billing. Downgrades, cancellations and interval changes take effect at subscription renewal.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": ""
+     },
+     "plan": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "free",
+       "starter",
+       "basic",
+       "pro"
+      ]
+     },
+     "prorationDate": {
+      "type": "integer",
+      "description": "Required when upgrading within the current billing interval. Use the value from upgrade-preview."
+     },
+     "interval": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "month",
+       "year"
+      ]
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "plan"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/plan",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "plan",
+     "prorationDate",
+     "interval"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.checkout_details",
+   "name": "Get the billing email and latest pending checkout for the billing owner",
+   "description": "Returns the saved billing email or verified sign-in email and the latest pending Stripe Checkout.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/checkout",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.claim_playground",
+   "name": "Claim the same running browser or begin the verified sign in flow",
+   "description": "Claim the same running browser or begin the verified sign-in flow. Requires the browser proof and application Origin.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/playground/{browserId}/claim",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.create_billing_portal",
+   "name": "Open payment methods and invoices",
+   "description": "Only the workspace billing owner can modify billing.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/portal",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.create_browser",
+   "name": "Create a browser",
+   "description": "Reserves running capacity atomically and queues an on-demand browser creation. Returns the lifecycle operation. Links can be created before the browser is running. Connecting requires a running browser.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Replays with the same payload return the same operation. Different payload returns 409."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "autoPause": {
+      "type": "boolean",
+      "description": "Automatically pause after 5 minutes without a live CDP or desktop connection, including Console previews. Disable for disconnected background tasks. Creating, resuming or re-enabling starts a fresh 5-minute window. Does not override billing limits."
+     },
+     "network": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "name",
+     "autoPause",
+     "network"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.create_checkout",
+   "name": "Start hosted stripe checkout for a new subscription",
+   "description": "Only the workspace billing owner can modify billing. Checkout displays the monthly or yearly subscription amount due. Additional usage is billed separately each usage month.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": ""
+     },
+     "plan": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "starter",
+       "basic",
+       "pro"
+      ]
+     },
+     "email": {
+      "type": "string",
+      "description": "Billing email selected by the workspace owner."
+     },
+     "entry": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "pricing",
+       "countdown",
+       "usage"
+      ]
+     },
+     "flow": {
+      "type": "string",
+      "description": ""
+     },
+     "interval": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "month",
+       "year"
+      ]
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "plan"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/checkout",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "plan",
+     "email",
+     "entry",
+     "flow",
+     "interval"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.create_grant",
+   "name": "Create connection access",
+   "description": "Create a permanent browser-scoped link, valid until revoked. CDP provides full control. Live View requires sign-in and defaults to read-only. URLs survive pause/resume; runtime connections must reconnect. The URL is returned on creation and can be revealed again by the owner; listings never expose it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/grants",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.create_library_viewer_ticket",
+   "name": "Open an owned or saved shared browser",
+   "description": "Account authorization required. Check ownership or saved membership AND its current parent grant permission, revision, expiration and issuer access; a saved list entry is not authority by itself. Browser must be running to stream; paused view shows an explicitly labeled authorized last frame without implicitly resuming. Mint a short-lived one-use runtime-bound ticket for the isolated viewer origin",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "generation": {
+      "type": "integer",
+      "description": "Wait up to 20 seconds for this already requested runtime generation. The request never starts or resumes the browser."
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/library/browsers/{browserId}/viewer-ticket",
+    "path": [
+     "browserId"
+    ],
+    "query": [
+     "generation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.delete_browser",
+   "name": "Delete a browser",
+   "description": "Revoke all grants and stop connections. Deletion is terminal.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.end_live_view_sessions",
+   "name": "End all sessions for a live view link",
+   "description": "Workspace authorization required. Invalidate all current sessions, refresh families and outstanding entry tickets; close streams. The reusable share URL stays valid for future visits. Use revokeGrant to prevent future visits too. Does not operate on CDP.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "grantId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId",
+     "grantId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/grants/{grantId}/sessions",
+    "path": [
+     "browserId",
+     "grantId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.end_playground",
+   "name": "End the trial and schedule deletion",
+   "description": "End the trial and schedule deletion. Requires the browser proof and application Origin.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/playground/{browserId}/end",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.exchange_viewer_ticket",
+   "name": "Exchange a live view link",
+   "description": "Consume an account-authorized, runtime-bound ticket once and issue short-lived HttpOnly viewer session cookies. Requires exact Origin and browser binding; rejects revoked source grants, changed permissions and inactive runtimes. Link authorization persists until revoked; session credentials refresh internally. No workspace key or anonymous sharing access is accepted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "ticket": {
+      "type": "string",
+      "description": "Single-use opaque secret from the URL fragment. Never log it."
+     }
+    },
+    "required": [
+     "browserId",
+     "ticket"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/b/{browserId}/session/exchange",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "ticket"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.fork_browser",
+   "name": "Fork a browser",
+   "description": "Creates an independent browser from a paused source checkpoint. Cookies and site storage are inherited. The child starts with empty web caches and managed downloads. The child receives its own browser ID. Create access grants for the child as needed. A running source returns 409 pause_required. Multiple forks can share a paused source. Resume or deletion of the source returns 409 busy until its fo",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Replays with the same payload return the same operation. Different payload returns 409."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "startPaused": {
+      "type": "boolean",
+      "description": "Paused forks do not reserve running capacity. They retain independent profile writes."
+     },
+     "autoPause": {
+      "type": "boolean",
+      "description": "Inherits the source browser setting when omitted."
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "browserId",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/fork",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "name",
+     "startPaused",
+     "autoPause"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.get_billing_status",
+   "name": "Get plan, runtime, estimated overage and billing access",
+   "description": "Only the workspace billing owner can modify billing.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/status",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.get_browser",
+   "name": "Get a browser",
+   "description": "Get a browser",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.get_browser_network",
+   "name": "Read browser network controls",
+   "description": "Owner workspace only. Reads the effective browser network policy without resuming compute. Shared access does not grant policy access. Unknown upstream rules are reported as unverified.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/network",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.get_operation",
+   "name": "Inspect an operation",
+   "description": "Inspect an operation",
+   "input": {
+    "type": "object",
+    "properties": {
+     "operationId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "operationId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/operations/{operationId}",
+    "path": [
+     "operationId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.get_playground",
+   "name": "Read the temporary session and initialize its http only browser proof cookie",
+   "description": "Read the temporary session and initialize its HttpOnly browser proof cookie.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/playground",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.get_playground_ticket",
+   "name": "Issue a short lived viewer ticket for an active trial using its browser proof",
+   "description": "Issue a short-lived viewer ticket for an active trial using its browser proof.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "generation": {
+      "type": "integer",
+      "description": "Wait up to 20 seconds for this explicitly launched runtime generation before issuing a ticket."
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/playground/{browserId}/ticket",
+    "path": [
+     "browserId"
+    ],
+    "query": [
+     "generation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.get_usage",
+   "name": "Get current usage",
+   "description": "Get current usage",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/usage",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.list_browser_library",
+   "name": "List my owned and shared browsers",
+   "description": "Signed-in account only. Owned and shared entries appear in one grid. A shared entry does not transfer ownership, create a browser, consume the recipient\u2019s browser concurrency, or grant lifecycle/reshare/CDP rights. Every preview subscription rechecks current authorization. Unavailable entries may remain visible without streaming private contents. Compute remains on the owning workspace. Local impl",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/library/browsers",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.list_browsers",
+   "name": "List browsers",
+   "description": "List browsers",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.list_grants",
+   "name": "List access grants",
+   "description": "List metadata only, never bearer URLs, share secrets, refresh cookies or entry tickets. Live View metadata includes permission, expiresAt (null for never), lastOpenedAt, activeSessions and revision. Filter by audience/status; paginate with cursor/limit. Local implementation returns all matching entries with nextCursor=null; pagination is pending.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "audience": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "cdp",
+       "live-view"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "active",
+       "expired",
+       "revoked",
+       "used"
+      ]
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/grants",
+    "path": [
+     "browserId"
+    ],
+    "query": [
+     "audience",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.list_live_view_sessions",
+   "name": "List a link\u2019s authorized viewer sessions",
+   "description": "Workspace authorization required. Return metadata only; no cookies, tokens or private page content. Expired/ended sessions are excluded. Local implementation returns all matching entries with nextCursor=null; pagination is pending.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "grantId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId",
+     "grantId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/grants/{grantId}/sessions",
+    "path": [
+     "browserId",
+     "grantId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.logout_viewer_session",
+   "name": "End the viewer session",
+   "description": "End only the current viewer session, revoke its refresh family and close streams; clear cookies using the exact browser-specific path. Does not revoke the share URL: the accepted account can reopen its saved browser for a new session. Direct one-time tickets remain consumed. Missing/expired cookies are cleared and return 200. Closing a page alone is not reliable logout. Use isolated viewer origin,",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "session": {
+      "type": "string",
+      "description": "Non-secret session ID returned by exchange; matching cookies still required."
+     }
+    },
+    "required": [
+     "browserId",
+     "session"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/b/{browserId}/session/logout",
+    "path": [
+     "browserId"
+    ],
+    "query": [
+     "session"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.pause_browser",
+   "name": "Pause a browser",
+   "description": "Pause disconnects active transports and invalidates runtime viewer sessions/tickets. CDP and reusable Live View links remain valid. After resume reconnect with the same URL. Chrome profiles persist; live page memory is not guaranteed. No implicit resume on access. Pause flushes Chrome profile writes before requesting provider pause. Owners can retry pause for a failed browser with a previous runti",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/pause",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.preview_upgrade",
+   "name": "Preview a paid plan upgrade; valid for five minutes",
+   "description": "Only the workspace billing owner can modify billing. The target defaults to Pro and uses the existing subscription interval. Additional included seconds are for the current usage month.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "basic",
+       "pro"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/upgrade-preview",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "plan"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.record_checkout_cancel",
+   "name": "Record a return from a canceled hosted checkout",
+   "description": "Records an unpaid return when the attempt belongs to this workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "flow"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/checkout/cancel",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "flow"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.record_checkout_selection",
+   "name": "Record a billing owner choosing a paid plan",
+   "description": "Records a deduplicated first-party checkout funnel event without sending account data to analytics providers.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "starter",
+       "basic",
+       "pro"
+      ]
+     },
+     "entry": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "pricing",
+       "countdown",
+       "usage"
+      ]
+     },
+     "flow": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "entry",
+     "flow",
+     "plan"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/checkout/selection",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "plan",
+     "entry",
+     "flow"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.refresh_billing",
+   "name": "Reconcile stripe payment and subscription status",
+   "description": "Only the workspace billing owner can modify billing.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/billing/refresh",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.refresh_viewer_session",
+   "name": "Refresh the viewer session",
+   "description": "Rotate short-lived viewer cookies with reuse detection. Reject revoked sessions, inactive grants, changed revision/runtime or expired idle deadline. Internal session refresh requires no CLI process. Reopen through the authenticated account library after session inactivity. Does not widen permissions.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "session": {
+      "type": "string",
+      "description": "Non-secret session ID returned by exchange; matching cookies still required."
+     }
+    },
+    "required": [
+     "browserId",
+     "session"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/b/{browserId}/session/refresh",
+    "path": [
+     "browserId"
+    ],
+    "query": [
+     "session"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.remove_shared_browser",
+   "name": "Remove a shared browser from my library",
+   "description": "Remove only this recipient\u2019s saved access relationship and end that recipient\u2019s viewer sessions. Do not delete/pause the owner\u2019s browser, revoke the public share link or affect other recipients. Reject owned entries; owner deletion uses the lifecycle API. Re-adding requires a valid reusable invite or new invite if one-time access was removed.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://cloudbrowser.tv/api/api/v1/library/browsers/{browserId}",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.restart_browser",
+   "name": "Restart a browser",
+   "description": "Owner workspace only. Requires a running browser or a failed browser with an existing runtime. Saves the profile and starts Chrome again on the same browser. Existing grants survive. Web caches and managed downloads are cleared. Unsaved work and in-memory state can be lost. Existing sessions disconnect. The operation reapplies the network policy and waits for a new generation with healthy desktop ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/restart",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.resume_browser",
+   "name": "Resume a browser",
+   "description": "Pause disconnects active transports and invalidates runtime viewer sessions/tickets. CDP and reusable Live View links remain valid. After resume reconnect with the same URL. Chrome profiles persist; live page memory is not guaranteed. No implicit resume on access. Pause flushes Chrome profile writes before requesting provider pause. Admission immediately sets browser status to resuming. Operation ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/resume",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.reveal_grant_secret",
+   "name": "Reveal a saved owner link",
+   "description": "Owner-only action. Returns the decrypted URL and, for CDP grants, the short prompt for an agent. List endpoints never return the bearer secret. Grants created before encrypted secret storage may return 409 secret_unavailable.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "grantId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId",
+     "grantId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/grants/{grantId}/secret",
+    "path": [
+     "browserId",
+     "grantId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.revoke_grant",
+   "name": "Revoke access",
+   "description": "Permanently revoke this grant, close its streams, and invalidate all tickets and refresh families. Reusable URL can no longer create sessions. Idempotent; revoked grants cannot be revived. Does not delete the browser.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "grantId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId",
+     "grantId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/grants/{grantId}",
+    "path": [
+     "browserId",
+     "grantId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.start_playground",
+   "name": "Start a 30 minute private chrome session",
+   "description": "Start a private Chrome session for up to 30 minutes. Guest trial limits use the browser proof and short-lived device signals in a rolling 24-hour window. Signed-in sessions use normal workspace quota and concurrency. Requires a browser proof cookie and the application Origin.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://cloudbrowser.tv/api/api/v1/playground",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.update_browser_network",
+   "name": "Apply browser network controls",
+   "description": "Owner workspace only. Requires Idempotency-Key; poll the returned operation until succeeded. Website connections can disconnect. Paused browsers stay paused. Resume, fork and further network changes wait for confirmation. Pause/delete can interrupt confirmation; resume enforces the requested policy before starting compute. Uncertain responses retry automatically; pending does not mean the requeste",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "Idempotency-Key": {
+      "type": "string",
+      "description": ""
+     },
+     "mode": {
+      "type": "string",
+      "description": "allow-all permits websites except listed domains; allow-list blocks other websites; block-all blocks website network access. Management connections remain available.",
+      "enum": [
+       "allow-all",
+       "allow-list",
+       "block-all"
+      ]
+     },
+     "domains": {
+      "type": "array",
+      "description": "Connection hostnames or *.example.com (apex and all subdomains). HTTP/2 may reuse an allowed connection for another compatible hostname. This does not guarantee a per-URL host allowlist. No URLs, IPs, paths or ports. Nonempty for allow-list; empty for block-all."
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "browserId",
+     "mode"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/network",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "mode",
+     "domains"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.update_browser_settings",
+   "name": "Update browser settings",
+   "description": "Owner workspace only. Save auto-pause immediately. Re-enabling grants a fresh 5-minute connection window. Returns 409 while pausing or deleting. Never resumes a browser.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "autoPause": {
+      "type": "boolean",
+      "description": "Automatically pause after 5 minutes without a live CDP or desktop connection, including Console previews. Disable for disconnected background tasks. Creating, resuming or re-enabling starts a fresh 5-minute window. Does not override billing limits."
+     }
+    },
+    "required": [
+     "autoPause",
+     "browserId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}",
+    "path": [
+     "browserId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "autoPause"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "cloudbrowser.update_live_view_link",
+   "name": "Change a live view share link policy",
+   "description": "Change link name or Live View permission. Policy updates invalidate existing viewer sessions. Only the owner can manage links.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "browserId": {
+      "type": "string",
+      "description": ""
+     },
+     "grantId": {
+      "type": "string",
+      "description": ""
+     },
+     "permission": {
+      "type": "string",
+      "description": "view is read-only: stream only, no mouse, keyboard, touch, clipboard writes, uploads, navigation commands or browser control. control allows browser interaction but no workspace, lifecycle or CDP administration. Enforced by the gateway, not just UI.",
+      "enum": [
+       "view",
+       "control"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "browserId",
+     "grantId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://cloudbrowser.tv/api/api/v1/browsers/{browserId}/grants/{grantId}",
+    "path": [
+     "browserId",
+     "grantId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "permission",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

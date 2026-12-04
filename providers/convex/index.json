@@ -1,0 +1,2114 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "convex",
+ "source": "https://api.convex.dev/v1/openapi.json",
+ "operations": [
+  {
+   "slug": "convex.cancel_team_member_invite",
+   "name": "Cancel a pending team invitation",
+   "description": "Cancel a pending team invitation",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "string",
+      "description": "Team ID"
+     },
+     "email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/cancel_team_member_invite",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_agent_guest_team",
+   "name": "Create agent guest team",
+   "description": "Gives an AI agent that registered with WorkOS anonymously a team and a project to build in before any Convex user claims it. The agent may then create one dev deployment in the project, which expires after a few days, and deploy keys for that deployment. Calling this again returns the same guest team. When a Convex user claims the agent, the project moves into their team.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/agents/create_guest_team",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_custom_domain",
+   "name": "Create custom domain",
+   "description": "Create custom domain",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment name"
+     },
+     "requestDestination": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "convexCloud",
+       "convexSite"
+      ]
+     },
+     "domain": {
+      "type": "string",
+      "description": "The custom domain name to delete."
+     }
+    },
+    "required": [
+     "deployment_name",
+     "domain",
+     "requestDestination"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/create_custom_domain",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "requestDestination",
+     "domain"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_custom_role",
+   "name": "Create a custom role",
+   "description": "Creates a new custom role for the team with the specified name, description, and permission statements.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "statements": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "name",
+     "statements",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/create_custom_role",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "statements"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_deploy_key",
+   "name": "Create deploy key",
+   "description": "Create a deploy key like \"dev:happy-animal-123|ey...\" which can be used with the Convex CLI to develop against or deploy code. When access to the deployment is granted through an OAuth token this deploy key will use the same OAuth-granted token. When access to the deployment is granted any other way a new token will be created which grants access only to this deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment name"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name for the deploy key."
+     },
+     "allowedActions": {
+      "type": "array",
+      "description": "Optional list of allowed operations for this deploy key. If omitted, the key is allowed every action the caller is currently allowed to perform on this deployment. Must contain at least one action if provided."
+     },
+     "expiresAt": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Timestamp in milliseconds when this deploy key will expire. Must be at least 30 minutes in the future."
+     }
+    },
+    "required": [
+     "deployment_name",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/create_deploy_key",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "allowedActions",
+     "expiresAt"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_deployment",
+   "name": "Create deployment",
+   "description": "Create a new deployment for a project.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "dev",
+       "prod",
+       "preview",
+       "custom"
+      ]
+     },
+     "class": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The class to use for this deployment. If not provided, the default deployment class for your team will be used."
+     },
+     "region": {
+      "type": "string",
+      "description": ""
+     },
+     "reference": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "An identifier that uniquely identifies this deployment within the project. By providing a reference, you can create multiple dev and prod deployments in the project. If you don\u2019t provide a reference, the endpoint will create the default production deployment for the project, or the default development deployment for the member that creates it (i.e. the deployment used by default when running `npx "
+     },
+     "isDefault": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "When creating a prod deployment, whether the deployment is the default production deployment for the project (i.e. the one used by default when running `npx convex deploy`). When creating a dev deployment, whether the deployment is the default development deployment for the member that creates it (i.e. the one used by default when running `npx convex dev`). This option can\u2019t be set on other types "
+     },
+     "expiresAt": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Timestamp in milliseconds when this deployment will be deleted. Preview deployments have this set by default unless overridden. Must be at least 30 minutes in the future and cannot exceed the team\u2019s preview deployment retention days entitlement from now. Set to `null` to clear the expiration."
+     }
+    },
+    "required": [
+     "project_id",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/create_deployment",
+    "path": [
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "class",
+     "region",
+     "reference",
+     "isDefault",
+     "expiresAt"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_personal_access_token",
+   "name": "Create personal access token",
+   "description": "Creates a new personal access token for the authenticated user.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name for the personal access token."
+     },
+     "expiresAt": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Timestamp in milliseconds when this personal access token will expire. Must be at least 30 minutes in the future."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/create_personal_access_token",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "expiresAt"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_preview_deploy_key",
+   "name": "Create preview deploy key",
+   "description": "Create a preview deploy key like \"preview:team-slug:project-slug|ey...\" which can be used with the Convex CLI to create and manage preview deployments within the project. When access to the project is granted through an OAuth token this preview deploy key will use the same OAuth-granted token. When access to the project is granted any other way a new token scoped to preview deployments in this pro",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name for the preview deploy key."
+     },
+     "expiresAt": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Timestamp in milliseconds when this preview deploy key will expire. Must be at least 30 minutes in the future."
+     }
+    },
+    "required": [
+     "name",
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/create_preview_deploy_key",
+    "path": [
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "expiresAt"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_project",
+   "name": "Create project",
+   "description": "Create a new project on a team, optionally provisioning a dev or prod deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "projectName": {
+      "type": "string",
+      "description": ""
+     },
+     "deploymentType": {
+      "type": "string",
+      "description": ""
+     },
+     "deploymentClass": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "When creating a deployment, the class to use for the deployment. If not provided, the default deployment class for your team will be used."
+     },
+     "deploymentRegion": {
+      "type": "string",
+      "description": ""
+     },
+     "tags": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": ""
+     }
+    },
+    "required": [
+     "projectName",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/create_project",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "projectName",
+     "deploymentType",
+     "deploymentClass",
+     "deploymentRegion",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_team",
+   "name": "Create a team",
+   "description": "This endpoint is not publicly accessible. It is reserved for specific integrations that have been granted permission to create teams on behalf of users. To request access, contact platforms@convex.dev.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "defaultRegion": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "aws-us-east-1",
+       "aws-eu-west-1",
+       "aws-ca-central-1",
+       "aws-ap-southeast-2"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "defaultRegion",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/create_team",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "defaultRegion",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.create_team_access_token",
+   "name": "Create a team access token",
+   "description": "Create a team access token",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/create_access_token",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_custom_domain",
+   "name": "Delete custom domain",
+   "description": "Remove a custom domain from a deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment name"
+     },
+     "requestDestination": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "convexCloud",
+       "convexSite"
+      ]
+     },
+     "domain": {
+      "type": "string",
+      "description": "The custom domain name to delete."
+     }
+    },
+    "required": [
+     "deployment_name",
+     "domain",
+     "requestDestination"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/delete_custom_domain",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "requestDestination",
+     "domain"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_custom_role",
+   "name": "Delete a custom role",
+   "description": "Deletes a custom role from the team. Fails with `CustomRoleInUse` if the role is still attached to any team members; reassign those members (e.g. via `update_team_member_role`) before retrying.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/delete_custom_role",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_deploy_key",
+   "name": "Delete deploy key",
+   "description": "Deletes a deploy key for the specified deployment. The `id` in the request body can be the full deploy key (with prefix), encoded token, or the name of the deploy key.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment name"
+     },
+     "id": {
+      "type": "string",
+      "description": "The token to delete. This can be the secret value of the token or the token's unique name."
+     }
+    },
+    "required": [
+     "deployment_name",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/delete_deploy_key",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_deployment",
+   "name": "Delete deployment",
+   "description": "Delete a deployment. This will delete all data and files in the deployment, so we recommend creating and downloading a backup before calling this endpoint. This does not delete the project itself.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment Name"
+     }
+    },
+    "required": [
+     "deployment_name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/delete",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_personal_access_token",
+   "name": "Delete personal access token",
+   "description": "Deletes a personal access token for the authenticated user. The `id` in the request body can be the encoded token secret or the name of the token.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The token to delete. This can be the secret value of the token or the token's unique name."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/delete_personal_access_token",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_preview_deploy_key",
+   "name": "Delete preview deploy key",
+   "description": "Deletes a preview deploy key for the specified project. The `id` in the request body can be the full preview deploy key (with prefix), encoded token, or the name of the preview deploy key.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "id": {
+      "type": "string",
+      "description": "The token to delete. This can be the secret value of the token or the token's unique name."
+     }
+    },
+    "required": [
+     "id",
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/delete_preview_deploy_key",
+    "path": [
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_project",
+   "name": "Delete project",
+   "description": "Delete a project. Deletes all deployments in the project as well.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     }
+    },
+    "required": [
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/delete",
+    "path": [
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.delete_team_access_token",
+   "name": "Delete a team access token",
+   "description": "Deletes a team access token, identified by its secret value or name.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "id": {
+      "type": "string",
+      "description": "The token to delete. This can be its secret value or its name."
+     }
+    },
+    "required": [
+     "id",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/delete_access_token",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.get_deployment_in_project_by_project_id",
+   "name": "Get deployment in project by id",
+   "description": "Get a deployment within a project by reference, default production deployment, or default dev deployment for the calling user.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "reference": {
+      "type": "string",
+      "description": "The reference of the deployment to retrieve."
+     },
+     "defaultProd": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "If true, retrieve the default production deployment."
+     },
+     "defaultDev": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "If true, retrieve the default dev deployment for the calling user."
+     }
+    },
+    "required": [
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/deployment",
+    "path": [
+     "project_id"
+    ],
+    "query": [
+     "reference",
+     "defaultProd",
+     "defaultDev"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.get_deployment_in_project_by_project_slug",
+   "name": "Get deployment in project by slug",
+   "description": "Get a deployment within a project identified by team and project slug, by reference, default production deployment, or default dev deployment for the calling user.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id_or_slug": {
+      "type": "string",
+      "description": "Team ID or slug"
+     },
+     "project_slug": {
+      "type": "string",
+      "description": "Project slug"
+     },
+     "reference": {
+      "type": "string",
+      "description": "The reference of the deployment to retrieve."
+     },
+     "defaultProd": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "If true, retrieve the default production deployment."
+     },
+     "defaultDev": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "If true, retrieve the default dev deployment for the calling user."
+     }
+    },
+    "required": [
+     "project_slug",
+     "team_id_or_slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id_or_slug}/projects/{project_slug}/deployment",
+    "path": [
+     "team_id_or_slug",
+     "project_slug"
+    ],
+    "query": [
+     "reference",
+     "defaultProd",
+     "defaultDev"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.get_project_by_id",
+   "name": "Get project by id",
+   "description": "Get a project by its ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     }
+    },
+    "required": [
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/projects/{project_id}",
+    "path": [
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.get_project_by_slug",
+   "name": "Get project by slug",
+   "description": "Get a project by its slug.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id_or_slug": {
+      "type": "string",
+      "description": "Team ID or slug"
+     },
+     "project_slug": {
+      "type": "string",
+      "description": "Project slug"
+     }
+    },
+    "required": [
+     "project_slug",
+     "team_id_or_slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id_or_slug}/projects/{project_slug}",
+    "path": [
+     "team_id_or_slug",
+     "project_slug"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.get_token_details",
+   "name": "Get token details",
+   "description": "Returns the team ID for team tokens. Especially useful after receiving a team token from an OAuth flow since most endpoints require team ID.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/token_details",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.invite_team_member",
+   "name": "Invite a team member",
+   "description": "Invite a member to the given team by email. `role` is required and must be one of `admin`, `developer`, or `custom`. Pass `custom` together with a non-empty `customRoles` list to invite a member into a custom role; for `admin` and `developer`, `customRoles` must be omitted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "string",
+      "description": "Team ID"
+     },
+     "email": {
+      "type": "string",
+      "description": ""
+     },
+     "role": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "admin",
+       "developer",
+       "custom"
+      ]
+     },
+     "customRoles": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Custom roles to attach when `role` is `custom`. Required and non-empty in that case, and forbidden otherwise."
+     }
+    },
+    "required": [
+     "email",
+     "role",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/invite_team_member",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "email",
+     "role",
+     "customRoles"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_audit_log_events",
+   "name": "List audit log events",
+   "description": "List a team's audit log events within a time range, with optional filters.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "from": {
+      "type": "integer",
+      "description": "Start of the time range, in milliseconds since epoch."
+     },
+     "to": {
+      "type": "integer",
+      "description": "End of the time range, in milliseconds since epoch."
+     },
+     "memberId": {
+      "type": "string",
+      "description": "Only return events performed by this member."
+     },
+     "action": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "team:join",
+       "team:create",
+       "team:update",
+       "team:delete",
+       "project:create",
+       "project:transfer",
+       "project:receive",
+       "project:update",
+       "project:delete",
+       "project:recover",
+       "defaultEnvironmentVariable:create",
+       "defaultEnvironmentVariable:update"
+      ]
+     },
+     "limit": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Maximum number of events to return (1-100, defaults to 15)."
+     },
+     "cursor": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Cursor from a previous response to fetch the next page."
+     }
+    },
+    "required": [
+     "from",
+     "team_id",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_audit_log_events",
+    "path": [
+     "team_id"
+    ],
+    "query": [
+     "from",
+     "to",
+     "memberId",
+     "action",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_custom_domains",
+   "name": "List custom domains",
+   "description": "Get all custom domains configured for a deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment name"
+     }
+    },
+    "required": [
+     "deployment_name"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/custom_domains",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_custom_roles",
+   "name": "List custom roles",
+   "description": "Lists all custom roles for the team with cursor-based pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Max results per page (default: 100, max: 100)"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_custom_roles",
+    "path": [
+     "team_id"
+    ],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_default_environment_variables",
+   "name": "List default environment variables",
+   "description": "Lists all default environment variables for the specified project, with optional filtering by name and deployment type.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Filter by exact environment variable name."
+     },
+     "deploymentType": {
+      "type": "string",
+      "description": "Filter by deployment type"
+     }
+    },
+    "required": [
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/list_default_environment_variables",
+    "path": [
+     "project_id"
+    ],
+    "query": [
+     "name",
+     "deploymentType"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_deleted_projects",
+   "name": "List deleted projects",
+   "description": "List a team's deleted projects within the recovery window, newest first. Deleted projects are recoverable for 7 days before they are purged.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "cursor": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Cursor from the previous page."
+     },
+     "limit": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Maximum number of projects to return (1\u2013100, defaults to 100)."
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_deleted_projects",
+    "path": [
+     "team_id"
+    ],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_deploy_keys",
+   "name": "List deploy keys",
+   "description": "Lists all deploy keys for the specified deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment name"
+     }
+    },
+    "required": [
+     "deployment_name"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/list_deploy_keys",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_deployment_classes",
+   "name": "List deployment classes",
+   "description": "Lists the available deployment classes for a team.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "string",
+      "description": "Team ID"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_deployment_classes",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_deployment_regions",
+   "name": "List deployment regions",
+   "description": "Lists the available deployment regions for a team.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "string",
+      "description": "Team ID"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_deployment_regions",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_deployments",
+   "name": "List deployments",
+   "description": "List deployments for a projects.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "includeLocal": {
+      "type": "boolean",
+      "description": "If true, include local deployments in the response (filtered to only show local deployments created by the requesting team member)."
+     },
+     "isDefault": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "If true, only include default deployments. If false, only include non-default deployments."
+     },
+     "deploymentType": {
+      "type": "string",
+      "description": "Only include deployments of the given deployment type."
+     }
+    },
+    "required": [
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/list_deployments",
+    "path": [
+     "project_id"
+    ],
+    "query": [
+     "includeLocal",
+     "isDefault",
+     "deploymentType"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_deployments_for_team",
+   "name": "List deployments for team",
+   "description": "Lists deployments for a team with pagination, sorting, and filtering.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Max results per page (default: 100, max: 100)"
+     },
+     "sortBy": {
+      "type": "string",
+      "description": "Sort field: createTime, lastDeployTime, reference"
+     },
+     "sortOrder": {
+      "type": "string",
+      "description": "Sort order: asc, desc"
+     },
+     "deploymentType": {
+      "type": "string",
+      "description": "Filter by type: dev, prod, preview, custom"
+     },
+     "q": {
+      "type": "string",
+      "description": "Search by deployment name or reference"
+     },
+     "projectId": {
+      "type": "integer",
+      "description": "Filter by project ID"
+     },
+     "creator": {
+      "type": "integer",
+      "description": "Filter by creator member ID"
+     },
+     "isDefault": {
+      "type": "boolean",
+      "description": "Filter by default deployment status"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_deployments",
+    "path": [
+     "team_id"
+    ],
+    "query": [
+     "cursor",
+     "limit",
+     "sortBy",
+     "sortOrder",
+     "deploymentType",
+     "q",
+     "projectId",
+     "creator",
+     "isDefault"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_local_deployments_for_team",
+   "name": "List local deployments",
+   "description": "Lists the local deployments for a team.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_local_deployments",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_pending_team_invites",
+   "name": "List pending team invitations",
+   "description": "List the pending invitations for the given team.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "string",
+      "description": "Team ID"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_pending_invites",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_personal_access_tokens",
+   "name": "List personal access tokens",
+   "description": "Lists all personal access tokens for the authenticated user.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of tokens to return (default 10, max 100)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/list_personal_access_tokens",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_preview_deploy_keys",
+   "name": "List preview deploy keys",
+   "description": "Lists all preview deploy keys for the specified project.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "includeManaged": {
+      "type": "boolean",
+      "description": "If true, include managed preview deploy keys (e.g., created by external integrations like Vercel) in the response. Defaults to false."
+     }
+    },
+    "required": [
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/list_preview_deploy_keys",
+    "path": [
+     "project_id"
+    ],
+    "query": [
+     "includeManaged"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_project_tags",
+   "name": "List project tags",
+   "description": "List a page of the distinct tags used by a team's projects, ordered by tag name. Pass the `nextCursor` from the previous response as `cursor` to fetch the next page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of tags to return (default: 100, max: 100)"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_project_tags",
+    "path": [
+     "team_id"
+    ],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_projects",
+   "name": "List projects",
+   "description": "List a page of projects for a team, ordered by descending project ID. Pass `limit` to set the page size and the `nextCursor` from the previous response as `cursor` to fetch the next page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of projects to return (1-100, defaults to 100)"
+     },
+     "q": {
+      "type": "string",
+      "description": "Search query to filter projects by name or slug (case-insensitive)"
+     },
+     "tag": {
+      "type": "array",
+      "description": "Only return projects with this tag. This parameter can be provided more than once to match projects with any of several tags"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/projects",
+    "path": [
+     "team_id"
+    ],
+    "query": [
+     "cursor",
+     "limit",
+     "q",
+     "tag"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_team_access_tokens",
+   "name": "List team access tokens",
+   "description": "Lists the team access tokens created by the authenticated member for the given team.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of tokens to return (default 10, max 100)"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_access_tokens",
+    "path": [
+     "team_id"
+    ],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.list_team_members",
+   "name": "List team members",
+   "description": "List the members of the given team.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "string",
+      "description": "Team ID"
+     }
+    },
+    "required": [
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/list_members",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.mint_ai_gateway_jwt",
+   "name": "Mint an ai gateway jwt",
+   "description": "Mints a short-lived AI gateway JWT for a local deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Local deployment name"
+     },
+     "attribution": {
+      "type": "object",
+      "description": "The wire format of the claims sent to the gateway. All three are absent when we cannot identify the caller. A caller in the root component has a `function_name` but no `component_path`."
+     }
+    },
+    "required": [
+     "attribution",
+     "deployment_name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/mint_ai_gateway_jwt",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "attribution"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.platform_get_deployment",
+   "name": "Get deployment",
+   "description": "Get details about a cloud deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment Name"
+     }
+    },
+    "required": [
+     "deployment_name"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.recover_project",
+   "name": "Recover project",
+   "description": "Recover a recently deleted project and its eligible deployments. Deleted projects are recoverable for 7 days before they are purged.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     }
+    },
+    "required": [
+     "project_id",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/projects/{project_id}/recover",
+    "path": [
+     "team_id",
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.transfer_deployment",
+   "name": "Transfer deployment",
+   "description": "Transfer a deployment from its current project to another project within the same team. For production deployments, the caller must be a project admin on both the source and destination projects. For other deployment types, any team member can transfer deployments they created, or project admins can transfer any deployment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment Name"
+     },
+     "destinationProjectId": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "deployment_name",
+     "destinationProjectId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}/transfer",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "destinationProjectId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.update_custom_role",
+   "name": "Update a custom role",
+   "description": "Updates an existing custom role's name, description, and permission statements.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "statements": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "statements",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/update_custom_role",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "id",
+     "name",
+     "description",
+     "statements"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.update_default_environment_variables",
+   "name": "Update default environment variables",
+   "description": "Creates, updates, or deletes default environment variables for the specified project. When `value` is a string, the variable is upserted. When `value` is null, the variable is deleted. Each item in `changes` can set `applyToExistingDeployments` to true to asynchronously upsert or delete the variable on every existing cloud deployment of that item's `deploymentType`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "changes": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "changes",
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/projects/{project_id}/update_default_environment_variables",
+    "path": [
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "changes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.update_deployment",
+   "name": "Update deployment",
+   "description": "Updates properties of an existing deployment. Only the fields provided in the request body are modified; omitted fields are left unchanged.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "deployment_name": {
+      "type": "string",
+      "description": "Deployment Name"
+     },
+     "reference": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The reference of the deployment. When provided, must match the following rules: - be unique across deployment references in the project - 3 to 100 characters (included) - only lowercase letters, numbers, \"-\"\" and \"/\" - not follow the deployment name format [a-z]+-[a-z]+-[0-9]+ (e.g. \"happy-capybara-123\") - not start with \"local-\"\" - not be one of the following reserved keywords: \"prod\", \"dev\", \"cl"
+     },
+     "dashboardEditConfirmation": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Controls whether the dashboard requires a confirmation before allowing edits during a browser session for this deployment. If set to `null`, the setting is reset to the default behavior (true for prod deployments, false for dev and preview deployments). If set to `true` or `false`, the setting is explicitly overridden."
+     },
+     "expiresAt": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Timestamp in milliseconds when this deployment will be deleted. Preview deployments have this set by default unless overridden. Must be at least 30 minutes in the future and cannot exceed the team's preview deployment retention days entitlement from now. Set to `null` to clear the expiration."
+     },
+     "sendLogsToClient": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether to send function logs to the client. If set to `null`, the setting is reset to the deployment-type default (true for dev/preview, false for prod). If set to `true` or `false`, the setting is explicitly overridden."
+     },
+     "class": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The deployment class to move this deployment to (e.g. \"s16\", \"s256\"). Requires the deployment class selection entitlement."
+     },
+     "isDefault": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "For a prod deployment, whether the deployment is the default production deployment for the project (i.e. the one used by default when running `npx convex deploy`). For a dev deployment, whether the deployment is the default development deployment for the member that created it (i.e. the one used by default when running `npx convex dev`). Setting this to `true` will fail on preview or custom deploy"
+     },
+     "deploymentType": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "deployment_name"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.convex.dev/v1/deployments/{deployment_name}",
+    "path": [
+     "deployment_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "reference",
+     "dashboardEditConfirmation",
+     "expiresAt",
+     "sendLogsToClient",
+     "class",
+     "isDefault",
+     "deploymentType"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.update_project",
+   "name": "Update project",
+   "description": "Update a project's name, slug, and/or tags. Returns the updated project.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID"
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "slug": {
+      "type": "string",
+      "description": ""
+     },
+     "tags": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Replaces the project's full set of tags; `[]` clears them. If omitted, the tags are left unchanged."
+     }
+    },
+    "required": [
+     "project_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.convex.dev/v1/projects/{project_id}",
+    "path": [
+     "project_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "slug",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "convex.update_team_member_role",
+   "name": "Update a team member's role",
+   "description": "Sets either the member's built-in `role` (admin/developer) or their `customRoles`. The two fields are mutually exclusive: setting `role` clears `customRoles`, and setting `customRoles` (must be non-empty) puts the member in the `custom` role.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Team ID"
+     },
+     "memberId": {
+      "type": "integer",
+      "description": ""
+     },
+     "role": {
+      "type": "string",
+      "description": ""
+     },
+     "customRoles": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Replace the member's custom roles. Mutually exclusive with `role`. Must be non-empty. Sets the member's role to `custom`."
+     }
+    },
+    "required": [
+     "memberId",
+     "team_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.convex.dev/v1/teams/{team_id}/update_team_member_role",
+    "path": [
+     "team_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "memberId",
+     "role",
+     "customRoles"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

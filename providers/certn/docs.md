@@ -14,6 +14,8 @@ vouches for**: read it, then read their reference.
 ---
 # Certn
 
+> Agents can also search and read this documentation through its [MCP server](https://docs.certn.co/api/~gitbook/mcp).
+
 ## Certn API
 
 - [Certn API](https://docs.certn.co/api/home.md)

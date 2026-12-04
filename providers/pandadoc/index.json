@@ -4,167 +4,15 @@
  "source": "https://raw.githubusercontent.com/PandaDoc/pandadoc-openapi-specification/main/openapi.json",
  "operations": [
   {
-   "slug": "pandadoc.access_token",
-   "name": "Create refresh access token",
-   "description": "Create or refresh an access token to make requests on behalf of a user. This endpoint is used to obtain an `access_token` and `refresh_token` for the first time, and to refresh the `access_token` when it expires. This endpoint is part of OAuth 2.0 implementation. You need to configure OAuth App to obtain `client_id` and `client_secret`. Read more about [OAuth 2.0 implementation](https://developers",
-   "input": {
-    "type": "object",
-    "properties": {},
-    "required": []
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/oauth2/access_token",
-    "path": [],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.add_document_recipient",
-   "name": "Add document recipient",
-   "description": "Add a CC recipient to a document. > \ud83d\udea7 Before you start > > To add a CC recipient, please ensure that: > > - You have the 'Can Manage Recipients' permission. > - This recipient is already created in your contacts. If not, add them using the [Create Contact](https://developers.pandadoc.com/reference/create-contact) endpoint. To add a new CC recipient to a document, two parameters must be included in",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Contact uuid."
-     },
-     "kind": {
-      "type": "string",
-      "description": "",
-      "enum": [
-       "contact",
-       "contact_group"
-      ]
-     }
-    },
-    "required": [
-     "id",
-     "kind"
-    ]
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/recipients",
-    "path": [
-     "id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "id",
-     "kind"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.add_dsv_named_items",
-   "name": "Add dsv named items to a document",
-   "description": "Adds one or more named items to the specified document by ID. These items define the document's structure and hierarchy (e.g., sections or headings) for display or navigation purposes within the Document Structure View (DSV).",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Unique identifier of the document to which the DSV named items will be added."
-     },
-     "items": {
-      "type": "array",
-      "description": "List of named items representing structural elements of the document."
-     }
-    },
-    "required": [
-     "document_id",
-     "items"
-    ]
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v2/dsv/{document_id}/add-named-items",
-    "path": [
-     "document_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "items"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.add_member",
-   "name": "Add member to workspace",
-   "description": "Add an existing user to a workspace. - You must be an organization admin or a workspace admin to add members.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "workspace_id": {
-      "type": "string",
-      "description": ""
-     },
-     "notify_user": {
-      "type": "boolean",
-      "description": "Send a confirmation email to the user that was added to workspace(s)."
-     },
-     "notify_ws_admins": {
-      "type": "boolean",
-      "description": "Send a confirmation email to all workspace admins indicating that the user has been added to the workspace."
-     },
-     "user_id": {
-      "type": "string",
-      "description": "User id."
-     },
-     "role": {
-      "type": "string",
-      "description": "Role for a member.",
-      "enum": [
-       "Admin",
-       "Manager",
-       "Member",
-       "Collaborator"
-      ]
-     }
-    },
-    "required": [
-     "role",
-     "user_id",
-     "workspace_id"
-    ]
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/workspaces/{workspace_id}/members",
-    "path": [
-     "workspace_id"
-    ],
-    "query": [
-     "notify_user",
-     "notify_ws_admins"
-    ],
-    "header": [],
-    "body": [
-     "user_id",
-     "role"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
    "slug": "pandadoc.append_content_library_item_to_document",
    "name": "Append content library item to a document",
    "description": "Appends a Content Library Item (CLI) to a document and provides a name mapping for its content blocks.",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Specify document id."
+      "description": "Specify document ID."
      },
      "cli": {
       "type": "object",
@@ -172,14 +20,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/append-content-library-item",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/append-content-library-item",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -223,6 +71,41 @@
    }
   },
   {
+   "slug": "pandadoc.batch_update_quotes",
+   "name": "[beta] update multiple quotes",
+   "description": "This operation updates multiple quotes within a single document in one request \u2014 the batch variant of Quote update. The response is always `200 OK` once the request itself is valid; each quote's outcome is reported independently in `results[]`, so one bad quote does not fail the others. If several requests update the same quote in parallel, the last write wins. See `QuotesBatchUpdateResult` for th",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "quotes": {
+      "type": "array",
+      "description": "Quotes to update within this document. Each entry is processed independently \u2014 see the operation description for the partial-success model. Duplicate `id` values are not allowed."
+     }
+    },
+    "required": [
+     "document_id",
+     "quotes"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/quotes",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "quotes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "pandadoc.bulk_delete_documents",
    "name": "Delete documents (bulk)",
    "description": "Delete multiple documents in one request by sending a JSON array. Each element must be an object with an `id` field (the document ID, same value as elsewhere in the Documents API). The caller must have permission to delete each document. Documents must belong to the authenticated workspace. This batch operation returns **200 OK** with a JSON body containing an `id` array of deleted document IDs. T",
@@ -242,139 +125,21 @@
    }
   },
   {
-   "slug": "pandadoc.change_document_status",
-   "name": "Document status change",
-   "description": "PandaDoc has eight document statuses, but you can manually set your document status to only four: ### Document statuses - Completed - `document.completed` - API code `2` - Expired - `document.voided` - code `11` - Paid - `document.paid` - code `10`. **Important**: You can only set it if you have a payment app connected. - Declined - `document.declined` - code `12` > \ud83d\udea7 Pass a numeric code for the c",
+   "slug": "pandadoc.create_access_token",
+   "name": "Create access token",
+   "description": "Create or refresh an access token to make requests on behalf of a user. This endpoint is used to obtain an `access_token` and `refresh_token` for the first time, and to refresh the `access_token` when it expires. This endpoint is part of OAuth 2.0 implementation. You need to configure OAuth App to obtain `client_id` and `client_secret`. Read more about [OAuth 2.0 implementation](https://developers",
    "input": {
     "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Specify document ID."
-     },
-     "status": {
-      "type": "integer",
-      "description": "Number code for the target document status. See notes for the codes corresponding to each status.",
-      "enum": [
-       2,
-       10,
-       11,
-       12
-      ]
-     },
-     "note": {
-      "type": "string",
-      "description": "Provide \u201cprivate notes\u201d regarding the manual status change."
-     },
-     "notify_recipients": {
-      "type": "boolean",
-      "description": "Send a notification email about the status change to all recipients."
-     }
-    },
-    "required": [
-     "id",
-     "status"
-    ]
+    "properties": {},
+    "required": []
    },
    "request": {
-    "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/status",
-    "path": [
-     "id"
-    ],
+    "method": "POST",
+    "url": "https://api.pandadoc.com/oauth2/access_token",
+    "path": [],
     "query": [],
     "header": [],
-    "body": [
-     "status",
-     "note",
-     "notify_recipients"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.change_document_status_with_upload",
-   "name": "Document status change with upload",
-   "description": "PandaDoc has eight document statuses, but you can manually set your document status to only four: ### Document statuses - Completed - `document.completed` - API code `2` - Expired - `document.voided` - code `11` - Paid - `document.paid` - code `10`. **Important**: You can only set it if you have a payment app connected. - Declined - `document.declined` - code `12` > \ud83d\udea7 Pass a numeric code for the c",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Specify document ID."
-     },
-     "file": {
-      "type": "string",
-      "description": "Binary attachment file"
-     },
-     "data": {
-      "type": "object",
-      "description": ""
-     }
-    },
-    "required": [
-     "id"
-    ]
-   },
-   "request": {
-    "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/status?upload",
-    "path": [
-     "id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "file",
-     "data"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.change_member_role",
-   "name": "Change member role in workspace",
-   "description": "Change the role of an existing workspace member. - You must be an organization admin, a workspace admin, or hold a role with permission to edit member roles to call this endpoint. - The `role` field accepts either a built-in role name (`Admin`, `Manager`, `Member`, `Collaborator`) or the name of a custom role defined for the workspace. - The role of the workspace owner cannot be changed. - The rol",
-   "input": {
-    "type": "object",
-    "properties": {
-     "workspace_id": {
-      "type": "string",
-      "description": "Workspace id."
-     },
-     "member_id": {
-      "type": "string",
-      "description": "Member id."
-     },
-     "role": {
-      "type": "string",
-      "description": "Role for a member.",
-      "enum": [
-       "Admin",
-       "Manager",
-       "Member",
-       "Collaborator"
-      ]
-     }
-    },
-    "required": [
-     "member_id",
-     "role",
-     "workspace_id"
-    ]
-   },
-   "request": {
-    "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/workspaces/{workspace_id}/members/{member_id}/role",
-    "path": [
-     "workspace_id",
-     "member_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "role"
-    ],
+    "body": [],
     "body_format": "json"
    }
   },
@@ -447,7 +212,7 @@
      },
      "type": {
       "type": "string",
-      "description": "",
+      "description": "Kind of catalog item: `regular` items are priced and sold on their own, `bundle` items group other catalog items.",
       "enum": [
        "regular",
        "bundle"
@@ -467,7 +232,7 @@
      },
      "price_configuration": {
       "type": "object",
-      "description": ""
+      "description": "Price of a catalog item in one currency: a flat `price` or the volume `tiers`, together with the optional `cost`, billing type and billing cycle."
      }
     },
     "required": [
@@ -610,7 +375,7 @@
      },
      "data": {
       "type": "object",
-      "description": ""
+      "description": "Request payload for creating a content library item."
      }
     },
     "required": []
@@ -666,9 +431,9 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID"
+      "description": "Specify document ID."
      },
      "source": {
       "type": "string",
@@ -676,14 +441,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/attachments",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/attachments",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -694,15 +459,15 @@
    }
   },
   {
-   "slug": "pandadoc.create_document_attachment_from_file_upload",
+   "slug": "pandadoc.create_document_attachment_from_upload",
    "name": "Create document attachment from upload",
    "description": "Creates an attachment for a particular document",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID"
+      "description": "Specify document ID."
      },
      "file": {
       "type": "string",
@@ -710,14 +475,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/attachments?upload",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/attachments?upload",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -734,9 +499,9 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document ID"
+      "description": "Specify document ID."
      },
      "email": {
       "type": "string",
@@ -748,15 +513,15 @@
      }
     },
     "required": [
-     "email",
-     "id"
+     "document_id",
+     "email"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/editing-sessions",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/editing-sessions",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -770,13 +535,13 @@
   {
    "slug": "pandadoc.create_document_fields",
    "name": "Create document fields",
-   "description": "Creates fields for a particular document. For CFR11-compliant workspaces (21 CFR Part 11), signature fields must have a minimum size of 108\u00d733.",
+   "description": "Creates fields for a particular document. For CFR11-compliant workspaces (21 CFR Part 11), signature fields must have a minimum size of 108\u00d733. Only fields positioned on a page can be created: `layout` is required, and created fields are returned with `placement` set to `absolute`. Inline fields returned by [List Document Fields](https://developers.pandadoc.com/reference/list-document-fields) are ",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID."
+      "description": "Specify document ID."
      },
      "fields": {
       "type": "array",
@@ -784,14 +549,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/fields",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/fields",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -803,7 +568,7 @@
   },
   {
    "slug": "pandadoc.create_document_folder",
-   "name": "Create documents folder",
+   "name": "Create document folder",
    "description": "Create a new folder to store your documents. For the full list of folder operations and their limitations, see [Organize Documents and Folders](https://developers.pandadoc.com/docs/organize-folders).",
    "input": {
     "type": "object",
@@ -886,7 +651,7 @@
      },
      "data": {
       "type": "object",
-      "description": ""
+      "description": "Create a document from an uploaded PDF or DOCX file, passing recipients, pre-filled fields and metadata alongside the file."
      }
     },
     "required": []
@@ -908,19 +673,202 @@
    }
   },
   {
-   "slug": "pandadoc.create_document_link",
-   "name": "Create document session for embedded sign",
-   "description": "Creates a document session for a recipient to view and sign a document. > \ud83d\udcd8 How to create an Embedded Sign session > For more information on how to create an Embedded Sign session, see the [Embedded Signing](https://developers.pandadoc.com/docs/embedded-signing) documentation.",
+   "slug": "pandadoc.create_document_linked_object",
+   "name": "Create document linked object",
+   "description": "Create a linked object in the document. > \ud83d\udea7 > > You can only link each document to each CRM once. This ensures the consistent functionality of the [two-way CRM sync](https://support.pandadoc.com/en/articles/9714877-hubspot-crm#h_3a3344e8-2a6e-4fd8-86be-0da8c121e4ac). > > You can, however, link one document to several external systems.",
    "input": {
     "type": "object",
     "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     },
+     "provider": {
+      "type": "string",
+      "description": "CRM name (lowercase). See the list of available providers: https://developers.pandadoc.com/reference/link-service#examples-of-the-most-popular-crms"
+     },
+     "entity_type": {
+      "type": "string",
+      "description": "Entity type. See the available entity types: https://developers.pandadoc.com/reference/link-service#examples-of-the-most-popular-crms"
+     },
+     "entity_id": {
+      "type": "string",
+      "description": "Entity unique identifier. The system validates if the entity exists."
+     }
+    },
+    "required": [
+     "document_id",
+     "entity_id",
+     "entity_type",
+     "provider"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/linked-objects",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "provider",
+     "entity_type",
+     "entity_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.create_document_recipient",
+   "name": "Add document recipient",
+   "description": "Add a CC recipient to a document. > \ud83d\udea7 Before you start > > To add a CC recipient, please ensure that: > > - You have the 'Can Manage Recipients' permission. > - This recipient is already created in your contacts. If not, add them using the [Create Contact](https://developers.pandadoc.com/reference/create-contact) endpoint. To add a new CC recipient to a document, two parameters must be included in",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     },
      "id": {
       "type": "string",
-      "description": "Document ID"
+      "description": "The ID of the recipient to add. - For `kind: contact` \u2014 the contact ID returned by the List Contacts endpoint. - For `kind: contact_group` \u2014 the contact group ID."
+     },
+     "kind": {
+      "type": "string",
+      "description": "Whether the added recipient is a single contact (`contact`) or a whole contact group (`contact_group`).",
+      "enum": [
+       "contact",
+       "contact_group"
+      ]
+     }
+    },
+    "required": [
+     "document_id",
+     "id",
+     "kind"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/recipients",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "id",
+     "kind"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.create_document_section",
+   "name": "Create document section",
+   "description": "With this endpoint, you can add a new section to an existing PandaDoc document (create a bundle). You can upload a section to the document using a PandaDoc template or a file by URL. > \u23f1\ufe0f Document Section creation is a non-blocking (asynchronous) operation > > The document creation process may take some time. > > With a successful request, you receive a response with the created upload ID and stat",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Document ID."
+     },
+     "merge_field_scope": {
+      "type": "string",
+      "description": "Determines how the fields are mapped when creating a section. * document: Default value. The fields of the entire document are updated. * upload: Only the fields from the created section are updated. The merge field is appended with the upload ID.",
+      "enum": [
+       "document",
+       "upload"
+      ]
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/uploads",
+    "path": [
+     "document_id"
+    ],
+    "query": [
+     "merge_field_scope"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.create_document_section_from_upload",
+   "name": "Create document section from file upload",
+   "description": "With this endpoint, you can add a new section to an existing PandaDoc document (create a bundle). The section is created from a file you upload. The file can be a PDF, DocX, or RTF. > \ud83d\udcd8 We've prepared two samples that you can use to test the request. > Download them here: > > - [Download a Sample PDF with Form Fields](https://cdn2.hubspot.net/hubfs/2127247/public-templates/SamplePandaDocPdf_FormFi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "merge_field_scope": {
+      "type": "string",
+      "description": "Determines how the fields are mapped when creating a section. * document: Default value. The fields of the entire document are updated. * upload: Only the fields from the created section are updated. The merge field is appended with the upload ID.",
+      "enum": [
+       "document",
+       "upload"
+      ]
+     },
+     "file": {
+      "type": "string",
+      "description": "Binary PDF/DocX/RTF File."
+     },
+     "data": {
+      "type": "object",
+      "description": "Options shared by the file-based upload variants: whether the file's form fields or text tags are detected and which fields to pre-fill."
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/uploads?upload",
+    "path": [
+     "document_id"
+    ],
+    "query": [
+     "merge_field_scope"
+    ],
+    "header": [],
+    "body": [
+     "file",
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.create_document_signing_session",
+   "name": "Create document signing session",
+   "description": "Creates a document session for a recipient to view and sign a document. Identify the recipient by exactly one of `recipient` (email) or `recipient_id`. Use `recipient_id` for recipients created without an email address. Passing both, or neither, returns a 400 error. This endpoint has no `silent` parameter. To avoid sending notifications to the recipient, pass `silent: true` to [Send Document](http",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
      },
      "recipient": {
       "type": "string",
-      "description": "Email address of the person who will receive access to the document."
+      "description": "Email address of the person who will receive access to the document. Required unless `recipient_id` is passed."
+     },
+     "recipient_id": {
+      "type": "string",
+      "description": "Recipient ID from the `recipients[].id` field of [Document Details](https://developers.pandadoc.com/reference/details-document). Required unless `recipient` is passed. Use it for recipients created without an email address. Recipient groups are not supported."
      },
      "lifetime": {
       "type": "number",
@@ -928,21 +876,56 @@
      }
     },
     "required": [
-     "id",
-     "recipient"
+     "document_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/session",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/session",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
     "body": [
      "recipient",
+     "recipient_id",
      "lifetime"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.create_dsv_named_items",
+   "name": "Create dsv named items",
+   "description": "Adds one or more named items to the specified document by ID. These items define the document's structure and hierarchy (e.g., sections or headings) for display or navigation purposes within the Document Structure View (DSV).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "items": {
+      "type": "array",
+      "description": "List of named items representing structural elements of the document."
+     }
+    },
+    "required": [
+     "document_id",
+     "items"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v2/dsv/{document_id}/add-named-items",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "items"
     ],
     "body_format": "json"
    }
@@ -956,7 +939,7 @@
     "properties": {
      "document_id": {
       "type": "string",
-      "description": "Specify document id."
+      "description": "The unique identifier of the document."
      }
     },
     "required": [
@@ -976,53 +959,6 @@
    }
   },
   {
-   "slug": "pandadoc.create_linked_object",
-   "name": "Create linked object",
-   "description": "Create a linked object in the document. > \ud83d\udea7 > > You can only link each document to each CRM once. This ensures the consistent functionality of the [two-way CRM sync](https://support.pandadoc.com/en/articles/9714877-hubspot-crm#h_3a3344e8-2a6e-4fd8-86be-0da8c121e4ac). > > You can, however, link one document to several external systems.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Specify document ID."
-     },
-     "provider": {
-      "type": "string",
-      "description": "CRM name (lowercase). See the list of available providers: https://developers.pandadoc.com/reference/link-service#examples-of-the-most-popular-crms"
-     },
-     "entity_type": {
-      "type": "string",
-      "description": "Entity type. See the available entity types: https://developers.pandadoc.com/reference/link-service#examples-of-the-most-popular-crms"
-     },
-     "entity_id": {
-      "type": "string",
-      "description": "Entity unique identifier. The system validates if the entity exists."
-     }
-    },
-    "required": [
-     "entity_id",
-     "entity_type",
-     "id",
-     "provider"
-    ]
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/linked-objects",
-    "path": [
-     "id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "provider",
-     "entity_type",
-     "entity_id"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
    "slug": "pandadoc.create_manual_reminder",
    "name": "Send manual reminder",
    "description": "Sends manual reminders to one or more recipients of a specified document.",
@@ -1031,7 +967,7 @@
     "properties": {
      "document_id": {
       "type": "string",
-      "description": "The UUID of the document."
+      "description": "The unique identifier of the document."
      },
      "reminders": {
       "type": "array",
@@ -1052,6 +988,64 @@
     "header": [],
     "body": [
      "reminders"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.create_member",
+   "name": "Create workspace member",
+   "description": "Add an existing user to a workspace. - You must be an organization admin or a workspace admin to add members.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace id."
+     },
+     "notify_user": {
+      "type": "boolean",
+      "description": "Send a confirmation email to the user that was added to workspace(s)."
+     },
+     "notify_ws_admins": {
+      "type": "boolean",
+      "description": "Send a confirmation email to all workspace admins indicating that the user has been added to the workspace."
+     },
+     "user_id": {
+      "type": "string",
+      "description": "User id."
+     },
+     "role": {
+      "type": "string",
+      "description": "Role for a member.",
+      "enum": [
+       "Admin",
+       "Manager",
+       "Member",
+       "Collaborator"
+      ]
+     }
+    },
+    "required": [
+     "role",
+     "user_id",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/workspaces/{workspace_id}/members",
+    "path": [
+     "workspace_id"
+    ],
+    "query": [
+     "notify_user",
+     "notify_ws_admins"
+    ],
+    "header": [],
+    "body": [
+     "user_id",
+     "role"
     ],
     "body_format": "json"
    }
@@ -1173,7 +1167,7 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "template_id": {
       "type": "string",
       "description": "Template ID"
      },
@@ -1188,14 +1182,14 @@
     },
     "required": [
      "email",
-     "id"
+     "template_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/templates/{id}/editing-sessions",
+    "url": "https://api.pandadoc.com/public/v1/templates/{template_id}/editing-sessions",
     "path": [
-     "id"
+     "template_id"
     ],
     "query": [],
     "header": [],
@@ -1208,7 +1202,7 @@
   },
   {
    "slug": "pandadoc.create_template_folder",
-   "name": "Create templates folder",
+   "name": "Create template folder",
    "description": "Create a new folder to store your templates. For the full list of folder operations and their limitations, see [Organize Templates and Folders](https://developers.pandadoc.com/docs/organize-folders).",
    "input": {
     "type": "object",
@@ -1240,7 +1234,7 @@
    }
   },
   {
-   "slug": "pandadoc.create_template_with_upload",
+   "slug": "pandadoc.create_template_from_upload",
    "name": "Create template from file upload",
    "description": "This asynchronous endpoint allows users to create a new template by uploading a file. The uploaded file is processed in the background to generate the template. The maximum allowable file size for upload is 100 MB. Field tags and form fields are not supported yet. Once the file is uploaded, the processing will happen asynchronously, and users need to check [the status of the template](https://deve",
    "input": {
@@ -1256,7 +1250,7 @@
      },
      "data": {
       "type": "object",
-      "description": ""
+      "description": "Request payload for creating a template."
      }
     },
     "required": []
@@ -1301,7 +1295,7 @@
      },
      "license": {
       "type": "string",
-      "description": "",
+      "description": "License assigned to a user in the organization, which determines the features they can use.",
       "enum": [
        "Full",
        "eSign",
@@ -1431,7 +1425,7 @@
     "properties": {
      "workspace_id": {
       "type": "string",
-      "description": ""
+      "description": "Workspace id."
      }
     },
     "required": [
@@ -1486,20 +1480,20 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "contact_id": {
       "type": "string",
       "description": "Contact id."
      }
     },
     "required": [
-     "id"
+     "contact_id"
     ]
    },
    "request": {
     "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/contacts/{id}",
+    "url": "https://api.pandadoc.com/public/v1/contacts/{contact_id}",
     "path": [
-     "id"
+     "contact_id"
     ],
     "query": [],
     "header": [],
@@ -1514,22 +1508,28 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document ID"
+      "description": "Specify document ID."
+     },
+     "forever": {
+      "type": "boolean",
+      "description": "Set to `false` to soft-delete the document (move it to the Trash Bin, where it can be restored) instead of deleting it permanently. Defaults to `true`."
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}",
     "path": [
-     "id"
+     "document_id"
     ],
-    "query": [],
+    "query": [
+     "forever"
+    ],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -1542,9 +1542,9 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID."
+      "description": "Specify document ID."
      },
      "attachment_id": {
       "type": "string",
@@ -1553,15 +1553,49 @@
     },
     "required": [
      "attachment_id",
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/attachments/{attachment_id}",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/attachments/{attachment_id}",
     "path": [
-     "id",
+     "document_id",
      "attachment_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.delete_document_linked_object",
+   "name": "Delete document linked object",
+   "description": "Delete a linked object associated with a document.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     },
+     "linked_object_id": {
+      "type": "string",
+      "description": "Specify linked object ID."
+     }
+    },
+    "required": [
+     "document_id",
+     "linked_object_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/linked-objects/{linked_object_id}",
+    "path": [
+     "document_id",
+     "linked_object_id"
     ],
     "query": [],
     "header": [],
@@ -1572,13 +1606,13 @@
   {
    "slug": "pandadoc.delete_document_recipient",
    "name": "Delete document recipient",
-   "description": "Remove a recipient from a document. > \ud83d\udea7 Before you start > > Please ensure that you have the 'Can Manage Recipients' permission. To remove a recipient from a document, you must specify their ID in the path parameter (note that this is different from their contact's ID). The recipient's ID can be retrieved via the [Document Details](https://developers.pandadoc.com/reference/document-details) endpoi",
+   "description": "Remove a recipient from a document. > \ud83d\udea7 Before you start > > Please ensure that you have the 'Can Manage Recipients' permission. To remove a recipient from a document, you must specify their ID in the path parameter (note that this is different from their contact's ID). The recipient's ID can be retrieved via the [Document Details](https://developers.pandadoc.com/reference/details-document) endpoi",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID"
+      "description": "Specify document ID."
      },
      "recipient_id": {
       "type": "string",
@@ -1586,15 +1620,15 @@
      }
     },
     "required": [
-     "id",
+     "document_id",
      "recipient_id"
     ]
    },
    "request": {
     "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/recipients/{recipient_id}",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/recipients/{recipient_id}",
     "path": [
-     "id",
+     "document_id",
      "recipient_id"
     ],
     "query": [],
@@ -1604,32 +1638,66 @@
    }
   },
   {
-   "slug": "pandadoc.delete_linked_object",
-   "name": "Delete linked object",
-   "description": "Delete a linked object associated with a document.",
+   "slug": "pandadoc.delete_document_section",
+   "name": "Delete document section",
+   "description": "Removes selected section from the document.",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Specify document ID."
+      "description": "The unique identifier of the document."
      },
-     "linked_object_id": {
+     "section_id": {
       "type": "string",
-      "description": "Specify linked object ID."
+      "description": "Specify section ID."
      }
     },
     "required": [
-     "id",
-     "linked_object_id"
+     "document_id",
+     "section_id"
     ]
    },
    "request": {
     "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/linked-objects/{linked_object_id}",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/{section_id}",
     "path": [
-     "id",
-     "linked_object_id"
+     "document_id",
+     "section_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.delete_member",
+   "name": "Delete workspace member",
+   "description": "This operation removes a specified member from a workspace by providing the workspace ID and member ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace id."
+     },
+     "member_id": {
+      "type": "string",
+      "description": "Member id"
+     }
+    },
+    "required": [
+     "member_id",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.pandadoc.com/public/v1/workspaces/{workspace_id}/members/{member_id}",
+    "path": [
+     "workspace_id",
+     "member_id"
     ],
     "query": [],
     "header": [],
@@ -1666,60 +1734,26 @@
    }
   },
   {
-   "slug": "pandadoc.delete_section",
-   "name": "Delete document section",
-   "description": "Removes selected section from the document.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Specify document ID."
-     },
-     "section_id": {
-      "type": "string",
-      "description": "Specify section ID."
-     }
-    },
-    "required": [
-     "document_id",
-     "section_id"
-    ]
-   },
-   "request": {
-    "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/{section_id}",
-    "path": [
-     "document_id",
-     "section_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
    "slug": "pandadoc.delete_template",
    "name": "Delete template",
    "description": "Delete a template",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "template_id": {
       "type": "string",
       "description": "Template ID"
      }
     },
     "required": [
-     "id"
+     "template_id"
     ]
    },
    "request": {
     "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/templates/{id}",
+    "url": "https://api.pandadoc.com/public/v1/templates/{template_id}",
     "path": [
-     "id"
+     "template_id"
     ],
     "query": [],
     "header": [],
@@ -1734,20 +1768,20 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "webhook_subscription_id": {
       "type": "string",
-      "description": "Webhook subscription uuid."
+      "description": "Webhook subscription uuid"
      }
     },
     "required": [
-     "id"
+     "webhook_subscription_id"
     ]
    },
    "request": {
     "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{id}",
+    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{webhook_subscription_id}",
     "path": [
-     "id"
+     "webhook_subscription_id"
     ],
     "query": [],
     "header": [],
@@ -1757,25 +1791,25 @@
   },
   {
    "slug": "pandadoc.details_contact",
-   "name": "Contact details",
+   "name": "Get contact details",
    "description": "Returns contact details by its ID.",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "contact_id": {
       "type": "string",
       "description": "Contact id."
      }
     },
     "required": [
-     "id"
+     "contact_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/contacts/{id}",
+    "url": "https://api.pandadoc.com/public/v1/contacts/{contact_id}",
     "path": [
-     "id"
+     "contact_id"
     ],
     "query": [],
     "header": [],
@@ -1785,25 +1819,25 @@
   },
   {
    "slug": "pandadoc.details_content_library_item",
-   "name": "Content library item details",
+   "name": "Get content library item details",
    "description": "Retrieve detailed information about a specific content library item using its ID. The details include: - **Roles** - **All fields with values** - **All tokens with values** - **Pricing information (pricing tables, products, etc)** - **Metadata** - **Tags** - **Modification Timestamps**: note that `date_modified` means any changes associated with the CLI, while `content_date_modified` logs any chan",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "content_library_item_id": {
       "type": "string",
       "description": "Content Library Item ID"
      }
     },
     "required": [
-     "id"
+     "content_library_item_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/content-library-items/{id}/details",
+    "url": "https://api.pandadoc.com/public/v1/content-library-items/{content_library_item_id}/details",
     "path": [
-     "id"
+     "content_library_item_id"
     ],
     "query": [],
     "header": [],
@@ -1813,7 +1847,7 @@
   },
   {
    "slug": "pandadoc.details_current_member",
-   "name": "Current member details",
+   "name": "Get current member details",
    "description": "Returns the member details of the current user (the owner of the API key). **User** - is an account with a license in the Organization. **Member** - is a User with a predefined Role in the Workspace. | Parameter | Description | |---|---| | `user_id` | A unique identifier of the `user` in the **organization** | | `membership_id` | A unique identifier of the `user` in the **workspace** | | `email` |",
    "input": {
     "type": "object",
@@ -1832,25 +1866,25 @@
   },
   {
    "slug": "pandadoc.details_document",
-   "name": "Document details",
+   "name": "Get document details",
    "description": "Return detailed data about a document. Use Document Status for getting just a basic info and status. Get details about a document by its `id`. Details include: - Basic document information (name, document state, owner, sender, grand total, etc.) - Recipients (completion status, signing order, etc.) - Fields with values (incl. Collect Files field) - Tokens (variables) with values - Pricing informat",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document ID"
+      "description": "Specify document ID."
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/details",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/details",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -1860,14 +1894,14 @@
   },
   {
    "slug": "pandadoc.details_document_attachment",
-   "name": "Document attachment details",
+   "name": "Get document attachment details",
    "description": "Returns details of the specific document's attachment.",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID."
+      "description": "Specify document ID."
      },
      "attachment_id": {
       "type": "string",
@@ -1876,14 +1910,14 @@
     },
     "required": [
      "attachment_id",
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/attachments/{attachment_id}",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/attachments/{attachment_id}",
     "path": [
-     "id",
+     "document_id",
      "attachment_id"
     ],
     "query": [],
@@ -1893,26 +1927,94 @@
    }
   },
   {
+   "slug": "pandadoc.details_document_section",
+   "name": "Document section details",
+   "description": "Receive information about each section.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "section_id": {
+      "type": "string",
+      "description": "Section ID."
+     }
+    },
+    "required": [
+     "document_id",
+     "section_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/{section_id}",
+    "path": [
+     "document_id",
+     "section_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.details_docx_export_task",
+   "name": "[beta] get docx export task",
+   "description": "> \ud83d\udcd8 This endpoint returns the current state of a DOCX export task for a document. > The endpoint supports downloading only multiple files if the document contains several sections. Downloading as a single file in this case is not possible.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "task_id": {
+      "type": "string",
+      "description": "Specify Task id."
+     }
+    },
+    "required": [
+     "document_id",
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/beta/documents/{document_id}/docx-export-tasks/{task_id}",
+    "path": [
+     "document_id",
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "pandadoc.details_log_v2",
-   "name": "Api log details",
+   "name": "Get api log details",
    "description": "Returns details of the specific API log event.",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "log_id": {
       "type": "string",
       "description": "Log event id."
      }
     },
     "required": [
-     "id"
+     "log_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v2/logs/{id}",
+    "url": "https://api.pandadoc.com/public/v2/logs/{log_id}",
     "path": [
-     "id"
+     "log_id"
     ],
     "query": [],
     "header": [],
@@ -1922,25 +2024,53 @@
   },
   {
    "slug": "pandadoc.details_member",
-   "name": "Member details",
+   "name": "Get member details",
    "description": "A method to retrieve a member's details by ID. **User** - is an account with a license in the Organization. **Member** - is a User with a predefined Role in the Workspace. | Parameter | Description | |---|---| | `user_id` | A unique identifier of the `user` in the **organization** | | `membership_id` | A unique identifier of the `user` in the **workspace** | | `email` | A user email address | | `f",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "member_id": {
       "type": "string",
       "description": "Membership id."
      }
     },
     "required": [
-     "id"
+     "member_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/members/{id}",
+    "url": "https://api.pandadoc.com/public/v1/members/{member_id}",
     "path": [
-     "id"
+     "member_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.details_notarization_request",
+   "name": "Get notarization request details",
+   "description": "Get details about a notarization request by its `id`. Details include: - Basic notarization request information (status, creator, invitees). - Signed documents information with links for downloading. - Notarization session recording information with link for downloading. - Timestamps associated with a notarization request. - Termination reason and details when the notarization session was not comp",
+   "input": {
+    "type": "object",
+    "properties": {
+     "session_request_id": {
+      "type": "string",
+      "description": "Notarization Request ID."
+     }
+    },
+    "required": [
+     "session_request_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v2/notary/notarization-requests/{session_request_id}",
+    "path": [
+     "session_request_id"
     ],
     "query": [],
     "header": [],
@@ -1955,20 +2085,20 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "template_id": {
       "type": "string",
       "description": "Template ID"
      }
     },
     "required": [
-     "id"
+     "template_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/templates/{id}/details",
+    "url": "https://api.pandadoc.com/public/v1/templates/{template_id}/details",
     "path": [
-     "id"
+     "template_id"
     ],
     "query": [],
     "header": [],
@@ -1978,7 +2108,7 @@
   },
   {
    "slug": "pandadoc.details_user",
-   "name": "Get user details by id",
+   "name": "Get user details",
    "description": "Get detailed information about a specific user by their ID, including contact information, license type, and workspace roles. You must be an organization admin to get user details.",
    "input": {
     "type": "object",
@@ -2011,20 +2141,20 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "webhook_event_id": {
       "type": "string",
       "description": "Webhook event uuid."
      }
     },
     "required": [
-     "id"
+     "webhook_event_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/webhook-events/{id}",
+    "url": "https://api.pandadoc.com/public/v1/webhook-events/{webhook_event_id}",
     "path": [
-     "id"
+     "webhook_event_id"
     ],
     "query": [],
     "header": [],
@@ -2034,221 +2164,40 @@
   },
   {
    "slug": "pandadoc.details_webhook_subscription",
-   "name": "Webhook subscription details",
+   "name": "Get webhook subscription details",
    "description": "Get webhook subscription by uuid",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "webhook_subscription_id": {
       "type": "string",
       "description": "Webhook subscription uuid"
      }
     },
     "required": [
-     "id"
+     "webhook_subscription_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{id}",
+    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{webhook_subscription_id}",
     "path": [
-     "id"
+     "webhook_subscription_id"
     ],
     "query": [],
     "header": [],
     "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.document_esign_disclosure",
-   "name": "Document e sign disclosure",
-   "description": "Retrieves the current version of eSign disclosure text for a specified document.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "The UUID of the document."
-     }
-    },
-    "required": [
-     "document_id"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/esign-disclosure",
-    "path": [
-     "document_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.document_move_to_folder",
-   "name": "Document move to folder",
-   "description": "This operation allows you to move a document to a folder by specifying the document ID and folder ID.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Specify document ID."
-     },
-     "folder_id": {
-      "type": "string",
-      "description": "Specify folder ID."
-     }
-    },
-    "required": [
-     "folder_id",
-     "id"
-    ]
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/move-to-folder/{folder_id}",
-    "path": [
-     "id",
-     "folder_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.document_revert_to_draft",
-   "name": "Move document to draft",
-   "description": "Revert your document back to draft to continue editing it. > \ud83d\udcd8 Returning to Draft works for any document status except Removed. ## After you move your document to the Draft status - `Signature` and `Initials` fields are cleared. All other fields stay filled in. - Recipients are **not** notified that the document is back in Draft. - You'll need to resend the document so that recipients can sign the",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Specify document ID."
-     }
-    },
-    "required": [
-     "id"
-    ]
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/draft",
-    "path": [
-     "id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.document_settings_get",
-   "name": "Get document settings",
-   "description": "Retrieves the settings for a specified document.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Unique identifier of the document to retrieve settings for."
-     }
-    },
-    "required": [
-     "document_id"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://api.pandadoc.com/public/v2/documents/{document_id}/settings",
-    "path": [
-     "document_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.document_settings_update",
-   "name": "Update document settings",
-   "description": "Updates the settings for a specified document.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Unique identifier of the document to update settings for."
-     },
-     "language": {
-      "type": "string",
-      "description": "Document language code (e.g., 'en-US', 'fr-FR').",
-      "enum": [
-       "en-US",
-       "fr-FR",
-       "it-IT",
-       "es-ES",
-       "nl-NL",
-       "de-DE",
-       "pt-BR",
-       "pt-PT",
-       "pl-PL",
-       "sv-SE",
-       "cs-CZ",
-       "da-DK"
-      ]
-     },
-     "qualified_electronic_signature": {
-      "type": "boolean",
-      "description": "Indicates whether the document requires a Qualified Electronic Signature (QES) during the signing process. If `true`, signers must complete the document using a third-party qualified electronic signature provider according to supported verification rules."
-     },
-     "expires_in": {
-      "type": "integer",
-      "description": "Document expiration in days. Minimum is 1 day."
-     },
-     "suggest_edits": {
-      "type": "boolean",
-      "description": "Enables or disables Suggest Edits (redlining) for the document. When `true`, recipients can suggest edits to the document content. Can only be changed while the document is in `draft` status."
-     }
-    },
-    "required": [
-     "document_id"
-    ]
-   },
-   "request": {
-    "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v2/documents/{document_id}/settings",
-    "path": [
-     "document_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "language",
-     "qualified_electronic_signature",
-     "expires_in",
-     "suggest_edits"
-    ],
     "body_format": "json"
    }
   },
   {
    "slug": "pandadoc.download_document",
-   "name": "Document download",
+   "name": "Download document",
    "description": "Download documents as a PDF. > \u2757\ufe0f Downloading completed and signed documents > > To download completed and signed documents, you should use the [Download Protected Document](https://developers.pandadoc.com/reference/download-protected-document) endpoint instead. See the [How to download a completed document](https://developers.pandadoc.com/docs/how-to-download-completed-document) guide for details",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
       "description": "Specify document ID."
      },
@@ -2274,14 +2223,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/download",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/download",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [
      "watermark_color",
@@ -2302,9 +2251,9 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID."
+      "description": "Specify document ID."
      },
      "attachment_id": {
       "type": "string",
@@ -2313,14 +2262,14 @@
     },
     "required": [
      "attachment_id",
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/attachments/{attachment_id}/download",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/attachments/{attachment_id}/download",
     "path": [
-     "id",
+     "document_id",
      "attachment_id"
     ],
     "query": [],
@@ -2331,12 +2280,12 @@
   },
   {
    "slug": "pandadoc.download_protected_document",
-   "name": "Download completed document",
+   "name": "Download protected document",
    "description": "Download a completed document as a verifiable PDF (Download Protected Document) > \ud83d\udea7 Production key only > > This endpoint only works with a Production key. You'll get a 401 Unauthorized error when trying to use a Sandbox key. Download a signed PDF of a completed document",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
       "description": "Specify document ID."
      },
@@ -2346,14 +2295,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/download-protected",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/download-protected",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [
      "separate_files"
@@ -2370,7 +2319,7 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "template_id": {
       "type": "string",
       "description": "Template ID"
      },
@@ -2380,54 +2329,20 @@
      }
     },
     "required": [
-     "id"
+     "template_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/templates/{id}/duplicate",
+    "url": "https://api.pandadoc.com/public/v1/templates/{template_id}/duplicate",
     "path": [
-     "id"
+     "template_id"
     ],
     "query": [],
     "header": [],
     "body": [
      "name"
     ],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.edit_document_recipient",
-   "name": "Update document recipient",
-   "description": "Modify a recipient's personal details, or update a recipient group's name and members. > \ud83d\udea7 Before you start > > To edit a recipient, please ensure that you have the 'Can Edit Document' permission. Use this endpoint to easily fix typos in a recipient's name or email, or to change any other recipient information in a sent document. ### Editing a recipient group When the `recipient_id` points to a re",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Document UUID."
-     },
-     "recipient_id": {
-      "type": "string",
-      "description": "Recipient UUID."
-     }
-    },
-    "required": [
-     "id",
-     "recipient_id"
-    ]
-   },
-   "request": {
-    "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/recipients/recipient/{recipient_id}",
-    "path": [
-     "id",
-     "recipient_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
     "body_format": "json"
    }
   },
@@ -2501,14 +2416,14 @@
   },
   {
    "slug": "pandadoc.get_document_auto_reminder_settings",
-   "name": "Document auto reminder settings",
+   "name": "Get document auto reminder settings",
    "description": "Retrieves the current auto reminder configuration for a specified document.",
    "input": {
     "type": "object",
     "properties": {
      "document_id": {
       "type": "string",
-      "description": "The UUID of the document."
+      "description": "The unique identifier of the document."
      }
     },
     "required": [
@@ -2529,7 +2444,7 @@
   },
   {
    "slug": "pandadoc.get_document_content",
-   "name": "[beta] document content",
+   "name": "[beta] get document content",
    "description": "Returns the document content for the specified document. Use query parameter `format` to select the content format.",
    "input": {
     "type": "object",
@@ -2567,8 +2482,64 @@
    }
   },
   {
+   "slug": "pandadoc.get_document_esign_disclosure",
+   "name": "Document e sign disclosure",
+   "description": "Retrieves the current version of eSign disclosure text for a specified document.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/esign-disclosure",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.get_document_settings",
+   "name": "Get document settings",
+   "description": "Retrieves the settings for a specified document.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v2/documents/{document_id}/settings",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "pandadoc.get_document_summary",
-   "name": "[beta] document summary",
+   "name": "[beta] get document summary",
    "description": "Returns a summary for the specified document. Use query parameter `type` to select summary granularity.",
    "input": {
     "type": "object",
@@ -2608,32 +2579,54 @@
    }
   },
   {
-   "slug": "pandadoc.get_docx_export_task",
-   "name": "[beta] docx export task",
-   "description": "> \ud83d\udcd8 This endpoint returns the current state of a DOCX export task for a document. > The endpoint supports downloading only multiple files if the document contains several sections. Downloading as a single file in this case is not possible.",
+   "slug": "pandadoc.get_template_approval_workflow",
+   "name": "[beta] get template approval workflow",
+   "description": "Retrieves the Submit for approval configuration on a template. Learn more about [approval workflows](https://support.pandadoc.com/en/?q=Approval+workflow).",
    "input": {
     "type": "object",
     "properties": {
-     "document_id": {
+     "template_id": {
       "type": "string",
-      "description": "Specify document id."
-     },
-     "task_id": {
-      "type": "string",
-      "description": "Specify Task id."
+      "description": "Unique identifier of the template."
      }
     },
     "required": [
-     "document_id",
-     "task_id"
+     "template_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/beta/documents/{document_id}/docx-export-tasks/{task_id}",
+    "url": "https://api.pandadoc.com/public/beta/templates/{template_id}/approval-workflow",
     "path": [
-     "document_id",
-     "task_id"
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.get_template_settings",
+   "name": "Get template settings",
+   "description": "Retrieves the settings for a specified template. Only the language field is currently supported.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Unique identifier of the template to retrieve settings for."
+     }
+    },
+    "required": [
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v2/templates/{template_id}/settings",
+    "path": [
+     "template_id"
     ],
     "query": [],
     "header": [],
@@ -2670,36 +2663,28 @@
    }
   },
   {
-   "slug": "pandadoc.get_workspaces_list",
-   "name": "List workspaces",
-   "description": "Get a list of all the active workspaces in the organization.",
+   "slug": "pandadoc.get_workspace_privacy_settings",
+   "name": "[beta] workspace privacy settings details",
+   "description": "Returns the privacy settings currently in effect for a workspace in your organization. You must be an **organization admin**. Organization admin is an organization-wide role and is separate from workspace admin. Workspace admin alone is not enough for this endpoint. List workspaces with `GET /public/v1/workspaces` when you need workspace ids.",
    "input": {
     "type": "object",
     "properties": {
-     "q": {
+     "workspace_id": {
       "type": "string",
-      "description": "Filters workspaces by name (case-insensitive)."
-     },
-     "count": {
-      "type": "integer",
-      "description": "Number of elements in page."
-     },
-     "page": {
-      "type": "integer",
-      "description": "Page number."
+      "description": "Workspace id."
      }
     },
-    "required": []
+    "required": [
+     "workspace_id"
+    ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/workspaces",
-    "path": [],
-    "query": [
-     "q",
-     "count",
-     "page"
+    "url": "https://api.pandadoc.com/public/beta/privacy-settings/workspaces/{workspace_id}",
+    "path": [
+     "workspace_id"
     ],
+    "query": [],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -2740,7 +2725,7 @@
     "properties": {
      "q": {
       "type": "string",
-      "description": "Search query. Filter by content library item name."
+      "description": "Search query, case-insensitive. Filters the results by name; for documents, also by reference number (stored on the template level)."
      },
      "id": {
       "type": "string",
@@ -2794,20 +2779,20 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID"
+      "description": "Specify document ID."
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/attachments",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/attachments",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -2824,7 +2809,7 @@
     "properties": {
      "document_id": {
       "type": "string",
-      "description": "Unique identifier of the document to retrieve the audit trail for."
+      "description": "The unique identifier of the document."
      },
      "limit": {
       "type": "integer",
@@ -2857,26 +2842,37 @@
   {
    "slug": "pandadoc.list_document_fields",
    "name": "List document fields",
-   "description": "Return the list of fields for a particular document.",
+   "description": "Return the list of fields for a particular document. By default, only fields positioned on a page (`absolute` placement) are returned. Use the `placement` query parameter to also include fields placed inline in the document content. Inline fields: - have `placement` set to `inline`; - don't include `layout`; - are read-only for [Create Document Fields](https://developers.pandadoc.com/reference/cre",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID."
+      "description": "Specify document ID."
+     },
+     "placement": {
+      "type": "string",
+      "description": "Filter fields by how they are placed in the document. Defaults to `absolute`, which keeps the existing behavior. Use `all` to return every field in the document.",
+      "enum": [
+       "absolute",
+       "inline",
+       "all"
+      ]
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/fields",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/fields",
     "path": [
-     "id"
+     "document_id"
     ],
-    "query": [],
+    "query": [
+     "placement"
+    ],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -2884,7 +2880,7 @@
   },
   {
    "slug": "pandadoc.list_document_folders",
-   "name": "List documents folders",
+   "name": "List document folders",
    "description": "Get the list of folders which contain Documents in your account. > \ud83d\udcd8 > > The root folder is not listed in the response. For the full list of folder operations and their limitations, see [Organize Documents and Folders](https://developers.pandadoc.com/docs/organize-folders).",
    "input": {
     "type": "object",
@@ -2895,11 +2891,11 @@
      },
      "count": {
       "type": "integer",
-      "description": "Optionally, specify how many folders to return."
+      "description": "Specify how many items to return per page. Default is 50, maximum is 100."
      },
      "page": {
       "type": "integer",
-      "description": "Optionally, specify which page of the dataset to return."
+      "description": "Specify which page of the dataset to return."
      }
     },
     "required": []
@@ -2913,6 +2909,62 @@
      "count",
      "page"
     ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.list_document_linked_objects",
+   "name": "List document linked objects",
+   "description": "Get a list of linked objects for the document.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/linked-objects",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.list_document_sections",
+   "name": "List document sections",
+   "description": "Retrieve information about the sections within a document.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Document ID."
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -2981,7 +3033,7 @@
      },
      "id": {
       "type": "string",
-      "description": "Searches for document by it's id."
+      "description": "Searches for a document by its `id`."
      },
      "completed_from": {
       "type": "string",
@@ -3009,7 +3061,7 @@
      },
      "q": {
       "type": "string",
-      "description": "Filters documents by name or reference number (stored on the template level)."
+      "description": "Search query, case-insensitive. Filters the results by name; for documents, also by reference number (stored on the template level)."
      },
      "status": {
       "type": "integer",
@@ -3107,11 +3159,11 @@
      },
      "order_by": {
       "type": "string",
-      "description": ""
+      "description": "Defines the sorting of the result. Use a `-` prefix for descending order (e.g., `-date_created`)."
      },
      "owner_ids": {
       "type": "array",
-      "description": ""
+      "description": "Filters documents by the workspace memberships that own them. Pass one entry per membership ID; repeated values are combined with OR."
      }
     },
     "required": [
@@ -3137,7 +3189,7 @@
    }
   },
   {
-   "slug": "pandadoc.list_form",
+   "slug": "pandadoc.list_forms",
    "name": "List forms",
    "description": "Retrieve a paginated list of forms with optional filtering and sorting options.",
    "input": {
@@ -3195,36 +3247,8 @@
    }
   },
   {
-   "slug": "pandadoc.list_linked_objects",
-   "name": "List linked objects",
-   "description": "Get a list of linked objects for the document.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Specify document ID."
-     }
-    },
-    "required": [
-     "id"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/linked-objects",
-    "path": [
-     "id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
    "slug": "pandadoc.list_logs_v2",
-   "name": "List api log",
+   "name": "List api logs",
    "description": "Get the list of all logs within the selected workspace.\\ Optionally filter by date, page, and `#` of items per page.",
    "input": {
     "type": "object",
@@ -3421,7 +3445,7 @@
   },
   {
    "slug": "pandadoc.list_recent_sms_opt_outs",
-   "name": "Recent sms opt out",
+   "name": "List recent sms opt outs",
    "description": "Retrieves a list of the most recent SMS opt-out changes for each phone numbers used in your workspace. > \ud83d\udcd8 You can filter results by time range using `timestamp_from` and `timestamp_to`.",
    "input": {
     "type": "object",
@@ -3451,36 +3475,8 @@
    }
   },
   {
-   "slug": "pandadoc.list_sections",
-   "name": "List document sections",
-   "description": "Retrieve information about the sections within a document.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Document ID"
-     }
-    },
-    "required": [
-     "document_id"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections",
-    "path": [
-     "document_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
    "slug": "pandadoc.list_template_folders",
-   "name": "List templates folders",
+   "name": "List template folders",
    "description": "Get the list of folders that contain Templates in your account. > \ud83d\udcd8 > > The root folder is not listed in the response. For the full list of folder operations and their limitations, see [Organize Templates and Folders](https://developers.pandadoc.com/docs/organize-folders).",
    "input": {
     "type": "object",
@@ -3491,11 +3487,11 @@
      },
      "count": {
       "type": "integer",
-      "description": "Optionally, specify how many folders to return."
+      "description": "Specify how many items to return per page. Default is 50, maximum is 100."
      },
      "page": {
       "type": "integer",
-      "description": "Optionally, specify which page of the dataset to return."
+      "description": "Specify which page of the dataset to return."
      }
     },
     "required": []
@@ -3523,7 +3519,7 @@
     "properties": {
      "q": {
       "type": "string",
-      "description": "Search query. Filter by template name."
+      "description": "Search query, case-insensitive. Filters the results by name; for documents, also by reference number (stored on the template level)."
      },
      "shared": {
       "type": "boolean",
@@ -3535,7 +3531,7 @@
      },
      "count": {
       "type": "integer",
-      "description": "Specify how many templates to return."
+      "description": "Specify how many items to return per page. Default is 50, maximum is 100."
      },
      "page": {
       "type": "integer",
@@ -3617,7 +3613,7 @@
    }
   },
   {
-   "slug": "pandadoc.list_webhook_event",
+   "slug": "pandadoc.list_webhook_events",
    "name": "List webhook events",
    "description": "This operation retrieves a paginated list of all webhook events.",
    "input": {
@@ -3695,26 +3691,68 @@
    }
   },
   {
-   "slug": "pandadoc.notarization_request_details",
-   "name": "Notarization request details",
-   "description": "Get details about a notarization request by its `id`. Details include: - Basic notarization request information (status, creator, invitees). - Signed documents information with links for downloading. - Notarization session recording information with link for downloading. - Timestamps associated with a notarization request. - Termination reason and details when the notarization session was not comp",
+   "slug": "pandadoc.list_workspaces",
+   "name": "List workspaces",
+   "description": "Get a list of all the active workspaces in the organization.",
    "input": {
     "type": "object",
     "properties": {
-     "session_request_id": {
+     "q": {
       "type": "string",
-      "description": "Notarization Request ID."
+      "description": "Search query, case-insensitive. Filters the results by name; for documents, also by reference number (stored on the template level)."
+     },
+     "count": {
+      "type": "integer",
+      "description": "Specify how many items to return per page. Default is 50, maximum is 100."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number."
      }
     },
-    "required": [
-     "session_request_id"
-    ]
+    "required": []
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v2/notary/notarization-requests/{session_request_id}",
+    "url": "https://api.pandadoc.com/public/v1/workspaces",
+    "path": [],
+    "query": [
+     "q",
+     "count",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.move_document_to_folder",
+   "name": "Move document to folder",
+   "description": "This operation allows you to move a document to a folder by specifying the document ID and folder ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     },
+     "folder_id": {
+      "type": "string",
+      "description": "Specify folder ID."
+     }
+    },
+    "required": [
+     "document_id",
+     "folder_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/move-to-folder/{folder_id}",
     "path": [
-     "session_request_id"
+     "document_id",
+     "folder_id"
     ],
     "query": [],
     "header": [],
@@ -3723,78 +3761,27 @@
    }
   },
   {
-   "slug": "pandadoc.quote_update",
-   "name": "Quote update",
-   "description": "This operation updates the details of a specific quote within a document by specifying the document ID and quote ID.",
+   "slug": "pandadoc.reassign_document_recipient",
+   "name": "Reassign document recipient",
+   "description": "Reassign fields to another signer. > \ud83d\udea7 Before you start > > To change a signer in a document, please ensure that: > > - You have the 'Can Manage Recipients' permission. > - New signer is already created in your contacts. If not, add them using the [Create Contact](https://developers.pandadoc.com/reference/create-contact) endpoint. You can reassign fields to another signer before the original signe",
    "input": {
     "type": "object",
     "properties": {
      "document_id": {
       "type": "string",
-      "description": "Document ID"
-     },
-     "quote_id": {
-      "type": "string",
-      "description": "Quote ID"
-     },
-     "currency": {
-      "type": "string",
-      "description": "Currency code (ISO 4217)"
-     },
-     "summary": {
-      "type": "object",
-      "description": "Summary settings containing adjustments (discounts, fees, taxes) and custom columns that apply to the entire quote / section total."
-     },
-     "sections": {
-      "type": "array",
-      "description": "Quote sections - this property overrides existing sections in the specified order. If you want to change only one section, you must still pass other sections IDs. Otherwise these sections will be removed."
-     },
-     "settings": {
-      "type": "object",
-      "description": "Quote settings. Denotes whether a quote is optional or selected, and selection type inside the section - single, multiple, or custom."
-     }
-    },
-    "required": [
-     "document_id",
-     "quote_id"
-    ]
-   },
-   "request": {
-    "method": "PUT",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/quotes/{quote_id}",
-    "path": [
-     "document_id",
-     "quote_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "currency",
-     "summary",
-     "sections",
-     "settings"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.reassign_document_recipient",
-   "name": "Change signer (reassign document recipient)",
-   "description": "Reassign fields to another signer. > \ud83d\udea7 Before you start > > To change a signer in a document, please ensure that: > > - You have the 'Can Manage Recipients' permission. > - New signer is already created in your contacts. If not, add them using the [Create Contact](https://developers.pandadoc.com/reference/create-contact) endpoint. You can reassign fields to another signer before the original signe",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "Contact uuid."
+      "description": "Specify document ID."
      },
      "recipient_id": {
       "type": "string",
       "description": "Recipient UUID"
      },
+     "id": {
+      "type": "string",
+      "description": "The ID of the recipient to add. - For `kind: contact` \u2014 the contact ID returned by the List Contacts endpoint. - For `kind: contact_group` \u2014 the contact group ID."
+     },
      "kind": {
       "type": "string",
-      "description": "",
+      "description": "Whether the added recipient is a single contact (`contact`) or a whole contact group (`contact_group`).",
       "enum": [
        "contact",
        "contact_group"
@@ -3802,6 +3789,7 @@
      }
     },
     "required": [
+     "document_id",
      "id",
      "kind",
      "recipient_id"
@@ -3809,9 +3797,9 @@
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/recipients/{recipient_id}/reassign",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/recipients/{recipient_id}/reassign",
     "path": [
-     "id",
+     "document_id",
      "recipient_id"
     ],
     "query": [],
@@ -3824,32 +3812,32 @@
    }
   },
   {
-   "slug": "pandadoc.remove_member",
-   "name": "Remove member from workspace",
-   "description": "This operation removes a specified member from a workspace by providing the workspace ID and member ID.",
+   "slug": "pandadoc.refresh_document_linked_object",
+   "name": "Refresh document from linked object",
+   "description": "Pull the latest data from a CRM object linked to the document. This is the same as clicking **Refresh** in the document editor. The refresh updates the document's variables and merge fields with data from the linked CRM object. For HubSpot, Pipedrive, and Salesforce, it also pulls the object's line items into quote blocks and pricing tables, and applies the template's Merge Rules to them. Use [Lis",
    "input": {
     "type": "object",
     "properties": {
-     "workspace_id": {
+     "document_id": {
       "type": "string",
-      "description": "Workspace id"
+      "description": "Specify document ID."
      },
-     "member_id": {
+     "linked_object_id": {
       "type": "string",
-      "description": "Member id"
+      "description": "Specify linked object ID."
      }
     },
     "required": [
-     "member_id",
-     "workspace_id"
+     "document_id",
+     "linked_object_id"
     ]
    },
    "request": {
-    "method": "DELETE",
-    "url": "https://api.pandadoc.com/public/v1/workspaces/{workspace_id}/members/{member_id}",
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/linked-objects/{linked_object_id}/refresh",
     "path": [
-     "workspace_id",
-     "member_id"
+     "document_id",
+     "linked_object_id"
     ],
     "query": [],
     "header": [],
@@ -3858,78 +3846,36 @@
    }
   },
   {
-   "slug": "pandadoc.rename_document_folder",
-   "name": "Rename documents folder",
-   "description": "Rename Documents Folder. For the full list of folder operations and their limitations, see [Organize Documents and Folders](https://developers.pandadoc.com/docs/organize-folders).",
+   "slug": "pandadoc.revert_document_to_draft",
+   "name": "Move document to draft",
+   "description": "Revert your document back to draft to continue editing it. > \ud83d\udcd8 Returning to Draft works for any document status except Removed. ## After you move your document to the Draft status - `Signature` and `Initials` fields are cleared. All other fields stay filled in. - Recipients are **not** notified that the document is back in Draft. - You'll need to resend the document so that recipients can sign the",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "The UUID of the folder that you are renaming."
-     },
-     "name": {
-      "type": "string",
-      "description": "Provide a new name for the folder."
+      "description": "Specify document ID."
      }
     },
     "required": [
-     "id",
-     "name"
+     "document_id"
     ]
    },
    "request": {
-    "method": "PUT",
-    "url": "https://api.pandadoc.com/public/v1/documents/folders/{id}",
+    "method": "POST",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/draft",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
-    "body": [
-     "name"
-    ],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.rename_template_folder",
-   "name": "Rename templates folder",
-   "description": "Rename a templates folder. For the full list of folder operations and their limitations, see [Organize Templates and Folders](https://developers.pandadoc.com/docs/organize-folders).",
-   "input": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string",
-      "description": "The UUID of the folder which you are renaming."
-     },
-     "name": {
-      "type": "string",
-      "description": "Provide a new name for the folder."
-     }
-    },
-    "required": [
-     "id",
-     "name"
-    ]
-   },
-   "request": {
-    "method": "PUT",
-    "url": "https://api.pandadoc.com/public/v1/templates/folders/{id}",
-    "path": [
-     "id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "name"
-    ],
+    "body": [],
     "body_format": "json"
    }
   },
   {
    "slug": "pandadoc.search_catalog_items",
-   "name": "List catalog items search",
+   "name": "Search catalog items",
    "description": "This method searches for items in your [product catalog](https://support.pandadoc.com/en/articles/9714691-product-catalog). Use the `query` parameter to search in title, SKU, description, category name, custom fields name and value. You can also search for items by their type, billing type, and category id. Order search results, in both ascending and descending order, by these item properties: - S",
    "input": {
     "type": "object",
@@ -3978,7 +3924,7 @@
      },
      "no_category": {
       "type": "boolean",
-      "description": ""
+      "description": "When `true`, return only items that have no category assigned."
      }
     },
     "required": []
@@ -4005,7 +3951,7 @@
   },
   {
    "slug": "pandadoc.search_documents_ai",
-   "name": "[beta] list documents search",
+   "name": "[beta] search documents",
    "description": "Find documents from a natural-language query. PandaDoc AI interprets the query and returns the matching documents. PandaDoc offers two document search tools: this AI-powered search and the structured List Documents endpoint. Document Search Tools Guide \u2014 click to expand #### When to use AI Search (this endpoint) - The query is in natural language (e.g., \"show me all completed documents from Q2 202",
    "input": {
     "type": "object",
@@ -4032,83 +3978,15 @@
    }
   },
   {
-   "slug": "pandadoc.section_details",
-   "name": "Document section upload status",
-   "description": "Receive the upload status of the document and sections by their `upload_id`. Requesting document section upload status is useful to ensure a document section upload is in the expected state before calling additional API methods. In response, you receive an array with `sections_uuid`. You can receive information about each section using the [Document Section Info](https://developers.pandadoc.com/re",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Document ID."
-     },
-     "upload_id": {
-      "type": "string",
-      "description": "Upload ID."
-     }
-    },
-    "required": [
-     "document_id",
-     "upload_id"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/uploads/{upload_id}",
-    "path": [
-     "document_id",
-     "upload_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.section_info",
-   "name": "Document section details",
-   "description": "Receive information about each section.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Document ID."
-     },
-     "section_id": {
-      "type": "string",
-      "description": "Section ID."
-     }
-    },
-    "required": [
-     "document_id",
-     "section_id"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/{section_id}",
-    "path": [
-     "document_id",
-     "section_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
    "slug": "pandadoc.send_document",
    "name": "Send document",
    "description": "> \ud83d\udea7 Using the Sandbox Key > > When you use a [sandbox API key](https://developers.pandadoc.com/reference/sandbox-key) during the free trial period, the sender and recipient email addresses must be from the same organisation (email domain). ## Document State - You can only send a document in the `document.draft` status. - After creating a new document, it usually retains a `document.uploaded` statu",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document ID"
+      "description": "Specify document ID."
      },
      "message": {
       "type": "string",
@@ -4140,14 +4018,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/send",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/send",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -4170,20 +4048,20 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "content_library_item_id": {
       "type": "string",
       "description": "Content Library Item ID"
      }
     },
     "required": [
-     "id"
+     "content_library_item_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/content-library-items/{id}",
+    "url": "https://api.pandadoc.com/public/v1/content-library-items/{content_library_item_id}",
     "path": [
-     "id"
+     "content_library_item_id"
     ],
     "query": [],
     "header": [],
@@ -4193,25 +4071,25 @@
   },
   {
    "slug": "pandadoc.status_document",
-   "name": "Document status",
+   "name": "Get document status",
    "description": "It is useful to request document status to ensure a document is in the expected state before calling additional API methods. ### Required Document Statuses Here are some common methods and the `document.status` required to proceed: | API Method | Required Document State | | :------------------- | :---------------------- | | Send A Document | `document.draft` | | Get Document Details | `document.dr",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
       "description": "Specify document ID."
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -4228,7 +4106,7 @@
     "properties": {
      "document_id": {
       "type": "string",
-      "description": "The UUID of the document."
+      "description": "The unique identifier of the document."
      }
     },
     "required": [
@@ -4248,106 +4126,64 @@
    }
   },
   {
+   "slug": "pandadoc.status_document_section_upload",
+   "name": "Get document section upload status",
+   "description": "Receive the upload status of the document and sections by their `upload_id`. Requesting document section upload status is useful to ensure a document section upload is in the expected state before calling additional API methods. In response, you receive an array with `sections_uuid`. You can receive information about each section using the [Document Section Info](https://developers.pandadoc.com/re",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "upload_id": {
+      "type": "string",
+      "description": "Upload ID."
+     }
+    },
+    "required": [
+     "document_id",
+     "upload_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/uploads/{upload_id}",
+    "path": [
+     "document_id",
+     "upload_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "pandadoc.status_template",
    "name": "Template status",
    "description": "## Available Template Statuses The following is a complete list of all possible template statuses returned: | Template Status | Status Description | | :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- | | `template.UPLOADED` | The template upload process has been initiated and is currently ",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "template_id": {
       "type": "string",
       "description": "Template ID"
      }
     },
     "required": [
-     "id"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://api.pandadoc.com/public/v1/templates/{id}",
-    "path": [
-     "id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.template_settings_get",
-   "name": "Get template settings",
-   "description": "Retrieves the settings for a specified template. Only the language field is currently supported.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "template_id": {
-      "type": "string",
-      "description": "Unique identifier of the template to retrieve settings for."
-     }
-    },
-    "required": [
      "template_id"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.pandadoc.com/public/v2/templates/{template_id}/settings",
+    "url": "https://api.pandadoc.com/public/v1/templates/{template_id}",
     "path": [
      "template_id"
     ],
     "query": [],
     "header": [],
     "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.template_settings_update",
-   "name": "Update template settings",
-   "description": "Updates the settings for a specified template. Only the language field is currently supported.",
-   "input": {
-    "type": "object",
-    "properties": {
-     "template_id": {
-      "type": "string",
-      "description": "Unique identifier of the template to update settings for."
-     },
-     "language": {
-      "type": "string",
-      "description": "Document language code (e.g., 'en-US', 'fr-FR').",
-      "enum": [
-       "en-US",
-       "fr-FR",
-       "it-IT",
-       "es-ES",
-       "nl-NL",
-       "de-DE",
-       "pt-BR",
-       "pt-PT",
-       "pl-PL",
-       "sv-SE",
-       "cs-CZ",
-       "da-DK"
-      ]
-     }
-    },
-    "required": [
-     "template_id"
-    ]
-   },
-   "request": {
-    "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v2/templates/{template_id}/settings",
-    "path": [
-     "template_id"
-    ],
-    "query": [],
-    "header": [],
-    "body": [
-     "language"
-    ],
     "body_format": "json"
    }
   },
@@ -4365,6 +4201,10 @@
      "to_membership_id": {
       "type": "string",
       "description": "A unique identifier of a workspace member to whom you want to transfer ownership."
+     },
+     "silent": {
+      "type": "boolean",
+      "description": "If set to `true`, disables the email and in-app notifications about the ownership transfer that are sent to the new documents owner."
      }
     },
     "required": []
@@ -4377,41 +4217,47 @@
     "header": [],
     "body": [
      "from_membership_id",
-     "to_membership_id"
+     "to_membership_id",
+     "silent"
     ],
     "body_format": "json"
    }
   },
   {
    "slug": "pandadoc.transfer_document_ownership",
-   "name": "Update document ownership",
+   "name": "Transfer document ownership",
    "description": "This operation allows transferring the ownership of a document to another user by specifying the document ID and membership ID.",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
       "description": "Specify document ID."
      },
      "membership_id": {
       "type": "string",
       "description": "A unique identifier of a workspace member."
+     },
+     "silent": {
+      "type": "boolean",
+      "description": "If set to `true`, disables the email and in-app notifications about the ownership transfer that are sent to the new document owner."
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/ownership",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/ownership",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
     "body": [
-     "membership_id"
+     "membership_id",
+     "silent"
     ],
     "body_format": "json"
    }
@@ -4437,7 +4283,7 @@
      },
      "type": {
       "type": "string",
-      "description": "",
+      "description": "Kind of catalog item: `regular` items are priced and sold on their own, `bundle` items group other catalog items.",
       "enum": [
        "regular",
        "bundle"
@@ -4482,7 +4328,7 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "contact_id": {
       "type": "string",
       "description": "Contact id."
      },
@@ -4506,6 +4352,10 @@
       "type": "string",
       "description": ""
      },
+     "country": {
+      "type": "string",
+      "description": ""
+     },
      "state": {
       "type": "string",
       "description": ""
@@ -4524,14 +4374,14 @@
      }
     },
     "required": [
-     "id"
+     "contact_id"
     ]
    },
    "request": {
     "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/contacts/{id}",
+    "url": "https://api.pandadoc.com/public/v1/contacts/{contact_id}",
     "path": [
-     "id"
+     "contact_id"
     ],
     "query": [],
     "header": [],
@@ -4541,6 +4391,7 @@
      "company",
      "job_title",
      "phone",
+     "country",
      "state",
      "street_address",
      "city",
@@ -4556,9 +4407,9 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document ID"
+      "description": "Specify document ID."
      },
      "name": {
       "type": "string",
@@ -4602,14 +4453,14 @@
      }
     },
     "required": [
-     "id"
+     "document_id"
     ]
    },
    "request": {
     "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -4637,7 +4488,7 @@
     "properties": {
      "document_id": {
       "type": "string",
-      "description": "The UUID of the document."
+      "description": "The unique identifier of the document."
      },
      "enabled": {
       "type": "boolean",
@@ -4694,9 +4545,9 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "document_id": {
       "type": "string",
-      "description": "Document UUID."
+      "description": "Specify document ID."
      },
      "fields": {
       "type": "array",
@@ -4704,15 +4555,15 @@
      }
     },
     "required": [
-     "fields",
-     "id"
+     "document_id",
+     "fields"
     ]
    },
    "request": {
     "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/documents/{id}/fields",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/fields",
     "path": [
-     "id"
+     "document_id"
     ],
     "query": [],
     "header": [],
@@ -4723,13 +4574,337 @@
    }
   },
   {
+   "slug": "pandadoc.update_document_folder",
+   "name": "Update document folder",
+   "description": "Rename Documents Folder. For the full list of folder operations and their limitations, see [Organize Documents and Folders](https://developers.pandadoc.com/docs/organize-folders).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folder_id": {
+      "type": "string",
+      "description": "The UUID of the folder that you are renaming."
+     },
+     "name": {
+      "type": "string",
+      "description": "Provide a new name for the folder."
+     }
+    },
+    "required": [
+     "folder_id",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.pandadoc.com/public/v1/documents/folders/{folder_id}",
+    "path": [
+     "folder_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_document_recipient",
+   "name": "Update document recipient",
+   "description": "Modify a recipient's personal details, or update a recipient group's name and members. > \ud83d\udea7 Before you start > > To edit a recipient, please ensure that you have the 'Can Edit Document' permission. Use this endpoint to easily fix typos in a recipient's name or email, or to change any other recipient information in a sent document. ### Editing a recipient group When the `recipient_id` points to a re",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     },
+     "recipient_id": {
+      "type": "string",
+      "description": "Recipient UUID."
+     }
+    },
+    "required": [
+     "document_id",
+     "recipient_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/recipients/recipient/{recipient_id}",
+    "path": [
+     "document_id",
+     "recipient_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_document_settings",
+   "name": "Update document settings",
+   "description": "Updates the settings for a specified document.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "language": {
+      "type": "string",
+      "description": "Document language code (e.g., 'en-US', 'fr-FR').",
+      "enum": [
+       "en-US",
+       "fr-FR",
+       "it-IT",
+       "es-ES",
+       "nl-NL",
+       "de-DE",
+       "pt-BR",
+       "pt-PT",
+       "pl-PL",
+       "sv-SE",
+       "cs-CZ",
+       "da-DK"
+      ]
+     },
+     "qualified_electronic_signature": {
+      "type": "boolean",
+      "description": "Indicates whether the document requires a Qualified Electronic Signature (QES) during the signing process. If `true`, signers must complete the document using a third-party qualified electronic signature provider according to supported verification rules."
+     },
+     "expires_in": {
+      "type": "integer",
+      "description": "Document expiration in days. Minimum is 1 day."
+     },
+     "suggest_edits": {
+      "type": "boolean",
+      "description": "Enables or disables Suggest Edits (redlining) for the document. When `true`, recipients can suggest edits to the document content. Can only be changed while the document is in `draft` status."
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/v2/documents/{document_id}/settings",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "language",
+     "qualified_electronic_signature",
+     "expires_in",
+     "suggest_edits"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_document_status",
+   "name": "Update document status",
+   "description": "PandaDoc has eight document statuses, but you can manually set your document status to only four: ### Document statuses - Completed - `document.completed` - API code `2` - Expired - `document.voided` - code `11` - Paid - `document.paid` - code `10`. **Important**: You can only set it if you have a payment app connected. - Declined - `document.declined` - code `12` > \ud83d\udea7 Pass a numeric code for the c",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     },
+     "status": {
+      "type": "integer",
+      "description": "Number code for the target document status. See notes for the codes corresponding to each status.",
+      "enum": [
+       2,
+       10,
+       11,
+       12
+      ]
+     },
+     "note": {
+      "type": "string",
+      "description": "Provide \u201cprivate notes\u201d regarding the manual status change."
+     },
+     "notify_recipients": {
+      "type": "boolean",
+      "description": "Send a notification email about the status change to all recipients."
+     }
+    },
+    "required": [
+     "document_id",
+     "status"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/status",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "status",
+     "note",
+     "notify_recipients"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_document_status_with_upload",
+   "name": "Update document status with upload",
+   "description": "PandaDoc has eight document statuses, but you can manually set your document status to only four: ### Document statuses - Completed - `document.completed` - API code `2` - Expired - `document.voided` - code `11` - Paid - `document.paid` - code `10`. **Important**: You can only set it if you have a payment app connected. - Declined - `document.declined` - code `12` > \ud83d\udea7 Pass a numeric code for the c",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "Specify document ID."
+     },
+     "file": {
+      "type": "string",
+      "description": "Binary attachment file"
+     },
+     "data": {
+      "type": "object",
+      "description": "Request body for manually changing a document's status."
+     }
+    },
+    "required": [
+     "document_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/status?upload",
+    "path": [
+     "document_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_member_role",
+   "name": "Update workspace member role",
+   "description": "Change the role of an existing workspace member. - You must be an organization admin, a workspace admin, or hold a role with permission to edit member roles to call this endpoint. - The `role` field accepts either a built-in role name (`Admin`, `Manager`, `Member`, `Collaborator`) or the name of a custom role defined for the workspace. - The role of the workspace owner cannot be changed. - The rol",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace id."
+     },
+     "member_id": {
+      "type": "string",
+      "description": "Member id."
+     },
+     "role": {
+      "type": "string",
+      "description": "Role for a member.",
+      "enum": [
+       "Admin",
+       "Manager",
+       "Member",
+       "Collaborator"
+      ]
+     }
+    },
+    "required": [
+     "member_id",
+     "role",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/v1/workspaces/{workspace_id}/members/{member_id}/role",
+    "path": [
+     "workspace_id",
+     "member_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "role"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_quote",
+   "name": "Quote update",
+   "description": "This operation updates the details of a specific quote within a document by specifying the document ID and quote ID. > \ud83d\udcd8 **Permissions** > > Requires the 'Can Edit Document' and 'Can Edit Content' permissions. > The document must be in Draft (`document.draft`). > Updating quotes is available on plans that include > [Product Catalog](https://support.pandadoc.com/en/articles/9714691-product-catalog)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "description": "The unique identifier of the document."
+     },
+     "quote_id": {
+      "type": "string",
+      "description": "Quote ID"
+     },
+     "currency": {
+      "type": "string",
+      "description": "Currency code (ISO 4217)"
+     },
+     "summary": {
+      "type": "object",
+      "description": "Summary settings containing adjustments (discounts, fees, taxes) and custom columns that apply to the entire quote / section total."
+     },
+     "sections": {
+      "type": "array",
+      "description": "Quote sections - this property overrides existing sections in the specified order. If you want to change only one section, you must still pass other sections IDs. Otherwise these sections will be removed."
+     },
+     "settings": {
+      "type": "object",
+      "description": "Quote settings. Denotes whether a quote is optional or selected, and selection type inside the section - single, multiple, or custom."
+     }
+    },
+    "required": [
+     "document_id",
+     "quote_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/quotes/{quote_id}",
+    "path": [
+     "document_id",
+     "quote_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "currency",
+     "summary",
+     "sections",
+     "settings"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "pandadoc.update_template",
-   "name": "Template update",
+   "name": "Update template",
    "description": "Update a template. Currently supports updating template variables (`tokens`) and managing template roles. > \ud83d\udea7 Template status > > You can only update a template in the PROCESSED status (`template.PROCESSED`). > > After creating a new template, it usually retains a `template.uploaded` status for 3-5 seconds while the template syncs across PandaDoc servers. When the template is available for further",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "template_id": {
       "type": "string",
       "description": "Template ID"
      },
@@ -4743,20 +4918,153 @@
      }
     },
     "required": [
-     "id"
+     "template_id"
     ]
    },
    "request": {
     "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/templates/{id}",
+    "url": "https://api.pandadoc.com/public/v1/templates/{template_id}",
     "path": [
-     "id"
+     "template_id"
     ],
     "query": [],
     "header": [],
     "body": [
      "tokens",
      "roles"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_template_approval_workflow",
+   "name": "[beta] update template approval workflow",
+   "description": "Creates or replaces the Submit for approval configuration on a template. A template has at most one configuration; this operation always writes the full desired end-state. `steps` lists the stages in the approval order and must contain at least one stage. The property name stays `steps` so it matches `selected_approvers.steps` on Send Document. Learn more about [approval workflows](https://support",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Unique identifier of the template."
+     },
+     "is_enabled": {
+      "type": "boolean",
+      "description": "Whether Submit for approval runs when a document is created from this template. Set to `false` to turn it off while keeping its stages. Defaults to `true` when omitted."
+     },
+     "is_ordering_enabled": {
+      "type": "boolean",
+      "description": "Approval order. When `true`, the document goes to one approver at a time. When `false`, every approver is requested together. Defaults to `true` when omitted. An unconfigured GET returns `false`. That empty state is not this default. Set the field, or omit it, when building a create request from that GET body."
+     },
+     "is_editing_allowed": {
+      "type": "boolean",
+      "description": "Whether the approvers and approval groups can be edited on documents created from this template."
+     },
+     "steps": {
+      "type": "array",
+      "description": "Stages in the approval order. Each stage is one approver or one approval group. At least 1 stage, at most 50, and at most 100 approvers across all stages. A stage with one approver counts as one approver. A stage with an approval group counts as each approver in that group. An empty array is rejected. To turn Submit for approval off without dropping its stages, set `is_enabled` to `false`."
+     }
+    },
+    "required": [
+     "steps",
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.pandadoc.com/public/beta/templates/{template_id}/approval-workflow",
+    "path": [
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "is_enabled",
+     "is_ordering_enabled",
+     "is_editing_allowed",
+     "steps"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_template_folder",
+   "name": "Update template folder",
+   "description": "Rename a templates folder. For the full list of folder operations and their limitations, see [Organize Templates and Folders](https://developers.pandadoc.com/docs/organize-folders).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folder_id": {
+      "type": "string",
+      "description": "The UUID of the folder that you are renaming."
+     },
+     "name": {
+      "type": "string",
+      "description": "Provide a new name for the folder."
+     }
+    },
+    "required": [
+     "folder_id",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.pandadoc.com/public/v1/templates/folders/{folder_id}",
+    "path": [
+     "folder_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pandadoc.update_template_settings",
+   "name": "Update template settings",
+   "description": "Updates the settings for a specified template. Only the language field is currently supported.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Unique identifier of the template to update settings for."
+     },
+     "language": {
+      "type": "string",
+      "description": "Document language code (e.g., 'en-US', 'fr-FR').",
+      "enum": [
+       "en-US",
+       "fr-FR",
+       "it-IT",
+       "es-ES",
+       "nl-NL",
+       "de-DE",
+       "pt-BR",
+       "pt-PT",
+       "pl-PL",
+       "sv-SE",
+       "cs-CZ",
+       "da-DK"
+      ]
+     }
+    },
+    "required": [
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/v2/templates/{template_id}/settings",
+    "path": [
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "language"
     ],
     "body_format": "json"
    }
@@ -4803,7 +5111,7 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "webhook_subscription_id": {
       "type": "string",
       "description": "Webhook subscription uuid"
      },
@@ -4829,14 +5137,14 @@
      }
     },
     "required": [
-     "id"
+     "webhook_subscription_id"
     ]
    },
    "request": {
     "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{id}",
+    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{webhook_subscription_id}",
     "path": [
-     "id"
+     "webhook_subscription_id"
     ],
     "query": [],
     "header": [],
@@ -4857,20 +5165,20 @@
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "webhook_subscription_id": {
       "type": "string",
       "description": "Webhook subscription uuid"
      }
     },
     "required": [
-     "id"
+     "webhook_subscription_id"
     ]
    },
    "request": {
     "method": "PATCH",
-    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{id}/shared-key",
+    "url": "https://api.pandadoc.com/public/v1/webhook-subscriptions/{webhook_subscription_id}/shared-key",
     "path": [
-     "id"
+     "webhook_subscription_id"
     ],
     "query": [],
     "header": [],
@@ -4923,88 +5231,50 @@
    }
   },
   {
-   "slug": "pandadoc.upload_section",
-   "name": "Create document section",
-   "description": "With this endpoint, you can add a new section to an existing PandaDoc document (create a bundle). You can upload a section to the document using a PandaDoc template or a file by URL. > \u23f1\ufe0f Document Section creation is a non-blocking (asynchronous) operation > > The document creation process may take some time. > > With a successful request, you receive a response with the created upload ID and stat",
+   "slug": "pandadoc.update_workspace_privacy_settings",
+   "name": "[beta] update workspace privacy settings",
+   "description": "Updates one or more AI privacy settings for a workspace in your organization. This is a PATCH: include only the fields you want to change. Fields you omit keep their current values. Unknown properties are ignored. You must be an **organization admin**. Organization admin is an organization-wide role and is separate from workspace admin. Workspace admin alone is not enough for this endpoint. ## Wri",
    "input": {
     "type": "object",
     "properties": {
-     "document_id": {
+     "workspace_id": {
       "type": "string",
-      "description": "Document ID"
+      "description": "Workspace id."
      },
-     "merge_field_scope": {
-      "type": "string",
-      "description": "Determines how the fields are mapped when creating a section. * document: Default value. The fields of the entire document are updated. * upload: Only the fields from the created section are updated. The merge field is appended with the upload ID.",
-      "enum": [
-       "document",
-       "upload"
-      ]
+     "ai_features_enabled": {
+      "type": "boolean",
+      "description": "Master switch for AI features. Setting it to `false` also disables `ai_on_premises_processing_enabled`, `ai_cloud_third_party_enabled`, `ai_on_premises_training_enabled`, and `ai_third_party_training_enabled`."
+     },
+     "ai_on_premises_processing_enabled": {
+      "type": "boolean",
+      "description": "Whether PandaDoc-operated AI processing is enabled."
+     },
+     "ai_cloud_third_party_enabled": {
+      "type": "boolean",
+      "description": "Whether third-party cloud AI processing is enabled."
+     },
+     "ai_third_party_training_enabled": {
+      "type": "boolean",
+      "description": "Whether third-party model training is enabled."
      }
     },
     "required": [
-     "document_id"
+     "workspace_id"
     ]
    },
    "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/uploads",
+    "method": "PATCH",
+    "url": "https://api.pandadoc.com/public/beta/privacy-settings/workspaces/{workspace_id}",
     "path": [
-     "document_id"
+     "workspace_id"
     ],
-    "query": [
-     "merge_field_scope"
-    ],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
-   "slug": "pandadoc.upload_section_with_upload",
-   "name": "Create document section from file upload",
-   "description": "With this endpoint, you can add a new section to an existing PandaDoc document (create a bundle). The section is created from a file you upload. The file can be a PDF, DocX, or RTF. > \ud83d\udcd8 We've prepared two samples that you can use to test the request. > Download them here: > > - [Download a Sample PDF with Form Fields](https://cdn2.hubspot.net/hubfs/2127247/public-templates/SamplePandaDocPdf_FormFi",
-   "input": {
-    "type": "object",
-    "properties": {
-     "document_id": {
-      "type": "string",
-      "description": "Document ID"
-     },
-     "merge_field_scope": {
-      "type": "string",
-      "description": "Determines how the fields are mapped when creating a section. * document: Default value. The fields of the entire document are updated. * upload: Only the fields from the created section are updated. The merge field is appended with the upload ID.",
-      "enum": [
-       "document",
-       "upload"
-      ]
-     },
-     "file": {
-      "type": "string",
-      "description": "Binary PDF/DocX/RTF File."
-     },
-     "data": {
-      "type": "object",
-      "description": ""
-     }
-    },
-    "required": [
-     "document_id"
-    ]
-   },
-   "request": {
-    "method": "POST",
-    "url": "https://api.pandadoc.com/public/v1/documents/{document_id}/sections/uploads?upload",
-    "path": [
-     "document_id"
-    ],
-    "query": [
-     "merge_field_scope"
-    ],
+    "query": [],
     "header": [],
     "body": [
-     "file",
-     "data"
+     "ai_features_enabled",
+     "ai_on_premises_processing_enabled",
+     "ai_cloud_third_party_enabled",
+     "ai_third_party_training_enabled"
     ],
     "body_format": "json"
    }

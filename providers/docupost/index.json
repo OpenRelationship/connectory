@@ -1,0 +1,767 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "docupost",
+ "source": "https://api.docupost.com/openapi.yaml",
+ "operations": [
+  {
+   "slug": "docupost.cancel_check",
+   "name": "Cancel a check",
+   "description": "| Check `status` | Result | |---|---| | `queued` | Canceled immediately. Never printed or charged. | | `processing` | `409 mailing_processing`. Retry in a few seconds. | | `accepted` | Canceled and refunded if it hasn't gone to print yet; otherwise `409 not_cancelable`. Priority and FedEx checks, and checks drawn on non-`bank_` accounts once printed, can only be canceled from the dashboard. | | `f",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/v2/checks/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.cancel_letter",
+   "name": "Cancel a letter",
+   "description": "| Letter `status` | Result | |---|---| | `queued` | Canceled immediately. Never printed or charged. | | `processing` | `409 mailing_processing`. Retry in a few seconds. | | `accepted` | Canceled and refunded if still inside the cancellation window (from about 5 minutes to a few hours after submission, not guaranteed); otherwise `409 not_cancelable`. FedEx Overnight letters can't be canceled once a",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/v2/letters/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.cancel_postcard",
+   "name": "Cancel a postcard",
+   "description": "| Postcard `status` | Result | |---|---| | `queued` | Canceled immediately. Never printed or charged. | | `processing` | `409 mailing_processing`. Retry in a few seconds. | | `accepted` | Canceled and refunded if it hasn't gone to print yet; otherwise `409 not_cancelable`. Postcards sent to many recipients from the dashboard can only be canceled there. | | `failed`, `canceled` | `409 not_cancelabl",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/v2/postcards/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.create_check",
+   "name": "Send a check",
+   "description": "Validates the check and queues it. Returns `202` with the check in status `queued`. Retrying with the same `Idempotency-Key` returns the original object (`200`, header `Idempotent-Replayed: true`) instead of sending again.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Optional. For safe retries: a request repeated with the same key and body within 24 hours returns the original object (`Idempotent-Replayed: true`) instead of mailing again. Use a value unique to each piece (your record ID or a UUID), never a fixed value, or later sends return the first piece instead of mailing."
+     },
+     "to": {
+      "type": "object",
+      "description": ""
+     },
+     "from": {
+      "type": "object",
+      "description": ""
+     },
+     "amount": {
+      "type": "number",
+      "description": "Dollars"
+     },
+     "bank_account_id": {
+      "type": "string",
+      "description": "From DocuPost support."
+     },
+     "memo": {
+      "type": "string",
+      "description": ""
+     },
+     "check_number": {
+      "type": "integer",
+      "description": ""
+     },
+     "attachment_url": {
+      "type": "string",
+      "description": "PDF to include with the check (e.g. an invoice)."
+     },
+     "mail_class": {
+      "type": "string",
+      "description": "Accounts whose ID starts with `bank_` support `usps_first_class` only.",
+      "enum": [
+       "usps_first_class",
+       "usps_first_class_tracked",
+       "usps_priority",
+       "fedex_overnight"
+      ]
+     },
+     "require_approval": {
+      "type": "boolean",
+      "description": "Hold the check until someone approves it in the dashboard."
+     }
+    },
+    "required": [
+     "amount",
+     "bank_account_id",
+     "from",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/v2/checks",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "to",
+     "from",
+     "amount",
+     "bank_account_id",
+     "memo",
+     "check_number",
+     "attachment_url",
+     "mail_class",
+     "require_approval"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.create_letter",
+   "name": "Send a letter",
+   "description": "Validates the letter and queues it. Returns `202` with the letter in status `queued`; poll [Get a letter](#tag/letters/GET/v2/letters/{id}) until it's `accepted` or `failed`. Send exactly one of `document.url` (a public PDF link, max 10 MB, US Letter recommended) or `document.html` (max 9,000 characters). Retrying with the same `Idempotency-Key` returns the original object (`200`, header `Idempote",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Optional. For safe retries: a request repeated with the same key and body within 24 hours returns the original object (`Idempotent-Replayed: true`) instead of mailing again. Use a value unique to each piece (your record ID or a UUID), never a fixed value, or later sends return the first piece instead of mailing."
+     },
+     "to": {
+      "type": "object",
+      "description": ""
+     },
+     "from": {
+      "type": "object",
+      "description": ""
+     },
+     "document": {
+      "type": "string",
+      "description": "Exactly one of `url`, `html` or `upload_id`."
+     },
+     "mail_class": {
+      "type": "string",
+      "description": "International recipients: `usps_first_class` only. `fedex_overnight` is US recipients only, with no `extra_service` or return envelope.",
+      "enum": [
+       "usps_first_class",
+       "usps_standard",
+       "usps_priority",
+       "usps_priority_express",
+       "fedex_overnight"
+      ]
+     },
+     "extra_service": {
+      "type": "string",
+      "description": "`usps_first_class` only, and not for international recipients.",
+      "enum": [
+       "certified",
+       "certified_return_receipt"
+      ]
+     },
+     "color": {
+      "type": "boolean",
+      "description": "FedEx Overnight letters are always printed (and priced) in color, so `color` is `true` for them."
+     },
+     "double_sided": {
+      "type": "boolean",
+      "description": ""
+     },
+     "return_envelope": {
+      "type": "string",
+      "description": "`standard`: a return envelope the recipient stamps. `prepaid`: postage paid; not available with `usps_standard` or international recipients. Both kinds work with certified mail (`extra_service`). No return envelopes of either kind with `usps_priority`, `usps_priority_express` or `fedex_overnight`.",
+      "enum": [
+       "none",
+       "standard",
+       "prepaid"
+      ]
+     },
+     "envelope_logo_url": {
+      "type": "string",
+      "description": "Your logo on the envelope (DocuPost Premium)."
+     },
+     "custom_envelope_id": {
+      "type": "string",
+      "description": "Your custom printed envelope, if DocuPost has set one up (we provide the ID). Used for domestic `usps_first_class` letters without `extra_service` or a prepaid return envelope; otherwise a standard envelope is used."
+     },
+     "description": {
+      "type": "string",
+      "description": "Your own note. Shown in the dashboard and CSV exports"
+     }
+    },
+    "required": [
+     "document",
+     "from",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/v2/letters",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "to",
+     "from",
+     "document",
+     "mail_class",
+     "extra_service",
+     "color",
+     "double_sided",
+     "return_envelope",
+     "envelope_logo_url",
+     "custom_envelope_id",
+     "description"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.create_postcard",
+   "name": "Send a postcard",
+   "description": "Validates the postcard and queues it. Returns `202` with the postcard in status `queued`. Retrying with the same `Idempotency-Key` returns the original object (`200`, header `Idempotent-Replayed: true`) instead of sending again.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Optional. For safe retries: a request repeated with the same key and body within 24 hours returns the original object (`Idempotent-Replayed: true`) instead of mailing again. Use a value unique to each piece (your record ID or a UUID), never a fixed value, or later sends return the first piece instead of mailing."
+     },
+     "to": {
+      "type": "object",
+      "description": ""
+     },
+     "from": {
+      "type": "object",
+      "description": ""
+     },
+     "size": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "4x6",
+       "6x9"
+      ]
+     },
+     "front_image_url": {
+      "type": "string",
+      "description": ""
+     },
+     "back_image_url": {
+      "type": "string",
+      "description": "Leave a clear area for the address and postage."
+     },
+     "description": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "back_image_url",
+     "from",
+     "front_image_url",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/v2/postcards",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "to",
+     "from",
+     "size",
+     "front_image_url",
+     "back_image_url",
+     "description"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.create_upload",
+   "name": "Create an upload link, or import a pdf from a link",
+   "description": "With no body, creates an upload link: the response has a one-time `upload_url` for whoever has the PDF. With `{ \"url\": \"https://...\" }`, DocuPost downloads the PDF from that link right away (https only, up to 10 MB) and the response is already `uploaded`, with the page count. Use this for a link that won't last until the letter is submitted, such as a temporary download link.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "An https link to a PDF to download now."
+     },
+     "file_name": {
+      "type": "string",
+      "description": "Name shown for the file. Default `document.pdf`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/v2/uploads",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "file_name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_account",
+   "name": "Get your balance",
+   "description": "Get your balance",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/account",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_check",
+   "name": "Get a check",
+   "description": "Once `accepted`, includes the payee, amount, memo, cost, a dashboard link and a `delivery` object.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/checks/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_check_price",
+   "name": "Price a check",
+   "description": "DocuPost's fee for printing and mailing. The check amount itself isn't included; your bank pays it when the check is deposited.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "mail_class": {
+      "type": "string",
+      "description": "Accounts whose ID starts with `bank_` support `usps_first_class` only.",
+      "enum": [
+       "usps_first_class",
+       "usps_first_class_tracked",
+       "usps_priority",
+       "fedex_overnight"
+      ]
+     },
+     "attachment_pages": {
+      "type": "integer",
+      "description": "Pages in the PDF you'd send as `attachment_url`."
+     },
+     "quantity": {
+      "type": "integer",
+      "description": "How many to price. `total` is `unit_price` x `quantity`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/prices/checks",
+    "path": [],
+    "query": [
+     "mail_class",
+     "attachment_pages",
+     "quantity"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_letter",
+   "name": "Get a letter",
+   "description": "Once `accepted`, includes cost, page count, a dashboard link and a `delivery` object.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/letters/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_letter_price",
+   "name": "Price a letter",
+   "description": "The same options as **Send a letter**, as query parameters. Invalid combinations are `422`, just as they would be when sending.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "pages": {
+      "type": "integer",
+      "description": "Pages in the document. Limits depend on the mail class, sides and destination (for example, FedEx Overnight up to 80 pages, international up to 9 double-sided); a request over a limit returns `422` naming it."
+     },
+     "color": {
+      "type": "boolean",
+      "description": "Always `true` for `fedex_overnight`, which is printed only in color."
+     },
+     "double_sided": {
+      "type": "boolean",
+      "description": "Doesn't change the price."
+     },
+     "mail_class": {
+      "type": "string",
+      "description": "International recipients: `usps_first_class` only.",
+      "enum": [
+       "usps_first_class",
+       "usps_standard",
+       "usps_priority",
+       "usps_priority_express",
+       "fedex_overnight"
+      ]
+     },
+     "extra_service": {
+      "type": "string",
+      "description": "`usps_first_class` only, and not for international recipients.",
+      "enum": [
+       "certified",
+       "certified_return_receipt"
+      ]
+     },
+     "return_envelope": {
+      "type": "string",
+      "description": "Not available with priority mail or `fedex_overnight`. `prepaid` also not with `usps_standard` or international recipients. Both kinds work with `extra_service`.",
+      "enum": [
+       "none",
+       "standard",
+       "prepaid"
+      ]
+     },
+     "country": {
+      "type": "string",
+      "description": "Recipient country, 2-letter ISO code. Outside the US adds an international fee."
+     },
+     "quantity": {
+      "type": "integer",
+      "description": "How many to price. `total` is `unit_price` x `quantity`."
+     }
+    },
+    "required": [
+     "pages"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/prices/letters",
+    "path": [],
+    "query": [
+     "pages",
+     "color",
+     "double_sided",
+     "mail_class",
+     "extra_service",
+     "return_envelope",
+     "country",
+     "quantity"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_postcard",
+   "name": "Get a postcard",
+   "description": "Once `accepted`, includes the addresses, size, cost, a dashboard link and a `delivery` object.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/postcards/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_postcard_price",
+   "name": "Price a postcard",
+   "description": "Price a postcard",
+   "input": {
+    "type": "object",
+    "properties": {
+     "size": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "4x6",
+       "6x9"
+      ]
+     },
+     "country": {
+      "type": "string",
+      "description": "Recipient country, 2-letter ISO code. Outside the US adds an international fee."
+     },
+     "quantity": {
+      "type": "integer",
+      "description": "How many to price. `total` is `unit_price` x `quantity`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/prices/postcards",
+    "path": [],
+    "query": [
+     "size",
+     "country",
+     "quantity"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.get_upload",
+   "name": "Check an upload",
+   "description": "Check an upload",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/uploads/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.list_letters",
+   "name": "List letters",
+   "description": "Your letters, newest first, including letters sent from the dashboard, the v1 API and integrations. Only submitted letters are listed; letters still queued, or that failed before submission, are available through [Get a letter](#tag/letters/GET/v2/letters/{id}). Keep `created_after` recent: narrow windows are faster.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "created_after": {
+      "type": "string",
+      "description": "Default: 30 days ago. Earliest: 2024-04-27."
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     },
+     "cursor": {
+      "type": "string",
+      "description": "`next_cursor` from the previous page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/letters",
+    "path": [],
+    "query": [
+     "created_after",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.list_senders",
+   "name": "List saved sender addresses",
+   "description": "The sender (return) addresses saved in your DocuPost dashboard, the default one first. Use one as `from` when you send. Senders are always US addresses; `company` is shown for reference but isn't accepted in `from`.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.docupost.com/api/v2/senders",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "docupost.mcp",
+   "name": "Mcp server (for ai apps)",
+   "description": "The address you give Claude, ChatGPT and other AI apps: `https://api.docupost.com/mcp`. **You don't call it yourself;** your AI app does, after you connect it (see the guide above). For developers: [Model Context Protocol](https://modelcontextprotocol.io) over Streamable HTTP, one JSON-RPC message per request, plain JSON answers. Authenticate with an OAuth access token (discovered from `/.well-kno",
+   "input": {
+    "type": "object",
+    "properties": {
+     "jsonrpc": {
+      "type": "string",
+      "description": ""
+     },
+     "id": {
+      "type": [
+       "integer",
+       "string"
+      ],
+      "description": ""
+     },
+     "method": {
+      "type": "string",
+      "description": ""
+     },
+     "params": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "jsonrpc",
+     "method"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.docupost.com/api/mcp",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "jsonrpc",
+     "id",
+     "method",
+     "params"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}
