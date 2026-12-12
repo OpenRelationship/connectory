@@ -290,7 +290,7 @@
   {
    "slug": "tally.get_forms_formId_analytics_dimensions",
    "name": "Retrieve form dimensions",
-   "description": "Returns visitor breakdowns by source, browser, OS, device, and location.",
+   "description": "Returns visitor breakdowns by source, browser, OS, device, location, and form language.",
    "input": {
     "type": "object",
     "properties": {
@@ -585,7 +585,7 @@
       "description": "The ID of the form"
      },
      "page": {
-      "type": "number",
+      "type": "integer",
       "description": "Page number for pagination (default: 1)"
      },
      "filter": {
@@ -610,7 +610,7 @@
       "description": "Get submissions that came after a specific submission ID"
      },
      "limit": {
-      "type": "number",
+      "type": "integer",
       "description": "Number of submissions to return per page (default: 50, max: 500)"
      }
     },
@@ -743,12 +743,16 @@
     "type": "object",
     "properties": {
      "page": {
-      "type": "number",
+      "type": "integer",
       "description": "Page number for pagination (default: 1)"
      },
      "limit": {
-      "type": "number",
+      "type": "integer",
       "description": "Number of webhooks per page (default: 25, max: 100)"
+     },
+     "formId": {
+      "type": "string",
+      "description": "Only list the webhooks of this form. Returns 404 when the form does not exist or you cannot access it."
      }
     },
     "required": []
@@ -759,7 +763,8 @@
     "path": [],
     "query": [
      "page",
-     "limit"
+     "limit",
+     "formId"
     ],
     "header": [],
     "body": [],
@@ -778,7 +783,7 @@
       "description": "The ID of the webhook"
      },
      "page": {
-      "type": "number",
+      "type": "integer",
       "description": "Page number for pagination (default: 1)"
      }
     },
@@ -1027,10 +1032,6 @@
       "type": "string",
       "description": "The ID of the webhook to update"
      },
-     "formId": {
-      "type": "string",
-      "description": "The ID of the form the webhook is for"
-     },
      "url": {
       "type": "string",
       "description": "The URL to send webhook events to"
@@ -1054,7 +1055,6 @@
     },
     "required": [
      "eventTypes",
-     "formId",
      "isEnabled",
      "url",
      "webhookId"
@@ -1069,7 +1069,6 @@
     "query": [],
     "header": [],
     "body": [
-     "formId",
      "url",
      "signingSecret",
      "httpHeaders",
@@ -1092,7 +1091,7 @@
      },
      "name": {
       "type": "string",
-      "description": "The new name for the workspace"
+      "description": "The new name for the workspace. Leading and trailing whitespace is removed."
      }
     },
     "required": [
@@ -1117,13 +1116,13 @@
   {
    "slug": "tally.patch_workspaces_workspaceId_folders_id",
    "name": "Update a folder",
-   "description": "Renames a folder by its ID. Requires a Pro subscription.",
+   "description": "Renames a folder by its ID, or moves it into another folder or workspace. Requires a Pro subscription.",
    "input": {
     "type": "object",
     "properties": {
      "workspaceId": {
       "type": "string",
-      "description": "The ID of the workspace the folder belongs to"
+      "description": "The ID of the workspace to move the folder to. Its forms and subfolders move with it. Without parentId, the folder lands at the root of that workspace."
      },
      "id": {
       "type": "string",
@@ -1131,12 +1130,15 @@
      },
      "name": {
       "type": "string",
-      "description": "The new name for the folder"
+      "description": "The new name for the folder. Leading and trailing whitespace is removed."
+     },
+     "parentId": {
+      "type": "string",
+      "description": "The ID of the folder to move this folder into. It must be a folder in the destination workspace: workspaceId when you send it, otherwise the folder's current workspace. Use null to move it to the workspace root."
      }
     },
     "required": [
      "id",
-     "name",
      "workspaceId"
     ]
    },
@@ -1150,7 +1152,9 @@
     "query": [],
     "header": [],
     "body": [
-     "name"
+     "name",
+     "workspaceId",
+     "parentId"
     ],
     "body_format": "json"
    }
@@ -1231,7 +1235,7 @@
      },
      "emails": {
       "type": "string",
-      "description": "Comma or semicolon separated list of email addresses to invite"
+      "description": "Comma or semicolon separated list of email addresses to invite, at most 100 unique addresses"
      }
     },
     "required": [
@@ -1353,7 +1357,7 @@
     "properties": {
      "name": {
       "type": "string",
-      "description": "The name of the workspace"
+      "description": "The name of the workspace. Leading and trailing whitespace is removed."
      }
     },
     "required": [
@@ -1385,7 +1389,7 @@
      },
      "name": {
       "type": "string",
-      "description": "The name of the folder"
+      "description": "The name of the folder. Leading and trailing whitespace is removed."
      },
      "parentId": {
       "type": "string",

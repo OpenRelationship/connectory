@@ -1,0 +1,2805 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "happy-scribe",
+ "source": "https://docs.happyscribe.com/openapi.yaml",
+ "operations": [
+  {
+   "slug": "happy-scribe.archive_workspace",
+   "name": "Archive a workspace",
+   "description": "Archives the workspace. Only the workspace owner can do this, and the consequences are immediate and serious: the workspace's subscription is cancelled, every member loses access, and it can no longer be acted on through the API. Thirty days later its content \u2014 conversations, media, folders, glossaries \u2014 is permanently deleted. There is no way to undo an archive through the API; contact support wi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/workspaces/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.cancel_bot",
+   "name": "Cancel a bot",
+   "description": "Cancels a bot created through the API, for example when its meeting is cancelled. What happens depends on its status: | Status | Result | | -- | -- | | `queued` | The bot is withdrawn, its status becomes `cancelled`, and `bot.cancelled` is sent. In the seconds after dispatch, before it joins, it cannot be stopped yet: `409`, retry shortly. | | `joining`, `in_call` | The bot leaves the call. Anythi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Happyscribe-Version": {
+      "type": "string",
+      "description": "Serve this request as the API was on this date. Any ISO date works \u2014 it resolves to the newest version on or before it \u2014 and it never changes your key's pin. See [Versioning](/api-reference/changelog#versioning)."
+     },
+     "id": {
+      "type": "string",
+      "description": "Bot ID, beginning with `bot_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/bots/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "Happyscribe-Version"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.confirm_order",
+   "name": "Confirm an order",
+   "description": "Confirms an order previously created with `confirm: false`. Once confirmed, the order begins processing according to the selected service type.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the order (UUID format)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/orders/{id}/confirm",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_agent_session",
+   "name": "Exchange a handoff code for credentials",
+   "description": "Turns the code a user copied from the agent handoff page (`https://www.happyscribe.com/app/agent_sessions/new`) into that user's personal API key and a workspace the user can write to. No API key is needed for this call: the code is the credential. Codes expire five minutes after the page loads. See [auth.md](/auth.md) for the full agent flow.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/agent_sessions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_bot",
+   "name": "Create a bot",
+   "description": "Dispatches a notetaker bot to a Zoom, Google Meet, or Microsoft Teams call. The bot records the call, creates a conversation, and generates a summary. Returns `201 Created` after the bot is dispatched. It usually joins within seconds but can take up to 3 minutes depending on availability. A bot is one way of recording a meeting: it creates the meeting at once (`meeting_id`), and the meeting holds ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace that owns the bot. The API-key user must be a member. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "meeting_url": {
+      "type": "string",
+      "description": "Zoom, Google Meet, or Microsoft Teams join URL. URLs without a scheme are normalized to HTTPS."
+     },
+     "join_at": {
+      "type": "string",
+      "description": "Optional future ISO 8601 timestamp with a UTC offset at which the notetaker should join. If omitted, dispatch is immediate."
+     },
+     "language": {
+      "type": "string",
+      "description": "Optional transcription language, `auto` or `multi`. See [Languages](/api-reference/languages)."
+     },
+     "participants": {
+      "type": "array",
+      "description": "Optional participant list of up to 100 objects."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     },
+     "member_id": {
+      "type": "string",
+      "description": "Optional member whose meeting this is, beginning with `mem_`. The meeting is theirs (their meetings list, their policy, and they are its organizer). Without it the meeting is the workspace's."
+     },
+     "bot_name": {
+      "type": "string",
+      "description": "Display name of the notetaker in the call. Defaults to the workspace's brand kit."
+     },
+     "bot_avatar": {
+      "type": "string",
+      "description": "Base64-encoded JPEG, with or without a `data:` URI prefix, up to 256 KB, shown as the notetaker's picture. Defaults to the workspace's brand kit. Accepted on create, never returned."
+     },
+     "welcome_message": {
+      "type": "string",
+      "description": "Chat message posted when the notetaker joins. Send `null` to post nothing."
+     },
+     "recording_start": {
+      "type": "string",
+      "description": "When the notetaker starts recording. - `on_join`: as soon as it joins the call - `on_command`: when someone in the call asks it to",
+      "enum": [
+       "on_join",
+       "on_command"
+      ]
+     },
+     "recording_mode": {
+      "type": "string",
+      "description": "What the notetaker records. - `audio_and_video`: audio and video - `audio_only`: audio only",
+      "enum": [
+       "audio_and_video",
+       "audio_only"
+      ]
+     },
+     "silence_alert": {
+      "type": "boolean",
+      "description": "Whether the notetaker posts an audible and chat alert after a long silence, in case it is recording nothing."
+     },
+     "summary_language": {
+      "type": "string",
+      "description": "Language of the summary as a BCP-47 code. Defaults to the transcription language."
+     },
+     "summary_template": {
+      "type": "string",
+      "description": "A custom summary template's `tpl_` id, or the slug of a built-in template such as `discovery_call`."
+     }
+    },
+    "required": [
+     "meeting_url",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/bots",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspace_id",
+     "meeting_url",
+     "join_at",
+     "language",
+     "participants",
+     "metadata",
+     "member_id",
+     "bot_name",
+     "bot_avatar",
+     "welcome_message",
+     "recording_start",
+     "recording_mode",
+     "silence_alert",
+     "summary_language",
+     "summary_template"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_brand_kit",
+   "name": "Create a brand kit",
+   "description": "Creates a brand kit and brands every workspace in `workspace_ids` with it, replacing whatever kit they used. The key must be an owner or admin of each workspace, and each workspace's plan must include notetaker customization.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     },
+     "workspace_ids": {
+      "type": "array",
+      "description": "Every workspace that should use this kit."
+     },
+     "bot_name": {
+      "type": "string",
+      "description": "Default display name of the notetaker bot in the workspace."
+     },
+     "background_color": {
+      "type": "string",
+      "description": "Background HEX color for the notetaker avatar video tile."
+     },
+     "brand_color": {
+      "type": "string",
+      "description": "Accent HEX color applied to buttons and headers in summary recap emails."
+     },
+     "brand_url": {
+      "type": "string",
+      "description": "Website or app link included in participant summary emails."
+     },
+     "brand_description": {
+      "type": "string",
+      "description": "Company tagline or description rendered in recap email footers."
+     },
+     "logo_scale": {
+      "type": "integer",
+      "description": "Percentage scaling factor for the logo on the avatar tile."
+     },
+     "show_video": {
+      "type": "boolean",
+      "description": "Whether the notetaker shows its avatar tile as a video feed. `false` joins with the camera off, so participants see only the bot name. A `bot_avatar` sent when creating a bot is still shown."
+     },
+     "send_chat_message": {
+      "type": "boolean",
+      "description": "Whether the notetaker automatically posts an in-call greeting upon joining."
+     },
+     "chat_message": {
+      "type": "string",
+      "description": "Greeting message posted when the bot joins and starts recording. Supports `{{user}}`."
+     },
+     "chat_message_paused": {
+      "type": "string",
+      "description": "Announcement posted if recording is paused."
+     }
+    },
+    "required": [
+     "workspace_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/brand_kits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "metadata",
+     "workspace_ids",
+     "bot_name",
+     "background_color",
+     "brand_color",
+     "brand_url",
+     "brand_description",
+     "logo_scale",
+     "show_video",
+     "send_chat_message",
+     "chat_message",
+     "chat_message_paused"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_calendar_connect_link",
+   "name": "Create a calendar connect link",
+   "description": "A hosted link that takes one of your users through Google or Microsoft consent and connects their calendar. Put `url` behind your \"Connect calendar\" button: create it when your page renders, or from a route of your own behind your login that creates it and redirects. Creating one again for the same member, provider, `return_url`, `client_reference_id` and `member_data` while one is open returns th",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "provider": {
+      "type": "string",
+      "description": "The calendar to connect. - `google`: Google Calendar. - `microsoft`: Microsoft Outlook calendar.",
+      "enum": [
+       "google",
+       "microsoft"
+      ]
+     },
+     "return_url": {
+      "type": "string",
+      "description": "An absolute https URL. The browser returns here after consent, with the outcome in the query string."
+     },
+     "member_data": {
+      "type": "object",
+      "description": "The member to create when the user consents. Nothing is created until then."
+     },
+     "member_id": {
+      "type": "string",
+      "description": "An existing member to reconnect, or one you created with `POST /members`. Whichever account they approve is connected. Not with `member_data`; send neither to create the member from the connected account with no name or metadata."
+     },
+     "client_reference_id": {
+      "type": "string",
+      "description": "Your own id for the user, echoed on `return_url` and the link."
+     }
+    },
+    "required": [
+     "provider",
+     "return_url",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/calendar_connect_links",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspace_id",
+     "provider",
+     "return_url",
+     "member_data",
+     "member_id",
+     "client_reference_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_export",
+   "name": "Create an export",
+   "description": "Creates a new export of one or more conversations. Generation is generally fast (~10s per file). Poll the export until its state is `ready`, then download it from `download_link`. For the `mp3` and `mp4` formats no conversion is performed \u2014 the response returns `state: \"ready\"` and the `download_link` immediately, with exactly one `conversation_id` per request. The link is a short-lived signed URL",
+   "input": {
+    "type": "object",
+    "properties": {
+     "export": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "export"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/exports",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "export"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_member",
+   "name": "Create a member",
+   "description": "Creates a partner end user inside a workspace. Idempotent on `workspace_id` and `email`: a second call returns the existing member with `200`, unchanged (its `name` and `metadata` stay as they are; change them with `PATCH /members/{id}`). Nothing is emailed, and the person never hears from HappyScribe: no confirmation, no onboarding, no summary emails. An email that already belongs to a HappyScrib",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "email": {
+      "type": "string",
+      "description": "The end user's email. Creating a member again with it returns the existing one."
+     },
+     "name": {
+      "type": "string",
+      "description": "The end user's name."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     }
+    },
+    "required": [
+     "email",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/members",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspace_id",
+     "email",
+     "name",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_organization_membership",
+   "name": "Add a membership",
+   "description": "Adds a user to the workspace. If the email belongs to an existing HappyScribe user they become a member instantly (`201 Created`); otherwise an invitation email is sent (`202 Accepted`). Requires an `owner` or `admin` role. Only the `admin` and `member` roles can be assigned through this endpoint.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address of the user to add."
+     },
+     "role": {
+      "type": "string",
+      "description": "Role to assign.",
+      "enum": [
+       "admin",
+       "member"
+      ]
+     }
+    },
+    "required": [
+     "email",
+     "organization_id",
+     "role"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/organization_memberships",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "organization_id",
+     "email",
+     "role"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_webhook_endpoint",
+   "name": "Create a webhook endpoint",
+   "description": "Registers a receiver for a workspace's events. The key must be an owner or admin of the workspace, and a workspace holds at most 10 endpoints. The response is the only one that carries `secret`: store it to [verify each request](/api-reference/webhooks#verification-code). Send your own `secret` to use the same one everywhere; otherwise one starting with `whsec_` is generated. If you lose it, delet",
+   "input": {
+    "type": "object",
+    "properties": {
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "The workspace whose events it receives. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "url": {
+      "type": "string",
+      "description": "A public HTTPS URL. Redirects are not followed."
+     },
+     "enabled_events": {
+      "type": "array",
+      "description": "Event types, or `*` for every event this workspace and version send, now and later."
+     },
+     "name": {
+      "type": "string",
+      "description": "Defaults to the URL's host."
+     },
+     "api_version": {
+      "type": "string",
+      "description": "Pin the endpoint to this version instead of the one serving the request."
+     }
+    },
+    "required": [
+     "enabled_events",
+     "url",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/webhook_endpoints",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "metadata",
+     "workspace_id",
+     "url",
+     "enabled_events",
+     "name",
+     "api_version"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.create_workspace",
+   "name": "Create a workspace",
+   "description": "Creates a workspace with the caller as its owner. The new workspace starts on the free plan.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the workspace."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/workspaces",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.delete_brand_kit",
+   "name": "Delete a brand kit",
+   "description": "Every workspace that used the kit goes back to HappyScribe's default branding. The key must be an owner or admin of all of them.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Brand kit ID, beginning with `brk_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/brand_kits/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.delete_conversation",
+   "name": "Delete a conversation",
+   "description": "Deletes a conversation. By default it is moved to the Trash; pass `permanent=true` to delete it irreversibly. Deleting a conversation that is still being processed cancels it first: processing stops and the credits it consumed are refunded. A few late pipeline stages cannot be cancelled \u2014 `aligning`, `retrying`, `unlocked`, `automatic_transcribing_second_part`, and `pro_transcribing`/`human_transl",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the conversation."
+     },
+     "permanent": {
+      "type": "boolean",
+      "description": "When `true`, the action is irreversible. Otherwise the conversation can be found in the Trash."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/conversations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "permanent"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.delete_member",
+   "name": "Delete a member",
+   "description": "Removes the member from the workspace: their calendar is disconnected and the bots still scheduled from it are cancelled. Past meetings are kept.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Member ID, beginning with `mem_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/members/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.delete_organization_membership",
+   "name": "Remove a membership",
+   "description": "Removes a member from the workspace. The owner cannot be removed through this endpoint. Requires an `owner` or `admin` role.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "ID of the membership."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/organization_memberships/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.delete_webhook_endpoint",
+   "name": "Delete a webhook endpoint",
+   "description": "Its deliveries are deleted with it, and nothing more is sent to it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Webhook endpoint ID, beginning with `whe_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/webhook_endpoints/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.disconnect_calendar_connection",
+   "name": "Disconnect a calendar",
+   "description": "Stops syncing the calendar and cancels the bots it scheduled. Past meetings, the member and their settings stay. Calling it again returns the disconnected connection.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.happyscribe.com/api/v1/calendar_connections/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_bot",
+   "name": "Retrieve a bot",
+   "description": "Retrieves a bot, including the full transcript and summary once they are ready. Poll this endpoint or configure a bot webhook for push updates.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Bot ID, beginning with `bot_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/bots/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_brand_kit",
+   "name": "Get a brand kit",
+   "description": "Get a brand kit",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Brand kit ID, beginning with `brk_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/brand_kits/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_calendar_connect_link",
+   "name": "Get a calendar connect link",
+   "description": "The link and its outcome, for when you'd rather not read it from `return_url` or the webhook.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/calendar_connect_links/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_calendar_connection",
+   "name": "Get a calendar connection",
+   "description": "Get a calendar connection",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/calendar_connections/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_company",
+   "name": "Retrieve a company",
+   "description": "Returns a single company you can see in your workspace's Contacts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "ID of the company."
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "id",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/companies/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "workspace_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_consent_event",
+   "name": "Retrieve a consent event",
+   "description": "Retrieve a consent event",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Consent event ID, beginning with `cns_`. Treat it as an opaque string. Integer ids are still accepted."
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "id",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/consent_events/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "workspace_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_conversation",
+   "name": "Retrieve a conversation",
+   "description": "Retrieves metadata about a specific conversation. To retrieve the transcript content, use Exports. `audio_url`, `video_url`, and `soundwave_url` are signed URLs available once the media has been transcoded (state `automatic_done`); they expire after a short period, so fetch them fresh rather than caching. Conversations produced by the notetaker bot include a `meeting` object with calendar-aware me",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the conversation."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/conversations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_conversation_summary",
+   "name": "Retrieve a meeting summary",
+   "description": "Returns the AI-generated meeting summary for a notetaker recording. The summary URL is also available as `meeting.summary_url` in the conversation response.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the conversation."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/conversations/{id}/summary",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_export",
+   "name": "Retrieve an export",
+   "description": "Retrieves an export. When its state is `ready`, download the file from `download_link`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the export."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/exports/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_file",
+   "name": "Get a file",
+   "description": "Any key that belongs to the file's workspace can read it. The `url` is signed again on every read.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "File ID, beginning with `file_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/files/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_meeting",
+   "name": "Get a meeting",
+   "description": "The meeting with its schedule, people, settings, recordings and the status of its results. Fetch the content with `GET /meetings/{id}/results`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Meeting ID, beginning with `mtg_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/meetings/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_meeting_results",
+   "name": "Get a meeting's results",
+   "description": "Transcript, speakers, summary and media in one read. Each part has its own `status`: the transcript is ready before the summary. Media URLs are signed for one hour (`media.expires_at`); read the results again for fresh ones. This is the one place a meeting's results are read, whichever way it was recorded.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Meeting ID, beginning with `mtg_`. Treat it as an opaque string."
+     },
+     "include": {
+      "type": "string",
+      "description": "Extra parts to include. Off by default. - `words`: each segment's word timings, in `transcript.segments[].words`",
+      "enum": [
+       "words"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/meetings/{id}/results",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "include"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_member",
+   "name": "Get a member",
+   "description": "Get a member",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Member ID, beginning with `mem_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/members/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_order",
+   "name": "Retrieve an order",
+   "description": "Retrieves an order by ID. Use it to check the order status, view pricing details, and access the generated conversations when the order is fulfilled.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the order (UUID format)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/orders/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_person",
+   "name": "Retrieve a person",
+   "description": "Returns a single person you can see in your workspace's Contacts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "ID of the person."
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "id",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/people/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "workspace_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_policy",
+   "name": "Get a policy",
+   "description": "What a workspace, a member or a meeting sets. A meeting's policy holds only its own overrides; what will happen is the meeting's `effective_policy`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A workspace (`wks_\u2026`), a member (`mem_\u2026`) or a meeting (`mtg_\u2026`). Integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/policies/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_signed_upload_url",
+   "name": "Get a signed upload url",
+   "description": "Returns a signed URL that accepts a `PUT` request with your media file, uploading it directly to HappyScribe's S3 storage. Once uploaded, use this same URL as the media `url` on `POST /transcribe` or `POST /subtitle`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filename": {
+      "type": "string",
+      "description": "The filename and extension of the media file (e.g. `my_media.mp3`)."
+     }
+    },
+    "required": [
+     "filename"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/uploads/new",
+    "path": [],
+    "query": [
+     "filename"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_webhook_endpoint",
+   "name": "Get a webhook endpoint",
+   "description": "Get a webhook endpoint",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Webhook endpoint ID, beginning with `whe_`. Treat it as an opaque string."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/webhook_endpoints/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.get_webhook_event",
+   "name": "Get a webhook event",
+   "description": "The event with its payload, shaped as this request's API version has it, and every delivery attempt.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Event ID, beginning with `evt_`: the `id` of the payload your receiver got."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/webhook_events/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_brand_kits",
+   "name": "List brand kits",
+   "description": "The brand kits used by at least one workspace the key belongs to, oldest first. Kits created in the dashboard are listed too and get a `brk_` id the first time they are read.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Only the brand kit this workspace uses. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque. Follow `_links.next.url` rather than building it."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/brand_kits",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_calendar_connections",
+   "name": "List calendar connections",
+   "description": "A workspace's calendar connections, oldest first, including disconnected ones.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "member_id": {
+      "type": "string",
+      "description": "Only this member's connections."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque. Follow `_links.next.url` rather than building it."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/calendar_connections",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "member_id",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_companies",
+   "name": "List companies",
+   "description": "Returns a paginated list of the companies of the people you can see in your workspace's Contacts, sorted by name ascending. On a plan with a contacts limit, only the companies of the contacts your plan shows are listed. Workspaces without Contacts return `404`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "search": {
+      "type": "string",
+      "description": "Case-insensitive substring search on company name."
+     },
+     "domain": {
+      "type": "string",
+      "description": "Exact-match filter on `primary_domain` or any entry in `domains`."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number to retrieve."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page. Maximum 100."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/companies",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "search",
+     "domain",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_consent_events",
+   "name": "List consent events",
+   "description": "Returns the workspace's consent events, newest first \u2014 the outcomes the [Trust Engine](/meetings/consent) records as it collects consent for your meetings.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "bot_id": {
+      "type": "string",
+      "description": "Only events for this bot, e.g. `bot_01k0h4r9s8x7c2dvq3m5n6p4ab`."
+     },
+     "participant_email": {
+      "type": "string",
+      "description": "Only events for this participant."
+     },
+     "action": {
+      "type": "string",
+      "description": "Only events with this outcome.",
+      "enum": [
+       "notified",
+       "accepted",
+       "declined",
+       "revoked",
+       "deletion_requested"
+      ]
+     },
+     "since": {
+      "type": "string",
+      "description": "Only events that occurred at or after this ISO 8601 timestamp."
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Results per page, max 100."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/consent_events",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "bot_id",
+     "participant_email",
+     "action",
+     "since",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_conversations",
+   "name": "List all conversations",
+   "description": "Returns the conversations you've previously created, most recent first. The response contains metadata about each conversation, not the transcript content \u2014 use Exports to retrieve content. For workspaces with Contacts, the `person_id`, `person_email`, `company_id`, and `company_domain` filters are available, and each result embeds `people` and `companies` arrays.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace to get the conversations from. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Filter to conversations inside the specified folder or its subfolders."
+     },
+     "tags": {
+      "type": "array",
+      "description": "List of tags to filter by."
+     },
+     "person_id": {
+      "type": "integer",
+      "description": "(Contacts) Filter to conversations linked to this person."
+     },
+     "person_email": {
+      "type": "string",
+      "description": "(Contacts) Same as `person_id`, resolved by email address."
+     },
+     "company_id": {
+      "type": "integer",
+      "description": "(Contacts) Filter to conversations linked to people from this company."
+     },
+     "company_domain": {
+      "type": "string",
+      "description": "(Contacts) Same as `company_id`, resolved by domain."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number to retrieve."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page. Maximum 100."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/conversations",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "folder_id",
+     "tags",
+     "person_id",
+     "person_email",
+     "company_id",
+     "company_domain",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_glossaries",
+   "name": "List glossaries",
+   "description": "Returns the glossaries available in the workspace. Use glossary IDs when creating orders to apply custom terminology during transcription or translation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/glossaries",
+    "path": [],
+    "query": [
+     "workspace_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_meetings",
+   "name": "List meetings",
+   "description": "The meetings of one workspace, whether they came from a connected calendar or a bot. Upcoming meetings are listed soonest first; any other list, latest start first. Cancelled meetings are listed only with `phase=cancelled`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "member_id": {
+      "type": "string",
+      "description": "Only meetings this member is on, as an invitee or as the sender of the bot."
+     },
+     "phase": {
+      "type": "string",
+      "description": "Defaults to every phase except `cancelled`.",
+      "enum": [
+       "upcoming",
+       "live",
+       "past",
+       "cancelled"
+      ]
+     },
+     "starts_after": {
+      "type": "string",
+      "description": "Only meetings starting at or after this time."
+     },
+     "starts_before": {
+      "type": "string",
+      "description": "Only meetings starting before this time."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque. Follow `_links.next.url` rather than building it."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/meetings",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "member_id",
+     "phase",
+     "starts_after",
+     "starts_before",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_members",
+   "name": "List members",
+   "description": "The members of one workspace, oldest first. Members who joined through the HappyScribe app are listed too and get a `mem_` id the first time they are read.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "email": {
+      "type": "string",
+      "description": "Only the member with this email (case-insensitive)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque. Follow `_links.next.url` rather than building it."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/members",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "email",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_organization_memberships",
+   "name": "List memberships",
+   "description": "Returns memberships across all workspaces the caller belongs to, paginated at 25 results per page. Owners and admins see every member; regular members see only their own row.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "description": "Restrict the result to a single workspace. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "role": {
+      "type": "string",
+      "description": "Filter by exact role.",
+      "enum": [
+       "owner",
+       "admin",
+       "member",
+       "guest"
+      ]
+     },
+     "email": {
+      "type": "string",
+      "description": "Case-insensitive partial match on the user's email."
+     },
+     "name": {
+      "type": "string",
+      "description": "Case-insensitive partial match on the user's full name."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number to retrieve."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/organization_memberships",
+    "path": [],
+    "query": [
+     "organization_id",
+     "role",
+     "email",
+     "name",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_people",
+   "name": "List people",
+   "description": "Returns a paginated list of the people in your workspace's Contacts, sorted by name ascending. The list holds the contacts you can see in Contacts: people from the meetings you can open and contacts added by hand. On a plan with a contacts limit, only the contacts your plan shows are listed. Workspaces without Contacts return `404`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "search": {
+      "type": "string",
+      "description": "Full-text search across name, full name, and email fields."
+     },
+     "email": {
+      "type": "string",
+      "description": "Filter to the person with this exact email address (case-insensitive)."
+     },
+     "company_id": {
+      "type": "integer",
+      "description": "Filter to people who belong to the company with this ID."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number to retrieve."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page. Maximum 100."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/people",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "search",
+     "email",
+     "company_id",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_style_guides",
+   "name": "List style guides",
+   "description": "Returns the style guides available in the workspace. Use style guide IDs when creating orders to apply formatting and transcription preferences. When a style guide with `verbatim` or `sdh` enabled is attached to a `pro` order, the corresponding addons are applied automatically.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/style_guides",
+    "path": [],
+    "query": [
+     "workspace_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_webhook_endpoints",
+   "name": "List webhook endpoints",
+   "description": "The webhook endpoints of the workspaces the key administers, oldest first, including the ones added in **Settings \u2192 Webhooks**. The signing secret is never listed.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Only this workspace's endpoints. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque. Follow `_links.next.url` rather than building it."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/webhook_endpoints",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_webhook_events",
+   "name": "List webhook events",
+   "description": "The events sent to the endpoints of the workspaces the key administers, newest first, for 90 days. Each carries how every delivery went; fetch one event for its payload and each attempt. Only events some endpoint subscribed to are kept. To recover after an outage, list the events with `delivery_status=failed` since it started and process the ones you have not stored.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Only this workspace's events. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "type": {
+      "type": "string",
+      "description": "Only events of this type."
+     },
+     "endpoint_id": {
+      "type": "string",
+      "description": "Only events delivered to this endpoint."
+     },
+     "delivery_status": {
+      "type": "string",
+      "description": "Only events with a delivery in this state, to `endpoint_id` when given. - `pending`: not answered yet. - `succeeded`: your receiver returned `2xx`. - `failed`: its last attempt failed; it is retried until it succeeds or 21 attempts are used. - `cancelled`: the endpoint was disabled, stopped receiving the event, or could not be sent to.",
+      "enum": [
+       "pending",
+       "succeeded",
+       "failed",
+       "cancelled"
+      ]
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Only events at or after this ISO 8601 time."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Only events before this ISO 8601 time."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque. Follow `_links.next.url` rather than building it."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/webhook_events",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "type",
+     "endpoint_id",
+     "delivery_status",
+     "created_after",
+     "created_before",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.list_workspaces",
+   "name": "List workspaces",
+   "description": "Returns the workspaces the authenticated user belongs to, oldest first, paginated at 100 per page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number to retrieve."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of workspaces per page. Maximum 500."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.happyscribe.com/api/v1/workspaces",
+    "path": [],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.push_calendar_event",
+   "name": "Push a calendar event",
+   "description": "For partners that sync calendars themselves. Send each event as your calendar provider returned it \u2014 a Google Calendar event, a Microsoft Graph event or a Nylas event \u2014 or in the small shape, and get back the calendar event of that occurrence (`source: calendar_sync`), with the `meeting_id` of its meeting. We read the title, times, organizer, attendees with their response, and the meeting link (fr",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "member_id": {
+      "type": "string",
+      "description": "An existing member of the workspace."
+     },
+     "member_email": {
+      "type": "string",
+      "description": "The calendar owner; created as a member the first time."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Your own key-value pairs, for your ids and context. HappyScribe stores them, returns them on the object and in every webhook that carries it, and never acts on them. Up to 50 keys of up to 40 characters (no square brackets), values up to 500 characters. See [metadata](/meetingkit/setup#a-workspace-per-customer)."
+     },
+     "event": {
+      "type": "object",
+      "description": "The event exactly as your provider returned it: a Google Calendar `events` resource, a Microsoft Graph `event` (request it with `Prefer: outlook.timezone=\"UTC\"` or an IANA time zone), or a Nylas v3 event (bare, as `data`, or as a webhook's `data.object`). Keys keep your provider's casing. Without a provider payload, send the small shape (`CalendarEventSmall`)."
+     }
+    },
+    "required": [
+     "event",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/calendar_events",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspace_id",
+     "member_id",
+     "member_email",
+     "metadata",
+     "event"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.redeliver_webhook_event",
+   "name": "Redeliver a webhook event",
+   "description": "Sends the event again to an endpoint it was already sent to, with a fresh set of retries, whatever its delivery's status.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Event ID, beginning with `evt_`: the `id` of the payload your receiver got."
+     },
+     "endpoint_id": {
+      "type": "string",
+      "description": "The endpoint to send it to."
+     }
+    },
+    "required": [
+     "endpoint_id",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/webhook_events/{id}/redeliver",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "endpoint_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.subtitle",
+   "name": "Subtitle media",
+   "description": "Creates a subtitling order from a media URL. Works exactly like `POST /transcribe` but the result is a subtitle file, editable in the subtitle editor and exportable to formats like SRT and VTT. By default the order is submitted immediately (`confirm: true`).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "URL of the media file. Must be publicly accessible during ingestion."
+     },
+     "language": {
+      "type": "string",
+      "description": "BCP-47 language code of the media. See [Languages](/api-reference/languages)."
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace where the file is created. Required unless `folder_id` is given, in which case it is inferred from the folder. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "service": {
+      "type": "string",
+      "description": "`auto` for machine-made, `pro` for human-made.",
+      "enum": [
+       "auto",
+       "pro"
+      ]
+     },
+     "confirm": {
+      "type": "boolean",
+      "description": "When `false`, the order stays `incomplete` until submitted via `POST /orders/{id}/confirm`."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "ID of the folder to create the order in."
+     },
+     "folder": {
+      "type": "string",
+      "description": "Path of the folder to save the result in, e.g. `path/to/my folder`."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the resulting file. Defaults to a name derived from the source file."
+     },
+     "boost": {
+      "type": "boolean",
+      "description": "When `true`, `pro` orders are prioritized for faster turnaround. Has no effect on `auto` orders."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Tags to add to the resulting file."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "URL that receives a webhook every time the order changes state."
+     },
+     "glossary_ids": {
+      "type": "array",
+      "description": "Glossary IDs (`gls_\u2026`) to apply. All IDs must belong to the specified workspace. Integer glossary ids are still accepted."
+     },
+     "style_guide_id": {
+      "type": "integer",
+      "description": "Style guide ID to apply. For `pro` orders, addons like verbatim and SDH are applied automatically from the style guide settings."
+     }
+    },
+    "required": [
+     "language",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/subtitle",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "language",
+     "workspace_id",
+     "service",
+     "confirm",
+     "folder_id",
+     "folder",
+     "name",
+     "boost",
+     "tags",
+     "webhook_url",
+     "glossary_ids",
+     "style_guide_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.test_webhook_endpoint",
+   "name": "Send a test event",
+   "description": "Sends a signed sample event to the endpoint and answers once your receiver has, so `deliveries[0].last_attempt.response_code` is what it returned. A receiver that fails is retried like any delivery. The sample's ids do not exist, so do not fetch them. Up to 10 test events per workspace per minute.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Webhook endpoint ID, beginning with `whe_`. Treat it as an opaque string."
+     },
+     "type": {
+      "type": "string",
+      "description": "The event to send. Defaults to the first event the endpoint subscribes to."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/webhook_endpoints/{id}/test",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "type"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.transcribe",
+   "name": "Transcribe media",
+   "description": "Creates a transcription order from a media URL. By default the order is submitted immediately (`confirm: true`) and processing starts as soon as the file is ingested. Pass `confirm: false` to preview pricing first, then submit with `POST /orders/{id}/confirm`. The media `url` must be publicly accessible during ingestion. Once ingested, the file can safely be deleted from its source. Poll the order",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "URL of the media file. Must be publicly accessible during ingestion."
+     },
+     "language": {
+      "type": "string",
+      "description": "BCP-47 language code of the media. See [Languages](/api-reference/languages)."
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace where the file is created. Required unless `folder_id` is given, in which case it is inferred from the folder. A `wks_` id; integer workspace ids are still accepted."
+     },
+     "service": {
+      "type": "string",
+      "description": "`auto` for machine-made, `pro` for human-made.",
+      "enum": [
+       "auto",
+       "pro"
+      ]
+     },
+     "confirm": {
+      "type": "boolean",
+      "description": "When `false`, the order stays `incomplete` until submitted via `POST /orders/{id}/confirm`."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "ID of the folder to create the order in."
+     },
+     "folder": {
+      "type": "string",
+      "description": "Path of the folder to save the result in, e.g. `path/to/my folder`."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the resulting file. Defaults to a name derived from the source file."
+     },
+     "boost": {
+      "type": "boolean",
+      "description": "When `true`, `pro` orders are prioritized for faster turnaround. Has no effect on `auto` orders."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Tags to add to the resulting file."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "URL that receives a webhook every time the order changes state."
+     },
+     "glossary_ids": {
+      "type": "array",
+      "description": "Glossary IDs (`gls_\u2026`) to apply. All IDs must belong to the specified workspace. Integer glossary ids are still accepted."
+     },
+     "style_guide_id": {
+      "type": "integer",
+      "description": "Style guide ID to apply. For `pro` orders, addons like verbatim and SDH are applied automatically from the style guide settings."
+     }
+    },
+    "required": [
+     "language",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/transcribe",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "language",
+     "workspace_id",
+     "service",
+     "confirm",
+     "folder_id",
+     "folder",
+     "name",
+     "boost",
+     "tags",
+     "webhook_url",
+     "glossary_ids",
+     "style_guide_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.translate",
+   "name": "Translate a file",
+   "description": "Creates a translation order from a source conversation and one or more target languages. One translated conversation is generated per target language. By default the order is submitted immediately (`confirm: true`). When the source conversation is itself a translation, the original source conversation is used automatically to keep translations consistent.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "source_conversation_id": {
+      "type": "string",
+      "description": "ID of the conversation to translate from."
+     },
+     "target_languages": {
+      "type": "array",
+      "description": "Language codes to translate to."
+     },
+     "service": {
+      "type": "string",
+      "description": "`auto` for machine translation, `pro` for human translation (~3 days).",
+      "enum": [
+       "auto",
+       "pro"
+      ]
+     },
+     "confirm": {
+      "type": "boolean",
+      "description": "When `false`, the order stays `incomplete` until submitted via `POST /orders/{id}/confirm`."
+     },
+     "boost": {
+      "type": "boolean",
+      "description": "When `true`, `pro` orders are prioritized for faster turnaround. Has no effect on `auto` orders."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "URL that receives a webhook when the order changes state."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Tags to add to the order."
+     }
+    },
+    "required": [
+     "source_conversation_id",
+     "target_languages"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/translate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "source_conversation_id",
+     "target_languages",
+     "service",
+     "confirm",
+     "boost",
+     "webhook_url",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_bot",
+   "name": "Update a bot",
+   "description": "Moves a bot created through the API when its meeting moves, or replaces its participants or metadata. Send only the fields you are changing. A field sent with the value the bot already has is ignored, so a retried request is safe. - `join_at` and `meeting_url` can change while the bot is `queued`. The bot keeps its ID. - `participants` can change until the call ends. They are used to name speakers",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Happyscribe-Version": {
+      "type": "string",
+      "description": "Serve this request as the API was on this date. Any ISO date works \u2014 it resolves to the newest version on or before it \u2014 and it never changes your key's pin. See [Versioning](/api-reference/changelog#versioning)."
+     },
+     "id": {
+      "type": "string",
+      "description": "Bot ID, beginning with `bot_`. Treat it as an opaque string."
+     },
+     "join_at": {
+      "type": "string",
+      "description": "New future ISO 8601 timestamp with a UTC offset. Only while the bot is `queued`."
+     },
+     "meeting_url": {
+      "type": "string",
+      "description": "New Zoom, Google Meet, or Microsoft Teams join URL. Only while the bot is `queued`."
+     },
+     "participants": {
+      "type": "array",
+      "description": "Replaces the participant list used to name speakers. Until the call ends. New addresses get access to the recording; removed ones keep it."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/bots/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "Happyscribe-Version"
+    ],
+    "body": [
+     "join_at",
+     "meeting_url",
+     "participants",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_brand_kit",
+   "name": "Update a brand kit",
+   "description": "Changes apply to every workspace that uses the kit. Omitted fields keep their values; `null` resets a text field to its default. `background_color`, `logo_scale` and `show_video` always take a value: `null` is refused with `422`. `workspace_ids` replaces the whole set of workspaces the key belongs to that use the kit: added workspaces switch to it, removed ones go back to HappyScribe's default bra",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Brand kit ID, beginning with `brk_`. Treat it as an opaque string."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     },
+     "bot_name": {
+      "type": "string",
+      "description": "Default display name of the notetaker bot in the workspace."
+     },
+     "background_color": {
+      "type": "string",
+      "description": "Background HEX color for the notetaker avatar video tile."
+     },
+     "brand_color": {
+      "type": "string",
+      "description": "Accent HEX color applied to buttons and headers in summary recap emails."
+     },
+     "brand_url": {
+      "type": "string",
+      "description": "Website or app link included in participant summary emails."
+     },
+     "brand_description": {
+      "type": "string",
+      "description": "Company tagline or description rendered in recap email footers."
+     },
+     "logo_scale": {
+      "type": "integer",
+      "description": "Percentage scaling factor for the logo on the avatar tile."
+     },
+     "show_video": {
+      "type": "boolean",
+      "description": "Whether the notetaker shows its avatar tile as a video feed. `false` joins with the camera off, so participants see only the bot name. A `bot_avatar` sent when creating a bot is still shown."
+     },
+     "send_chat_message": {
+      "type": "boolean",
+      "description": "Whether the notetaker automatically posts an in-call greeting upon joining."
+     },
+     "chat_message": {
+      "type": "string",
+      "description": "Greeting message posted when the bot joins and starts recording. Supports `{{user}}`."
+     },
+     "chat_message_paused": {
+      "type": "string",
+      "description": "Announcement posted if recording is paused."
+     },
+     "workspace_ids": {
+      "type": "array",
+      "description": "Every workspace the key belongs to that should use this kit. An empty list detaches all of them, as long as a workspace the key does not belong to still uses the kit; to unbrand every workspace, delete the kit."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/brand_kits/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "metadata",
+     "bot_name",
+     "background_color",
+     "brand_color",
+     "brand_url",
+     "brand_description",
+     "logo_scale",
+     "show_video",
+     "send_chat_message",
+     "chat_message",
+     "chat_message_paused",
+     "workspace_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_conversation",
+   "name": "Update a conversation",
+   "description": "Updates an existing conversation: rename it, move it to another folder in the same workspace, and/or toggle link sharing \u2014 any combination in one request. Set `sharing_enabled: true` and read `public_url` from the response to get the public link; set it to `false` to revoke public access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID of the conversation."
+     },
+     "conversation": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "conversation",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/conversations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "conversation"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_meeting",
+   "name": "Update a meeting's metadata",
+   "description": "Changes the meeting's `metadata`, the only field you set on a meeting. A change of metadata alone sends no `meeting.updated` webhook.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Meeting ID, beginning with `mtg_`. Treat it as an opaque string."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     }
+    },
+    "required": [
+     "id",
+     "metadata"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/meetings/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_member",
+   "name": "Update a member",
+   "description": "Changes the member's name. The member's policy changes through `PATCH /policies/{id}`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Member ID, beginning with `mem_`. Treat it as an opaque string."
+     },
+     "name": {
+      "type": "string",
+      "description": "The member's new name."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/members/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_organization_membership",
+   "name": "Update a membership's role",
+   "description": "Changes a member's role to `admin` or `member`. The owner's role cannot be changed through this endpoint. Requires an `owner` or `admin` role.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "ID of the membership."
+     },
+     "role": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "admin",
+       "member"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "role"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/organization_memberships/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "role"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_policy",
+   "name": "Update a policy",
+   "description": "Writes only the fields you send. Each owner takes a subset: - **Workspace**: everything except `recording.enabled`. Needs a plan with notetaker customization. - **Member**: everything except `recording.enabled` and `branding`. - **Meeting**: `recording.enabled`, `recording.methods.bot.mode`, `transcription.language` and `summary.template`. A change applies to this occurrence and every later one of",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A workspace (`wks_\u2026`), a member (`mem_\u2026`) or a meeting (`mtg_\u2026`). Integer workspace ids are still accepted."
+     },
+     "policy": {
+      "type": "object",
+      "description": "What an object prefers for the meetings it covers. Every group is optional: an object shows only what it sets. Which fields each owner accepts is listed on [Update a policy](#operation/updatePolicy)."
+     }
+    },
+    "required": [
+     "id",
+     "policy"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/policies/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "policy"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_webhook_endpoint",
+   "name": "Update a webhook endpoint",
+   "description": "Omitted fields keep their values. Disabling an endpoint stops its deliveries, retries included. Moving `api_version` changes the shape of every event sent from then on, retries included.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Webhook endpoint ID, beginning with `whe_`. Treat it as an opaque string."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     },
+     "url": {
+      "type": "string",
+      "description": "A public HTTPS URL."
+     },
+     "enabled_events": {
+      "type": "array",
+      "description": "Replaces the whole list."
+     },
+     "name": {
+      "type": "string",
+      "description": "A new name."
+     },
+     "status": {
+      "type": "string",
+      "description": "Turn it on or off. - `enabled`: receives events. - `disabled`: receives nothing; disabling cancels its pending deliveries.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "api_version": {
+      "type": "string",
+      "description": "The version its events are named and shaped at, from now on."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/webhook_endpoints/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "metadata",
+     "url",
+     "enabled_events",
+     "name",
+     "status",
+     "api_version"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.update_workspace",
+   "name": "Update a workspace",
+   "description": "Renames the workspace, changes its metadata, or both. The caller must be an owner or admin.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Workspace ID, beginning with `wks_`. Treat it as an opaque string. Integer workspace ids are still accepted."
+     },
+     "name": {
+      "type": "string",
+      "description": "New name for the workspace."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Merged into the object's metadata: the keys you send are added or overwritten and the others kept. `\"\"` as a value removes that key; `metadata: \"\"` removes every key. Numbers and booleans are stored as their text; objects, arrays and `null` are refused."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.happyscribe.com/api/v1/workspaces/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "happy-scribe.upload_file",
+   "name": "Upload a file",
+   "description": "Uploads an image to a workspace, as `multipart/form-data`, and returns a file with a `file_` id. The key must be an owner or admin of the workspace, and the workspace's plan must include notetaker customization. A workspace takes 60 uploads a minute. The image is a PNG, JPEG, GIF, WebP or SVG of at most 10 MB. Its type is read from its bytes, not from its name or declared type.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "The image, a PNG, JPEG, GIF, WebP or SVG of at most 10 MB."
+     },
+     "purpose": {
+      "type": "string",
+      "description": "What the file is for. `brand_kit`: an image for a brand kit.",
+      "enum": [
+       "brand_kit"
+      ]
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "The workspace the file belongs to. Optional when the key belongs to exactly one workspace, which is then used. A `wks_` id; integer workspace ids are still accepted."
+     }
+    },
+    "required": [
+     "file",
+     "purpose"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.happyscribe.com/api/v1/files",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "purpose",
+     "workspace_id"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

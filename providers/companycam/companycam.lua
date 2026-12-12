@@ -10,7 +10,7 @@ return {
   provider = "companycam",
   name = "CompanyCam",
   base = "https://api.companycam.com",
-  docs = "https://nango.dev/docs/integrations/all/companycam",
+  docs = "https://nango.dev/docs/api-integrations/companycam",
   auth = {
     kind = "key",
     header = "authorization",

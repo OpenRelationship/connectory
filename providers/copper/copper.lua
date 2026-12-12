@@ -10,7 +10,7 @@ return {
   provider = "copper",
   name = "Copper",
   base = "https://api.copper.com/developer_api",
-  docs = "https://nango.dev/docs/integrations/all/copper",
+  docs = "https://nango.dev/docs/api-integrations/copper",
   auth = {
     kind = "oauth",
     header = "authorization",

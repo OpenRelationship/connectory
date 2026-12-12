@@ -1,0 +1,1928 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "inboxapp-mcp",
+ "source": "https://inboxapp.com/openapi.json",
+ "operations": [
+  {
+   "slug": "inboxapp-mcp.account_links_get",
+   "name": "Get account link",
+   "description": "Get account link",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountLinkId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "accountLinkId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/account-links/{accountLinkId}",
+    "path": [
+     "accountLinkId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.account_links_list",
+   "name": "List account links",
+   "description": "List account links",
+   "input": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "array",
+      "description": "Repeat the key to match any of several."
+     },
+     "status": {
+      "type": "array",
+      "description": "Repeat the key to match any of several."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, from 1 to 100. Defaults to 50."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `nextCursor`. Opaque, and valid only with the filters it was issued for."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/account-links",
+    "path": [],
+    "query": [
+     "platform",
+     "status",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.colors_list",
+   "name": "List colors",
+   "description": "List colors",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/colors",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_add_tag",
+   "name": "Add tag to contact",
+   "description": "Adding a tag the contact already has succeeds.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": ""
+     },
+     "tagRef": {
+      "type": "string",
+      "description": "A tag, by ID or by name. Names match ignoring case and accents. When a value is one tag's ID and another's name, the ID wins."
+     }
+    },
+    "required": [
+     "contactId",
+     "tagRef"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/{contactId}/tags/{tagRef}",
+    "path": [
+     "contactId",
+     "tagRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_decide_suggestion",
+   "name": "Decide suggestion",
+   "description": "Merges a suggestion's contacts, or dismisses it, as Possible duplicates does. Name every contact of the suggestion in `contactIds` as you read it. The request compares them with the suggestion's contacts now, then checks its open matches once it holds their locks: when the contacts differ, or one joins, leaves or matches again while the request runs, nothing changes and the request fails with `sug",
+   "input": {
+    "type": "object",
+    "properties": {
+     "idempotency-key": {
+      "type": "string",
+      "description": "Makes retries safe: a retry with the same key and body replays an accepted decision and never decides twice. A refused request can be tried again with the same key. Scoped to the team and the body, so the same key with a different body is a new decision. A dismissal is remembered for about 25 hours."
+     },
+     "suggestionId": {
+      "type": "string",
+      "description": ""
+     },
+     "contactIds": {
+      "type": "array",
+      "description": "Every contact of the suggestion as you read it, in any order. When the suggestion's contacts differ now, or change while the request runs, nothing changes and the request fails with `suggestionChanged`."
+     },
+     "decision": {
+      "type": "string",
+      "description": "`merge`: merge the contacts into one, with the choices below. `dismiss`: they're not the same person; every match among them is dismissed and not suggested again.",
+      "enum": [
+       "merge",
+       "dismiss"
+      ]
+     },
+     "keep": {
+      "type": "string",
+      "description": ""
+     },
+     "leaveOut": {
+      "type": "array",
+      "description": "`merge` only. Contacts of `contactIds` that stay as they are. Their matches with the merged contacts are dismissed."
+     },
+     "replace": {
+      "type": "array",
+      "description": "`merge` only. Swaps contacts the way Replace\u2026 does in Possible duplicates."
+     }
+    },
+    "required": [
+     "contactIds",
+     "decision",
+     "suggestionId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/suggestions/decide",
+    "path": [],
+    "query": [],
+    "header": [
+     "idempotency-key"
+    ],
+    "body": [
+     "suggestionId",
+     "contactIds",
+     "decision",
+     "keep",
+     "leaveOut",
+     "replace"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_get",
+   "name": "Get contact",
+   "description": "Get contact",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": ""
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     }
+    },
+    "required": [
+     "contactId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/{contactId}",
+    "path": [
+     "contactId"
+    ],
+    "query": [
+     "expand"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_link_profile",
+   "name": "Link profile to contact",
+   "description": "Adds a person's profile to the contact, as adding a profile does in the app, and answers the contact. Name the profile by `profileId` alone, or by `platform` and `username` together, never both. A profile already on the contact changes nothing. A profile on another of the team's contacts stays there and fails with `profileOnAnotherContact`: to put the two together, merge them with `POST /contacts/",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": ""
+     },
+     "profileId": {
+      "type": "string",
+      "description": ""
+     },
+     "platform": {
+      "type": "string",
+      "description": "The platform. Every team can use twitter, linkedin, whatsapp, telegram; a team may have others enabled."
+     },
+     "username": {
+      "type": "string",
+      "description": "The person's username on `platform`, without a display prefix such as `@`. On LinkedIn, what follows `/in/` in their profile URL. On WhatsApp and iMessage, their number in international format, such as `+14155550123`. Looked up live through one of the team's account links on `platform`."
+     }
+    },
+    "required": [
+     "contactId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/{contactId}/profiles",
+    "path": [
+     "contactId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "profileId",
+     "platform",
+     "username"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_list",
+   "name": "Find contacts",
+   "description": "Finds contacts by the platform identity of one of their profiles: a `platform` with `platformId` or `username`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "array",
+      "description": "Contacts with a profile on these platforms. Defaults to every platform available to the team. `platformId` needs exactly one. Repeat the key to match any of several."
+     },
+     "platformId": {
+      "type": "array",
+      "description": "Contacts with a profile of this platform ID. Give one of `platformId`, `username` or `q`, repeating the key for up to 100. No match is an empty page."
+     },
+     "username": {
+      "type": "array",
+      "description": "Contacts with a profile of this username, without its display prefix. One username may match several contacts. Give one of `platformId`, `username` or `q`, repeating the key for up to 100. No match is an empty page."
+     },
+     "q": {
+      "type": "string",
+      "description": "Searches contact and profile names, usernames, emails and phone numbers. Not combinable with `platformId` or `username`. Results follow `createdAt`, not relevance, and can trail changes by a few seconds."
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, from 1 to 100. Defaults to 50."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `nextCursor`. Opaque, and valid only with the filters it was issued for."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts",
+    "path": [],
+    "query": [
+     "platform",
+     "platformId",
+     "username",
+     "q",
+     "expand",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_list_suggestions",
+   "name": "List suggestions",
+   "description": "Lists the team's merge suggestions: contacts that are probably the same person, as Possible duplicates shows them. Suggestions too large to review, those with a bot contact, and those with a contact on a platform unavailable to the team are left out. Strongest `kind` first, as Possible duplicates orders its sections. A page can hold fewer than `limit` suggestions, even none, and still have a `next",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "description": "The weakest evidence every member's place in the suggestion depends on, strongest first: `email`, the same email address; `username`, the same username; `mention`, a bio mentions the other's username; `nameAndPicture`, the same name and photo; `picture`, the same photo; `name`, the same name; `domain`, the same website in their bios; `company`, the same company; `handle`, a similar name or usernam",
+      "enum": [
+       "email",
+       "username",
+       "mention",
+       "nameAndPicture",
+       "picture",
+       "name",
+       "domain",
+       "company",
+       "handle"
+      ]
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, from 1 to 100. Defaults to 50."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `nextCursor`. Opaque, and valid only with the filters it was issued for."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/suggestions",
+    "path": [],
+    "query": [
+     "kind",
+     "expand",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_merge",
+   "name": "Merge contacts",
+   "description": "Merges `contactIds` into the contact `contactId` names, which is kept: their profiles, tags and other CRM state move to it, and they are deleted. It merges whether or not they're suggested as the same person, and this API can't undo it. `202` once the merge is accepted. It lands in the background, so a contact already in a merge that hasn't landed fails with `mergeBusy`. The contacts merged away s",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": ""
+     },
+     "idempotency-key": {
+      "type": "string",
+      "description": "Makes retries safe: a retry with the same key and body replays an accepted merge and never merges twice. A refused attempt can be tried again with the same key. Scoped to the team and the body."
+     },
+     "contactIds": {
+      "type": "array",
+      "description": "The contacts to merge into the kept one, each once, at most 9, in order. Where the kept contact has no status, assignee, valuation or single-valued custom attribute, it takes the first of theirs that has one. Their notes are appended to its notes in this order. Their tags, multi-valued custom attributes, profiles and phone numbers all move to it."
+     }
+    },
+    "required": [
+     "contactId",
+     "contactIds"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/{contactId}/merge",
+    "path": [
+     "contactId"
+    ],
+    "query": [],
+    "header": [
+     "idempotency-key"
+    ],
+    "body": [
+     "contactIds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_remove_tag",
+   "name": "Remove tag from contact",
+   "description": "Removing a tag the contact doesn't have succeeds.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": ""
+     },
+     "tagRef": {
+      "type": "string",
+      "description": "A tag, by ID or by name. Names match ignoring case and accents. When a value is one tag's ID and another's name, the ID wins."
+     }
+    },
+    "required": [
+     "contactId",
+     "tagRef"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/{contactId}/tags/{tagRef}",
+    "path": [
+     "contactId",
+     "tagRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_unlink_profile",
+   "name": "Unlink profile from contact",
+   "description": "Moves one of the contact's profiles to a new contact of its own, as Unlink does in the app, and answers both. The contact keeps its CRM state, and the new contact starts with none. The two aren't suggested as the same person again. A contact keeps at least one profile your team can see: unlinking its only profile fails with `lastProfile`, and one whose contact would be left with only bots or profi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": ""
+     },
+     "profileId": {
+      "type": "string",
+      "description": ""
+     },
+     "idempotency-key": {
+      "type": "string",
+      "description": "Names the new contact, so a retry with the same key answers with the contact the first request made and never unlinks twice. Scoped to the team and the path's contact and profile."
+     }
+    },
+    "required": [
+     "contactId",
+     "profileId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/{contactId}/profiles/{profileId}",
+    "path": [
+     "contactId",
+     "profileId"
+    ],
+    "query": [],
+    "header": [
+     "idempotency-key"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.contacts_update",
+   "name": "Update contact",
+   "description": "Update contact",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": ""
+     },
+     "status": {
+      "type": "string",
+      "description": ""
+     },
+     "notes": {
+      "type": "string",
+      "description": ""
+     },
+     "valuation": {
+      "type": "string",
+      "description": ""
+     },
+     "assigneeId": {
+      "type": "string",
+      "description": "The default assignee of this contact's threads that have none of their own."
+     },
+     "phones": {
+      "type": "object",
+      "description": "Numbers to add and remove. Adding one the contact already has changes nothing, and a number both added and removed stays; only numbers team members added can be removed. A request fails when it would grow the contact past 20 numbers members added, counting those a profile also publishes; a merge can leave more, and removals ignore the cap (up to 100 a request)."
+     },
+     "socials": {
+      "type": "object",
+      "description": "Socials to add and remove. Adding one the contact already has changes nothing, and a social both added and removed stays; only socials team members added can be removed. A new contact, or one whose profile's username changes to the handle, can be merged into this one (Social Match), unless another contact's profile already held the social when it was added. An addition goes last among the socials "
+     }
+    },
+    "required": [
+     "contactId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://mcp.inboxapp.com/api/v2/contacts/{contactId}",
+    "path": [
+     "contactId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "status",
+     "notes",
+     "valuation",
+     "assigneeId",
+     "phones",
+     "socials"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.events_list",
+   "name": "Replay events",
+   "description": "Reads events in sequence order. A page can hold fewer than `limit` events when some are filtered out; continue from `lastSeq` while `hasMore` is true.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "afterSeq": {
+      "type": "integer",
+      "description": "Exclusive. A webhook's `seq` resumes right after it. Omit to start at the oldest retained event."
+     },
+     "type": {
+      "type": "array",
+      "description": "Only these event types. Repeat the key to match any of several."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Events to read, from 1 to 1000. Defaults to 100."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/events",
+    "path": [],
+    "query": [
+     "afterSeq",
+     "type",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_attachment",
+   "name": "Get attachment",
+   "description": "`200` with a fresh URL once ready, `202` while the media is pending or processing. A card index is `invalidRequest`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "index": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "index",
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/messages/{messageId}/attachments/{index}",
+    "path": [
+     "messageId",
+     "index"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_edit",
+   "name": "Edit message",
+   "description": "Edits the message on the platform. Needs `message:edit`, within the platform's edit window.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "content": {
+      "type": "string",
+      "description": "Up to the platform's `limits.characters`, or `limits.captionCharacters` when the message carries media. Longer content fails with `contentRejected`."
+     }
+    },
+    "required": [
+     "content",
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://mcp.inboxapp.com/api/v2/messages/{messageId}",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "content"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_get",
+   "name": "Get message",
+   "description": "Get message",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     }
+    },
+    "required": [
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/messages/{messageId}",
+    "path": [
+     "messageId"
+    ],
+    "query": [
+     "expand"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_history",
+   "name": "Get message history",
+   "description": "Every version of the message's content, from its edits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/messages/{messageId}/history",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_list",
+   "name": "List messages",
+   "description": "List messages",
+   "input": {
+    "type": "object",
+    "properties": {
+     "threadId": {
+      "type": "string",
+      "description": ""
+     },
+     "order": {
+      "type": "string",
+      "description": "Sort direction by `createdAt`. Defaults to `desc`, newest first.",
+      "enum": [
+       "desc",
+       "asc"
+      ]
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, from 1 to 100. Defaults to 50."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `nextCursor`. Opaque, and valid only with the filters it was issued for."
+     }
+    },
+    "required": [
+     "threadId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/threads/{threadId}/messages",
+    "path": [
+     "threadId"
+    ],
+    "query": [
+     "order",
+     "expand",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_react",
+   "name": "Add reaction",
+   "description": "Add reaction",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "emoji": {
+      "type": "string",
+      "description": "Exactly one emoji."
+     }
+    },
+    "required": [
+     "emoji",
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/messages/{messageId}/reactions",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "emoji"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_send",
+   "name": "Send message",
+   "description": "`201` for a new send. A replay of an `Idempotency-Key` returns the original result with `200`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "idempotency-key": {
+      "type": "string",
+      "description": "Makes retries safe: a replay with the same key and body returns the original message. Scoped to the team."
+     },
+     "target": {
+      "type": "string",
+      "description": ""
+     },
+     "content": {
+      "type": "string",
+      "description": "Up to the platform's `limits.characters`. Longer content fails with `contentRejected`."
+     },
+     "rich": {
+      "type": "string",
+      "description": "Sent alone in place of `content`. Content the platform can't carry fails with `contentRejected`."
+     },
+     "replyToMessageId": {
+      "type": "string",
+      "description": ""
+     },
+     "route": {
+      "type": "string",
+      "description": "How a first message opens its conversation, such as `inmail` or `salesNavigator` on LinkedIn. Sent that way or refused, never another way: a route the platform doesn't have fails with `contentRejected`, and one this account link can't take to the recipient now fails with `recipientUnavailable`. Without it the message takes the platform's preferred route. Refused on a conversation that already exis",
+      "enum": [
+       "inmail",
+       "sponsored",
+       "offer",
+       "sms",
+       "bot",
+       "salesNavigator",
+       "promotions",
+       "social",
+       "updates",
+       "forums"
+      ]
+     },
+     "subject": {
+      "type": "string",
+      "description": "Heads a first message on a route that takes a subject, such as `salesNavigator`, which requires one, or `inmail`, where it is optional when LinkedIn offers one. Without it, a route that requires one fails with `contentRejected`. Ignored on replies."
+     }
+    },
+    "required": [
+     "target"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/messages",
+    "path": [],
+    "query": [],
+    "header": [
+     "idempotency-key"
+    ],
+    "body": [
+     "target",
+     "content",
+     "rich",
+     "replyToMessageId",
+     "route",
+     "subject"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_unreact",
+   "name": "Remove reaction",
+   "description": "Remove reaction",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "emoji": {
+      "type": "string",
+      "description": "Exactly one emoji."
+     }
+    },
+    "required": [
+     "emoji",
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://mcp.inboxapp.com/api/v2/messages/{messageId}/reactions",
+    "path": [
+     "messageId"
+    ],
+    "query": [
+     "emoji"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.messages_unsend",
+   "name": "Delete message",
+   "description": "Delete message",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "scope": {
+      "type": "string",
+      "description": "`self` deletes for the account link only, which needs `message:delete:self`. `all` unsends for every participant, which needs `message:unsend`.",
+      "enum": [
+       "self",
+       "all"
+      ]
+     }
+    },
+    "required": [
+     "messageId",
+     "scope"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://mcp.inboxapp.com/api/v2/messages/{messageId}",
+    "path": [
+     "messageId"
+    ],
+    "query": [
+     "scope"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.people_search",
+   "name": "Search people",
+   "description": "Searches people on each platform as one of the team's account links, like the platform's own search box. Needs the Advanced API add-on, and `directory:typeahead` on each account link. Each search is a call to the platform as the account link, and each account link can make 20 per minute, 300 per hour and 1500 per day, so the platform doesn't flag its session; past a limit, it is listed in `failure",
+   "input": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "array",
+      "description": "Searches these platforms. Defaults to every available platform. With `accountLinkId`, keeps only the account links on these platforms. Repeat the key to match any of several."
+     },
+     "accountLinkId": {
+      "type": "array",
+      "description": "Searches from these account links. Each platform is searched once, from the oldest account link given on it; IDs that match no account link are ignored. Without it, each platform is searched from its oldest active account link that can search, preferring one that can send messages. Repeat the key to match any of several."
+     },
+     "q": {
+      "type": "string",
+      "description": "A name or username, as typed into the platform's own people search."
+     },
+     "reach": {
+      "type": "string",
+      "description": "`contacts`, the default, searches people each account already messages. `network` also searches beyond them, where the platform separates the two.",
+      "enum": [
+       "contacts",
+       "network"
+      ]
+     },
+     "enrich": {
+      "type": "boolean",
+      "description": "`true` fetches and stores every result Inboxapp hasn't stored yet, so each comes back as a full profile. A result that can't be fetched or stored is left out. Slower. Defaults to `false`."
+     }
+    },
+    "required": [
+     "q"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/people",
+    "path": [],
+    "query": [
+     "platform",
+     "accountLinkId",
+     "q",
+     "reach",
+     "enrich"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.platforms_list",
+   "name": "List platforms",
+   "description": "Each platform's capabilities and limits. An account link's `capabilities` can only narrow its platform's.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/platforms",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.relationships_connect",
+   "name": "Send connection request",
+   "description": "Invites a profile to connect with the account link. Needs `profile:connect`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "target": {
+      "type": "string",
+      "description": ""
+     },
+     "note": {
+      "type": "string",
+      "description": "Up to the platform's `limits.connectNoteCharacters`. Needs `profile:connect:note`, and fails with `connectionRefused` once the account has no notes left."
+     }
+    },
+    "required": [
+     "target"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/connection-requests",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "target",
+     "note"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.statuses_create",
+   "name": "Create status",
+   "description": "Create status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "color": {
+      "type": "string",
+      "description": "Null for no color."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/statuses",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "color"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.statuses_delete",
+   "name": "Delete status",
+   "description": "Delete status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "statusRef": {
+      "type": "string",
+      "description": "A status, by ID or by name. Names match ignoring case and accents. When a value is one status's ID and another's name, the ID wins."
+     }
+    },
+    "required": [
+     "statusRef"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://mcp.inboxapp.com/api/v2/statuses/{statusRef}",
+    "path": [
+     "statusRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.statuses_get",
+   "name": "Get status",
+   "description": "Get status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "statusRef": {
+      "type": "string",
+      "description": "A status, by ID or by name. Names match ignoring case and accents. When a value is one status's ID and another's name, the ID wins."
+     }
+    },
+    "required": [
+     "statusRef"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/statuses/{statusRef}",
+    "path": [
+     "statusRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.statuses_list",
+   "name": "List statuses",
+   "description": "List statuses",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/statuses",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.statuses_update",
+   "name": "Update status",
+   "description": "Update status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "statusRef": {
+      "type": "string",
+      "description": "A status, by ID or by name. Names match ignoring case and accents. When a value is one status's ID and another's name, the ID wins."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "color": {
+      "type": "string",
+      "description": "Null for no color."
+     }
+    },
+    "required": [
+     "statusRef"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://mcp.inboxapp.com/api/v2/statuses/{statusRef}",
+    "path": [
+     "statusRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "color"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.tags_create",
+   "name": "Create tag",
+   "description": "Create tag",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "color": {
+      "type": "string",
+      "description": "A color name from `GET /colors`, case-insensitive, or a 6-digit hex value. Stored as hex."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/tags",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "color"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.tags_delete",
+   "name": "Delete tag",
+   "description": "Also removes it from every contact.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tagRef": {
+      "type": "string",
+      "description": "A tag, by ID or by name. Names match ignoring case and accents. When a value is one tag's ID and another's name, the ID wins."
+     }
+    },
+    "required": [
+     "tagRef"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://mcp.inboxapp.com/api/v2/tags/{tagRef}",
+    "path": [
+     "tagRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.tags_get",
+   "name": "Get tag",
+   "description": "Get tag",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tagRef": {
+      "type": "string",
+      "description": "A tag, by ID or by name. Names match ignoring case and accents. When a value is one tag's ID and another's name, the ID wins."
+     }
+    },
+    "required": [
+     "tagRef"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/tags/{tagRef}",
+    "path": [
+     "tagRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.tags_list",
+   "name": "List tags",
+   "description": "List tags",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/tags",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.tags_update",
+   "name": "Update tag",
+   "description": "Update tag",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tagRef": {
+      "type": "string",
+      "description": "A tag, by ID or by name. Names match ignoring case and accents. When a value is one tag's ID and another's name, the ID wins."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "color": {
+      "type": "string",
+      "description": "A color name from `GET /colors`, case-insensitive, or a 6-digit hex value. Stored as hex."
+     }
+    },
+    "required": [
+     "tagRef"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://mcp.inboxapp.com/api/v2/tags/{tagRef}",
+    "path": [
+     "tagRef"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "color"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.team_get",
+   "name": "Get team",
+   "description": "Get team",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/team",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.team_get_member",
+   "name": "Get member",
+   "description": "Get member",
+   "input": {
+    "type": "object",
+    "properties": {
+     "memberId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "memberId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/members/{memberId}",
+    "path": [
+     "memberId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.team_list_members",
+   "name": "List members",
+   "description": "List members",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Page size, from 1 to 100. Defaults to 50."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `nextCursor`. Opaque, and valid only with the filters it was issued for."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/members",
+    "path": [],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.threads_count",
+   "name": "Count threads",
+   "description": "How many threads the filters match, as the search index counts them; a thread changed in the last moments may be counted as it was. Use it to size a folder before paging through it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountLinkId": {
+      "type": "array",
+      "description": "Threads of these account links. Repeat the key to match any of several."
+     },
+     "platform": {
+      "type": "array",
+      "description": "Repeat the key to match any of several."
+     },
+     "contactId": {
+      "type": "array",
+      "description": "Threads with these contacts. With `accountLinkId`, finds the thread between an account and a contact. Repeat the key to match any of several."
+     },
+     "view": {
+      "type": "string",
+      "description": "A view's `id` from List views: lists the threads that view lists, in place of `folder`. Every other filter narrows it, except `includeArchived`. A cursor issued for a saved view is `invalidCursor` once the view changes."
+     },
+     "folder": {
+      "type": "string",
+      "description": "Defaults to `inbox`, threads that are neither archived nor requests, leaving out conversations a platform keeps outside the inbox, such as chats with bots. `noReply` is `inbox` with `awaitingReply=true`. `requests` holds unarchived threads where `isRequest` is true. `archived` includes requests. `all` spans every thread, including chats kept out of the inbox. Every other filter narrows the folder,",
+      "enum": [
+       "inbox",
+       "noReply",
+       "requests",
+       "archived",
+       "all"
+      ]
+     },
+     "tag": {
+      "type": "array",
+      "description": "Threads whose contact has one of these tags. Repeat the key to match any of several."
+     },
+     "status": {
+      "type": "array",
+      "description": "Threads whose contact has one of these statuses. Repeat the key to match any of several."
+     },
+     "assigneeId": {
+      "type": "array",
+      "description": "Threads whose `assigneeId`, the thread's own assignee or else its contact's, is one of these members. Repeat the key to match any of several."
+     },
+     "unassigned": {
+      "type": "boolean",
+      "description": "`true` keeps threads with no assignee, including through their contact. Not combinable with `assigneeId`."
+     },
+     "campaignId": {
+      "type": "array",
+      "description": "Threads these campaigns sent a message in. Campaign sends archive the thread, so pair it with `folder=archived`, `folder=all` or `includeArchived=true`. Repeat the key to match any of several."
+     },
+     "unread": {
+      "type": "boolean",
+      "description": "`true` keeps threads unread for the agent's member, as `unread` shows them. A thread marked read moments ago may still be listed, with its current `unread`. Agents only: an API token has no member and gets `memberRequired`."
+     },
+     "awaitingReply": {
+      "type": "boolean",
+      "description": "`true` keeps threads whose latest activity is inbound, the inbox's No reply."
+     },
+     "includeArchived": {
+      "type": "boolean",
+      "description": "`true` adds the view's or folder's archived threads back, the inbox's With archived. A view that tests archived inside an any-of or a not-group keeps that test. No effect when the scope already includes archived threads."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/threads/count",
+    "path": [],
+    "query": [
+     "accountLinkId",
+     "platform",
+     "contactId",
+     "view",
+     "folder",
+     "tag",
+     "status",
+     "assigneeId",
+     "unassigned",
+     "campaignId",
+     "unread",
+     "awaitingReply",
+     "includeArchived"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.threads_delete",
+   "name": "Delete thread",
+   "description": "Deletes the conversation on the platform when it can, and always in Inboxapp. The response's `scope` says which happened.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "threadId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "threadId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://mcp.inboxapp.com/api/v2/threads/{threadId}",
+    "path": [
+     "threadId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.threads_get",
+   "name": "Get thread",
+   "description": "Get thread",
+   "input": {
+    "type": "object",
+    "properties": {
+     "threadId": {
+      "type": "string",
+      "description": ""
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     }
+    },
+    "required": [
+     "threadId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/threads/{threadId}",
+    "path": [
+     "threadId"
+    ],
+    "query": [
+     "expand"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.threads_list",
+   "name": "List threads",
+   "description": "Threads in inbox order, filtered by folder and by contact CRM state.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountLinkId": {
+      "type": "array",
+      "description": "Threads of these account links. Repeat the key to match any of several."
+     },
+     "platform": {
+      "type": "array",
+      "description": "Repeat the key to match any of several."
+     },
+     "contactId": {
+      "type": "array",
+      "description": "Threads with these contacts. With `accountLinkId`, finds the thread between an account and a contact. Repeat the key to match any of several."
+     },
+     "view": {
+      "type": "string",
+      "description": "A view's `id` from List views: lists the threads that view lists, in place of `folder`. Every other filter narrows it, except `includeArchived`. A cursor issued for a saved view is `invalidCursor` once the view changes."
+     },
+     "folder": {
+      "type": "string",
+      "description": "Defaults to `inbox`, threads that are neither archived nor requests, leaving out conversations a platform keeps outside the inbox, such as chats with bots. `noReply` is `inbox` with `awaitingReply=true`. `requests` holds unarchived threads where `isRequest` is true. `archived` includes requests. `all` spans every thread, including chats kept out of the inbox. Every other filter narrows the folder,",
+      "enum": [
+       "inbox",
+       "noReply",
+       "requests",
+       "archived",
+       "all"
+      ]
+     },
+     "tag": {
+      "type": "array",
+      "description": "Threads whose contact has one of these tags. Repeat the key to match any of several."
+     },
+     "status": {
+      "type": "array",
+      "description": "Threads whose contact has one of these statuses. Repeat the key to match any of several."
+     },
+     "assigneeId": {
+      "type": "array",
+      "description": "Threads whose `assigneeId`, the thread's own assignee or else its contact's, is one of these members. Repeat the key to match any of several."
+     },
+     "unassigned": {
+      "type": "boolean",
+      "description": "`true` keeps threads with no assignee, including through their contact. Not combinable with `assigneeId`."
+     },
+     "campaignId": {
+      "type": "array",
+      "description": "Threads these campaigns sent a message in. Campaign sends archive the thread, so pair it with `folder=archived`, `folder=all` or `includeArchived=true`. Repeat the key to match any of several."
+     },
+     "unread": {
+      "type": "boolean",
+      "description": "`true` keeps threads unread for the agent's member, as `unread` shows them. A thread marked read moments ago may still be listed, with its current `unread`. Agents only: an API token has no member and gets `memberRequired`."
+     },
+     "awaitingReply": {
+      "type": "boolean",
+      "description": "`true` keeps threads whose latest activity is inbound, the inbox's No reply."
+     },
+     "includeArchived": {
+      "type": "boolean",
+      "description": "`true` adds the view's or folder's archived threads back, the inbox's With archived. A view that tests archived inside an any-of or a not-group keeps that test. No effect when the scope already includes archived threads."
+     },
+     "q": {
+      "type": "string",
+      "description": "Searches profile display names and usernames, the contact's name and the activity preview, with typo tolerance. Lists the best 1,000 matches, following `order`, not relevance."
+     },
+     "order": {
+      "type": "string",
+      "description": "Sort direction by inbox order: `activity.at`, or `createdAt` for a thread with no activity. A reminder or an accepted message request moves a thread up until its next message, without changing `activity.at`. Defaults to `desc`, newest first.",
+      "enum": [
+       "desc",
+       "asc"
+      ]
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, from 1 to 100. Defaults to 50."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `nextCursor`. Opaque, and valid only with the filters it was issued for."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/threads",
+    "path": [],
+    "query": [
+     "accountLinkId",
+     "platform",
+     "contactId",
+     "view",
+     "folder",
+     "tag",
+     "status",
+     "assigneeId",
+     "unassigned",
+     "campaignId",
+     "unread",
+     "awaitingReply",
+     "includeArchived",
+     "q",
+     "order",
+     "expand",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.threads_search",
+   "name": "Search threads",
+   "description": "The threads that best match `q`, most relevant first, in one page. Use it to find a conversation by a person's name or username; to page through the best 1,000 matches in inbox order, use `q` on List threads.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountLinkId": {
+      "type": "array",
+      "description": "Threads of these account links. Repeat the key to match any of several."
+     },
+     "platform": {
+      "type": "array",
+      "description": "Repeat the key to match any of several."
+     },
+     "contactId": {
+      "type": "array",
+      "description": "Threads with these contacts. With `accountLinkId`, finds the thread between an account and a contact. Repeat the key to match any of several."
+     },
+     "view": {
+      "type": "string",
+      "description": "A view's `id` from List views: lists the threads that view lists, in place of `folder`. Every other filter narrows it, except `includeArchived`. A cursor issued for a saved view is `invalidCursor` once the view changes."
+     },
+     "folder": {
+      "type": "string",
+      "description": "Defaults to `inbox`, threads that are neither archived nor requests, leaving out conversations a platform keeps outside the inbox, such as chats with bots. `noReply` is `inbox` with `awaitingReply=true`. `requests` holds unarchived threads where `isRequest` is true. `archived` includes requests. `all` spans every thread, including chats kept out of the inbox. Every other filter narrows the folder,",
+      "enum": [
+       "inbox",
+       "noReply",
+       "requests",
+       "archived",
+       "all"
+      ]
+     },
+     "tag": {
+      "type": "array",
+      "description": "Threads whose contact has one of these tags. Repeat the key to match any of several."
+     },
+     "status": {
+      "type": "array",
+      "description": "Threads whose contact has one of these statuses. Repeat the key to match any of several."
+     },
+     "assigneeId": {
+      "type": "array",
+      "description": "Threads whose `assigneeId`, the thread's own assignee or else its contact's, is one of these members. Repeat the key to match any of several."
+     },
+     "unassigned": {
+      "type": "boolean",
+      "description": "`true` keeps threads with no assignee, including through their contact. Not combinable with `assigneeId`."
+     },
+     "campaignId": {
+      "type": "array",
+      "description": "Threads these campaigns sent a message in. Campaign sends archive the thread, so pair it with `folder=archived`, `folder=all` or `includeArchived=true`. Repeat the key to match any of several."
+     },
+     "unread": {
+      "type": "boolean",
+      "description": "`true` keeps threads unread for the agent's member, as `unread` shows them. A thread marked read moments ago may still be listed, with its current `unread`. Agents only: an API token has no member and gets `memberRequired`."
+     },
+     "awaitingReply": {
+      "type": "boolean",
+      "description": "`true` keeps threads whose latest activity is inbound, the inbox's No reply."
+     },
+     "includeArchived": {
+      "type": "boolean",
+      "description": "`true` adds the view's or folder's archived threads back, the inbox's With archived. A view that tests archived inside an any-of or a not-group keeps that test. No effect when the scope already includes archived threads."
+     },
+     "q": {
+      "type": "string",
+      "description": "Matched with typo tolerance against profile display names and usernames, the contact's name and the activity preview."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many best matches to return, from 1 to 50. Defaults to 25."
+     },
+     "expand": {
+      "type": "array",
+      "description": "Related resources to embed next to their ID field, one path per key, at most 4."
+     }
+    },
+    "required": [
+     "q"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/threads/search",
+    "path": [],
+    "query": [
+     "accountLinkId",
+     "platform",
+     "contactId",
+     "view",
+     "folder",
+     "tag",
+     "status",
+     "assigneeId",
+     "unassigned",
+     "campaignId",
+     "unread",
+     "awaitingReply",
+     "includeArchived",
+     "q",
+     "limit",
+     "expand"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.threads_typing",
+   "name": "Send typing indicator",
+   "description": "Shows the account link as typing in the conversation. At most one per thread every 2.5 seconds; extra calls return `skipped`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "threadId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "threadId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://mcp.inboxapp.com/api/v2/threads/{threadId}/typing",
+    "path": [
+     "threadId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.threads_update",
+   "name": "Update thread",
+   "description": "Update thread",
+   "input": {
+    "type": "object",
+    "properties": {
+     "threadId": {
+      "type": "string",
+      "description": ""
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Also applied on the platform when the account link has `thread:archive:mutate`."
+     },
+     "unread": {
+      "type": "boolean",
+      "description": "Marks the thread read or unread for the caller: an agent's member, or the team owner for an API token. Also applied on the platform when the account link has `thread:read:mutate`."
+     },
+     "assigneeId": {
+      "type": "string",
+      "description": "The thread's own assignee. Null falls back to the contact's default."
+     },
+     "typingIndicators": {
+      "type": "string",
+      "description": "Whether Inboxapp sends typing indicators to the platform while someone composes in this thread. `teamDefault` follows the team's setting.",
+      "enum": [
+       "enabled",
+       "disabled",
+       "teamDefault"
+      ]
+     },
+     "readReceipts": {
+      "type": "string",
+      "description": "When Inboxapp tells the contact you've read their messages in this thread. Replying always does; `onOpen` also does when a team member opens the thread, `onReply` waits for the reply. `teamDefault` follows the team's setting.",
+      "enum": [
+       "onOpen",
+       "onReply",
+       "teamDefault"
+      ]
+     }
+    },
+    "required": [
+     "threadId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://mcp.inboxapp.com/api/v2/threads/{threadId}",
+    "path": [
+     "threadId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "archived",
+     "unread",
+     "assigneeId",
+     "typingIndicators",
+     "readReceipts"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "inboxapp-mcp.views_list",
+   "name": "List views",
+   "description": "Every view the caller may read: the system views the team has, then the team's saved views and, for an agent, its member's private ones. Pass a view's `id` as `view` to List, Search or Count threads. A view that depends on who is looking, such as `assigned` or an unread view, answers as the agent's member, or as the team owner for an API token.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://mcp.inboxapp.com/api/v2/views",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

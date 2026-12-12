@@ -1,0 +1,1453 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "hjarni",
+ "source": "https://hjarni.com/openapi.json",
+ "operations": [
+  {
+   "slug": "hjarni.archive_container",
+   "name": "Archive a folder",
+   "description": "Archives the folder and returns it with `containers_changed` and `notes_changed` counts. `include_notes=true` also archives the notes filed in it, and `include_nested=true` extends the change to every sub-folder (and with both, their notes). An agent token needs write access to every folder it touches. A space's root folder answers 422.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     },
+     "include_notes": {
+      "type": "boolean",
+      "description": "`true` also changes the archived state of the notes filed in the folder (and, with `include_nested`, in its sub-folders). Also accepted in a JSON body."
+     },
+     "include_nested": {
+      "type": "boolean",
+      "description": "`true` extends the change to every sub-folder at any depth. Also accepted in a JSON body."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/containers/{id}/archive",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "include_notes",
+     "include_nested"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.archive_note",
+   "name": "Archive a note",
+   "description": "Sets `archived` to true and returns the note. Archived notes leave the default lists and search but stay readable (GET /notes?scope=archived). An agent token needs write access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/notes/{id}/archive",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.attach_file_from_url",
+   "name": "Attach a file to a note from a url",
+   "description": "Hjarni downloads `url` (http or https, up to 3 redirects, no private or internal addresses, 25 MB at most) and attaches the result to the note, answering 201. Personal notes only, for agent tokens too. On the Free plan, personal attachments are limited to 20 MB and five files; going over is refused with 403 and an `upgrade_url`. A URL that cannot be fetched answers 422 with the reason.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "note_id": {
+      "type": "integer",
+      "description": "The id of the personal note to attach to."
+     },
+     "url": {
+      "type": "string",
+      "description": "The file to fetch. Missing or blank answers 422 with `{\"error\":\"url is required\"}`."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Overrides the name taken from the URL's path (`download` when it has none)."
+     },
+     "content_type": {
+      "type": "string",
+      "description": "Overrides the type from the response's Content-Type (`application/octet-stream` when absent)."
+     },
+     "description": {
+      "type": "string",
+      "description": "Shown with the attachment."
+     }
+    },
+    "required": [
+     "note_id",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://hjarni.com/api/v1/notes/{note_id}/files",
+    "path": [
+     "note_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "filename",
+     "content_type",
+     "description"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.create_container",
+   "name": "Create a folder",
+   "description": "Creates a folder, at the top level or under `parent_id`, and returns it with 201. A full-access token creates personal folders; an agent token creates in the space of the parent it names and needs write access there.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://hjarni.com/api/v1/containers",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.create_note",
+   "name": "Create a note",
+   "description": "Creates a note and returns it with 201. Without `container_id` it lands in the inbox. A full-access token always creates a personal note; an agent token creates in the space of the folder it names (or its one writable inbox) and needs write access there. Refused with 403 and an `upgrade_url` when the Free plan's note limit is reached. Search first and update an existing note on the same topic rath",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://hjarni.com/api/v1/notes",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.create_tag",
+   "name": "Create a tag",
+   "description": "Creates a tag and returns it with 201. Names are unique per person (422 for a duplicate). To tag a note, set the note's `tag_list` instead, which also creates missing tags. Agent tokens are refused with 403.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://hjarni.com/api/v1/tags",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.delete_container",
+   "name": "Move a folder to the trash",
+   "description": "Moves the folder, its sub-folders and their notes to the Trash as one unit and answers 204. Restorable with PATCH /containers/{id}/restore for 30 days, then purged. Answers 409 if the folder was deleted by a concurrent request, and 422 for a space's root folder. An agent token needs write access to every folder in the subtree.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://hjarni.com/api/v1/containers/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.delete_note",
+   "name": "Move a note to the trash",
+   "description": "Moves the note to the Trash and answers 204. It stays restorable with POST /notes/{id}/restore for 30 days, then is purged. Allowed even while the account is read-only over its note limit. An agent token needs write access to the note.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://hjarni.com/api/v1/notes/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.delete_tag",
+   "name": "Delete a tag",
+   "description": "Deletes the tag and answers 204. Notes keep their content; only the tag is removed from them. This cannot be undone. Agent tokens are refused with 403.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The tag's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://hjarni.com/api/v1/tags/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.favorite_note",
+   "name": "Favorite a note",
+   "description": "Sets `favorited` to true and returns the note. Unlike the other note actions, a full-access token can also favorite notes in the person's teams. An agent token needs write access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/notes/{id}/favorite",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_container",
+   "name": "Get a folder",
+   "description": "Returns one folder with its note and child counts and its parent. A full-access token reaches the person's personal folders; an agent token reaches what its grants cover. Folders in the Trash answer 404.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/containers/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_container_tree",
+   "name": "Get a folder with its ancestors and children",
+   "description": "Returns the folder plus its ancestor chain (top level first) and its active direct children, limited to what the token can reach. Useful for breadcrumbs and one level of navigation in a single call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/containers/{id}/tree",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_dashboard",
+   "name": "Get counts and recent notes",
+   "description": "Returns note, folder and tag counts plus the five most recently created active notes, with bodies. A full-access token counts the person's personal notes and folders; an agent token counts what its grants reach, across spaces (`inbox_count` stays personal-only). Not paginated.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/dashboard",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_me",
+   "name": "Get the account and token",
+   "description": "Returns the account behind the token (`user`, with `plan`) and a `token` block describing the token itself. A full-access token also gets `onboarding`, `teams`, `limits` and `suggestions`; an agent token gets only `user` and `token`, and its `token` block adds the `grants` it holds, the `instructions` written for that agent, and `follows_brain_instructions`. Call it first to learn what the token c",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_note",
+   "name": "Get a note",
+   "description": "Returns one note with its full body, tags, folder, attachments (each with a download URL that expires 15 minutes after the response) and `linked_note_ids`. A full-access token reaches the person's personal notes here and gets 404 for a team note; an agent token reaches every note its grants cover. Trashed notes answer 404.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/notes/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_note_history",
+   "name": "List a note's revisions",
+   "description": "Without `seq`, lists revisions newest first with who made each one and what changed; page back with `before_seq` and `limit` (this endpoint does not use `page`). With `seq`, returns that one revision with its body as it stood then. Use it before POST /notes/{id}/revert.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     },
+     "seq": {
+      "type": "integer",
+      "description": "Return only this revision, with its reconstructed `body`, instead of the listing. An unknown seq answers 404; one whose stored history fails verification answers 422."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Revisions per listing. Values outside 1-100 are clamped."
+     },
+     "before_seq": {
+      "type": "integer",
+      "description": "Cursor. Lists only revisions with a seq lower than this one."
+     },
+     "include_body": {
+      "type": "boolean",
+      "description": "`true` adds each listed revision's reconstructed `body`. A row that cannot be reconstructed gets `body: null` and a `body_error` instead of failing the request."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/notes/{id}/history",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "seq",
+     "limit",
+     "before_seq",
+     "include_body"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_root_instructions",
+   "name": "Get personal root ai instructions",
+   "description": "Returns the person's personal root instructions, the AI instructions that apply to their whole personal space. Agent tokens are refused with 403.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/containers/root_instructions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.get_tag",
+   "name": "Get a tag",
+   "description": "Returns one tag with its note count. An agent token can read only tags on notes it can read; others answer 404.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The tag's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/tags/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.link_note",
+   "name": "Link two notes",
+   "description": "Links this note and `target_note_id` (links have no direction) and returns this note, whose `linked_note_ids` then includes the target. Linking an already linked pair is a no-op. Both notes must be reachable by the token (404 otherwise), and an agent token needs write access to both.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     },
+     "target_note_id": {
+      "type": "integer",
+      "description": "The note to link to. Missing or unknown answers 404."
+     }
+    },
+    "required": [
+     "id",
+     "target_note_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://hjarni.com/api/v1/notes/{id}/link",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "target_note_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_container_children",
+   "name": "List a folder's sub folders",
+   "description": "Returns the folder's active direct children that the token can reach, as one array. Not paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/containers/{id}/children",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_container_notes",
+   "name": "List a folder's notes",
+   "description": "Lists the active notes filed directly in this folder (not in its sub-folders), with bodies, in the same order as GET /notes. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/containers/{id}/notes",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_containers",
+   "name": "List folders",
+   "description": "Lists active folders by position, then name; folders with no position come after positioned ones. With a full-access token the default is the person's top-level personal folders; an agent token gets every folder its grants reach, flat. `scope=all` lists every active folder flat and `scope=archived` the archived ones. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "scope": {
+      "type": "string",
+      "description": "`all` for every active folder at any depth, `archived` for archived folders. Omit for the default described above.",
+      "enum": [
+       "all",
+       "archived"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/containers",
+    "path": [],
+    "query": [
+     "scope",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_inbox_notes",
+   "name": "List inbox notes",
+   "description": "Lists active personal notes that sit in no folder, in the same shape and order as GET /notes. Personal notes only, for agent tokens too. Supports `exclude_body`. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "exclude_body": {
+      "type": "boolean",
+      "description": "`true` leaves `body` out of every note, so a sync client can page through metadata cheaply and fetch bodies one at a time with GET /notes/{id}."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/notes/inbox",
+    "path": [],
+    "query": [
+     "exclude_body",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_linked_notes",
+   "name": "List linked notes",
+   "description": "Returns every note linked to this one that the token can read, with bodies, as one array. Not paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/notes/{id}/linked",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_notes",
+   "name": "List notes",
+   "description": "Lists active notes (not archived, not trashed) by position, then newest first; notes with no position come after positioned ones. A full-access token lists the person's personal notes; an agent token lists every note its grants reach, team notes included. Filter with `scope`, `container_id`, `tag` and `q`. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "scope": {
+      "type": "string",
+      "description": "`archived` for archived notes, `inbox` for notes in no folder, `favorited` for favorited notes (with a full-access token this includes favorited notes in the person's teams). Omit for active notes. Trashed notes are listed by GET /notes/trash.",
+      "enum": [
+       "archived",
+       "inbox",
+       "favorited"
+      ]
+     },
+     "container_id": {
+      "type": "integer",
+      "description": "Only notes filed directly in this folder."
+     },
+     "tag": {
+      "type": "string",
+      "description": "Only notes carrying a tag with exactly this name."
+     },
+     "q": {
+      "type": "string",
+      "description": "Full-text search within the listed notes; results are then ordered by relevance. With `q`, only the person's own personal notes match, also for an agent token."
+     },
+     "exclude_body": {
+      "type": "boolean",
+      "description": "`true` leaves `body` out of every note, so a sync client can page through metadata cheaply and fetch bodies one at a time with GET /notes/{id}."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/notes",
+    "path": [],
+    "query": [
+     "scope",
+     "container_id",
+     "tag",
+     "q",
+     "exclude_body",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_tag_notes",
+   "name": "List a tag's notes",
+   "description": "Lists the active notes carrying this tag, with bodies, in the same order as GET /notes. An agent token sees only the notes it can read. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The tag's id."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/tags/{id}/notes",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_tags",
+   "name": "List tags",
+   "description": "Lists the person's tags by name, each with the number of non-trashed notes carrying it. An agent token sees only tags on notes it can read, counted over those notes. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/tags",
+    "path": [],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.list_trashed_notes",
+   "name": "List notes in the trash",
+   "description": "Lists notes deleted one at a time, most recently deleted first, each with `deleted_at`, `purge_after` and `deleted_by`. Notes deleted along with their folder are not listed here; they come back when the folder is restored. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/notes/trash",
+    "path": [],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.merge_tag",
+   "name": "Merge a tag into another",
+   "description": "Moves every note carrying this tag onto `target_id`, deletes this tag, and returns the target tag. Merging a tag into itself is not handled and fails with a 500. Agent tokens are refused with 403.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The tag's id."
+     },
+     "target_id": {
+      "type": "integer",
+      "description": "The tag that survives. Missing or unknown answers 404."
+     }
+    },
+    "required": [
+     "id",
+     "target_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/tags/{id}/merge",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "target_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.move_note",
+   "name": "Move a note to another folder",
+   "description": "Files the note in the folder named by `container_id`, or in the inbox when it is null or omitted, and returns the note. The folder must be a kept folder in the note's own space; one elsewhere or in the Trash is refused (422, or 403 when the token or a team role is what stands in the way). An agent token needs write access to the note and to the destination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     },
+     "container_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The destination folder. Null or omitted moves the note to the inbox."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/notes/{id}/move",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "container_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.reorder_containers",
+   "name": "Reorder folders",
+   "description": "Sets folder positions to the order of `ordered_ids` and answers 204. The list must name every active top-level personal folder, or with `parent_id` every active child of that folder, and nothing else (422 otherwise; repeated ids are ignored). Agent tokens are refused with 403.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "ordered_ids": {
+      "type": "array",
+      "description": "Folder ids in the new order. Missing answers 400."
+     },
+     "parent_id": {
+      "type": "integer",
+      "description": "Reorder this folder's children instead of the top level. Unknown answers 404."
+     }
+    },
+    "required": [
+     "ordered_ids"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/containers/reorder",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "ordered_ids",
+     "parent_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.restore_container",
+   "name": "Restore a folder from the trash",
+   "description": "Brings a deleted folder back with everything its delete took, plus any trashed ancestors, and returns it. A folder that is not in the Trash answers 404; 409 means it left the Trash mid-request; 422 means the restore would go over the note limit. An agent token needs write access to every folder it brings back.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/containers/{id}/restore",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.restore_note",
+   "name": "Restore a note from the trash",
+   "description": "Brings a note deleted on its own back from the Trash and returns it. A note deleted along with its folder answers 404 here; restore the folder with PATCH /containers/{id}/restore instead. Refused with 403 and an `upgrade_url` when restoring would go over the note limit. An agent token needs write access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://hjarni.com/api/v1/notes/{id}/restore",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.revert_note",
+   "name": "Revert a note to an earlier revision",
+   "description": "Restores the body of revision `seq` as a new revision (history is never rewritten) and returns the note. Pass `expected_lock_version` to get 409 if the note changed since you read it. Find seq values with GET /notes/{id}/history. An agent token needs write access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     },
+     "seq": {
+      "type": "integer",
+      "description": "The revision to bring back. Missing or unknown answers 404."
+     },
+     "expected_lock_version": {
+      "type": "integer",
+      "description": "The note's `lock_version` when you read it. A mismatch answers 409."
+     }
+    },
+    "required": [
+     "id",
+     "seq"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://hjarni.com/api/v1/notes/{id}/revert",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "seq",
+     "expected_lock_version"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.search_notes",
+   "name": "Search notes",
+   "description": "Full-text search over active notes (archived and trashed notes are left out), ranked by relevance when `q` is given. With a full-access token `search_scope` chooses personal notes, one team's notes, or both (`all`, the default); an agent token searches what its grants reach and is refused with 403 when it names a team it reaches nothing in. Paginated.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search terms. Omitted, blank, or punctuation only, the scope is returned unfiltered and in no particular order."
+     },
+     "search_scope": {
+      "type": "string",
+      "description": "`personal` for personal notes only, `team:` for one team's notes, or `all` for personal notes plus every team the person belongs to. Any other value is treated as `all`. A `team:` the person is not a member of answers 404."
+     },
+     "exclude_body": {
+      "type": "boolean",
+      "description": "`true` leaves `body` out of every note, so a sync client can page through metadata cheaply and fetch bodies one at a time with GET /notes/{id}."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1. Values below 1 are treated as 1."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page. Values outside 1-100 are clamped."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://hjarni.com/api/v1/search",
+    "path": [],
+    "query": [
+     "q",
+     "search_scope",
+     "exclude_body",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.unarchive_container",
+   "name": "Unarchive a folder",
+   "description": "Unarchives the folder, and any archived ancestors so it stays reachable, and returns it with `containers_changed` and `notes_changed` counts. Takes the same `include_notes` and `include_nested` options as archive; they reactivate everything they touch, including items archived on their own before. An agent token needs write access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     },
+     "include_notes": {
+      "type": "boolean",
+      "description": "`true` also changes the archived state of the notes filed in the folder (and, with `include_nested`, in its sub-folders). Also accepted in a JSON body."
+     },
+     "include_nested": {
+      "type": "boolean",
+      "description": "`true` extends the change to every sub-folder at any depth. Also accepted in a JSON body."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/containers/{id}/unarchive",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "include_notes",
+     "include_nested"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.unarchive_note",
+   "name": "Unarchive a note",
+   "description": "Sets `archived` to false and returns the note. An agent token needs write access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/notes/{id}/unarchive",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.unfavorite_note",
+   "name": "Unfavorite a note",
+   "description": "Sets `favorited` to false and returns the note. A full-access token can also unfavorite notes in the person's teams. An agent token needs write access.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/notes/{id}/unfavorite",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.unlink_note",
+   "name": "Remove the link between two notes",
+   "description": "Removes the link between this note and `target_note_id`, in either direction, and answers 204. The parameter is read from the query string or a JSON body. Allowed while the account is read-only. An agent token needs write access to both notes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     },
+     "target_note_id": {
+      "type": "integer",
+      "description": "The other note. Also accepted as `{\"target_note_id\": 42}` in a JSON body. Missing or unknown answers 404."
+     }
+    },
+    "required": [
+     "id",
+     "target_note_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://hjarni.com/api/v1/notes/{id}/unlink",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "target_note_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.update_container",
+   "name": "Update a folder",
+   "description": "Changes only the fields sent (name, description, parent, position, AI instructions) and returns the folder. A space's root folder (`root: true`) refuses every change with 422. An agent token needs write access to the folder, and to the new parent when moving it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/containers/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.update_container_with_put",
+   "name": "Update a folder (put)",
+   "description": "The same action as PATCH /containers/{id}: a partial update that changes only the fields sent. Prefer PATCH.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The folder's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://hjarni.com/api/v1/containers/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.update_note",
+   "name": "Update a note",
+   "description": "Changes only the fields sent. Replace the body with `body`, or edit it in place with exactly one surgical mode (`append_body`, `insert_body`, `replace_find`, `replace_section`, `append_to_section`, `rename_heading`, `check_item`, `uncheck_item`), which is safer on long notes. Pass `expected_lock_version` (the `lock_version` you read) to get 409 instead of overwriting someone else's edit. Unknown o",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/notes/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.update_note_with_put",
+   "name": "Update a note (put)",
+   "description": "The same action as PATCH /notes/{id}: a partial update that changes only the fields sent, not a replacement of the whole note. Prefer PATCH.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The note's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://hjarni.com/api/v1/notes/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.update_root_instructions",
+   "name": "Replace personal root ai instructions",
+   "description": "Sets the personal root instructions to `personal_llm_instructions` and returns them. The value replaces what is there; sending null or leaving the key out clears them. Agent tokens are refused with 403.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "personal_llm_instructions": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The new instructions, in Markdown. Null or omitted clears them."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/containers/update_root_instructions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "personal_llm_instructions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.update_tag",
+   "name": "Rename a tag",
+   "description": "Renames the tag everywhere it is used and returns it. Agent tokens are refused with 403.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The tag's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://hjarni.com/api/v1/tags/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "hjarni.update_tag_with_put",
+   "name": "Rename a tag (put)",
+   "description": "The same action as PATCH /tags/{id}. Prefer PATCH.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The tag's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://hjarni.com/api/v1/tags/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

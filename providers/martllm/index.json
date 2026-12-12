@@ -1,0 +1,1949 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "martllm",
+ "source": "https://docs.martllm.com/openapi.json",
+ "operations": [
+  {
+   "slug": "martllm.add_kit_image",
+   "name": "Add a picture to a kit",
+   "description": "PNG, JPEG or WebP, up to 10 MB, 300 to 6000 px on each side (so every model that takes pictures reads it). Up to 8 per kit. Kept until removed.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kit": {
+      "type": "string",
+      "description": ""
+     },
+     "file": {
+      "type": "string",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": "What it shows, e.g. face."
+     }
+    },
+    "required": [
+     "file",
+     "kit"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/kits/{kit}/images",
+    "path": [
+     "kit"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "label"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.cancel_music_job",
+   "name": "Ask to stop a music job",
+   "description": "Ask to stop a music job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.martllm.com/v1/music/generations/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.cancel_video_job",
+   "name": "Ask to stop a video job",
+   "description": "A request to stop, not a promise: a job the provider finishes anyway ends `succeeded` and is billed; one it stops ends `canceled` and costs nothing.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.martllm.com/v1/video/generations/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.connect_meta_ads",
+   "name": "A fresh connect link",
+   "description": "A fresh connect link",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/meta-ads/connect",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.count_message_tokens",
+   "name": "Count the input tokens of a message request",
+   "description": "Takes the same body as `POST /v1/messages` and answers with the input token count (text, tools, images and documents) that the request's hold is sized on. Free.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": ""
+     },
+     "max_tokens": {
+      "type": "integer",
+      "description": ""
+     },
+     "messages": {
+      "type": "array",
+      "description": ""
+     },
+     "system": {
+      "type": "string",
+      "description": ""
+     },
+     "stream": {
+      "type": "boolean",
+      "description": ""
+     },
+     "temperature": {
+      "type": "number",
+      "description": ""
+     },
+     "stop_sequences": {
+      "type": "array",
+      "description": ""
+     },
+     "tools": {
+      "type": "array",
+      "description": ""
+     },
+     "tool_choice": {
+      "type": "object",
+      "description": ""
+     },
+     "thinking": {
+      "type": "object",
+      "description": "`{\"type\": \"enabled\", \"budget_tokens\": 2000}` or `{\"type\": \"adaptive\"}`. Without it, models answer without thinking where they can."
+     },
+     "metadata": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "max_tokens",
+     "messages",
+     "model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/messages/count_tokens",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model",
+     "max_tokens",
+     "messages",
+     "system",
+     "stream",
+     "temperature",
+     "stop_sequences",
+     "tools",
+     "tool_choice",
+     "thinking",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_chat_completion",
+   "name": "Create a chat completion (open ai format)",
+   "description": "OpenAI Chat Completions on every chat model. The body is forwarded to the provider, so standard OpenAI fields (`tools`, `response_format`, `reasoning`, `temperature`, \u2026) work where the model supports them. MartLLM adds `models` (fallbacks), `provider` (routing) and `metadata` (tags). Failed attempts are retried before the first byte; a request that fails is not billed.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": "A model id from `GET /v1/models`, an alias (`best-price:chat`, `fastest:chat`) or an id with a `:floor` / `:nitro` suffix."
+     },
+     "messages": {
+      "type": "array",
+      "description": ""
+     },
+     "stream": {
+      "type": "boolean",
+      "description": ""
+     },
+     "max_tokens": {
+      "type": "integer",
+      "description": ""
+     },
+     "max_completion_tokens": {
+      "type": "integer",
+      "description": ""
+     },
+     "temperature": {
+      "type": "number",
+      "description": ""
+     },
+     "top_p": {
+      "type": "number",
+      "description": ""
+     },
+     "stop": {
+      "type": "string",
+      "description": ""
+     },
+     "tools": {
+      "type": "array",
+      "description": ""
+     },
+     "tool_choice": {
+      "type": "string",
+      "description": ""
+     },
+     "response_format": {
+      "type": "object",
+      "description": ""
+     },
+     "provider": {
+      "type": "object",
+      "description": "Routing options. An option MartLLM cannot apply is refused with `400 unsupported_routing_option`."
+     },
+     "models": {
+      "type": "array",
+      "description": "Fallback model ids, tried in order only when the one before cannot be served right now (`no_available_provider`) or is above `provider.max_price`. At most 5 models in `model` and `models` together."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Your own tags (up to 16 text values; keys up to 64 characters without a colon). Stored with the request, shown in Activity and the CSV export, never sent to a provider."
+     }
+    },
+    "required": [
+     "messages",
+     "model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/chat/completions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model",
+     "messages",
+     "stream",
+     "max_tokens",
+     "max_completion_tokens",
+     "temperature",
+     "top_p",
+     "stop",
+     "tools",
+     "tool_choice",
+     "response_format",
+     "provider",
+     "models",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_image",
+   "name": "Make an image",
+   "description": "Make an image",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": "An image model id or `best-price:image` / `fastest:image`."
+     },
+     "prompt": {
+      "type": "string",
+      "description": ""
+     },
+     "n": {
+      "type": "integer",
+      "description": ""
+     },
+     "size": {
+      "type": "string",
+      "description": ""
+     },
+     "response_format": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "url",
+       "b64_json"
+      ]
+     },
+     "validate": {
+      "type": "boolean",
+      "description": "`true`: check the request and answer with its price (a `Quote`, HTTP 200). Nothing is made and nothing is charged."
+     },
+     "max_cost": {
+      "type": "number",
+      "description": "The most this request may cost, in US dollars. A request that can cost more is refused with `400 max_cost_too_low`."
+     },
+     "quote_id": {
+      "type": "string",
+      "description": "A quote from `POST /v1/quote` (valid 15 minutes). The request must ask for the same thing as the quote; it is billed at most the quote's `max_cost_usd`."
+     },
+     "provider": {
+      "type": "object",
+      "description": "Only `max_price` is accepted on media routes; any other option is refused with `400 unsupported_routing_option`."
+     },
+     "models": {
+      "type": "array",
+      "description": "Fallback model ids, tried in order only when the one before cannot be served right now (`no_available_provider`) or is above `provider.max_price`. At most 5 models in `model` and `models` together."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Your own tags (up to 16 text values; keys up to 64 characters without a colon). Stored with the request, shown in Activity and the CSV export, never sent to a provider."
+     },
+     "kit": {
+      "type": "string",
+      "description": "A brand kit's id or name: its pictures, style notes and voice go in this model's own fields (https://martllm.com/docs/kits). A model that can't use the kit is refused with `kit_not_usable` before any charge."
+     }
+    },
+    "required": [
+     "model",
+     "prompt"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/images/generations",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model",
+     "prompt",
+     "n",
+     "size",
+     "response_format",
+     "validate",
+     "max_cost",
+     "quote_id",
+     "provider",
+     "models",
+     "metadata",
+     "kit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_kit",
+   "name": "Make a brand kit",
+   "description": "Add pictures with `POST /v1/kits/{kit}/images` after.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Unique in the account (any case). Can be used as `kit` in requests."
+     },
+     "style": {
+      "type": "string",
+      "description": "Added to the end of every picture, video and music prompt."
+     },
+     "voice": {
+      "type": "string",
+      "description": "The voice speech models use (in the model's own spelling), unless the request sets `voice`."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/kits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "style",
+     "voice"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_message",
+   "name": "Create a message (anthropic format)",
+   "description": "Anthropic's Messages API on every chat model (Claude Code and the Anthropic SDKs work with base URL `https://api.martllm.com`). The key may also be sent as `x-api-key`. Errors use Anthropic's error shape.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": ""
+     },
+     "max_tokens": {
+      "type": "integer",
+      "description": ""
+     },
+     "messages": {
+      "type": "array",
+      "description": ""
+     },
+     "system": {
+      "type": "string",
+      "description": ""
+     },
+     "stream": {
+      "type": "boolean",
+      "description": ""
+     },
+     "temperature": {
+      "type": "number",
+      "description": ""
+     },
+     "stop_sequences": {
+      "type": "array",
+      "description": ""
+     },
+     "tools": {
+      "type": "array",
+      "description": ""
+     },
+     "tool_choice": {
+      "type": "object",
+      "description": ""
+     },
+     "thinking": {
+      "type": "object",
+      "description": "`{\"type\": \"enabled\", \"budget_tokens\": 2000}` or `{\"type\": \"adaptive\"}`. Without it, models answer without thinking where they can."
+     },
+     "metadata": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "max_tokens",
+     "messages",
+     "model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/messages",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model",
+     "max_tokens",
+     "messages",
+     "system",
+     "stream",
+     "temperature",
+     "stop_sequences",
+     "tools",
+     "tool_choice",
+     "thinking",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_music_job",
+   "name": "Start a music job",
+   "description": "Start a music job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Any unique string. Repeating the same request with the same key within 24 hours returns the same job; the same key with a different request is refused with `409 idempotency_key_reused`."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "A public `https://` link. When the job has ended and its bill is final, MartLLM POSTs the job JSON to it, signed with `UberLLM-Signature`. `webhook_url` is read the same."
+     },
+     "output_upload_url": {
+      "type": "string",
+      "description": "An `https://` link that accepts `PUT` (e.g. a presigned S3/R2/GCS URL); the result is uploaded there."
+     },
+     "output_upload_urls": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/music/generations",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "callback_url",
+     "output_upload_url",
+     "output_upload_urls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_quote",
+   "name": "Price a media request and hold the price 15 minutes",
+   "description": "Takes the same body as an image, video, music or speech request (for a transcription: `model` and `duration_seconds`). Nothing is charged or held. Send the request with the returned `quote_id` within 15 minutes to be billed at most `max_cost_usd`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/quote",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_response",
+   "name": "Create a response (open ai responses api, stateless)",
+   "description": "OpenAI's Responses API on every chat model. Stateless: send the whole conversation in `input` each call. `previous_response_id`, `conversation`, `background: true`, `item_reference` items and stored `prompt` templates are refused with `400 unsupported_parameter`. Hosted tools (web_search, file_search, \u2026) are left out of the request.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": ""
+     },
+     "input": {
+      "type": "string",
+      "description": ""
+     },
+     "instructions": {
+      "type": "string",
+      "description": ""
+     },
+     "stream": {
+      "type": "boolean",
+      "description": ""
+     },
+     "max_output_tokens": {
+      "type": "integer",
+      "description": ""
+     },
+     "temperature": {
+      "type": "number",
+      "description": ""
+     },
+     "top_p": {
+      "type": "number",
+      "description": ""
+     },
+     "seed": {
+      "type": "integer",
+      "description": ""
+     },
+     "tools": {
+      "type": "array",
+      "description": ""
+     },
+     "tool_choice": {
+      "type": "string",
+      "description": ""
+     },
+     "parallel_tool_calls": {
+      "type": "boolean",
+      "description": ""
+     },
+     "reasoning": {
+      "type": "object",
+      "description": ""
+     },
+     "text": {
+      "type": "object",
+      "description": ""
+     },
+     "provider": {
+      "type": "object",
+      "description": "Routing options. An option MartLLM cannot apply is refused with `400 unsupported_routing_option`."
+     },
+     "models": {
+      "type": "array",
+      "description": "Fallback model ids, tried in order only when the one before cannot be served right now (`no_available_provider`) or is above `provider.max_price`. At most 5 models in `model` and `models` together."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Your own tags (up to 16 text values; keys up to 64 characters without a colon). Stored with the request, shown in Activity and the CSV export, never sent to a provider."
+     }
+    },
+    "required": [
+     "input",
+     "model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/responses",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model",
+     "input",
+     "instructions",
+     "stream",
+     "max_output_tokens",
+     "temperature",
+     "top_p",
+     "seed",
+     "tools",
+     "tool_choice",
+     "parallel_tool_calls",
+     "reasoning",
+     "text",
+     "provider",
+     "models",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_speech",
+   "name": "Speech from text",
+   "description": "The answer is the audio file. Its cost is in the `X-UberLLM-Cost-USD` header. Billed per started 1K characters of `input`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": ""
+     },
+     "input": {
+      "type": "string",
+      "description": ""
+     },
+     "voice": {
+      "type": "string",
+      "description": "Each model has its own voices (`GET /v1/models/{model_id}`)."
+     },
+     "response_format": {
+      "type": "string",
+      "description": ""
+     },
+     "speed": {
+      "type": "number",
+      "description": ""
+     },
+     "validate": {
+      "type": "boolean",
+      "description": "`true`: check the request and answer with its price (a `Quote`, HTTP 200). Nothing is made and nothing is charged."
+     },
+     "max_cost": {
+      "type": "number",
+      "description": "The most this request may cost, in US dollars. A request that can cost more is refused with `400 max_cost_too_low`."
+     },
+     "quote_id": {
+      "type": "string",
+      "description": "A quote from `POST /v1/quote` (valid 15 minutes). The request must ask for the same thing as the quote; it is billed at most the quote's `max_cost_usd`."
+     },
+     "provider": {
+      "type": "object",
+      "description": "Only `max_price` is accepted on media routes; any other option is refused with `400 unsupported_routing_option`."
+     },
+     "models": {
+      "type": "array",
+      "description": "Fallback model ids, tried in order only when the one before cannot be served right now (`no_available_provider`) or is above `provider.max_price`. At most 5 models in `model` and `models` together."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Your own tags (up to 16 text values; keys up to 64 characters without a colon). Stored with the request, shown in Activity and the CSV export, never sent to a provider."
+     },
+     "kit": {
+      "type": "string",
+      "description": "A brand kit's id or name: its pictures, style notes and voice go in this model's own fields (https://martllm.com/docs/kits). A model that can't use the kit is refused with `kit_not_usable` before any charge."
+     }
+    },
+    "required": [
+     "input",
+     "model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/audio/speech",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model",
+     "input",
+     "voice",
+     "response_format",
+     "speed",
+     "validate",
+     "max_cost",
+     "quote_id",
+     "provider",
+     "models",
+     "metadata",
+     "kit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_transcription",
+   "name": "Text from a recording",
+   "description": "Multipart form with `file` and `model`. Billed per minute of audio; files up to 40 MB. MartLLM's own fields go in the form too and are never sent to the model.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "mp3, wav, ogg, flac, m4a/mp4, webm or aac; up to 40 MB."
+     },
+     "model": {
+      "type": "string",
+      "description": ""
+     },
+     "language": {
+      "type": "string",
+      "description": ""
+     },
+     "prompt": {
+      "type": "string",
+      "description": ""
+     },
+     "temperature": {
+      "type": "number",
+      "description": ""
+     },
+     "response_format": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "json",
+       "text",
+       "srt",
+       "vtt"
+      ]
+     },
+     "max_cost": {
+      "type": "number",
+      "description": ""
+     },
+     "validate": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "file",
+     "model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/audio/transcriptions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "model",
+     "language",
+     "prompt",
+     "temperature",
+     "response_format",
+     "max_cost",
+     "validate"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.create_video_job",
+   "name": "Start a video job",
+   "description": "Start a video job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Any unique string. Repeating the same request with the same key within 24 hours returns the same job; the same key with a different request is refused with `409 idempotency_key_reused`."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "A public `https://` link. When the job has ended and its bill is final, MartLLM POSTs the job JSON to it, signed with `UberLLM-Signature`. `webhook_url` is read the same."
+     },
+     "output_upload_url": {
+      "type": "string",
+      "description": "An `https://` link that accepts `PUT` (e.g. a presigned S3/R2/GCS URL); the result is uploaded there."
+     },
+     "output_upload_urls": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/video/generations",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "callback_url",
+     "output_upload_url",
+     "output_upload_urls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.delete_file",
+   "name": "Delete an uploaded file now",
+   "description": "Delete an uploaded file now",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.martllm.com/v1/files/{file_id}",
+    "path": [
+     "file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.delete_kit",
+   "name": "Delete a kit and its pictures",
+   "description": "Delete a kit and its pictures",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kit": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "kit"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.martllm.com/v1/kits/{kit}",
+    "path": [
+     "kit"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.disconnect_meta_ads",
+   "name": "Disconnect facebook",
+   "description": "Also removes MartLLM from the person's Facebook apps. Ads already made stay as they are.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.martllm.com/v1/meta-ads",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.download_artifact",
+   "name": "Download a result file",
+   "description": "The file a job made (`results[].url`). Video and music files are kept about 3 hours after the job ends, image links about 15 minutes; after that `404 artifact_expired`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     },
+     "index": {
+      "type": "integer",
+      "description": "`artifact_index` of the result."
+     }
+    },
+    "required": [
+     "index",
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/media/artifacts/{job_id}/{index}",
+    "path": [
+     "job_id",
+     "index"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.download_file",
+   "name": "Download an uploaded file",
+   "description": "Download an uploaded file",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/files/{file_id}/content",
+    "path": [
+     "file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.edit_image",
+   "name": "Edit a picture",
+   "description": "Send the source picture in `image` (or `image_url`, `input_images`, `images`), as JSON or as a multipart upload. Masks are not supported. No source picture: `400 image_required`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": "An image model id or `best-price:image` / `fastest:image`."
+     },
+     "prompt": {
+      "type": "string",
+      "description": ""
+     },
+     "n": {
+      "type": "integer",
+      "description": ""
+     },
+     "size": {
+      "type": "string",
+      "description": ""
+     },
+     "response_format": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "url",
+       "b64_json"
+      ]
+     },
+     "validate": {
+      "type": "boolean",
+      "description": "`true`: check the request and answer with its price (a `Quote`, HTTP 200). Nothing is made and nothing is charged."
+     },
+     "max_cost": {
+      "type": "number",
+      "description": "The most this request may cost, in US dollars. A request that can cost more is refused with `400 max_cost_too_low`."
+     },
+     "quote_id": {
+      "type": "string",
+      "description": "A quote from `POST /v1/quote` (valid 15 minutes). The request must ask for the same thing as the quote; it is billed at most the quote's `max_cost_usd`."
+     },
+     "provider": {
+      "type": "object",
+      "description": "Only `max_price` is accepted on media routes; any other option is refused with `400 unsupported_routing_option`."
+     },
+     "models": {
+      "type": "array",
+      "description": "Fallback model ids, tried in order only when the one before cannot be served right now (`no_available_provider`) or is above `provider.max_price`. At most 5 models in `model` and `models` together."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Your own tags (up to 16 text values; keys up to 64 characters without a colon). Stored with the request, shown in Activity and the CSV export, never sent to a provider."
+     },
+     "kit": {
+      "type": "string",
+      "description": "A brand kit's id or name: its pictures, style notes and voice go in this model's own fields (https://martllm.com/docs/kits). A model that can't use the kit is refused with `kit_not_usable` before any charge."
+     }
+    },
+    "required": [
+     "model",
+     "prompt"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/images/edits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "model",
+     "prompt",
+     "n",
+     "size",
+     "response_format",
+     "validate",
+     "max_cost",
+     "quote_id",
+     "provider",
+     "models",
+     "metadata",
+     "kit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.export_kit",
+   "name": "Download a kit as a zip",
+   "description": "Download a kit as a ZIP",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kit": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "kit"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/kits/{kit}/export",
+    "path": [
+     "kit"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.export_kits",
+   "name": "Download every kit as a zip",
+   "description": "Download every kit as a ZIP",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/kits/export",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_balance",
+   "name": "Get the account balance",
+   "description": "Get the account balance",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/balance",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_file",
+   "name": "Describe an uploaded file",
+   "description": "Describe an uploaded file",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/files/{file_id}",
+    "path": [
+     "file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_frontier_models",
+   "name": "The newest model of each kind, and the pick for each job",
+   "description": "The frontier models the MartLLM website leads with, from one list the team keeps: every day it takes the newest generation of each maker's series that you can call now (for example Kling 4.0 over Kling O3), ranked by how much customers used each series in the last 30 days; the team can pin a model to a place. No key needed. Answers may be cached for 5 minutes. A place with nothing on sale is left ",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/api/v1/public/frontier",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_kit",
+   "name": "One brand kit",
+   "description": "One brand kit",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kit": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "kit"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/kits/{kit}",
+    "path": [
+     "kit"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_kit_image",
+   "name": "The picture itself",
+   "description": "The picture itself",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kit": {
+      "type": "string",
+      "description": ""
+     },
+     "image": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "image",
+     "kit"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/kits/{kit}/images/{image}/content",
+    "path": [
+     "kit",
+     "image"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_library_file",
+   "name": "One file in your library, with a fresh download link",
+   "description": "One file in your library, with a fresh download link",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/library/{file_id}",
+    "path": [
+     "file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_meta_ads_account",
+   "name": "One ad account's pages, pixels and campaigns",
+   "description": "An ad runs on a Page that can advertise; a pixel tracks purchases.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "account_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "account_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/meta-ads/accounts/{account_id}",
+    "path": [
+     "account_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_meta_ads_connection",
+   "name": "Whether your facebook account is connected",
+   "description": "Connected: the Facebook login and its ad accounts. Not connected (or Facebook ended the connection): `connect_url`, Facebook's own login, for the person to open in a browser; call this again afterwards.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/meta-ads",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_meta_ads_job",
+   "name": "A video upload or campaign build",
+   "description": "`status`: `queued`, `running`, `succeeded`, `failed` or `cancelled`. Once it has succeeded: the `video_id`, or the campaign, ad set and each ad.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/meta-ads/jobs/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_model",
+   "name": "Get one model",
+   "description": "One model with its price, limits and, for a media model, `parameters`: a JSON Schema of the request body it takes. Model ids contain slashes: send them unescaped (`/v1/models/vidu/viduq3-turbo-text-to-video`). An alias such as `best-price:chat` answers with the model it stands for and `alias` set. Works without a key.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model_id": {
+      "type": "string",
+      "description": "Model id or alias, slashes unescaped."
+     }
+    },
+    "required": [
+     "model_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/models/{model_id}",
+    "path": [
+     "model_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_music_job",
+   "name": "Check a music job",
+   "description": "Check a music job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/music/generations/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_price_badge",
+   "name": "A model's current price as an svg badge",
+   "description": "A small picture for a README or a web page: the model's name and its price now, and how far below the list price it is. It follows the price by itself (cached for 5 minutes). A model nobody serves right now gets a badge that says so. No key needed. See https://martllm.com/docs/price-api.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model_id": {
+      "type": "string",
+      "description": "The model id, slashes included (`deepseek/deepseek-v4-flash`)."
+     },
+     "discount": {
+      "type": "string",
+      "description": "`0` leaves the \"% below list\" part out.",
+      "enum": [
+       "0"
+      ]
+     }
+    },
+    "required": [
+     "model_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/api/v1/public/badge/{model_id}.svg",
+    "path": [
+     "model_id"
+    ],
+    "query": [
+     "discount"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.get_video_job",
+   "name": "Check a video job",
+   "description": "HTTP 202 while the job runs, 200 once it has ended. Poll every 5\u201310 seconds, or send `callback_url` when starting it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/video/generations/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.launch_meta_ads_campaign",
+   "name": "Build a paused sales campaign from your pictures and videos",
+   "description": "One campaign (daily budget), one ad set optimized for purchases and one ad per creative (1 to 10), ALL PAUSED. Nothing runs or spends until the person switches it on in Facebook Ads Manager; MartLLM never turns an ad on. Answers 202 with a `job_id`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "account_id": {
+      "type": "string",
+      "description": "The Facebook ad account (`act_\u2026`). Leave it out when your Facebook login has one working ad account; with several the answer is `account_required` listing them."
+     },
+     "name": {
+      "type": "string",
+      "description": "Campaign name."
+     },
+     "link": {
+      "type": "string",
+      "description": "The page the ads open."
+     },
+     "daily_budget": {
+      "type": "string",
+      "description": "In the ad account's currency: `\"50\"` = 50.00 a day."
+     },
+     "audience": {
+      "type": "object",
+      "description": ""
+     },
+     "page_id": {
+      "type": "string",
+      "description": "The Facebook Page the ads run on; optional when only one Page can advertise."
+     },
+     "pixel_id": {
+      "type": "string",
+      "description": "The pixel that tracks purchases; optional when the account clearly uses one."
+     },
+     "primary_text": {
+      "type": "string",
+      "description": "The ad's main text, for every ad without its own."
+     },
+     "headline": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": "string",
+      "description": ""
+     },
+     "bid": {
+      "type": "object",
+      "description": "Optional; lowest cost by default."
+     },
+     "creatives": {
+      "type": "array",
+      "description": ""
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Send the same key when you retry, so a retry never does the work twice. The `Idempotency-Key` header works too."
+     }
+    },
+    "required": [
+     "creatives",
+     "daily_budget",
+     "link",
+     "primary_text"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/meta-ads/launch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "account_id",
+     "name",
+     "link",
+     "daily_budget",
+     "audience",
+     "page_id",
+     "pixel_id",
+     "primary_text",
+     "headline",
+     "description",
+     "bid",
+     "creatives",
+     "idempotency_key"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.list_kits",
+   "name": "Your brand kits",
+   "description": "Your brand kits",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/kits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.list_library",
+   "name": "List the files kept in your library",
+   "description": "The pictures, videos and sound kept for the account when it has \"Keep my files in my library\" on (dashboard \u2192 Library; off by default). Only files made with keys that save their requests are ever kept. Newest first. Each file has a url anyone can download until url_expires_at (one hour). See https://martllm.com/docs/library.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "image",
+       "video",
+       "audio"
+      ]
+     },
+     "model": {
+      "type": "string",
+      "description": "Only files made with this model id."
+     },
+     "project": {
+      "type": "string",
+      "description": "A project id, or none for files in no project."
+     },
+     "from": {
+      "type": "string",
+      "description": "Made on or after this day (yyyy-mm-dd)."
+     },
+     "to": {
+      "type": "string",
+      "description": "Made on or before this day (yyyy-mm-dd)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     },
+     "cursor": {
+      "type": "string",
+      "description": "next_cursor of the previous page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/library",
+    "path": [],
+    "query": [
+     "kind",
+     "model",
+     "project",
+     "from",
+     "to",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.list_library_projects",
+   "name": "List your library's projects",
+   "description": "List your library's projects",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/library/projects",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.list_model_aliases",
+   "name": "List model aliases and what they stand for now",
+   "description": "`best-price:` and `fastest:` aliases that resolve right now, with the model each picks. Works without a key.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/models/aliases",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.list_models",
+   "name": "List models you can call now",
+   "description": "Every model a request can be routed to right now, with live prices. Without `type` the list is chat models only. Works without a key (per-IP limited, cached 30 s).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "`chat`, `image`, `video`, `music`, `speech`, `transcription`, `audio` (speech and transcription) or `all`; several may be joined with commas."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/v1/models",
+    "path": [],
+    "query": [
+     "type"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.list_public_prices",
+   "name": "Current prices of the models you can call now",
+   "description": "The price each model's page on martllm.com shows: the lowest seller price now, the list price and how far below it the price is. No key needed. Any website may read it from the browser (CORS is open). Prices are re-read every 30 seconds; answers may be cached for 60 seconds. Limited to 300 requests a minute per IP address. Adult (nsfw) models are left out. See https://martllm.com/docs/price-api.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "model": {
+      "type": "string",
+      "description": "One model id. `models` is empty when there is no such model or nobody serves it right now. A retired id answers with the model it became."
+     },
+     "type": {
+      "type": "string",
+      "description": "Only models of this type.",
+      "enum": [
+       "text",
+       "image",
+       "video",
+       "audio"
+      ]
+     },
+     "q": {
+      "type": "string",
+      "description": "Words to find in the id or name; every word must match."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "At most this many models."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.martllm.com/api/v1/public/prices",
+    "path": [],
+    "query": [
+     "model",
+     "type",
+     "q",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.remove_kit_image",
+   "name": "Remove a picture from a kit (its file is deleted)",
+   "description": "Remove a picture from a kit (its file is deleted)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kit": {
+      "type": "string",
+      "description": ""
+     },
+     "image": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "image",
+     "kit"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.martllm.com/v1/kits/{kit}/images/{image}",
+    "path": [
+     "kit",
+     "image"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.update_kit",
+   "name": "Change a kit's name, style notes or voice",
+   "description": "Change a kit's name, style notes or voice",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kit": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": "Unique in the account (any case). Can be used as `kit` in requests."
+     },
+     "style": {
+      "type": "string",
+      "description": "Added to the end of every picture, video and music prompt."
+     },
+     "voice": {
+      "type": "string",
+      "description": "The voice speech models use (in the model's own spelling), unless the request sets `voice`."
+     }
+    },
+    "required": [
+     "kit"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.martllm.com/v1/kits/{kit}",
+    "path": [
+     "kit"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "style",
+     "voice"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.upload_file",
+   "name": "Upload a picture",
+   "description": "PNG, JPEG, WebP, GIF, HEIC or AVIF, up to 10 MB, kept 24 hours, at most 500 per account. Use the id or `url` anywhere a source picture goes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/files",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "martllm.upload_meta_ads_media",
+   "name": "Put one picture or video into an ad account",
+   "description": "Send one of `job_id`, `file_id` or `url`. A picture answers 201 with `image_hash` at once; a video answers 202 with a `job_id` to check with `GET /v1/meta-ads/jobs/{job_id}`. Uploading spends nothing.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "A finished (succeeded) video job."
+     },
+     "file_id": {
+      "type": "string",
+      "description": "A file in your library (`file_\u2026`)."
+     },
+     "url": {
+      "type": "string",
+      "description": "A picture link from an image answer, or any public `https://` link to a picture or video."
+     },
+     "index": {
+      "type": "integer",
+      "description": "Which file of the job (0 = the first)."
+     },
+     "kind": {
+      "type": "string",
+      "description": "Only when a link does not show which.",
+      "enum": [
+       "image",
+       "video"
+      ]
+     },
+     "account_id": {
+      "type": "string",
+      "description": "The Facebook ad account (`act_\u2026`). Leave it out when your Facebook login has one working ad account; with several the answer is `account_required` listing them."
+     },
+     "title": {
+      "type": "string",
+      "description": "A video's title in the ad account."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Send the same key when you retry, so a retry never does the work twice. The `Idempotency-Key` header works too."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.martllm.com/v1/meta-ads/upload",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "job_id",
+     "file_id",
+     "url",
+     "index",
+     "kind",
+     "account_id",
+     "title",
+     "idempotency_key"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

@@ -24,19 +24,30 @@ Authentication: Bearer token via Authorization header
 - [Introduction](https://developers.buffer.com/guides/introduction.md): What the Buffer API is, what it can do, and how it is built
 - [Quick Start](https://developers.buffer.com/guides/getting-started.md): Create an API key and send your first GraphQL request
 - [Agent Setup](https://developers.buffer.com/guides/agent-setup.md): Instructions for an agent to verify a personal API key and list Buffer organizations and channels
+- [MCP Setup](https://developers.buffer.com/guides/mcp-setup.md): Instructions for an agent to connect Buffer's MCP server to an AI assistant with OAuth, no API key
 - [Authentication](https://developers.buffer.com/guides/authentication.md): Get an API key, or run the OAuth 2.0 PKCE flow to act for other users
 - [GraphQL for REST Devs](https://developers.buffer.com/guides/graphql-intro.md): How GraphQL differs from REST, with one endpoint and the fields you choose
 - [REST API Migration](https://developers.buffer.com/guides/rest-migration.md): Move from the legacy api.bufferapp.com REST API, endpoint by endpoint
 - [API Standards](https://developers.buffer.com/guides/api-standards.md): The compatibility promise that fields are added, never changed or removed
-- [Rate Limits](https://developers.buffer.com/guides/api-limits.md): Request and key limits per plan, and the windows they apply over
+- [Rate Limits](https://developers.buffer.com/guides/api-limits.md): Request and key limits per plan, the windows they apply over, and API credits for requests past them
 - [Efficient API Usage](https://developers.buffer.com/guides/efficient-api-usage.md): Get the data you need in fewer requests, with one query, tight filters and caching
 - [Buffer CLI](https://developers.buffer.com/guides/cli.md): Run the API from your terminal, with JSON output and agent skill files
 
 ## Examples
 
 - [Aggregate Post Metrics](https://developers.buffer.com/examples/aggregate-post-metrics.md): Aggregate normalized post metrics across a window of sent posts, without paginating through individual posts. Available for personal workflows and automations only, using a personal API key.
+Requires `notes:write`; finding the recipient first requires `notes:read`.
+Requires the `notes:write` scope.
+Names must be unique within the organization, and `color` is a six-digit hex triplet. Requires the `posts:write` scope.
+Requires the `notes:write` scope.
+The deletion cannot be undone. Requires the `posts:write` scope.
 - [Get Post Metrics](https://developers.buffer.com/examples/get-post-metrics.md): Fetch performance metrics for a single post. Available for personal workflows and automations only, using a personal API key.
 - [Get Posts With Metrics](https://developers.buffer.com/examples/get-posts-with-metrics.md): Fetch a paginated list of sent posts together with their performance metrics. Available for personal workflows and automations only, using a personal API key.
+Pass the previous page's `pageInfo.endCursor` as `after` to fetch the next page.
+Requires the `notes:read` scope.
+Requires the `notes:read` scope.
+Requires `notes:write`. This example clears existing annotations with `annotations: []`.
+Both fields are replaced, so send the current value for the one you are not changing. Requires the `posts:write` scope.
 
 ## API Reference
 
@@ -48,5 +59,5 @@ Authentication: Bearer token via Authorization header
 
 ## Optional
 
+- [Other AI tools](https://developers.buffer.com/guides/integrations/other-ai-tools.md): Using an AI tool we don't list? Connect it with an API key.
 - [n8n](https://developers.buffer.com/guides/integrations/n8n.md): Connect Buffer to n8n with an API key to build automation workflows
-- [Antigravity](https://developers.buffer.com/guides/integrations/antigravity.md): Connect Buffer to Google Antigravity over MCP with an API key

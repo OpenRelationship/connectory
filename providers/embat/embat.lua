@@ -2,7 +2,7 @@
 --
 -- GENERATED from https://api.embat.io/openapi.json
 -- Published on the vendor's own documentation site (https://api.embat.io).
--- 104 operations · do not edit
+-- 105 operations · do not edit
 --
 -- The credential is never in here. `auth.env` names an environment variable; the value
 -- stays in the environment, which is what makes this file safe to publish.
@@ -65,7 +65,7 @@ return {
     ["embat.download_payment_order_receipt_paymentorders_id_receipt_get"] = { method = "GET", url = "https://api.embat.io/paymentorders/{id}/receipt", path = {"id"} },
     ["embat.download_receptions_file_files_receptions_file_id_get"] = { method = "GET", url = "https://api.embat.io/files/receptions/{fileId}", path = {"fileId"} },
     ["embat.get_category_categories_company_id_id_get"] = { method = "GET", url = "https://api.embat.io/categories/{companyId}/{id}", path = {"id", "companyId"} },
-    ["embat.list_accounting_entries_accountingentries_company_id_get"] = { method = "GET", url = "https://api.embat.io/accountingentries/{companyId}", path = {"companyId"}, query = {"reconciled", "accountingCode", "accountingEntryCode", "startDate", "endDate", "startUpdatedAt", "endUpdatedAt", "limit", "nextPageToken"} },
+    ["embat.list_accounting_entries_accountingentries_company_id_get"] = { method = "GET", url = "https://api.embat.io/accountingentries/{companyId}", path = {"companyId"}, query = {"reconciled", "accountingCode", "accountingEntryCode", "accountingEntryCodeId", "startDate", "endDate", "startUpdatedAt", "endUpdatedAt", "limit", "nextPageToken"} },
     ["embat.list_accountings_accounts_accountingaccounts_company_id_get"] = { method = "GET", url = "https://api.embat.io/accountingaccounts/{companyId}", path = {"companyId"}, query = {"limit", "nextPageToken"} },
     ["embat.list_attributes_attributes_company_id_get"] = { method = "GET", url = "https://api.embat.io/attributes/{companyId}", path = {"companyId"} },
     ["embat.list_balances_balances_company_id_get"] = { method = "GET", url = "https://api.embat.io/balances/{companyId}", path = {"companyId"}, query = {"productId", "startDate", "endDate", "limit", "nextPageToken"} },
@@ -112,6 +112,7 @@ return {
     ["embat.update_accountings_accounts_bulk_accountingaccounts_company_id_patch"] = { method = "PATCH", url = "https://api.embat.io/accountingaccounts/{companyId}", path = {"companyId"}, body = {"data"} },
     ["embat.update_attribute_attributes_company_id_custom_id_patch"] = { method = "PATCH", url = "https://api.embat.io/attributes/{companyId}/{customId}", path = {"customId", "companyId"}, body = {"name", "active", "values", "parentCustomId"} },
     ["embat.update_attributes_bulk_attributes_company_id_patch"] = { method = "PATCH", url = "https://api.embat.io/attributes/{companyId}", path = {"companyId"}, body = {"data"} },
+    ["embat.update_company_companies_company_id_patch"] = { method = "PATCH", url = "https://api.embat.io/companies/{companyId}", path = {"companyId"}, body = {"currency"} },
     ["embat.update_contact_contacts_company_id_custom_id_patch"] = { method = "PATCH", url = "https://api.embat.io/contacts/{companyId}/{customId}", path = {"customId", "companyId"}, body = {"tradeName", "legalName", "taxId", "contact", "address", "contactType", "type", "accounts", "paymentsAccounts", "additionalInfo", "accountingCode", "paymentMethod", "paymentTerms", "attributes"} },
     ["embat.update_contacts_bulk_contacts_company_id_patch"] = { method = "PATCH", url = "https://api.embat.io/contacts/{companyId}", path = {"companyId"}, body = {"data"} },
     ["embat.update_forecast_forecasts_company_id_id_patch"] = { method = "PATCH", url = "https://api.embat.io/forecasts/{companyId}/{id}", path = {"id", "companyId"}, body = {"additionalInfo", "sync"} },

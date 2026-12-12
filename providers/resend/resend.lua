@@ -95,7 +95,7 @@ return {
     ["resend.post_emails_batch"] = { method = "POST", url = "https://api.resend.com/emails/batch", header = {"Idempotency-Key"} },
     ["resend.post_emails_email_id_cancel"] = { method = "POST", url = "https://api.resend.com/emails/{email_id}/cancel", path = {"email_id"} },
     ["resend.post_events"] = { method = "POST", url = "https://api.resend.com/events", body = {"name", "schema"} },
-    ["resend.post_events_send"] = { method = "POST", url = "https://api.resend.com/events/send", body = {"event", "contact_id", "email", "payload"} },
+    ["resend.post_events_send"] = { method = "POST", url = "https://api.resend.com/events/send", header = {"Idempotency-Key"}, body = {"event", "contact_id", "email", "payload"} },
     ["resend.post_segments"] = { method = "POST", url = "https://api.resend.com/segments", body = {"name", "audience_id", "filter"} },
     ["resend.post_templates"] = { method = "POST", url = "https://api.resend.com/templates", body = {"name", "alias", "from", "subject", "reply_to", "html", "text", "variables"} },
     ["resend.post_templates_id_duplicate"] = { method = "POST", url = "https://api.resend.com/templates/{id}/duplicate", path = {"id"} },

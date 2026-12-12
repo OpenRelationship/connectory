@@ -27,10 +27,14 @@ vouches for**: read it, then read their reference.
 - [Get account details](https://docs.amplemarket.com/api-reference/account-info.md): Get account details
 - [List Accounts](https://docs.amplemarket.com/api-reference/accounts/get-accounts.md): List Accounts
 - [Retrieve Account](https://docs.amplemarket.com/api-reference/accounts/get-account.md): Retrieve Account
+- [List account recommended contacts](https://docs.amplemarket.com/api-reference/accounts/get-account-recommended-contacts.md): Lists the people the newest completed account research recommends reaching at the account, best first: the run latest_completed_research of GET /accounts/{id} shows. Requires Research Intelligence; the status is null and the list empty when it is not enabled for the account.
 - [List users](https://docs.amplemarket.com/api-reference/users/get-users.md): List users
+- [List personas](https://docs.amplemarket.com/api-reference/personas/get-personas.md): List personas
+- [List territories](https://docs.amplemarket.com/api-reference/territories/get-territories.md): List territories
 - [List Lead Lists](https://docs.amplemarket.com/api-reference/lead-list/get-lead-lists.md): List Lead Lists
 - [Create Lead List](https://docs.amplemarket.com/api-reference/lead-list/create-lead-list.md): Create Lead List
 - [Retrieve Lead List](https://docs.amplemarket.com/api-reference/lead-list/retrieve-lead-list.md): Retrieve Lead List
+- [Delete Lead List](https://docs.amplemarket.com/api-reference/lead-list/delete-lead-list.md): Delete a Lead List. A deleted Lead List is no longer available, and later requests for it return 410 Gone.
 - [Add Leads to a List](https://docs.amplemarket.com/api-reference/lead-list/add-leads.md): Add Leads to a List
 - [Single person enrichment](https://docs.amplemarket.com/api-reference/people-enrichment/single-person-enrichment.md): Single person enrichment
 - [Start batch of person enrichments](https://docs.amplemarket.com/api-reference/people-enrichment/start-enrichment-request.md): Start batch of person enrichments
@@ -47,10 +51,10 @@ vouches for**: read it, then read their reference.
 - [Start batch of email validations](https://docs.amplemarket.com/api-reference/email-validation/start-batch-of-email-validations.md): Start batch of email validations
 - [Retrieve email validation results](https://docs.amplemarket.com/api-reference/email-validation/retrieve-email-validation-results.md): Retrieve email validation results
 - [Cancel batch of email validations](https://docs.amplemarket.com/api-reference/email-validation/cancel-batch-of-email-validations.md): Cancel batch of email validations
-- [Create email exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/create-excluded-emails.md): Create email exclusions
-- [Create domain exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/create-excluded_domains.md): Create domain exclusions
-- [Delete email exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/delete-excluded-emails.md): Delete email exclusions
-- [Delete domain exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/delete-excluded_domains.md): Delete domain exclusions
+- [Create email exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/create-excluded-emails.md): Add emails to the exclusion list and return the status of each email sent. An email only excluded by a CRM sync is added alongside that entry and returns `success`.
+- [Create domain exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/create-excluded_domains.md): Add domains to the exclusion list and return the status of each domain sent. Domains are saved without the scheme, `www.`, port or path, so `https://www.example.com/about` is saved as `example.com`. A domain only excluded by a CRM sync is added alongside that entry and returns `success`.
+- [Delete email exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/delete-excluded-emails.md): Remove emails from the exclusion list and return the status of each email sent. An email can have several entries, one per source, and CRM-managed entries can only be removed in the CRM.
+- [Delete domain exclusions](https://docs.amplemarket.com/api-reference/exclusion-lists/delete-excluded_domains.md): Remove domains from the exclusion list and return the status of each domain sent. A domain can have several entries, one per source, and CRM-managed entries can only be removed in the CRM.
 - [List excluded domains](https://docs.amplemarket.com/api-reference/exclusion-lists/get-excluded-domains.md): List excluded domains
 - [List excluded emails](https://docs.amplemarket.com/api-reference/exclusion-lists/get-excluded-emails.md): List excluded emails
 - [List Sequences](https://docs.amplemarket.com/api-reference/sequences/get-sequences.md): List Sequences
@@ -61,8 +65,10 @@ vouches for**: read it, then read their reference.
 - [Get call recording](https://docs.amplemarket.com/api-reference/calls/get-call-recording.md): Get call recording
 - [Retrieve contact by email](https://docs.amplemarket.com/api-reference/contacts/get-contact-by-email.md): Retrieve contact by email
 - [Retrieve contact](https://docs.amplemarket.com/api-reference/contacts/get-contact.md): Retrieve contact
-- [Retrieve contacts](https://docs.amplemarket.com/api-reference/contacts/get-contacts.md): Retrieve contacts
+- [Retrieve contacts](https://docs.amplemarket.com/api-reference/contacts/get-contacts.md): Lists the contacts in your workspace, most recently contacted first. Every filter is optional: with none, the list includes every contact. The list is paged: set page[size] and follow _links.next to get the next page. ids[] on its own returns just those contacts, unpaged.
 - [Create contact](https://docs.amplemarket.com/api-reference/contacts/create-contact.md): Create contact
+- [List contact sequences](https://docs.amplemarket.com/api-reference/contacts/get-contact-sequences.md): Lists the sequences the contact is in, one entry per lead, most recently added first. Archived sequences are left out.
+- [Remove contact from sequences](https://docs.amplemarket.com/api-reference/contacts/remove-contact-from-sequences.md): Removes the contact from the given sequences, or from all its sequences when sequence_ids is left out. Archived sequences are ignored.
 - [Complete task](https://docs.amplemarket.com/api-reference/tasks/complete-task.md): Complete task
 - [List task statuses](https://docs.amplemarket.com/api-reference/tasks/get-tasks-statuses.md): List task statuses
 - [List task types](https://docs.amplemarket.com/api-reference/tasks/get-tasks-types.md): List task types
@@ -78,3 +84,5 @@ vouches for**: read it, then read their reference.
 - [swagger](https://api.amplemarket.com/api-docs/v1/swagger.yaml)
 
 ## Optional
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

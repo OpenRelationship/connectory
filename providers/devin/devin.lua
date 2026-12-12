@@ -10,7 +10,7 @@ return {
   provider = "devin",
   name = "Devin",
   base = "https://api.devin.ai",
-  docs = "https://nango.dev/docs/integrations/all/devin",
+  docs = "https://nango.dev/docs/api-integrations/devin",
   auth = {
     kind = "key",
     header = "authorization",

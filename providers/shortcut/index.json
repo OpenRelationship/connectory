@@ -728,7 +728,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -2219,7 +2220,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -2541,6 +2543,68 @@
    }
   },
   {
+   "slug": "shortcut.create_agent_activity",
+   "name": "Create agent activity",
+   "description": "Publish a typed activity as the agent owning the session.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "agent-session-id": {
+      "type": "string",
+      "description": "The ID of the Agent Session."
+     }
+    },
+    "required": [
+     "agent-session-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/activities",
+    "path": [
+     "workspace-slug",
+     "agent-session-id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.create_agent_session",
+   "name": "Create agent session",
+   "description": "Create work owned by the authenticated agent on a Story or Epic. Repeated identical idempotency keys return the same session.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     }
+    },
+    "required": [
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions",
+    "path": [
+     "workspace-slug"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shortcut.create_category",
    "name": "Create category",
    "description": "Create Category allows you to create a new Category in Shortcut.",
@@ -2597,6 +2661,40 @@
    "request": {
     "method": "POST",
     "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/collections",
+    "path": [
+     "workspace-slug"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.create_custom_field",
+   "name": "Create custom field",
+   "description": "Create Custom Field adds an enum Custom Field to the Workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
+     }
+    },
+    "required": [
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/custom-fields",
     "path": [
      "workspace-slug"
     ],
@@ -2887,6 +2985,34 @@
     "query": [
      "fields"
     ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.create_mcpfeedback",
+   "name": "Create mcp feedback",
+   "description": "Report a problem with the Shortcut MCP server. Shortcut stores the report for its team to read; nothing in the Workspace changes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     }
+    },
+    "required": [
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/mcp-feedback",
+    "path": [
+     "workspace-slug"
+    ],
+    "query": [],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -3833,6 +3959,74 @@
    }
   },
   {
+   "slug": "shortcut.get_agent_session",
+   "name": "Get agent session",
+   "description": "Get a session visible to the current member.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "agent-session-id": {
+      "type": "string",
+      "description": "The ID of the Agent Session."
+     }
+    },
+    "required": [
+     "agent-session-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}",
+    "path": [
+     "workspace-slug",
+     "agent-session-id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.get_agent_session_context",
+   "name": "Get agent session context",
+   "description": "Get current authorized entity context for a session.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "agent-session-id": {
+      "type": "string",
+      "description": "The ID of the Agent Session."
+     }
+    },
+    "required": [
+     "agent-session-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/context",
+    "path": [
+     "workspace-slug",
+     "agent-session-id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shortcut.get_branch",
    "name": "Get branch",
    "description": "Get Branch returns information about a chosen Branch.",
@@ -4117,6 +4311,14 @@
       "type": "string",
       "description": "The ID of the Doc."
      },
+     "content_format": {
+      "type": "string",
+      "description": "The format to include the Doc's content in. Without it, the response has no content.",
+      "enum": [
+       "markdown",
+       "html"
+      ]
+     },
      "fields": {
       "type": "string",
       "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
@@ -4135,6 +4337,7 @@
      "doc-public-id"
     ],
     "query": [
+     "content_format",
      "fields"
     ],
     "header": [],
@@ -4308,6 +4511,65 @@
     ],
     "query": [
      "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.get_epic_history",
+   "name": "Get epic history",
+   "description": "Returns history of changes for an Epic in chronological order (oldest first by default; newest first with order_dir=desc), across all attributes, with a deterministic tie-break for changes at the same instant. Ordering is stable across pages. Supports cursor-based pagination and optional field filtering. History is tracked for these attributes: archived, completed, deadline, description, epic_stat",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "epic-public-id": {
+      "type": "integer",
+      "description": "The ID of the Epic."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "The number of results to include in a page. Can be between 1 and 100. Defaults to 10."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The cursor indicating where we are in a paged response. If sent, it (and an optional `fields` parameter) must be the only parameters."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter history to specific attributes (e.g., epic_state,owners)."
+     },
+     "order_dir": {
+      "type": "string",
+      "description": "Sort direction by change instant: asc (default, oldest first) or desc (newest first). Entries at the same instant keep the same deterministic tie-break order in both directions.",
+      "enum": [
+       "desc",
+       "asc"
+      ]
+     }
+    },
+    "required": [
+     "epic-public-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-public-id}/history",
+    "path": [
+     "workspace-slug",
+     "epic-public-id"
+    ],
+    "query": [
+     "limit",
+     "cursor",
+     "fields",
+     "order_dir"
     ],
     "header": [],
     "body": [],
@@ -4623,9 +4885,67 @@
    }
   },
   {
+   "slug": "shortcut.get_multiple_epics_history",
+   "name": "Get multiple epics history",
+   "description": "Returns history of changes for multiple Epics in chronological order (oldest first by default; newest first with order_dir=desc), across all attributes, with a deterministic tie-break for changes at the same instant. Ordering is stable across pages. Requires ?ids= parameter. Supports cursor-based pagination. History is tracked for these attributes: archived, completed, deadline, description, epic_",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "The number of results to include in a page. Can be between 1 and 100. Defaults to 10."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The cursor indicating where we are in a paged response. If sent, it (and an optional `fields` parameter) must be the only parameters."
+     },
+     "ids": {
+      "type": "string",
+      "description": "Comma-separated Epic IDs (max 100)."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter history to specific attributes (e.g., epic_state,owners)."
+     },
+     "order_dir": {
+      "type": "string",
+      "description": "Sort direction by change instant: asc (default, oldest first) or desc (newest first). Entries at the same instant keep the same deterministic tie-break order in both directions.",
+      "enum": [
+       "desc",
+       "asc"
+      ]
+     }
+    },
+    "required": [
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/history",
+    "path": [
+     "workspace-slug"
+    ],
+    "query": [
+     "limit",
+     "cursor",
+     "ids",
+     "fields",
+     "order_dir"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shortcut.get_multiple_stories_history",
    "name": "Get multiple stories history",
-   "description": "Returns history of changes for multiple Stories in chronological order (oldest first by default; newest first with order_dir=desc), across all attributes, with a deterministic tie-break for changes at the same instant. Ordering is stable across pages. Requires ?ids= parameter. Supports cursor-based pagination. History is currently tracked for these attributes: archived, completed, custom_field_val",
+   "description": "Returns history of changes for multiple Stories in chronological order (oldest first by default; newest first with order_dir=desc), across all attributes, with a deterministic tie-break for changes at the same instant. Ordering is stable across pages. Requires ?ids= parameter. Supports cursor-based pagination. History is tracked for these attributes: archived, blocked, blocker, branches, checklist",
    "input": {
     "type": "object",
     "properties": {
@@ -5009,7 +5329,7 @@
   {
    "slug": "shortcut.get_story_history",
    "name": "Get story history",
-   "description": "Returns history of changes for a Story in chronological order (oldest first by default; newest first with order_dir=desc), across all attributes, with a deterministic tie-break for changes at the same instant. Ordering is stable across pages. Supports cursor-based pagination and optional field filtering. History is currently tracked for these attributes: archived, completed, custom_field_values, d",
+   "description": "Returns history of changes for a Story in chronological order (oldest first by default; newest first with order_dir=desc), across all attributes, with a deterministic tie-break for changes at the same instant. Ordering is stable across pages. Supports cursor-based pagination and optional field filtering. History is tracked for these attributes: archived, blocked, blocker, branches, checklist_items",
    "input": {
     "type": "object",
     "properties": {
@@ -5239,6 +5559,106 @@
    }
   },
   {
+   "slug": "shortcut.list_agent_activities",
+   "name": "List agent activities",
+   "description": "Read session activities in stable sequence order.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "agent-session-id": {
+      "type": "string",
+      "description": "The ID of the Agent Session."
+     },
+     "after": {
+      "type": "integer",
+      "description": "Return activities with a sequence greater than this value. Defaults to 0."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of activities to return, 1-100. Defaults to 100."
+     }
+    },
+    "required": [
+     "agent-session-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/activities",
+    "path": [
+     "workspace-slug",
+     "agent-session-id"
+    ],
+    "query": [
+     "after",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.list_agent_sessions",
+   "name": "List agent sessions",
+   "description": "List sessions on a Story or Epic, newest first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "entity_type": {
+      "type": "string",
+      "description": "The type of entity the sessions belong to.",
+      "enum": [
+       "story",
+       "epic"
+      ]
+     },
+     "entity_id": {
+      "type": "integer",
+      "description": "The public ID of the Story or Epic."
+     },
+     "cursor": {
+      "type": "integer",
+      "description": "The next_cursor value from the previous page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of sessions to return, 1-100. Defaults to 50."
+     }
+    },
+    "required": [
+     "entity_id",
+     "entity_type",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions",
+    "path": [
+     "workspace-slug"
+    ],
+    "query": [
+     "entity_type",
+     "entity_id",
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shortcut.list_branch_pull_requests",
    "name": "List branch pull requests",
    "description": "List Branch Pull Requests returns a paginated list of all Pull Requests associated with a Branch in the Workspace.",
@@ -5360,7 +5780,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -5728,7 +6149,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -5875,7 +6297,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -6679,7 +7102,7 @@
   {
    "slug": "shortcut.list_epic_healths",
    "name": "List epic healths",
-   "description": "Returns a paginated list of Health updates for the specified Epic.",
+   "description": "Returns a paginated list of Health updates for the specified Epic, newest first. With the default order, the first entry is the Epic's current Health. An Epic with no Health returns an empty list.",
    "input": {
     "type": "object",
     "properties": {
@@ -7180,7 +7603,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -7627,7 +8051,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -8158,7 +8583,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -8528,7 +8954,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -8831,7 +9258,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -8978,7 +9406,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -9314,7 +9743,7 @@
   {
    "slug": "shortcut.list_objective_healths",
    "name": "List objective healths",
-   "description": "Returns a paginated list of Health updates for the specified Objective.",
+   "description": "Returns a paginated list of Health updates for the specified Objective, newest first. With the default order, the first entry is the Objective's current Health. An Objective with no Health returns an empty list.",
    "input": {
     "type": "object",
     "properties": {
@@ -9730,7 +10159,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -9828,6 +10258,50 @@
      "order_dir",
      "filter",
      "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.list_recently_viewed_entities",
+   "name": "List recently viewed entities",
+   "description": "Lists accessible entities from the authenticated member's latest 50 views in this Workspace, newest first. With entity_types, the API considers the latest 250 views and keeps up to 50 matching views before access checks and pagination. Pages preserve the original order and view times. Deleted entities and Docs the member can no longer read are omitted from subsequent pages.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "The number of results to include in a page. Can be between 1 and 100. Defaults to 10."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The cursor indicating where we are in a paged response. If sent, it (and an optional `fields` parameter) must be the only parameters."
+     },
+     "entity_types": {
+      "type": "string",
+      "description": "Comma-separated entity types to include: story, epic, iteration, objective, doc. Defaults to all supported types. Docs require the Workspace Docs feature."
+     }
+    },
+    "required": [
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/recently-viewed",
+    "path": [
+     "workspace-slug"
+    ],
+    "query": [
+     "limit",
+     "cursor",
+     "entity_types"
     ],
     "header": [],
     "body": [],
@@ -10144,13 +10618,57 @@
       "type": "string",
       "description": "The slug for the Workspace."
      },
+     "external_link": {
+      "type": "string",
+      "description": "Only Stories with this External Link."
+     },
+     "completed_at_start": {
+      "type": "string",
+      "description": "Only Stories completed at or after this time."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "Only Stories with this external ID."
+     },
+     "iteration_ids": {
+      "type": "string",
+      "description": "Only Stories in any of these Iterations. Use `none` for Stories with none."
+     },
+     "epic_ids": {
+      "type": "string",
+      "description": "Only Stories in any of these Epics. Use `none` for Stories with none."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
+     },
+     "estimate": {
+      "type": "integer",
+      "description": "Only Stories with this estimate."
+     },
+     "order_dir": {
+      "type": "string",
+      "description": "Order order_by in this direction. If order_by not provided, the default order property for this entity type will be used.",
+      "enum": [
+       "desc",
+       "asc"
+      ]
+     },
+     "ids": {
+      "type": "string",
+      "description": "A comma-separated list of ids. If included, only those entities will be considered for listing."
+     },
+     "label_name": {
+      "type": "string",
+      "description": "Only Stories with a Label of this name."
+     },
+     "owner_ids": {
+      "type": "string",
+      "description": "Only Stories owned by any of these Members. Use `none` for Stories with none."
+     },
      "limit": {
       "type": "integer",
       "description": "The number of results to include in a page. Can be between 1 and 100. Defaults to 10."
-     },
-     "cursor": {
-      "type": "string",
-      "description": "The cursor indicating where we are in a paged response. If sent, it (and an optional `fields` parameter) must be the only parameters."
      },
      "order_by": {
       "type": "string",
@@ -10161,29 +10679,79 @@
        "created_at"
       ]
      },
-     "order_dir": {
+     "label_ids": {
       "type": "string",
-      "description": "Order order_by in this direction. If order_by not provided, the default order property for this entity type will be used.",
+      "description": "Only Stories with any of these Labels."
+     },
+     "team_ids": {
+      "type": "string",
+      "description": "Only Stories assigned to any of these Teams. Use `none` for Stories with none."
+     },
+     "deadline_end": {
+      "type": "string",
+      "description": "Only Stories with a deadline at or before this time."
+     },
+     "project_ids": {
+      "type": "string",
+      "description": "Only Stories in any of these Projects. Use `none` for Stories with none."
+     },
+     "workflow_state_id": {
+      "type": "integer",
+      "description": "Only Stories in this Workflow State."
+     },
+     "updated_at_end": {
+      "type": "string",
+      "description": "Only Stories updated at or before this time."
+     },
+     "requester_id": {
+      "type": "string",
+      "description": "Only Stories requested by this Member."
+     },
+     "created_at_start": {
+      "type": "string",
+      "description": "Only Stories created at or after this time."
+     },
+     "completed_at_end": {
+      "type": "string",
+      "description": "Only Stories completed at or before this time."
+     },
+     "story_type": {
+      "type": "string",
+      "description": "Only Stories of this type.",
       "enum": [
-       "desc",
-       "asc"
+       "feature",
+       "chore",
+       "bug"
       ]
+     },
+     "updated_at_start": {
+      "type": "string",
+      "description": "Only Stories updated at or after this time."
+     },
+     "deadline_start": {
+      "type": "string",
+      "description": "Only Stories with a deadline at or after this time."
+     },
+     "created_at_end": {
+      "type": "string",
+      "description": "Only Stories created at or before this time."
+     },
+     "workflow_state_types": {
+      "type": "string",
+      "description": "Only Stories in a Workflow State of any of these comma-separated types: backlog, unstarted, started, done."
      },
      "filter": {
       "type": "string",
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
-     "ids": {
+     "cursor": {
       "type": "string",
-      "description": "A comma-separated list of ids. If included, only those entities will be considered for listing."
-     },
-     "fields": {
-      "type": "string",
-      "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
+      "description": "The cursor indicating where we are in a paged response. If sent, it (and an optional `fields` parameter) must be the only parameters."
      }
     },
     "required": [
@@ -10197,13 +10765,35 @@
      "workspace-slug"
     ],
     "query": [
-     "limit",
-     "cursor",
-     "order_by",
+     "external_link",
+     "completed_at_start",
+     "external_id",
+     "iteration_ids",
+     "epic_ids",
+     "fields",
+     "estimate",
      "order_dir",
-     "filter",
      "ids",
-     "fields"
+     "label_name",
+     "owner_ids",
+     "limit",
+     "order_by",
+     "label_ids",
+     "team_ids",
+     "deadline_end",
+     "project_ids",
+     "workflow_state_id",
+     "updated_at_end",
+     "requester_id",
+     "created_at_start",
+     "completed_at_end",
+     "story_type",
+     "updated_at_start",
+     "deadline_start",
+     "created_at_end",
+     "workflow_state_types",
+     "filter",
+     "cursor"
     ],
     "header": [],
     "body": [],
@@ -12039,7 +12629,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -12193,7 +12784,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -12417,7 +13009,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -12639,7 +13232,8 @@
       "description": "Filter options (default: :exclude_archived).",
       "enum": [
        "exclude_archived",
-       "include_archived"
+       "include_archived",
+       "only_archived"
       ]
      },
      "fields": {
@@ -12889,6 +13483,40 @@
    }
   },
   {
+   "slug": "shortcut.prompt_agent_session",
+   "name": "Prompt agent session",
+   "description": "Continue an explicitly selected session or request that its agent stop.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "agent-session-id": {
+      "type": "string",
+      "description": "The ID of the Agent Session."
+     }
+    },
+    "required": [
+     "agent-session-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}/prompts",
+    "path": [
+     "workspace-slug",
+     "agent-session-id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shortcut.remove_doc_from_collection",
    "name": "Remove doc from collection",
    "description": "Remove Doc from Collection removes the Doc from the chosen Collection, preserving its other Collection memberships. Requires write access to the Doc.",
@@ -12953,7 +13581,7 @@
      },
      "entity_types": {
       "type": "string",
-      "description": "A comma-separated list of entity types to search. Defaults to all supported types. Supported: epic, story, iteration, objective, doc. Docs are only included when the docs feature is enabled for the Workspace."
+      "description": "Comma-separated entity types to include: story, epic, iteration, objective, doc. Defaults to all supported types. Docs require the Workspace Docs feature."
      }
     },
     "required": [
@@ -13238,6 +13866,34 @@
    }
   },
   {
+   "slug": "shortcut.subscribe_to_agent_sessions",
+   "name": "Subscribe to agent sessions",
+   "description": "Opt the authenticated agent installation into session events instead of legacy interaction webhooks.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     }
+    },
+    "required": [
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/subscription",
+    "path": [
+     "workspace-slug"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shortcut.unfavorite_collection",
    "name": "Unfavorite collection",
    "description": "Unfavorite Collection removes the Collection from the current Member's favorites.",
@@ -13272,6 +13928,40 @@
     "query": [
      "fields"
     ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.update_agent_session",
+   "name": "Update agent session",
+   "description": "Replace a session plan or external links using its current version.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "agent-session-id": {
+      "type": "string",
+      "description": "The ID of the Agent Session."
+     }
+    },
+    "required": [
+     "agent-session-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/agent-sessions/{agent-session-id}",
+    "path": [
+     "workspace-slug",
+     "agent-session-id"
+    ],
+    "query": [],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -13348,6 +14038,46 @@
     "path": [
      "workspace-slug",
      "custom-field-public-id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.update_doc",
+   "name": "Update doc",
+   "description": "Update Doc changes the title and/or content of a Doc, and returns the updated Doc. New content replaces the existing content. Requires write access to the Doc.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "doc-public-id": {
+      "type": "string",
+      "description": "The ID of the Doc."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
+     }
+    },
+    "required": [
+     "doc-public-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/documents/{doc-public-id}",
+    "path": [
+     "workspace-slug",
+     "doc-public-id"
     ],
     "query": [
      "fields"
@@ -13474,6 +14204,92 @@
      "workspace-slug",
      "epic-public-id",
      "comment-public-id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.update_epic_health",
+   "name": "Update epic health",
+   "description": "Updates a Health for the specified Epic. Only the Health's author can update it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "epic-public-id": {
+      "type": "integer",
+      "description": "The ID of the Epic."
+     },
+     "epic-health-public-id": {
+      "type": "string",
+      "description": "The unique ID of the Health."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
+     }
+    },
+    "required": [
+     "epic-health-public-id",
+     "epic-public-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/epics/{epic-public-id}/epic-healths/{epic-health-public-id}",
+    "path": [
+     "workspace-slug",
+     "epic-public-id",
+     "epic-health-public-id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.update_file",
+   "name": "Update file",
+   "description": "Update File updates the properties of a File, but not its content.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "file-public-id": {
+      "type": "integer",
+      "description": "The ID of the File."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
+     }
+    },
+    "required": [
+     "file-public-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/files/{file-public-id}",
+    "path": [
+     "workspace-slug",
+     "file-public-id"
     ],
     "query": [
      "fields"
@@ -13714,6 +14530,52 @@
     "path": [
      "workspace-slug",
      "objective-public-id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shortcut.update_objective_health",
+   "name": "Update objective health",
+   "description": "Updates a Health for the specified Objective. Only the Health's author can update it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace-slug": {
+      "type": "string",
+      "description": "The slug for the Workspace."
+     },
+     "objective-public-id": {
+      "type": "integer",
+      "description": "The ID of the Objective."
+     },
+     "objective-health-public-id": {
+      "type": "string",
+      "description": "The unique ID of the Health."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Fields to include in the response, as a comma-separated string. If provided, only these fields will be included for each entity in the response. If not present, all fields will be returned."
+     }
+    },
+    "required": [
+     "objective-health-public-id",
+     "objective-public-id",
+     "workspace-slug"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.app.shortcut.com/api/v4/{workspace-slug}/objectives/{objective-public-id}/objective-healths/{objective-health-public-id}",
+    "path": [
+     "workspace-slug",
+     "objective-public-id",
+     "objective-health-public-id"
     ],
     "query": [
      "fields"

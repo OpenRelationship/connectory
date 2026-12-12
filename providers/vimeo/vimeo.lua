@@ -1,7 +1,7 @@
 -- Vimeo — every call this API accepts, as data.
 --
 -- GENERATED from https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.json
--- APIs.guru's mirror, matched on vimeo.com. A mirror lags the vendor.
+-- APIs.guru's mirror of vimeo.com, matched on vimeo.com. A mirror lags the vendor.
 -- 326 operations · do not edit
 --
 -- The credential is never in here. `auth.env` names an environment variable; the value
@@ -10,7 +10,7 @@ return {
   provider = "vimeo",
   name = "Vimeo",
   base = "https://api.vimeo.com",
-  docs = "https://nango.dev/docs/integrations/all/vimeo",
+  docs = "https://nango.dev/docs/api-integrations/vimeo",
   auth = {
     kind = "oauth",
     header = "authorization",

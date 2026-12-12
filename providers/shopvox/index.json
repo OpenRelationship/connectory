@@ -38,6 +38,151 @@
    }
   },
   {
+   "slug": "shopvox.convert_quote_to_invoice",
+   "name": "Convert a quote to an invoice",
+   "description": "**Plan: Paid API.** The request has no body. The conversion copies the same data as `POST /quotes/{id}/to_sales_order`. Each line item gets the quantity that is not on an invoice yet. The term code of the quote sets the due date. The quote links to the new invoice and its invoiced status changes. Each call makes a new invoice. A quote that is void, deleted, fully invoiced, ordered, in customer rev",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.shopvox.com/v1/quotes/{id}/to_invoice",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.convert_quote_to_sales_order",
+   "name": "Convert a quote to a sales order",
+   "description": "**Plan: Paid API.** The request has no body. The conversion copies the customer, the contact, the addresses, the charges, the tags and the line items with their prices and taxes, as the web app does. It does not calculate the prices again. A line item with more than one quantity option keeps its main quantity. A line item whose job is on a sales order already stays out. The quote links to the new ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.shopvox.com/v1/quotes/{id}/to_sales_order",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.convert_sales_order_to_invoice",
+   "name": "Convert a sales order to an invoice",
+   "description": "**Plan: Paid API.** The request has no body. The conversion copies the customer, the contact, the addresses, the charges, the tags and the line items with their prices and taxes, as the web app does. It does not calculate the prices again. Each line item gets the quantity that is not on an invoice yet. The term code of the sales order sets the due date. The sales order links to the new invoice and",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.shopvox.com/v1/sales_orders/{id}/to_invoice",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.create_asset",
+   "name": "Upload an asset to a record",
+   "description": "**Plan: Paid API.** Send the file as `multipart/form-data`. The file can be up to 100 MB. shopVOX keeps the file in the storage of the account and attaches it to the record, as an upload in the web app does. A file with the same name in the same folder gets a number suffix, for example `art_1.png`. SVG and HTML files are not accepted. An asset without `asset_category_id` has no category. To get it",
+   "input": {
+    "type": "object",
+    "properties": {
+     "assetable_type": {
+      "type": "string",
+      "description": "Parent resource type, e.g. `companies`, `jobs`, `quotes`, `sales_orders`, `sales_order_line_items`. For `sales_order_line_items`, use a `lineItems[].id` from `GET /sales_orders/{id}`. An upload accepts only `companies`, `sales_leads`, `quotes`, `sales_orders`, `invoices` and `jobs`."
+     },
+     "assetable_id": {
+      "type": "string",
+      "description": ""
+     },
+     "file": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "note": {
+      "type": "string",
+      "description": ""
+     },
+     "internal_use": {
+      "type": "boolean",
+      "description": "Hide the asset from the customer portal."
+     },
+     "asset_category_id": {
+      "type": "string",
+      "description": "An asset category of the account. Copy it from `assetCategory.id` of a listed asset."
+     }
+    },
+    "required": [
+     "assetable_id",
+     "assetable_type",
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.shopvox.com/v1/{assetable_type}/{assetable_id}/assets",
+    "path": [
+     "assetable_type",
+     "assetable_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "name",
+     "note",
+     "internal_use",
+     "asset_category_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shopvox.create_company",
    "name": "Create a company",
    "description": "**Plan: Pro.**",
@@ -122,15 +267,55 @@
    }
   },
   {
+   "slug": "shopvox.create_job_proof",
+   "name": "Upload a proof to a job",
+   "description": "**Plan: Paid API.** Send the file as `multipart/form-data`. The file can be up to 100 MB. The new proof is the next version of the job and has the state `new`. As in the web app, shopVOX completes the design step of the job and makes the proof review step current. The upload does not send the proof to the customer. Without `name`, the proof gets the name of the file.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     },
+     "file": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file",
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.shopvox.com/v1/jobs/{job_id}/proofs",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shopvox.create_note",
    "name": "Create a note",
-   "description": "Attach a note to a parent record. Provide **exactly one** parent reference param alongside the note - e.g. `company_id`, `contact_id`, `job_id`, `invoice_id`, `work_order_id` (sales order), `quote_id`, `sales_lead_id`. The parent model is derived from the `*_id` key name.",
+   "description": "**Plan: Pro.** Creates a note on a record. Send **exactly one** parent reference parameter with the note. Its name is the model name with `_id`, for example `company_id`, `contact_id`, `sales_lead_id`, `work_order_id` (a sales order), `invoice_id`, `quote_id` or `job_id`.",
    "input": {
     "type": "object",
     "properties": {
      "company_id": {
       "type": "string",
-      "description": "One example parent reference; any `_id` works."
+      "description": "A parent reference parameter. The description of the operation gives the other names."
      },
      "note": {
       "type": "object",
@@ -413,7 +598,7 @@
   {
    "slug": "shopvox.delete_note",
    "name": "Delete a note",
-   "description": "Delete a note",
+   "description": "**Plan: Paid API.** Deletes the note. After this, `GET /notes` does not list the note, and the API cannot restore it. A second `DELETE` of the same note returns `404`. A user can delete a note that another user wrote only if the role of the user has **Edit & Remove All Users' Notes**.",
    "input": {
     "type": "object",
     "properties": {
@@ -604,9 +789,37 @@
    }
   },
   {
-   "slug": "shopvox.get_quote",
-   "name": "Get a quote",
-   "description": "**Plan: Paid API.**",
+   "slug": "shopvox.get_job_install_schedule",
+   "name": "Get the install schedule of a job",
+   "description": "**Plan: Paid API.** Returns the install date of the job and the Install step that the Installs calendar shows. `installStep` is null when the workflow has no Install step, the step is skipped, or the step is in an inactive stage. Dates and times are in the time zone of the account.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.shopvox.com/v1/jobs/{job_id}/install_schedule",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.get_project",
+   "name": "Get a project",
+   "description": "**Plan: Paid API, on the Pro plan.**",
    "input": {
     "type": "object",
     "properties": {
@@ -621,11 +834,45 @@
    },
    "request": {
     "method": "GET",
-    "url": "https://api.shopvox.com/v1/quotes/{id}",
+    "url": "https://api.shopvox.com/v1/projects/{id}",
     "path": [
      "id"
     ],
     "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.get_quote",
+   "name": "Get a quote",
+   "description": "**Plan: Paid API.** May also be looked up by `txn_number` query param instead of the id.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "txn_number": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.shopvox.com/v1/quotes/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "txn_number"
+    ],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -722,13 +969,13 @@
   {
    "slug": "shopvox.list_assets",
    "name": "List assets for a record",
-   "description": "**Plan: Paid API.** Files attached to the parent record. The pagination block is `meta`, not `stats`. In the legacy Apiary reference these per-parent asset endpoints returned only assets in the `Print Ready` category.",
+   "description": "**Plan: Paid API.** Files attached to the parent record, newest first. The pagination block is `meta`, not `stats`. By default the list has only the assets in the `Print Ready` category. Send `all_categories=true` to get all assets of the record, also the assets without a category. The MCP tool `list_assets` sends it.",
    "input": {
     "type": "object",
     "properties": {
      "assetable_type": {
       "type": "string",
-      "description": "Parent resource type, e.g. `companies`, `jobs`, `quotes`, `sales_orders`."
+      "description": "Parent resource type, e.g. `companies`, `jobs`, `quotes`, `sales_orders`, `sales_order_line_items`. For `sales_order_line_items`, use a `lineItems[].id` from `GET /sales_orders/{id}`. An upload accepts only `companies`, `sales_leads`, `quotes`, `sales_orders`, `invoices` and `jobs`."
      },
      "assetable_id": {
       "type": "string",
@@ -740,7 +987,11 @@
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
+     },
+     "all_categories": {
+      "type": "boolean",
+      "description": "Return the assets of all categories, not only `Print Ready`."
      }
     },
     "required": [
@@ -757,7 +1008,8 @@
     ],
     "query": [
      "page",
-     "per_page"
+     "per_page",
+     "all_categories"
     ],
     "header": [],
     "body": [],
@@ -767,10 +1019,14 @@
   {
    "slug": "shopvox.list_companies",
    "name": "List companies",
-   "description": "**Plan: Pro.** At least one filter parameter is required.",
+   "description": "**Plan: Pro.**",
    "input": {
     "type": "object",
     "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Only records that carry an active tag with this name. The name must match the whole tag name. The match ignores letter case."
+     },
      "name": {
       "type": "string",
       "description": "Company name."
@@ -785,7 +1041,7 @@
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -795,6 +1051,7 @@
     "url": "https://api.shopvox.com/v1/companies",
     "path": [],
     "query": [
+     "tag",
      "name",
      "active",
      "page",
@@ -808,7 +1065,7 @@
   {
    "slug": "shopvox.list_contacts",
    "name": "List contacts",
-   "description": "**Plan: Pro.** At least one filter parameter is required.",
+   "description": "**Plan: Pro.**",
    "input": {
     "type": "object",
     "properties": {
@@ -842,7 +1099,7 @@
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -873,13 +1130,17 @@
    "input": {
     "type": "object",
     "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Only records that carry an active tag with this name. The name must match the whole tag name. The match ignores letter case."
+     },
      "page": {
       "type": "integer",
       "description": ""
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -888,6 +1149,46 @@
     "method": "GET",
     "url": "https://api.shopvox.com/v1/invoices",
     "path": [],
+    "query": [
+     "tag",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.list_job_proofs",
+   "name": "List the proofs of a job",
+   "description": "**Plan: Paid API.** Returns the active proofs of the job, newest version first. `workflowState` is `new`, `in_review`, `approved`, `disapproved` or `rejected`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "per_page": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.shopvox.com/v1/jobs/{job_id}/proofs",
+    "path": [
+     "job_id"
+    ],
     "query": [
      "page",
      "per_page"
@@ -900,7 +1201,7 @@
   {
    "slug": "shopvox.list_jobs",
    "name": "List jobs",
-   "description": "**Plan: Restricted.** Usage of this endpoint is off by default and must be enabled for the account - contact shopVOX support. As with every index endpoint, `txn_type` / `txn_number` are required unless the account also has the `index_api_enabled` flag (see Pagination & filter gating).",
+   "description": "**Plan: Restricted.** Usage of this endpoint is off by default and must be enabled for the account - contact shopVOX support. Without `txn_type` and `txn_number`, the list has all the jobs of the account, newest first. To get the jobs of one transaction, send both parameters. If you send only one of them, the list is empty.",
    "input": {
     "type": "object",
     "properties": {
@@ -923,7 +1224,7 @@
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -946,17 +1247,25 @@
   {
    "slug": "shopvox.list_notes",
    "name": "List notes",
-   "description": "List notes",
+   "description": "**Plan: Pro.** Lists the notes of the account, oldest first. To get the notes of one record, send one parent reference parameter. Its name is the model name with `_id`, for example `company_id`, `contact_id`, `sales_lead_id`, `work_order_id` (a sales order), `invoice_id`, `quote_id` or `job_id`. `stats.totalCount` is the number of notes that match the request, on all pages. The list does not inclu",
    "input": {
     "type": "object",
     "properties": {
+     "company_id": {
+      "type": "string",
+      "description": "A parent reference parameter. The description of the operation gives the other names."
+     },
+     "content": {
+      "type": "string",
+      "description": "Only notes whose text contains this value. The match ignores case. In the value, `%` matches any text and `_` matches any one character."
+     },
      "page": {
       "type": "integer",
       "description": ""
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -966,6 +1275,8 @@
     "url": "https://api.shopvox.com/v1/notes",
     "path": [],
     "query": [
+     "company_id",
+     "content",
      "page",
      "per_page"
     ],
@@ -1000,13 +1311,17 @@
    "input": {
     "type": "object",
     "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Only records that carry an active tag with this name. The name must match the whole tag name. The match ignores letter case."
+     },
      "page": {
       "type": "integer",
       "description": ""
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -1016,6 +1331,68 @@
     "url": "https://api.shopvox.com/v1/payments",
     "path": [],
     "query": [
+     "tag",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.list_projects",
+   "name": "List projects",
+   "description": "**Plan: Paid API, on the Pro plan.** The newest project comes first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Part of the project name. The match ignores letter case."
+     },
+     "txn_number": {
+      "type": "string",
+      "description": "Part of the project number."
+     },
+     "workflow_state": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "new",
+       "open",
+       "completed"
+      ]
+     },
+     "company_id": {
+      "type": "string",
+      "description": ""
+     },
+     "active": {
+      "type": "boolean",
+      "description": "`false` lists the voided projects."
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "per_page": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.shopvox.com/v1/projects",
+    "path": [],
+    "query": [
+     "name",
+     "txn_number",
+     "workflow_state",
+     "company_id",
+     "active",
      "page",
      "per_page"
     ],
@@ -1031,13 +1408,17 @@
    "input": {
     "type": "object",
     "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Only records that carry an active tag with this name. The name must match the whole tag name. The match ignores letter case."
+     },
      "page": {
       "type": "integer",
       "description": ""
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -1047,6 +1428,7 @@
     "url": "https://api.shopvox.com/v1/quotes",
     "path": [],
     "query": [
+     "tag",
      "page",
      "per_page"
     ],
@@ -1062,13 +1444,21 @@
    "input": {
     "type": "object",
     "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Only records that carry an active tag with this name. The name must match the whole tag name. The match ignores letter case."
+     },
+     "active": {
+      "type": "boolean",
+      "description": "Active flag."
+     },
      "page": {
       "type": "integer",
       "description": ""
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      }
     },
     "required": []
@@ -1078,9 +1468,39 @@
     "url": "https://api.shopvox.com/v1/sales_leads",
     "path": [],
     "query": [
+     "tag",
+     "active",
      "page",
      "per_page"
     ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.list_sales_order_jobs",
+   "name": "List the jobs of a sales order",
+   "description": "**Plan: Paid API.** Returns all jobs of the active line items of the sales order in one response, in line item order. The response has no pagination. Each job has the same fields as `GET /jobs/{id}`. A job that more than one line item shares occurs one time. A voided job is in the list with `active: false`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.shopvox.com/v1/sales_orders/{id}/jobs",
+    "path": [
+     "id"
+    ],
+    "query": [],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -1093,13 +1513,17 @@
    "input": {
     "type": "object",
     "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Only records that carry an active tag with this name. The name must match the whole tag name. The match ignores letter case."
+     },
      "page": {
       "type": "integer",
       "description": ""
      },
      "per_page": {
       "type": "integer",
-      "description": "Capped to 5 when the account lacks the `index_api_enabled` flag."
+      "description": ""
      },
      "txn_date_from": {
       "type": "string",
@@ -1117,6 +1541,7 @@
     "url": "https://api.shopvox.com/v1/sales_orders",
     "path": [],
     "query": [
+     "tag",
      "page",
      "per_page",
      "txn_date_from",
@@ -1343,7 +1768,7 @@
     ]
    },
    "request": {
-    "method": "PATCH",
+    "method": "PUT",
     "url": "https://api.shopvox.com/v1/companies/{id}",
     "path": [
      "id"
@@ -1378,7 +1803,7 @@
     ]
    },
    "request": {
-    "method": "PATCH",
+    "method": "PUT",
     "url": "https://api.shopvox.com/v1/contacts/{id}",
     "path": [
      "id"
@@ -1392,9 +1817,44 @@
    }
   },
   {
+   "slug": "shopvox.update_job_install_schedule",
+   "name": "Set the install schedule of a job",
+   "description": "**Plan: Paid API.** Send at least one field. A field that you do not send keeps its value. A blank or null value gets a 422. `install_date` sets the install date of the job and the dates of the Install step. An install that takes more than one day keeps its length. `start_time` is the Start Time of the Install step, for example a vehicle drop-off. `confirmed` is the confirmed status of the install",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     },
+     "install_schedule": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "install_schedule",
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.shopvox.com/v1/jobs/{job_id}/install_schedule",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "install_schedule"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "shopvox.update_note",
    "name": "Update a note",
-   "description": "Update a note",
+   "description": "**Plan: Paid API.** Updates the note. Send the new `content`. The other fields are optional. The note stays on the same record. The request finds the note by its `id` and ignores parent reference parameters. A user can update a note that another user wrote only if the role of the user has **Edit & Remove All Users' Notes**.",
    "input": {
     "type": "object",
     "properties": {
@@ -1413,7 +1873,7 @@
     ]
    },
    "request": {
-    "method": "PATCH",
+    "method": "PUT",
     "url": "https://api.shopvox.com/v1/notes/{id}",
     "path": [
      "id"
@@ -1422,6 +1882,41 @@
     "header": [],
     "body": [
      "note"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "shopvox.update_project",
+   "name": "Update a project",
+   "description": "**Plan: Paid API, on the Pro plan.** Send at least one field, and only the fields to change. A field that you do not send keeps its value. Send `null` to clear a field. A value that the API cannot read, or an `_id` that names no record of this account, gets a 422 and the API changes no field.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "project": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "project"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.shopvox.com/v1/projects/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "project"
     ],
     "body_format": "json"
    }
@@ -1540,7 +2035,7 @@
     ]
    },
    "request": {
-    "method": "PATCH",
+    "method": "PUT",
     "url": "https://api.shopvox.com/v1/sales_leads/{id}",
     "path": [
      "id"
@@ -1598,7 +2093,7 @@
     ]
    },
    "request": {
-    "method": "PATCH",
+    "method": "PUT",
     "url": "https://api.shopvox.com/v1/sales_orders/{id}",
     "path": [
      "id"

@@ -1,0 +1,310 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "veriphone",
+ "source": "https://veriphone.io/openapi.json",
+ "operations": [
+  {
+   "slug": "veriphone.delete_file",
+   "name": "Delete an upload and its results",
+   "description": "Delete an upload and its results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Upload ID returned by /v3/file/upload."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.veriphone.io/v3/file/delete",
+    "path": [],
+    "query": [
+     "id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.download_file",
+   "name": "Download the results csv",
+   "description": "Returns the verified file: every original column plus phone_valid, e164, local_number, type, country, region and carrier (and ported, current_carrier, current_line_type, current_lookup for mode=current). Returns the original file if not yet verified.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Upload ID returned by /v3/file/upload."
+     },
+     "as": {
+      "type": "string",
+      "description": "File name for Content-Disposition."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.veriphone.io/v3/file/download",
+    "path": [],
+    "query": [
+     "id",
+     "as"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.get_credits",
+   "name": "Credit balance and usage",
+   "description": "Credit balance and usage",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.veriphone.io/v3/credits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.get_current_coverage",
+   "name": "Countries covered by current carrier lookups",
+   "description": "Public, no API key needed.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.veriphone.io/v3/coverage/current",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.get_file",
+   "name": "One upload's details",
+   "description": "One upload's details",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Upload ID returned by /v3/file/upload."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.veriphone.io/v3/file/get",
+    "path": [],
+    "query": [
+     "id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.get_file_status",
+   "name": "Poll a bulk job",
+   "description": "Poll a bulk job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Upload ID returned by /v3/file/upload."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.veriphone.io/v3/file/status",
+    "path": [],
+    "query": [
+     "id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.list_files",
+   "name": "List uploads, newest first",
+   "description": "List uploads, newest first",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.veriphone.io/v3/file/list",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.upload_file",
+   "name": "Upload a csv file",
+   "description": "Upload a CSV file",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "CSV file. Max 100 MB, max 1 million rows."
+     },
+     "column": {
+      "type": "integer",
+      "description": "Zero-based index of the column holding phone numbers."
+     },
+     "firstrow": {
+      "type": "integer",
+      "description": "Zero-based index of the first data row (skip headers)."
+     }
+    },
+    "required": [
+     "column",
+     "file",
+     "firstrow"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.veriphone.io/v3/file/upload",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "column",
+     "firstrow"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.verify_file",
+   "name": "Start verifying an uploaded file",
+   "description": "Starts a background job. Poll /v3/file/status, then download the results.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Upload ID returned by /v3/file/upload."
+     },
+     "default_country": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code used when the number has no international prefix (e.g. `US`). Without it the country is inferred from the caller's IP."
+     },
+     "mode": {
+      "type": "string",
+      "description": "`static` (default, 1 credit) validates the number and reports its original carrier and line type from national numbering-plan data. `current` (10 credits) adds the carrier and line type serving the number today, ported or not; if it cannot be resolved you get the full static result and pay 1 credit.",
+      "enum": [
+       "static",
+       "current"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.veriphone.io/v3/file/verify",
+    "path": [],
+    "query": [
+     "id",
+     "default_country",
+     "mode"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "veriphone.verify_phone",
+   "name": "Validate a phone number",
+   "description": "Validates a phone number and returns its line type, carrier, region and formats. With `mode=current`, also the carrier serving the number now.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone": {
+      "type": "string",
+      "description": "The phone number. International format recommended, e.g. `+14169670000`."
+     },
+     "mode": {
+      "type": "string",
+      "description": "`static` (default, 1 credit) validates the number and reports its original carrier and line type from national numbering-plan data. `current` (10 credits) adds the carrier and line type serving the number today, ported or not; if it cannot be resolved you get the full static result and pay 1 credit.",
+      "enum": [
+       "static",
+       "current"
+      ]
+     },
+     "default_country": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code used when the number has no international prefix (e.g. `US`). Without it the country is inferred from the caller's IP."
+     },
+     "record": {
+      "type": "boolean",
+      "description": "`true` to save the result to your verification history."
+     }
+    },
+    "required": [
+     "phone"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.veriphone.io/v3/verify",
+    "path": [],
+    "query": [
+     "phone",
+     "mode",
+     "default_country",
+     "record"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

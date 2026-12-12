@@ -1,0 +1,2091 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "kapso",
+ "source": "https://api.kapso.ai/openapi.json",
+ "operations": [
+  {
+   "slug": "kapso.block_users",
+   "name": "Block users",
+   "description": "Block one or more users for a given phone number. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "block_users": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "block_users",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/block_users",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "block_users"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.create_flow",
+   "name": "Create flow",
+   "description": "Create a new WhatsApp Flow. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID"
+     },
+     "name": {
+      "type": "string",
+      "description": "Flow name"
+     },
+     "categories": {
+      "type": "array",
+      "description": "Flow categories"
+     },
+     "clone_flow_id": {
+      "type": "string",
+      "description": "ID of flow to clone"
+     },
+     "endpoint_uri": {
+      "type": "string",
+      "description": "Endpoint URI for the flow"
+     },
+     "flow_json": {
+      "type": "string",
+      "description": "Flow's JSON encoded as string. If provided with publish=true, creates and publishes flow in one request."
+     },
+     "publish": {
+      "type": "boolean",
+      "description": "Indicates whether Flow should also get published. Only works if flow_json is provided with valid Flow JSON."
+     }
+    },
+    "required": [
+     "business_account_id",
+     "categories",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/flows",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "categories",
+     "clone_flow_id",
+     "endpoint_uri",
+     "flow_json",
+     "publish"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.create_flow_by_phone_number",
+   "name": "Create flow (phone number scoped)",
+   "description": "Create a new WhatsApp Flow for a phone number. **Proxy endpoint**: Proxies directly to Meta Graph API. **Note**: Requires WhatsappConfig with matching phone_number_id.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "name": {
+      "type": "string",
+      "description": "Flow name"
+     },
+     "categories": {
+      "type": "array",
+      "description": "Flow categories"
+     },
+     "clone_flow_id": {
+      "type": "string",
+      "description": "ID of flow to clone"
+     },
+     "endpoint_uri": {
+      "type": "string",
+      "description": "Endpoint URI for the flow"
+     },
+     "flow_json": {
+      "type": "string",
+      "description": "Flow's JSON encoded as string. If provided with publish=true, creates and publishes flow in one request."
+     },
+     "publish": {
+      "type": "boolean",
+      "description": "Indicates whether Flow should also get published. Only works if flow_json is provided with valid Flow JSON."
+     }
+    },
+    "required": [
+     "categories",
+     "name",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/flows",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "categories",
+     "clone_flow_id",
+     "endpoint_uri",
+     "flow_json",
+     "publish"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.create_or_update_template",
+   "name": "Create or update message template",
+   "description": "Create a new WhatsApp message template, or update an existing one. - Omit `hsm_id` to create a new template. - Include `hsm_id` as a query parameter to update an existing template. Templates must be approved by WhatsApp before they can be used. After creation, templates enter a PENDING state until reviewed. **Side effect**: Enqueues a template sync job on success to update Kapso's local template c",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID"
+     },
+     "hsm_id": {
+      "type": "string",
+      "description": "Template ID to update. - Omit for template creation. - Required when updating an existing template."
+     },
+     "name": {
+      "type": "string",
+      "description": "Template name (lowercase, underscore-separated)"
+     },
+     "language": {
+      "type": "string",
+      "description": "Language code (e.g., en, en_US)"
+     },
+     "category": {
+      "type": "string",
+      "description": "Template category",
+      "enum": [
+       "AUTHENTICATION",
+       "MARKETING",
+       "UTILITY"
+      ]
+     },
+     "parameter_format": {
+      "type": "string",
+      "description": "Format for template parameters (defaults to POSITIONAL if omitted). **NAMED**: Parameters use unique names wrapped in double curly brackets (e.g., {{first_name}}, {{order_number}}). Values can appear in any order in send payloads. **POSITIONAL**: Parameters use ordered array indices starting from 1 (e.g., {{1}}, {{2}}). Values must appear in order in send payloads.",
+      "enum": [
+       "NAMED",
+       "POSITIONAL"
+      ]
+     },
+     "components": {
+      "type": "array",
+      "description": "Template components. Supported types: **HEADER** - Optional component at top. Formats: TEXT (1 param), IMAGE, VIDEO, DOCUMENT, LOCATION **BODY** - Required text component. Supports multiple parameters (positional or named) **FOOTER** - Optional text-only component. No parameters supported **BUTTONS** - Optional interactive components. Types: QUICK_REPLY (10 max), PHONE_NUMBER (1 max), URL (2 max),"
+     }
+    },
+    "required": [
+     "business_account_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/message_templates",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [
+     "hsm_id"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "language",
+     "category",
+     "parameter_format",
+     "components"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.create_waba_dataset",
+   "name": "Create the waba dataset",
+   "description": "Forwards dataset creation to Meta and remembers the returned dataset ID. Requires the selected connection token to have access to the WABA and the permissions required by Meta. Sandbox is not supported.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID connected to your project"
+     },
+     "dataset_name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "business_account_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/dataset",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.delete_flow",
+   "name": "Delete flow",
+   "description": "Delete a draft flow. This action is not reversible. **Only DRAFT flows can be deleted.** Published flows cannot be deleted but can be deprecated. **Proxy endpoint**: Proxies directly to Meta Graph API. **Note**: This endpoint uses the `/flows/` prefix. It is an alias provided for better developer experience.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow_id": {
+      "type": "string",
+      "description": "Flow ID"
+     }
+    },
+    "required": [
+     "flow_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/flows/{flow_id}",
+    "path": [
+     "flow_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.delete_media",
+   "name": "Delete media",
+   "description": "Delete a media file from WhatsApp. You can optionally provide `phone_number_id` query parameter to verify the media belongs to that phone number before deletion.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "media_id": {
+      "type": "string",
+      "description": "Media ID returned from upload"
+     },
+     "phone_number_id": {
+      "type": "string",
+      "description": "Optional - verify media belongs to this phone number"
+     }
+    },
+    "required": [
+     "media_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{media_id}",
+    "path": [
+     "media_id"
+    ],
+    "query": [
+     "phone_number_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.delete_template",
+   "name": "Delete message template",
+   "description": "Delete a WhatsApp message template. **Specify either `name` or `hsm_id` to identify the template to delete.**",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID"
+     },
+     "name": {
+      "type": "string",
+      "description": "Template name to delete (use this OR hsm_id)"
+     },
+     "hsm_id": {
+      "type": "string",
+      "description": "Template ID to delete (use this OR name)"
+     }
+    },
+    "required": [
+     "business_account_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/message_templates",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [
+     "name",
+     "hsm_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.delete_username",
+   "name": "Delete username",
+   "description": "Delete username",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/username",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.deprecate_flow",
+   "name": "Deprecate flow",
+   "description": "Deprecate a published flow. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow_id": {
+      "type": "string",
+      "description": "Flow ID"
+     }
+    },
+    "required": [
+     "flow_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{flow_id}/deprecate",
+    "path": [
+     "flow_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.download_media",
+   "name": "Download media file",
+   "description": "Download a media file using a short-lived authenticated token. Tokens are returned in the `download_url` field of the [Get media URL](#operation/getMediaUrl) response. They expire 4 minutes after issue. No `X-API-Key` header is needed \u2014 authentication is embedded in the token. The file is always sent as a download (`Content-Disposition: attachment`), never rendered inline. HTML, SVG, XML and other",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/media_download",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_business_profile",
+   "name": "Get business profile",
+   "description": "Retrieve the WhatsApp Business profile information. WhatsApp users can view your business profile by clicking your business's name or number in a WhatsApp message thread. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated list of fields to retrieve"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/whatsapp_business_profile",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_call_permissions",
+   "name": "Get call permission state",
+   "description": "Get the call permission state for a business phone number with a specific WhatsApp user. **Proxy endpoint**: Proxies directly to Meta Graph API. Returns the current permission status and available actions with their limits. Permission can be: - **no_permission**: No calling permission granted - **temporary**: Temporary permission with expiration time - **permanent**: Permission without a temporary",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "user_wa_id": {
+      "type": "string",
+      "description": "WhatsApp ID of the user (phone number). Required unless recipient is provided."
+     },
+     "recipient": {
+      "type": "string",
+      "description": "Business-scoped user ID (BSUID) or parent BSUID. Use instead of user_wa_id."
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/call_permissions",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [
+     "user_wa_id",
+     "recipient"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_contact",
+   "name": "Get contact details",
+   "description": "Retrieve detailed information about a specific contact.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "wa_id": {
+      "type": "string",
+      "description": "WhatsApp ID (phone number)"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter response fields"
+     }
+    },
+    "required": [
+     "phone_number_id",
+     "wa_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/contacts/{wa_id}",
+    "path": [
+     "phone_number_id",
+     "wa_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_conversation",
+   "name": "Get conversation details",
+   "description": "Retrieve detailed information about a specific conversation. ## Kapso Extensions The response includes: - Full contact information - Message statistics - Conversation metadata",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "conversation_id": {
+      "type": "string",
+      "description": "Conversation ID"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter response fields. Use `kapso()` to include Kapso-specific extensions."
+     }
+    },
+    "required": [
+     "conversation_id",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/conversations/{conversation_id}",
+    "path": [
+     "phone_number_id",
+     "conversation_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_flow",
+   "name": "Get flow details",
+   "description": "Retrieve detailed information about a specific flow. Send a nonblank `fields` query parameter to select the fields to return. Include at least one nonblank query parameter: `phone_number_id` or `business_account_id`. Kapso uses this context to select the connection and authorize access. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow_id": {
+      "type": "string",
+      "description": "Flow ID"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated list of fields to retrieve. Available fields: id, name, status, categories, validation_errors, json_version, data_api_version, endpoint_uri, preview, whatsapp_business_account, application, health_status Preview can be invalidated: `preview.invalidate(true)` Metrics: `metric.name(ENDPOINT_REQUEST_COUNT).granularity(DAY).since(2024-01-28).until(2024-01-30)`"
+     },
+     "phone_number_id": {
+      "type": "string",
+      "description": "Required when accessing flow by ID (unless business_account_id provided)"
+     },
+     "business_account_id": {
+      "type": "string",
+      "description": "Required when accessing flow by ID (unless phone_number_id provided)"
+     }
+    },
+    "required": [
+     "fields",
+     "flow_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{flow_id}",
+    "path": [
+     "flow_id"
+    ],
+    "query": [
+     "fields",
+     "phone_number_id",
+     "business_account_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_flow_assets",
+   "name": "Get flow assets",
+   "description": "Get flow JSON assets and URLs. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow_id": {
+      "type": "string",
+      "description": "Flow ID"
+     }
+    },
+    "required": [
+     "flow_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{flow_id}/assets",
+    "path": [
+     "flow_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_media_url",
+   "name": "Get media url",
+   "description": "Retrieve the download URL for a media file. **Important:** The returned URL is temporary and expires after 5 minutes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "media_id": {
+      "type": "string",
+      "description": "Media ID returned from upload"
+     },
+     "phone_number_id": {
+      "type": "string",
+      "description": "Phone number ID that owns this media"
+     }
+    },
+    "required": [
+     "media_id",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{media_id}",
+    "path": [
+     "media_id"
+    ],
+    "query": [
+     "phone_number_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_message",
+   "name": "Get message by id",
+   "description": "Retrieve a single WhatsApp message by its message ID. Returns the message with all its fields, including Kapso extensions like status, direction, and processing state.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "message_id": {
+      "type": "string",
+      "description": "WhatsApp message ID"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter response fields. Use `kapso()` to include Kapso-specific extensions. Example: `fields=kapso(direction,status,processing_status)`"
+     }
+    },
+    "required": [
+     "message_id",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/messages/{message_id}",
+    "path": [
+     "phone_number_id",
+     "message_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_phone_number",
+   "name": "Get phone number details",
+   "description": "Retrieve detailed information about a specific phone number. By default returns basic information. Use `fields` parameter to request additional data like throughput limits, account mode, certificate status, etc. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated list of fields to retrieve. Available fields: id, verified_name, display_phone_number, quality_rating, code_verification_status, is_official_business_account, name_status, new_name_status, platform_type, throughput, account_mode, certificate, messaging_limit_tier Example: `fields=id,verified_name,display_phone_number,quality_rating,throughput,messaging_limit_tier`"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_template",
+   "name": "Get message template by id",
+   "description": "Retrieve a single WhatsApp message template by its ID. Use this endpoint to fetch full details of a specific template when you already know its ID. For listing templates or searching by name, use the list endpoint instead.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID"
+     },
+     "template_id": {
+      "type": "string",
+      "description": "Template ID"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated list of fields to retrieve"
+     }
+    },
+    "required": [
+     "business_account_id",
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/message_templates/{template_id}",
+    "path": [
+     "business_account_id",
+     "template_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_username",
+   "name": "Get current username",
+   "description": "Get current username",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/username",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_username_suggestions",
+   "name": "Get reserved username suggestions",
+   "description": "Get reserved username suggestions",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/username_suggestions",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.get_waba_dataset",
+   "name": "Get the waba dataset",
+   "description": "Returns Meta's dataset response and remembers the WABA\u2013dataset association. Call this before sending events to an existing dataset through Kapso. Uses the stored connection token. Sandbox is not supported.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID connected to your project"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Meta fields to retrieve. Include id so Kapso can learn the association."
+     }
+    },
+    "required": [
+     "business_account_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/dataset",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_blocked_users",
+   "name": "List blocked users",
+   "description": "Retrieve the list of users blocked for a given phone number. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/block_users",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_calls",
+   "name": "List calls",
+   "description": "Retrieve a paginated list of WhatsApp voice calls. **Kapso Extension**: This endpoint returns call records stored in Kapso's database, not Meta's API. Supports filtering by Meta call ID, direction, status, and time range. Uses cursor-based pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "call_id": {
+      "type": "string",
+      "description": "Exact Meta call ID, scoped to this phone number and project. An unknown ID returns an empty `data` array. Must be a single string; array or object values return 400. Use the returned `id` (Kapso call UUID) to fetch [recordings and transcripts](/docs/whatsapp/calling/recordings-and-transcripts)."
+     },
+     "direction": {
+      "type": "string",
+      "description": "Match the stored direction (case insensitive). Meta calls use USER_INITIATED or BUSINESS_INITIATED; older records may use INBOUND or OUTBOUND.",
+      "enum": [
+       "user_initiated",
+       "business_initiated",
+       "inbound",
+       "outbound"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by call status",
+      "enum": [
+       "initiated",
+       "ringing",
+       "answered",
+       "completed",
+       "failed"
+      ]
+     },
+     "since": {
+      "type": "string",
+      "description": "Filter calls started on or after this time (ISO 8601)"
+     },
+     "until": {
+      "type": "string",
+      "description": "Filter calls started on or before this time (ISO 8601)"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results per page (default 20, max 100)"
+     },
+     "before": {
+      "type": "string",
+      "description": "Cursor for previous page (Base64 encoded)"
+     },
+     "after": {
+      "type": "string",
+      "description": "Cursor for next page (Base64 encoded)"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter response fields"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/calls",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [
+     "call_id",
+     "direction",
+     "status",
+     "since",
+     "until",
+     "limit",
+     "before",
+     "after",
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_contacts",
+   "name": "List contacts",
+   "description": "Retrieve a paginated list of WhatsApp contacts for your project. Supports filtering by WhatsApp ID, customer association, and more.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "wa_id": {
+      "type": "string",
+      "description": "Filter by WhatsApp ID (phone number)"
+     },
+     "customer_id": {
+      "type": "string",
+      "description": "Filter by associated customer ID"
+     },
+     "has_customer": {
+      "type": "boolean",
+      "description": "Filter by customer association (true/false)"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results per page (default 20, max 100)"
+     },
+     "before": {
+      "type": "string",
+      "description": "Cursor for previous page (Base64 encoded)"
+     },
+     "after": {
+      "type": "string",
+      "description": "Cursor for next page (Base64 encoded)"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter response fields. Use `kapso()` to include Kapso-specific extensions."
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/contacts",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [
+     "wa_id",
+     "customer_id",
+     "has_customer",
+     "limit",
+     "before",
+     "after",
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_conversations",
+   "name": "List conversations",
+   "description": "Retrieve a paginated list of WhatsApp conversations for a phone number. Conversations are ordered by last activity (most recent first). Supports filtering by status, activity time range, and phone number. ## Kapso Extensions The response includes Kapso-specific conversation metadata: - Message counts (total and unread) - Associated contact information - Conversation status and timestamps",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by conversation status",
+      "enum": [
+       "active",
+       "ended"
+      ]
+     },
+     "assigned_user_id": {
+      "type": "string",
+      "description": "Filter by active assignee user ID (must be a project member)"
+     },
+     "unassigned": {
+      "type": "boolean",
+      "description": "Filter conversations with no active assignment. Cannot be combined with `assigned_user_id`."
+     },
+     "last_active_since": {
+      "type": "string",
+      "description": "Filter conversations active on or after this time (ISO 8601)"
+     },
+     "last_active_until": {
+      "type": "string",
+      "description": "Filter conversations active on or before this time (ISO 8601)"
+     },
+     "phone_number": {
+      "type": "string",
+      "description": "Filter by contact phone number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results per page (default 20, max 100)"
+     },
+     "before": {
+      "type": "string",
+      "description": "Cursor for previous page (Base64 encoded)"
+     },
+     "after": {
+      "type": "string",
+      "description": "Cursor for next page (Base64 encoded)"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter response fields. Use `kapso()` to include Kapso-specific extensions."
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/conversations",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [
+     "status",
+     "assigned_user_id",
+     "unassigned",
+     "last_active_since",
+     "last_active_until",
+     "phone_number",
+     "limit",
+     "before",
+     "after",
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_flows",
+   "name": "List flows",
+   "description": "List all WhatsApp Flows for a business account. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID"
+     }
+    },
+    "required": [
+     "business_account_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/flows",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_flows_by_phone_number",
+   "name": "List flows (phone number scoped)",
+   "description": "List all WhatsApp Flows for a phone number. **Proxy endpoint**: Proxies directly to Meta Graph API. **Note**: Requires WhatsappConfig with matching phone_number_id.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/flows",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_messages",
+   "name": "List messages",
+   "description": "Retrieve a paginated list of WhatsApp messages for a phone number. Supports filtering by conversation, direction, status, and time range. Uses cursor-based pagination for efficient scrolling through large result sets.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "conversation_id": {
+      "type": "string",
+      "description": "Filter by conversation ID"
+     },
+     "direction": {
+      "type": "string",
+      "description": "Filter by message direction",
+      "enum": [
+       "inbound",
+       "outbound"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by message status",
+      "enum": [
+       "pending",
+       "sent",
+       "delivered",
+       "read",
+       "failed"
+      ]
+     },
+     "since": {
+      "type": "string",
+      "description": "Filter messages created on or after this time (ISO 8601)"
+     },
+     "until": {
+      "type": "string",
+      "description": "Filter messages created on or before this time (ISO 8601)"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results per page (default 20, max 100)"
+     },
+     "before": {
+      "type": "string",
+      "description": "Cursor for previous page (Base64 encoded)"
+     },
+     "after": {
+      "type": "string",
+      "description": "Cursor for next page (Base64 encoded)"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Filter response fields. Use `kapso()` to include Kapso-specific extensions. Example: `fields=kapso(direction,status,processing_status)`"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/messages",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [
+     "conversation_id",
+     "direction",
+     "status",
+     "since",
+     "until",
+     "limit",
+     "before",
+     "after",
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_phone_numbers",
+   "name": "List phone numbers",
+   "description": "List all phone numbers associated with a business account. Returns basic phone number information including verification status and quality rating. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated list of fields to retrieve. Available fields: id, verified_name, display_phone_number, quality_rating, code_verification_status, is_official_business_account, name_status, new_name_status, platform_type, throughput, account_mode, certificate, messaging_limit_tier"
+     }
+    },
+    "required": [
+     "business_account_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/phone_numbers",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [
+     "fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.list_templates",
+   "name": "List message templates",
+   "description": "Retrieve a list of approved message templates for this phone number. Templates must be approved by WhatsApp before they can be used.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "business_account_id": {
+      "type": "string",
+      "description": "WhatsApp Business Account ID"
+     },
+     "name": {
+      "type": "string",
+      "description": "Filter by template name"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by template status",
+      "enum": [
+       "APPROVED",
+       "PENDING",
+       "REJECTED"
+      ]
+     },
+     "category": {
+      "type": "string",
+      "description": "Filter by template category",
+      "enum": [
+       "AUTHENTICATION",
+       "MARKETING",
+       "UTILITY"
+      ]
+     },
+     "language": {
+      "type": "string",
+      "description": "Filter by language code"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results (default 20, max 100)"
+     }
+    },
+    "required": [
+     "business_account_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{business_account_id}/message_templates",
+    "path": [
+     "business_account_id"
+    ],
+    "query": [
+     "name",
+     "status",
+     "category",
+     "language",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.perform_call_action",
+   "name": "Perform call action",
+   "description": "Perform various call actions via the WhatsApp Calling API. Start with [Calling setup](/docs/whatsapp/calling/overview), then [receive calls](/docs/whatsapp/calling/receive-calls) or [make outbound calls](/docs/whatsapp/calling/outbound-calls). **Proxy endpoint**: Proxies directly to Meta Graph API. Supports the following actions: - **connect**: Initiate an outbound call to a WhatsApp user - **pre_",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "messaging_product": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "whatsapp"
+      ]
+     },
+     "to": {
+      "type": "string",
+      "description": "Recipient WhatsApp ID (required for connect action)"
+     },
+     "call_id": {
+      "type": "string",
+      "description": "Call ID (required for pre_accept, accept, reject, terminate)"
+     },
+     "action": {
+      "type": "string",
+      "description": "The action to perform",
+      "enum": [
+       "connect",
+       "pre_accept",
+       "accept",
+       "reject",
+       "terminate"
+      ]
+     },
+     "session": {
+      "type": "object",
+      "description": "WebRTC session description (required for connect, pre_accept, accept)"
+     },
+     "biz_opaque_callback_data": {
+      "type": "string",
+      "description": "Arbitrary tracking string (max 512 chars, optional for connect/accept)"
+     },
+     "recording": {
+      "type": "object",
+      "description": "Meta native recording or transcription for this call. Send on `connect` or `accept`, never on `pre_accept`. Kapso forwards it to Meta unchanged. With both enabled, Meta plays one combined announcement using the `recording` object's `purpose` and `announcement_language`. See [Recordings and transcripts](/docs/whatsapp/calling/recordings-and-transcripts)."
+     },
+     "transcription": {
+      "type": "object",
+      "description": "Meta native recording or transcription for this call. Send on `connect` or `accept`, never on `pre_accept`. Kapso forwards it to Meta unchanged. With both enabled, Meta plays one combined announcement using the `recording` object's `purpose` and `announcement_language`. See [Recordings and transcripts](/docs/whatsapp/calling/recordings-and-transcripts)."
+     }
+    },
+    "required": [
+     "action",
+     "messaging_product",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/calls",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "messaging_product",
+     "to",
+     "call_id",
+     "action",
+     "session",
+     "biz_opaque_callback_data",
+     "recording",
+     "transcription"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.publish_flow",
+   "name": "Publish flow",
+   "description": "Publish a flow. This action is not reversible. Once published, the flow and its assets become immutable. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow_id": {
+      "type": "string",
+      "description": "Flow ID"
+     }
+    },
+    "required": [
+     "flow_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{flow_id}/publish",
+    "path": [
+     "flow_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.send_conversion_events",
+   "name": "Send conversion events",
+   "description": "Sends the original Meta Conversions API payload using the stored token of a current connection in your project. First discover or create the dataset through GET or POST /{business_account_id}/dataset. No extra phone_number_id query parameter is required. The WABA in the body does not establish ownership. Batches and test_event_code pass through unchanged. Meta status codes and response bodies are ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_id": {
+      "type": "string",
+      "description": "Dataset ID returned by WABA dataset discovery or creation"
+     },
+     "data": {
+      "type": "array",
+      "description": ""
+     },
+     "test_event_code": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "data",
+     "dataset_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{dataset_id}/events",
+    "path": [
+     "dataset_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "data",
+     "test_event_code"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.send_marketing_message",
+   "name": "Send a marketing message",
+   "description": "Send a WhatsApp marketing template message. Use `to` for phone numbers. Use `recipient` for a BSUID or parent BSUID. If both are present, the phone number in `to` takes precedence.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "messaging_product": {
+      "type": "string",
+      "description": "Always \"whatsapp\"",
+      "enum": [
+       "whatsapp"
+      ]
+     },
+     "recipient_type": {
+      "type": "string",
+      "description": "Marketing messages are sent to individual recipients.",
+      "enum": [
+       "individual"
+      ]
+     },
+     "biz_opaque_callback_data": {
+      "type": "string",
+      "description": "Arbitrary string for tracking (echoed in webhooks)"
+     },
+     "to": {
+      "type": "string",
+      "description": "Recipient phone number. Use `recipient` for BSUID sends."
+     },
+     "recipient": {
+      "type": "string",
+      "description": "Recipient BSUID or parent BSUID. If `to` is also present, the phone number in `to` takes precedence."
+     },
+     "type": {
+      "type": "string",
+      "description": "Marketing messages must use a WhatsApp template.",
+      "enum": [
+       "template"
+      ]
+     },
+     "template": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "messaging_product",
+     "phone_number_id",
+     "template",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/marketing_messages",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "messaging_product",
+     "recipient_type",
+     "biz_opaque_callback_data",
+     "to",
+     "recipient",
+     "type",
+     "template"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.send_message",
+   "name": "Send a message",
+   "description": "Send a WhatsApp message to a recipient. Use `to` for phone numbers. Use `recipient` for a BSUID or parent BSUID. If both are present, the phone number in `to` takes precedence. Supports all WhatsApp message types: - **text**: Plain text messages with optional URL preview - **image**: Images with optional caption - **video**: Videos with optional caption - **audio**: Audio files - **document**: Doc",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "X-Kapso-Take-Control": {
+      "type": "string",
+      "description": "Shared numbers only. Set to `true` to send even though another app handles the conversation. Meta accepts it only when Kapso is your escalation app, and the send takes the conversation.",
+      "enum": [
+       "true"
+      ]
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/messages",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [
+     "X-Kapso-Take-Control"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.set_username",
+   "name": "Claim or change username",
+   "description": "Claim or change username",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "username": {
+      "type": "string",
+      "description": "Desired business username"
+     },
+     "transfer_action": {
+      "type": "string",
+      "description": "Use `force_transfer` to move a username from another phone number in the same business portfolio.",
+      "enum": [
+       "none",
+       "force_transfer"
+      ]
+     }
+    },
+    "required": [
+     "phone_number_id",
+     "username"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/username",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "username",
+     "transfer_action"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.thread_control",
+   "name": "Pass, release or take a conversation",
+   "description": "Move a conversation between apps on a [shared number](/docs/whatsapp/conversation-routing). **Proxy endpoint**: The body is forwarded to Meta unchanged and Meta's response is returned unchanged. Kapso records the call and updates the conversation's routing state. Only your escalation app can `take`. Kapso never retries: a `502` means the result is unknown and the action may have gone through.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "messaging_product": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "whatsapp"
+      ]
+     },
+     "action": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "take",
+       "release",
+       "pass"
+      ]
+     },
+     "to": {
+      "type": "string",
+      "description": "Customer phone number. Use `to` or `recipient`."
+     },
+     "recipient": {
+      "type": "string",
+      "description": "Customer business-scoped user ID. Use `to` or `recipient`."
+     },
+     "control_pass": {
+      "type": "object",
+      "description": "Pass only. Without it, the conversation goes to the escalation app."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "Passed to the app that receives the conversation."
+     }
+    },
+    "required": [
+     "action",
+     "messaging_product",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/thread_control",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "messaging_product",
+     "action",
+     "to",
+     "recipient",
+     "control_pass",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.unblock_users",
+   "name": "Unblock users",
+   "description": "Unblock one or more previously blocked users for a given phone number. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "block_users": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "block_users",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/block_users",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "block_users"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.update_business_profile",
+   "name": "Update business profile",
+   "description": "Update WhatsApp business profile information. **Proxy endpoint**: Proxies directly to Meta Graph API /PHONE_NUMBER_ID/whatsapp_business_profile. Use this endpoint to update: - About text (1-139 characters, appears below profile image) - Business address and description - Contact email - Profile picture (via handle from resumable upload) - Business category (vertical) - Website links (max 2) **Rest",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "messaging_product": {
+      "type": "string",
+      "description": "Always \"whatsapp\"",
+      "enum": [
+       "whatsapp"
+      ]
+     },
+     "about": {
+      "type": "string",
+      "description": "Business About text (appears in profile beneath image and contact buttons). - Must be 1-139 characters - Rendered emojis supported (unicode values must be encoded) - Hyperlinks included but won't render as clickable - Markdown not supported"
+     },
+     "address": {
+      "type": "string",
+      "description": "Business address (max 256 characters)"
+     },
+     "description": {
+      "type": "string",
+      "description": "Business description (max 512 characters)"
+     },
+     "email": {
+      "type": "string",
+      "description": "Contact email address (max 128 characters)"
+     },
+     "profile_picture_handle": {
+      "type": "string",
+      "description": "Handle from resumable upload API for profile picture"
+     },
+     "vertical": {
+      "type": "string",
+      "description": "Business category displayed in WhatsApp profile: - ALCOHOL: Alcoholic Beverages - APPAREL: Clothing and Apparel - AUTO: Automotive - BEAUTY: Beauty, Spa and Salon - EDU: Education - ENTERTAIN: Entertainment - EVENT_PLAN: Event Planning and Service - FINANCE: Finance and Banking - GOVT: Public Service - GROCERY: Food and Grocery - HEALTH: Medical and Health - HOTEL: Hotel and Lodging - NONPROFIT: N",
+      "enum": [
+       "ALCOHOL",
+       "APPAREL",
+       "AUTO",
+       "BEAUTY",
+       "EDU",
+       "ENTERTAIN",
+       "EVENT_PLAN",
+       "FINANCE",
+       "GOVT",
+       "GROCERY",
+       "HEALTH",
+       "HOTEL"
+      ]
+     },
+     "websites": {
+      "type": "array",
+      "description": "URLs associated with business (max 2, 256 chars each, must include http:// or https://)"
+     }
+    },
+    "required": [
+     "messaging_product",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/whatsapp_business_profile",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "messaging_product",
+     "about",
+     "address",
+     "description",
+     "email",
+     "profile_picture_handle",
+     "vertical",
+     "websites"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.update_flow_metadata",
+   "name": "Update flow metadata",
+   "description": "Update flow name, categories, endpoint_uri, or application_id. Include at least one nonblank query parameter: `phone_number_id` or `business_account_id`. Kapso uses this context to select the connection and authorize access. Send JSON or multipart form data. In form data, send `categories` as a JSON-encoded array string. Rename a draft flow: ```bash curl -X POST \"https://api.kapso.ai/meta/whatsapp",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow_id": {
+      "type": "string",
+      "description": "Flow ID"
+     },
+     "phone_number_id": {
+      "type": "string",
+      "description": "Required when updating flow by ID (unless business_account_id provided)"
+     },
+     "business_account_id": {
+      "type": "string",
+      "description": "Required when updating flow by ID (unless phone_number_id provided)"
+     },
+     "name": {
+      "type": "string",
+      "description": "Flow name"
+     },
+     "categories": {
+      "type": "array",
+      "description": "Flow categories (at least one required if provided)"
+     },
+     "endpoint_uri": {
+      "type": "string",
+      "description": "URL of the WhatsApp Flow Endpoint (for Flow JSON 3.0+)"
+     },
+     "application_id": {
+      "type": "string",
+      "description": "ID of the Meta application connected to the Flow"
+     }
+    },
+    "required": [
+     "flow_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{flow_id}",
+    "path": [
+     "flow_id"
+    ],
+    "query": [
+     "phone_number_id",
+     "business_account_id"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "categories",
+     "endpoint_uri",
+     "application_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.update_phone_number",
+   "name": "Update phone number settings",
+   "description": "Update phone number settings. Common use case is updating the two-step verification PIN. **Proxy endpoint**: Proxies directly to Meta Graph API. **Note**: Two-step verification is required for WhatsApp Business API. The PIN must be 6 digits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "pin": {
+      "type": "string",
+      "description": "6-digit PIN for two-step verification"
+     }
+    },
+    "required": [
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "pin"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.upload_flow_assets",
+   "name": "Upload flow json",
+   "description": "Upload or update flow JSON definition. The file must be attached as multipart/form-data. Returns validation errors in the Flow JSON, if any. **Proxy endpoint**: Proxies directly to Meta Graph API.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow_id": {
+      "type": "string",
+      "description": "Flow ID"
+     },
+     "file": {
+      "type": "string",
+      "description": "Flow JSON file (max 10 MB)"
+     },
+     "name": {
+      "type": "string",
+      "description": "Asset name (must be \"flow.json\")"
+     },
+     "asset_type": {
+      "type": "string",
+      "description": "Asset type (must be \"FLOW_JSON\")"
+     }
+    },
+    "required": [
+     "asset_type",
+     "file",
+     "flow_id",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{flow_id}/assets",
+    "path": [
+     "flow_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "name",
+     "asset_type"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "kapso.upload_media",
+   "name": "Upload media",
+   "description": "Upload media files to WhatsApp. The media ID returned can be used when sending messages. **Supported formats and size limits:** **Images** (jpeg, png) - Max size: 5MB **Videos** (mp4, 3gp) - Max size: 16MB **Audio** (aac, mp3, ogg, opus) - Max size: 16MB **Documents** (pdf, doc, docx, ppt, pptx, xls, xlsx) - Max size: 100MB **Stickers** (webp) - Static: max 100KB - Animated: max 500KB",
+   "input": {
+    "type": "object",
+    "properties": {
+     "phone_number_id": {
+      "type": "string",
+      "description": "WhatsApp Business Phone Number ID"
+     },
+     "file": {
+      "type": "string",
+      "description": "Media file to upload"
+     },
+     "messaging_product": {
+      "type": "string",
+      "description": "Always \"whatsapp\"",
+      "enum": [
+       "whatsapp"
+      ]
+     }
+    },
+    "required": [
+     "file",
+     "messaging_product",
+     "phone_number_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.kapso.ai/meta/whatsapp/v24.0/{phone_number_id}/media",
+    "path": [
+     "phone_number_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "messaging_product"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

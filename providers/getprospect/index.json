@@ -1,0 +1,3733 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "getprospect",
+ "source": "https://api.getprospect.com/openapi.json",
+ "operations": [
+  {
+   "slug": "getprospect.api_logs_list",
+   "name": "List request logs",
+   "description": "The requests your API keys made in the last 15 days, newest first, one keyset page at a time: pass `metadata.pagination.next_cursor` as `before` for the next page while `has_more` is true. An API key reads its own rows only; in the app, a workspace admin reads every key's rows and a member the rows of their own keys. `key_id` narrows to one key. Free: costs no credits; counts against the per-secon",
+   "input": {
+    "type": "object",
+    "properties": {
+     "per_page": {
+      "type": "integer",
+      "description": "Rows per page, newest first."
+     },
+     "before": {
+      "type": "string",
+      "description": "Opaque cursor: `metadata.pagination.next_cursor` of the previous page. Absent for the first page; the last page answers `has_more: false` and `next_cursor: null`."
+     },
+     "key_id": {
+      "type": "string",
+      "description": "Only the rows of this API key. It narrows the rows the caller may already read and never widens them: a key outside the caller's view returns no rows."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/api-logs",
+    "path": [],
+    "query": [
+     "per_page",
+     "before",
+     "key_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.billing_subscription_get",
+   "name": "Get subscription",
+   "description": "The plan, billing cycle, phone add-on, pause and discount of this workspace, so a script can check its plan before it spends. Free: no credits. `plan.credits` are per unit: a subscription of `quantity` units has `quantity` times them. `data` is null (with no error entry) when the workspace has no subscription. Any member, with an API key, an OAuth token or a session.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/billing/subscription",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.blocklist_companies_add",
+   "name": "Block companies",
+   "description": "Adds up to 1,000 company domains to the block list and answers every item in `added`, `already_blocked` or `invalid`. A domain or website URL is cleaned to its bare host. A repeat lands in `already_blocked`. Safe to retry: a repeat never writes a second entry. Free, no credits; spends no rate-limit units, but counts against the per-second window of the `search` bucket. Blocked people and companies",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "The domains to block, 1 to 1,000."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/blocklist/companies/add",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.blocklist_companies_delete",
+   "name": "Unblock company",
+   "description": "Unblocks the domain an entry blocks: removes every entry of the workspace with the same cleaned domain, and answers their ids. A repeat answers 404. Free, no credits; spends no rate-limit units, but counts against the per-second window of the `search` bucket. Blocked people and companies are left out of people and company search, people and company enrich, email find and suggestions in this worksp",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The entry id (`BlockedCompany.id`)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.getprospect.com/v2/blocklist/companies/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.blocklist_companies_list",
+   "name": "List blocked companies",
+   "description": "Lists the company domains on the workspace's block list, newest first, optionally filtered by a substring of the domain. Free, no credits; spends no rate-limit units, but counts against the per-second window of the `search` bucket. Blocked people and companies are left out of people and company search, people and company enrich, email find and suggestions in this workspace, within 15 seconds. Savi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Case-insensitive substring of the first or last name (people) or of the domain (companies). Matched as plain text."
+     },
+     "page": {
+      "type": "number",
+      "description": "The page, 1-based. Past the end: `[]` with the totals."
+     },
+     "per_page": {
+      "type": "number",
+      "description": "Entries per page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/blocklist/companies",
+    "path": [],
+    "query": [
+     "query",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.blocklist_people_add",
+   "name": "Block people",
+   "description": "Adds up to 1,000 people to the block list by first and last name, optionally with a LinkedIn profile, and answers every item in `added`, `already_blocked` or `invalid`. A name entry blocks every person with that first and last name in this workspace; the name match ignores case and punctuation. A repeat lands in `already_blocked`. Safe to retry: a repeat never writes a second entry. Free, no credi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "The people to block, 1 to 1,000."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/blocklist/people/add",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.blocklist_people_delete",
+   "name": "Unblock person",
+   "description": "Unblocks the person an entry blocks: removes the entry and every other entry of the workspace with the same name, and answers their ids. A repeat answers 404. Free, no credits; spends no rate-limit units, but counts against the per-second window of the `search` bucket. Blocked people and companies are left out of people and company search, people and company enrich, email find and suggestions in t",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The entry id (`BlockedPerson.id`)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.getprospect.com/v2/blocklist/people/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.blocklist_people_list",
+   "name": "List blocked people",
+   "description": "Lists the person entries of the workspace's block list, newest first, optionally filtered by a substring of the first or last name. Free, no credits; spends no rate-limit units, but counts against the per-second window of the `search` bucket. Blocked people and companies are left out of people and company search, people and company enrich, email find and suggestions in this workspace, within 15 se",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Case-insensitive substring of the first or last name (people) or of the domain (companies). Matched as plain text."
+     },
+     "page": {
+      "type": "number",
+      "description": "The page, 1-based. Past the end: `[]` with the totals."
+     },
+     "per_page": {
+      "type": "number",
+      "description": "Entries per page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/blocklist/people",
+    "path": [],
+    "query": [
+     "query",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_bulk_enrich",
+   "name": "Companies bulk enrich",
+   "description": "Enrich up to 50 companies in one request. Each item takes the same identifiers as Companies Enrich and is matched independently (id, then linkedin_id, linkedin_url, domain, name); the response buckets items into matched, not_matched and invalid, echoing each item's identifier so you can correlate results. Free: spends no credits; 1 unit of the enrich rate limit per item, none for companies your wo",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "Array of company lookup items (1-50). Each item is matched independently using priority order id > linkedin_id > linkedin_url > domain > name."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/bulk-enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_edits_update",
+   "name": "Edit saved company",
+   "description": "Set or clear your workspace's own name for a saved company; every read in the workspace then shows it. A string sets the name, null or an empty string clears it, and sending the current value changes nothing. A company the workspace has not saved answers 404 NOT_SAVED. Free: spends no credits and no rate-limit units.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The GetProspect company id of a company saved in your workspace."
+     },
+     "name": {
+      "type": "string",
+      "description": "The name your workspace shows for the company (trimmed, at most 200 characters). null or an empty string clears the edit, so the database name shows again."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.getprospect.com/v2/companies/{id}/edits",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_enrich",
+   "name": "Companies enrich",
+   "description": "Retrieve the full profile of one company - industry, headcount, locations, domains and LinkedIn data. Look it up by GetProspect id, LinkedIn id or URL, web domain, or name; when several identifiers are sent the strongest wins (id, then linkedin_id, linkedin_url, domain, name). When no company matches, the answer is still 200, with data null and a NOT_FOUND entry in errors. Free: spends no credits;",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "description": "Lookup identifiers. Provide at least one of id, linkedin_id, linkedin_url, domain, or name."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_enrichments_create",
+   "name": "Create companies enrichment",
+   "description": "Starts a job that matches up to 10,000 companies (by LinkedIn URL, domain or name) against GetProspect. Free: no credits. The job runs at once and the answer carries no estimate: poll it at `Location` (`GET /v2/jobs/{id}`) or read it at `GET /v2/enrichments/{id}`, or subscribe once to `job.finished` with `POST /v2/webhooks`. A row with none of the three is accepted and counted under `counts.invali",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "name": {
+      "type": "string",
+      "description": "A label for the job."
+     },
+     "data": {
+      "type": "array",
+      "description": "Array of company lookup rows (1-10000). Each row is matched independently."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/enrichments",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "name",
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_export",
+   "name": "Export companies",
+   "description": "Starts an async CSV export of companies: a selection (`ids`, up to 25,000) or a whole search (`filters`, up to 100,000; a whole list up to 1,000,000). Answers 202 at once with `{id, status, requested}` and `Location: /v2/jobs/{id}` to poll; a search of more than 1,000 companies is read in the background after that answer, and `requested` is then its counted size, an upper bound. The file is delive",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "ids": {
+      "type": "array",
+      "description": "companies-v2 company ids (1-25000). Exactly one of `ids` and `filters`."
+     },
+     "filters": {
+      "type": "object",
+      "description": "The filter object `POST /v2/companies/search` takes: every company it matches. Exactly one of `ids` and `filters`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "With `filters`: which companies are \"the first `limit`\".",
+      "enum": [
+       "company_name",
+       "company_employee_count",
+       "company_industry",
+       "company_country",
+       "company_founded",
+       "company_saved_at"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Ignored without `sort_by`.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "With `filters`: how many companies to export at most (1-100,000, defaults to the maximum). A WHOLE-LIST export - `filters` holding nothing but `lists`, naming exactly one list in `include` or `saved: 'any'` / `saved: 'without_list'` alone, with no `exclude_ids` or `extra_ids` - may go up to 1000000 and defaults to that; every other request over 100,000 is a 400."
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "With `filters`: company ids taken out of the match."
+     },
+     "extra_ids": {
+      "type": "array",
+      "description": "With `filters`: hand-ticked company ids outside the match, added to it."
+     },
+     "columns": {
+      "type": "array",
+      "description": "Column keys from the company EXPORT catalog. Omit to use the saved company-export view, then every column. Locked columns are always exported."
+     },
+     "file_format": {
+      "type": "string",
+      "description": "The file the export builds: `csv` (the default) or an Excel workbook, `xlsx`.",
+      "enum": [
+       "csv",
+       "xlsx"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "File and history-row name. Defaults to a dated name."
+     },
+     "source": {
+      "type": "object",
+      "description": "Where the export was started from, shown in the export history."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/export",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "ids",
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "limit",
+     "exclude_ids",
+     "extra_ids",
+     "columns",
+     "file_format",
+     "name",
+     "source"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_get",
+   "name": "Companies get",
+   "description": "Read one company by its GetProspect id, with your workspace's saved block (lists, saved_at, name edit). An unknown company answers 404 NOT_FOUND. Free: spends no credits; 1 unit of the enrich rate limit, none for a company your workspace saved.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The GetProspect company id (24 hexadecimal characters), as `id` on every company answer."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/companies/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_lists_remove",
+   "name": "Remove companies from list",
+   "description": "Takes companies out of one company list, by company id. They stay saved, and stay in their other lists. `removed` counts the companies that were in the list. Safe to repeat. Free: costs no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "string",
+      "description": "The company list: an `id` from `GET /v2/lists?type=companies`."
+     },
+     "ids": {
+      "type": "array",
+      "description": "Company ids (24 hex characters, as `POST /v2/companies/search` answers them), 1-500."
+     }
+    },
+    "required": [
+     "ids",
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/lists/remove",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "list_id",
+     "ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_lists_set",
+   "name": "Set company lists",
+   "description": "Sets the lists of a selection of saved companies to exactly `list_ids` (1-100 company lists): each selected record ends up in those lists and in no other. Select by `ids` (up to 25,000), or by `filters` (everything `POST /v2/companies/search` matches, with the optional `sort_by`, `sort_direction`, `limit`, `exclude_ids` and `extra_ids`): exactly one of the two. Answers a job: 200 with the `done` j",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "ids": {
+      "type": "array",
+      "description": "companies-v2 company ids (1-25000). Exactly one of `ids` and `filters`."
+     },
+     "filters": {
+      "type": "object",
+      "description": "The filter object `POST /v2/companies/search` takes: every company it matches. Exactly one of `ids` and `filters`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "With `filters`: which companies are \"the first `limit`\".",
+      "enum": [
+       "company_name",
+       "company_employee_count",
+       "company_industry",
+       "company_country",
+       "company_founded",
+       "company_saved_at"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Ignored without `sort_by`.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "With `filters`: how many companies at most."
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "With `filters`: company ids taken out of the match."
+     },
+     "extra_ids": {
+      "type": "array",
+      "description": "With `filters`: hand-ticked company ids outside the match, added to it."
+     },
+     "list_ids": {
+      "type": "array",
+      "description": "The company lists the selection ends up in, exactly (1-100)."
+     }
+    },
+    "required": [
+     "list_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/lists/set",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "ids",
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "limit",
+     "exclude_ids",
+     "extra_ids",
+     "list_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_save",
+   "name": "Companies save",
+   "description": "Save companies into your workspace, optionally into company lists. Send company ids, or identify a company by linkedin_id, linkedin_url or domain (at most 50 such items per request). The answer buckets every item into saved, not_matched, invalid and failed, echoing its identifier. A company already saved keeps its first saved_at, so a retry is safe. A ledger failure answers 200 with the items unde",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "Companies to save (1-500): a company id, or an object identifying it by id, linkedin_id, linkedin_url or domain. At most 50 items may come without an id."
+     },
+     "list_ids": {
+      "type": "array",
+      "description": "Company lists to put every saved company in (0-20), each a company list of your workspace (another id answers 400). Default: none."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/save",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data",
+     "list_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.companies_search",
+   "name": "Companies search",
+   "description": "Search our company database by identity, company attributes and free-text keywords. Look up specific companies by name, domain or LinkedIn id, or build a target list by industry, location (city, state, country or region), headcount, founded year, company type, business type, revenue stream and NAICS codes: filters AND together, and at least one include condition is required. Results return 25 per ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filters": {
+      "type": "object",
+      "description": "Filter configuration. Active filters AND together and at least one include condition is required (exclude-only searches are rejected). A request can carry at most 20,000 filter values in total. See GET /v2/enums for allowed values per enum filter."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort key. Omit for the smart default: relevance when `filters.company_keywords` is present, followers desc otherwise.",
+      "enum": [
+       "company_name",
+       "company_employee_count",
+       "company_industry",
+       "company_country",
+       "company_founded",
+       "company_saved_at"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Sort direction. Per-key defaults: company_name=asc, company_employee_count=desc (largest first), company_industry=asc, company_country=asc, company_founded=asc (oldest first), company_saved_at=desc (newest save first). Ignored when `sort_by` is omitted.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, 1-based. The deepest reachable page is 100,000 / per_page: 4,000 at 25, 2,000 at 50 and 1,000 at 100 (metadata.pagination.max_page); a People search with max_person_per_company reaches 25,000 / per_page, and its pages past that are empty. A result set that runs past max_page has total_pages clamped to it and pagination.truncated=true, while total_count stays the real match count - nar"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Results per page: 25, 50 or 100.",
+      "enum": [
+       25,
+       50,
+       100
+      ]
+     }
+    },
+    "required": [
+     "filters"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/companies/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "page",
+     "per_page"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.credits_get",
+   "name": "Get credit balances",
+   "description": "The live balance of each credit type, so a script or agent can check what it may spend before it spends. Free: no credits. `data..available` equals `metadata.credits.` on credit-spending responses: `email_search` is spent by email find and reveals (`POST /v2/email/find`, people enrich and save), `email_verification` by email verification (`POST /v2/email/verify`, `/v2/email-verifications`), `phone",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/credits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.custom_field_values_list",
+   "name": "List custom field values",
+   "description": "The values of up to 100 people or companies, one entry per `record_id` in the order asked, each holding only the fields that have a value, by key. Free, no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "entity": {
+      "type": "string",
+      "description": "The record type: `person` or `company`.",
+      "enum": [
+       "person",
+       "company"
+      ]
+     },
+     "record_id": {
+      "type": "array",
+      "description": "The person or company ids, repeated (`record_id=a&record_id=b`), 1 to 100."
+     }
+    },
+    "required": [
+     "entity",
+     "record_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/custom-field-values",
+    "path": [],
+    "query": [
+     "entity",
+     "record_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.custom_field_values_write",
+   "name": "Write custom field values",
+   "description": "Sets one person's or company's values by key; only the keys given change and `null` clears one. Answers the record's values after the write. Free, no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "entity": {
+      "type": "string",
+      "description": "The record type: `person` or `company`.",
+      "enum": [
+       "person",
+       "company"
+      ]
+     },
+     "record_id": {
+      "type": "string",
+      "description": "The person (contacts) or company id."
+     },
+     "values": {
+      "type": "object",
+      "description": "Values by field key; only the keys given change, and `null` clears one. By type: text a string (1 to 2,000 characters, empty clears), number a number, date `YYYY-MM-DD`, select an option id, multi_select an array of distinct option ids (empty clears), checkbox a boolean, url an http(s) URL."
+     }
+    },
+    "required": [
+     "entity",
+     "record_id",
+     "values"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.getprospect.com/v2/custom-field-values",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "entity",
+     "record_id",
+     "values"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.custom_fields_create",
+   "name": "Create custom field",
+   "description": "Creates a field of people or companies, last in their order. `key` (made from the label when absent) and `type` never change. A workspace has at most 50 fields per record type. Free, no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "entity": {
+      "type": "string",
+      "description": "The record type: `person` or `company`.",
+      "enum": [
+       "person",
+       "company"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "description": "Display name, trimmed."
+     },
+     "icon": {
+      "type": "string",
+      "description": "An icon the App shows beside the field: a name from the App's icon set in kebab case (`target`, `badge-check`). When absent the App shows its icon for the type."
+     },
+     "type": {
+      "type": "string",
+      "description": "What the field holds. Cannot be changed later.",
+      "enum": [
+       "text",
+       "number",
+       "date",
+       "select",
+       "multi_select",
+       "checkbox",
+       "url"
+      ]
+     },
+     "options": {
+      "type": "array",
+      "description": "Required for `select` and `multi_select`, refused otherwise."
+     }
+    },
+    "required": [
+     "entity",
+     "label",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/custom-fields",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "entity",
+     "label",
+     "icon",
+     "type",
+     "options"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.custom_fields_delete",
+   "name": "Delete custom field",
+   "description": "Deletes the field: its values are no longer returned or used in emails. Workspace admins only. Free, no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The field id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.getprospect.com/v2/custom-fields/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.custom_fields_list",
+   "name": "List custom fields",
+   "description": "The workspace's fields: person fields first, then company fields, each by position. Free, no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "entity": {
+      "type": "string",
+      "description": "Only the fields of this record type; both when absent.",
+      "enum": [
+       "person",
+       "company"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/custom-fields",
+    "path": [],
+    "query": [
+     "entity"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.custom_fields_update",
+   "name": "Update custom field",
+   "description": "A new label or option list. The key, type and record type never change. Free, no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The field id."
+     },
+     "label": {
+      "type": "string",
+      "description": "Display name, trimmed."
+     },
+     "icon": {
+      "type": "string",
+      "description": "A new icon from the App's icon set (kebab case), or `null` to show the type's icon again."
+     },
+     "options": {
+      "type": "array",
+      "description": "The whole new option list of a select field: an option sent with its id keeps it; one left out is removed, and values that chose it are no longer shown."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.getprospect.com/v2/custom-fields/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "label",
+     "icon",
+     "options"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_find",
+   "name": "Find email",
+   "description": "Find the verified business email address of a specific person. Costs 1 email credit per served address the workspace does not already own; 1 email rate-limit unit. Inside `data`, provide the person's name (full_name, or first_name + last_name) plus their company (domain preferred, or company name). Not-found and accept-all outcomes are free, and so is the email of a person you have already saved o",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "description": "Lookup identifiers. Provide full_name or first_name + last_name, plus domain or company."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/email/find",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_find_get",
+   "name": "Find email (get)",
+   "description": "GET equivalent of `POST /v2/email/find`: the same search, with the inputs as query parameters. Costs 1 email credit per served address the workspace does not already own; 1 email rate-limit unit. Answers as `POST /v2/email/find`, except that the query parameters are not validated up front: every 400 comes from the service, without `payload.code`. Query strings end up in URL logs, so where that mat",
+   "input": {
+    "type": "object",
+    "properties": {
+     "full_name": {
+      "type": "string",
+      "description": "The contact's full name (e.g. \"Dmytro Shulha\"). Use instead of first_name + last_name."
+     },
+     "first_name": {
+      "type": "string",
+      "description": "The contact's first name (e.g. \"Dmytro\"). Required if full_name is not provided."
+     },
+     "last_name": {
+      "type": "string",
+      "description": "The contact's last name (e.g. \"Shulha\"). Required when first_name is provided."
+     },
+     "domain": {
+      "type": "string",
+      "description": "The company domain (e.g. \"getprospect.com\"). Provides the best results."
+     },
+     "company": {
+      "type": "string",
+      "description": "The company name (e.g. \"GetProspect\"). Used as a fallback when domain is not provided."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/email-finder",
+    "path": [],
+    "query": [
+     "full_name",
+     "first_name",
+     "last_name",
+     "domain",
+     "company"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_cancel",
+   "name": "Cancel email verification",
+   "description": "Cancel a bulk email verification job and refund the credits of its unverified and `unknown` rows. Free: no credits. A job is cancellable while `queued`, `counting`, `awaiting_confirmation` or `verifying`; the refund is made at most once.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The verification job id: the `id` that `POST /v2/email-verifications` answers and `GET /v2/email-verifications` lists."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/email-verifications/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_create",
+   "name": "Create email verification",
+   "description": "Create a bulk email verification job from a list of up to 10,000 addresses (`data.emails`). Costs 1 email verification credit per unique valid-syntax address (`counts.billable`), charged when the job starts; `unknown` rows and rows never verified are refunded when the job ends. The job counts the list and then starts on its own, usually within a minute; when the balance is short of `counts.billabl",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "data": {
+      "type": "object",
+      "description": "What to verify: a list of addresses (`emails`), or in the App an uploaded file (`file_key`)."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/email-verifications",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_get",
+   "name": "Get email verification",
+   "description": "Read one bulk email verification job; poll it while the job is active. Free: no credits. The same id reads as a generic job at `GET /v2/jobs/{id}`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The verification job id: the `id` that `POST /v2/email-verifications` answers and `GET /v2/email-verifications` lists."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/email-verifications/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_history_list",
+   "name": "List verification history",
+   "description": "List the workspace's single email verifications (`email_verify`) of the last 30 days, newest first. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page, 1-based."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Entries per page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/email-verifications/history",
+    "path": [],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_inspect",
+   "name": "Inspect email file",
+   "description": "Read the head of an uploaded file to pick its email column before creating a bulk verification. Free: no credits. Answers the headers, up to 5 preview rows, the delimiter, the encoding, whether the first row is a header, and the columns that hold email addresses (best first). Nothing is stored.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "description": "The uploaded file to read."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/email-verifications/inspect",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_list",
+   "name": "List email verifications",
+   "description": "List the workspace's bulk email verifications, newest first. Free: no credits. `query` matches the name, `owner` is `me`, `anyone` or a user id; `per_page` up to 100.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page, 1-based."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Jobs per page."
+     },
+     "query": {
+      "type": "string",
+      "description": "Case-insensitive substring match on the job name."
+     },
+     "owner": {
+      "type": "string",
+      "description": "Whose jobs: `me` (the caller's), `anyone` (the default) or a user id of the workspace."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/email-verifications",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "query",
+     "owner"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_results",
+   "name": "Get email verification results",
+   "description": "Read the results of a `completed` email verification (`results_available`): one item per address in input order (a blank row skipped; a repeated address at each of its positions for a `data.emails` job, once for an App job, so each `status` lists as many items as its count), with its `status`, `provider`, `domain` and `free_email`. Pages of up to 500 (`limit`, default 100): send `metadata.paginati",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The verification job id: the `id` that `POST /v2/email-verifications` answers and `GET /v2/email-verifications` lists."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor: `metadata.pagination.next_cursor` of the previous page. Absent for the first page; the last page answers `next_cursor: null`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Rows per page."
+     },
+     "status": {
+      "type": "string",
+      "description": "Only the rows with this result `status`.",
+      "enum": [
+       "valid",
+       "invalid",
+       "accept_all",
+       "unknown"
+      ]
+     },
+     "q": {
+      "type": "string",
+      "description": "Only the rows whose address contains this text, case-insensitive: part of a name (`rami`), a whole address (`jane@acme.com`) or a domain (`acme.com`). Combines with `status`. Matches rows of jobs completed since 2026-11-02."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/email-verifications/{id}/results",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "cursor",
+     "limit",
+     "status",
+     "q"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verifications_start",
+   "name": "Start email verification",
+   "description": "Confirm a counted bulk email verification job and start verifying it. Costs 1 email verification credit per billable row (`counts.billable`), charged at start; `unknown` rows and rows never verified are refunded when the job ends. Atomically flips an `awaiting_confirmation` job to `verifying` and charges it; a failed charge rolls the flip back. Answers 202 with the job and `Location: /v2/jobs/{id}",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The verification job id: the `id` that `POST /v2/email-verifications` answers and `GET /v2/email-verifications` lists."
+     },
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/email-verifications/{id}/start",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verify",
+   "name": "Verify email",
+   "description": "Check whether an email address is deliverable. Costs 1 email verification credit per valid, invalid or accept_all verdict, once per address per workspace (unknown verdicts and syntactically invalid emails are free); never rate-limited. Pass the email inside `data`; the response reports its verification status along with domain health and whether the mailbox is free or disposable. Verification runs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "description": "Lookup identifiers."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/email/verify",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.email_verify_get",
+   "name": "Verify email (get)",
+   "description": "GET equivalent of `POST /v2/email/verify`: the same check, with the address as a query parameter. Costs 1 email verification credit per valid, invalid or accept_all verdict, once per address per workspace (unknown verdicts and syntactically invalid emails are free); never rate-limited. Answers as `POST /v2/email/verify`, except that the query parameter is not validated up front: every 400 comes fr",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "The email address you want to verify."
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/email-verifier",
+    "path": [],
+    "query": [
+     "email"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.enrichments_cancel",
+   "name": "Cancel enrichment",
+   "description": "Cancels an enrichment that is not finished; credits already spent stay spent. A job already `completed`, `failed` or `cancelled` answers 409 `invalid_state`. Free; a `poll` (0 rate-limit units, per-second window only).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The enrichment id: the `id` that a create answers and `GET /v2/enrichments` lists."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/enrichments/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.enrichments_get",
+   "name": "Get enrichment",
+   "description": "Reads one enrichment of the workspace: status, progress, counts, credits used and links. Poll it while the job is active; the same id reads as a generic job at `GET /v2/jobs/{id}`. Free; a `poll` (0 rate-limit units, per-second window only).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The enrichment id: the `id` that a create answers and `GET /v2/enrichments` lists."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/enrichments/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.enrichments_list",
+   "name": "List enrichments",
+   "description": "Lists the workspace enrichments, newest first: the ones created through the API and the ones created in the App. Filter by `status` or `source`; `per_page` up to 100. Free; a `poll` (0 rate-limit units, per-second window only).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page, 1-based."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Jobs per page."
+     },
+     "status": {
+      "type": "string",
+      "description": "Only the jobs in this status.",
+      "enum": [
+       "queued",
+       "sampling",
+       "matching",
+       "awaiting_confirmation",
+       "enriching",
+       "finding",
+       "assembling",
+       "completed",
+       "failed",
+       "cancelled"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "description": "Only the jobs created through the API (`api`, JSON rows) or the App (`file`, a CSV upload).",
+      "enum": [
+       "api",
+       "file"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/enrichments",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "status",
+     "source"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.enrichments_results",
+   "name": "Get enrichment results",
+   "description": "Reads the results of a `completed` enrichment created through the API, one row per request item in request order, each tagged with its `status`; `matched` rows carry the same `person` / `company` object the sync bulk enrich returns. Pages of up to 500 (`limit`, default 100): send `metadata.pagination.next_cursor` back as `cursor` until it is null; `status` keeps one kind of row. The same items are",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The enrichment id: the `id` that a create answers and `GET /v2/enrichments` lists."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor: `metadata.pagination.next_cursor` of the previous page. Absent for the first page; the last page answers `next_cursor: null`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Rows per page."
+     },
+     "status": {
+      "type": "string",
+      "description": "Only the rows with this result `status`.",
+      "enum": [
+       "matched",
+       "not_matched",
+       "invalid",
+       "failed",
+       "not_processed"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/enrichments/{id}/results",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "cursor",
+     "limit",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.enums_get",
+   "name": "Get filter enum",
+   "description": "Returns the accepted values for one filter vocabulary as `data` - a flat array for most, except `industries`, `departments` and `ai_industries` (an object of category -> values) and `regions` (an object of region -> member country codes). Name must be one of: industries, countries, employee_ranges, company_types, business_types, revenue_streams, keywords_sources, departments, seniorities, regions,",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Enum identifier. Underscored snake_case.",
+      "enum": [
+       "industries",
+       "countries",
+       "employee_ranges",
+       "company_types",
+       "business_types",
+       "revenue_streams",
+       "keywords_sources",
+       "departments",
+       "seniorities",
+       "regions",
+       "ai_industries"
+      ]
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/enums/{name}",
+    "path": [
+     "name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.enums_list",
+   "name": "List filter enums",
+   "description": "Returns every filter vocabulary used by the /v2 search endpoints in a single payload. Useful for building filter UIs at integration time. `data` maps each enum name to its accepted filter values - a flat array for most (e.g. `{ \"company_types\": [\"Privately Held\", ...] }`), except `industries`, `departments` and `ai_industries`, which are grouped by category (`{ \"departments\": { \"C-Suite\": [\"Founde",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/enums",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.events_stream",
+   "name": "Stream events",
+   "description": "Open the realtime event stream of your workspace (`text/event-stream`): notifications, credit balance changes, subscription and integration changes. Authenticate with your API key in the `x-api-key` header; a credential in the query string (`api_key`, `apiKey`, `jwtToken`) is refused with 401 `credential_in_query`. Every message is one `data:` line holding a JSON `EventFrame`; there is no `event:`",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/events",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.exports_get",
+   "name": "Get an export",
+   "description": "Reads one export of the workspace, people or companies, in the history row shape. `Retry-After` is sent while it is `in_progress`; once `done`, `data_file_url` is the file. The same id reads as a `Job` on `GET /v2/jobs/{id}`. Free; a `poll` (0 rate-limit units, per-second window only).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Export id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/exports/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.jobs_get",
+   "name": "Get a job",
+   "description": "Reads any async job of the workspace by id: an export, a CSV enrichment, an email verification, a bulk action (Trash, list moves and deletes) or a save / enrich run over a search. `Retry-After` is sent while the job is `queued` or `running`; `awaiting_confirmation` waits for you (start or cancel the resource at `resource_url`). Free; a `poll` (0 rate-limit units, per-second window only).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Job id (the `id` of a started job or of the resource it created)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/jobs/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.lists_create",
+   "name": "Create list",
+   "description": "Creates an empty people or company list and answers it with 201. The name is trimmed and must be free for that type within the workspace (case-insensitive): a taken name answers 409 `already_exists` with the `existing_id` of the list holding it. Add records with `POST /v2/people/save` or `POST /v2/companies/save` (`list_ids`), or file already saved people with `POST /v2/people/lists/add`. Free: co",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Display name, trimmed. Unique per type within the workspace (case-insensitive)."
+     },
+     "type": {
+      "type": "string",
+      "description": "What the list holds. Cannot be changed later.",
+      "enum": [
+       "people",
+       "companies"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/lists",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "type"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.lists_delete",
+   "name": "Delete list",
+   "description": "Moves a list to Trash, restorable for 90 days, and takes its records out of it; with `with_records=true` the records themselves also move to Trash. Answers a `list_delete` job: 200 with the `done` job when the work ran inline, else 202 with the `running` job and `Location: /v2/jobs/{id}` (poll it after `Retry-After`). One bulk action runs per workspace at a time. Without an `Idempotency-Key`, a re",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The list id (24 hex characters)."
+     },
+     "with_records": {
+      "type": "string",
+      "description": "`true` also moves every record of the list to Trash.",
+      "enum": [
+       "true",
+       "false"
+      ]
+     },
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.getprospect.com/v2/lists/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "with_records"
+    ],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.lists_get",
+   "name": "Get list",
+   "description": "One list of the workspace, with its current `records_count`. Free: costs no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The list id (24 hex characters)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/lists/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.lists_list",
+   "name": "List lists",
+   "description": "The workspace's people and company lists, most recently updated first unless `sort_by` names a column. Filter by `type`, `owner` (`me` or a user id) and `query` (a case-insensitive substring of the name). `records_count` is what an export of the list would write. `metadata.sort_by` reports the order actually served: null when none was asked for, or when the workspace holds too many lists to order ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Only lists of this kind. Omit for both.",
+      "enum": [
+       "people",
+       "companies"
+      ]
+     },
+     "owner": {
+      "type": "string",
+      "description": "Whose lists. `me` for the caller's own, or a user id. Omit for everyone in the workspace."
+     },
+     "query": {
+      "type": "string",
+      "description": "Case-insensitive substring of the list name."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Order by this column. Omit for the default order, most recently updated first. `metadata.sort_by` reports the order actually served.",
+      "enum": [
+       "name",
+       "records_count",
+       "owner",
+       "created_at",
+       "updated_at"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Ignored without `sort_by`. Defaults to the column's own natural direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "include_saved_views": {
+      "type": "string",
+      "description": "Also report the standing saved views - all saved people / companies, and those saved without a list - in `metadata.saved_views`: `{ type, saved, records_count, last_saved_at }` each. Honours `type`; ignores `owner`, `query` and paging. Off by default (four extra reads).",
+      "enum": [
+       "true",
+       "false"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "The page, 1-based."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Lists per page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/lists",
+    "path": [],
+    "query": [
+     "type",
+     "owner",
+     "query",
+     "sort_by",
+     "sort_direction",
+     "include_saved_views",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.lists_update",
+   "name": "Rename list",
+   "description": "Renames a list (its type cannot change). The new name is trimmed and must be free for the list type within the workspace: a taken name answers 409 `already_exists` with the `existing_id` of the list holding it. Renaming a list to its current name changes nothing. Free: costs no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The list id (24 hex characters)."
+     },
+     "name": {
+      "type": "string",
+      "description": "New display name, trimmed. Must be free for the list type within the workspace."
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.getprospect.com/v2/lists/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.me_get",
+   "name": "Get current user",
+   "description": "The person the credential belongs to, the workspace it acts in (with the role read live) and how the request authenticated. Use it as a connection test or a `whoami`: any credential works (API key, OAuth app, signed-in session). Free. No credits.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.notifications_list",
+   "name": "List notifications",
+   "description": "List the in-app notifications of your workspace, newest first, with the unread count for the bell in `metadata.unread_count`. A member's private notifications (a password reset, an email change, notifications only for their owner) are listed to that member's own sessions only, never to other members or to an API key. Notifications are kept 90 days. Filter with `read=true` or `read=false`. Free: no",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page to serve, 1-based."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Notifications per page."
+     },
+     "read": {
+      "type": "string",
+      "description": "Only read (`true`) or only unread (`false`) notifications; both when absent.",
+      "enum": [
+       "true",
+       "false"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/notifications",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "read"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.notifications_mark_read",
+   "name": "Mark notifications read",
+   "description": "Mark notifications read, by id or all at once. Send `ids` (1 to 100 notification ids) or `all: true`, not both: neither answers 400 `missing_field`, both 400 `conflicting_fields`, and a malformed id 400 `invalid_format`. Read state is shared by the workspace, and `read_at` keeps the first read. Ids that are already read, expired, of another workspace or not visible to you are skipped without an er",
+   "input": {
+    "type": "object",
+    "properties": {
+     "ids": {
+      "type": "array",
+      "description": "The notifications to mark read (24-hex ids). Send this or `all: true`, not both."
+     },
+     "all": {
+      "type": "boolean",
+      "description": "`true` marks every unread notification visible to the caller. `false` counts as absent. Send this or `ids`, not both."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/notifications/mark-read",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "ids",
+     "all"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_bulk_enrich",
+   "name": "People bulk enrich",
+   "description": "Enrich up to 50 people in one request. Each item takes the same identifiers as People Enrich and is matched independently (strongest identifier wins); the response buckets items into matched, not_matched and invalid, echoing each item's identifier so you can correlate results. One failed item never fails the batch. Credits work like People Enrich: enrich_email is on by default and costs 1 email cr",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "Array of person lookup items (1-50). Each item is matched independently."
+     },
+     "enrich_email": {
+      "type": "boolean",
+      "description": "Enrich a verified business email for every matched item; set false to skip. Pre-flight credit check requires up to one email credit per item."
+     },
+     "enrich_phone": {
+      "type": "boolean",
+      "description": "If true, attempt to enrich a mobile phone for every matched item. Pre-flight credit check."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/bulk-enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data",
+     "enrich_email",
+     "enrich_phone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_calculate_credits",
+   "name": "Preview save credits",
+   "description": "The free preview of POST /v2/people/save (`data`: the same items, by id or LinkedIn URL) or of a whole search save (`filters` + optional `exclude_ids` / `limit`), exactly one of the two. Reports `credits_needed` (1 email credit per person with a stored valid email your workspace does not own yet), `credits_available` and `enough_credits`, with the breakdown in `emails`. Costs no credits and reserv",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filters": {
+      "type": "object",
+      "description": "The same filter object POST /v2/people/save-search takes; the price covers everyone it matches, up to `limit`. Mutually exclusive with `data`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "With `filters`: the sort key of the search being previewed - the SAME value the save will send. When the match set is larger than `limit`, the sort decides WHICH people are the first `limit`, so a preview without it can price a different set than the save takes.",
+      "enum": [
+       "person_first_name",
+       "person_last_name",
+       "person_seniority",
+       "company_employee_count",
+       "company_name",
+       "company_industry",
+       "person_country",
+       "company_founded",
+       "person_email_available",
+       "person_job_title",
+       "company_country",
+       "company_type"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "With `filters`: sort direction, as on the save. Ignored when sort_by is omitted.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "With `filters`: profile ids the reader unticked, excluded exactly as the save excludes them."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "With `filters`: how many people the save would take at most (1-100,000, or 25,000 with `max_person_per_company`; defaults to the maximum). The preview of a WHOLE-LIST export - `filters` holding nothing but `lists`, naming exactly one list in `include` or `saved: 'any'` / `saved: 'without_list'` alone, with no `exclude_ids` - may go up to 1000000 and defaults to that; every other request over that "
+     },
+     "list_ids": {
+      "type": "array",
+      "description": "Accepted so the exact save body can be previewed; lists never change the price, so it is ignored."
+     },
+     "allow_estimate": {
+      "type": "boolean",
+      "description": "With `filters`: price a range of more than 5,000 people from its first 5,000 and scale the result (the response then carries `estimate: true`). A range of more than 25,000 is always estimated."
+     },
+     "data": {
+      "type": "array",
+      "description": "People to price (1-25000), the items POST /v2/people/save takes (at most 50 `linkedin_url` items). The cap is the whole selection, which the client then saves in 500-item requests. Mutually exclusive with `filters`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/calculate-credits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "exclude_ids",
+     "limit",
+     "list_ids",
+     "allow_estimate",
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_count",
+   "name": "People count",
+   "description": "Count the people a People Search filter set matches, without paging through them, and break the count down by country, department and seniority. Takes the same `filters` as POST /v2/people/search, so `total` is the search total_count for those filters. Add `group_by` for one breakdown per dimension (each value with its exact count, plus how many people have no value), or `pivot: true` for one row ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filters": {
+      "type": "object",
+      "description": "The same filters as POST /v2/people/search, with the same rules: active filters AND together, at least one include condition is required, and job and company filters must match within the same position. `total` is the search total_count for these filters. person_linkedin_url is not supported here, and max_person_per_company does not apply: counts are of every matched person."
+     },
+     "group_by": {
+      "type": "array",
+      "description": "Break the total down by up to three dimensions: `country` (where the person is based, ISO code), `department` (the department group of the matched job, e.g. \"Sales\") and `seniority` (the level of the matched job, e.g. \"Director\"). Department and seniority come from the jobs the filters matched (every current job when the filters name no job or company condition), so a person with two matched jobs "
+     },
+     "pivot": {
+      "type": "boolean",
+      "description": "false (default): one breakdown per group_by dimension, each with its `unknown` count. true: one row per combination of values (e.g. US + Sales + Director) that holds anyone, sorted by count; needs at least two dimensions. A pivot row describes one job: its department and seniority come from the same position. People with no value for a dimension are not in any pivot row."
+     },
+     "country_limit": {
+      "type": "integer",
+      "description": "How many countries to return, the largest first (each count is exact). At most 100 in a pivot by country."
+     }
+    },
+    "required": [
+     "filters"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/count",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filters",
+     "group_by",
+     "pivot",
+     "country_limit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_edits_update",
+   "name": "Edit a saved person",
+   "description": "Sets or clears your workspace's own first name, last name, email and phone for a person it saved; every People answer then serves them to your workspace in place of ours. A string sets the field, null or an empty string clears it (our data shows again), an absent key leaves it alone. Costs no credits and is not rate limited. 404 NOT_SAVED when the workspace has not saved the person.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The GetProspect person id."
+     },
+     "first_name": {
+      "type": "string",
+      "description": "First name to show instead of ours."
+     },
+     "last_name": {
+      "type": "string",
+      "description": "Last name to show instead of ours."
+     },
+     "email": {
+      "type": "string",
+      "description": "An email address; stored lower-cased."
+     },
+     "phone": {
+      "type": "string",
+      "description": "3-40 characters of digits, spaces and + ( ) - . with at least one digit."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.getprospect.com/v2/people/{id}/edits",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "first_name",
+     "last_name",
+     "email",
+     "phone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_enrich",
+   "name": "People enrich",
+   "description": "Retrieve the full profile of one person you already know - identity, location, work history and contact fields. Look them up by GetProspect id, LinkedIn id or URL, email, or first name + last name + company; when several identifiers are sent the strongest wins (id, then linkedin_id, linkedin_url, email, name + company). A verified business email is found and revealed by default (1 email credit per",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "description": "Lookup identifiers. Provide at least one of id, linkedin_id, linkedin_url, email, or (first_name + last_name + company_domain|company_name)."
+     },
+     "enrich_email": {
+      "type": "boolean",
+      "description": "Reveal a verified business email for the matched person; set false to skip. A stored valid email is handed over at once; a person never searched before (email.status not_checked) gets a live search against their primary company, which can take a few seconds. Consumes 1 email credit per newly revealed email (re-revealing the same email for a workspace is free); a search that finds nothing is free a"
+     },
+     "enrich_phone": {
+      "type": "boolean",
+      "description": "If true, attempt to find a mobile phone for the matched person. Consumes 1 phone credit."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data",
+     "enrich_email",
+     "enrich_phone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_enrich_search",
+   "name": "Enrich mobiles for a search",
+   "description": "Looks up mobile numbers for everyone a filter set matches, up to 100,000 (25,000 with `max_person_per_company`) people, skipping people your workspace already revealed a number for. Answers 202 at once with a running `Job` and `Location: /v2/jobs/{id}` (the selection is read in the background); poll it until it is `done` (a notification is sent too). When the search matches more people than the pl",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filters": {
+      "type": "object",
+      "description": "The same filter object `POST /v2/people/search` takes. Everyone it matches is enriched, up to `limit`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "The sort key of the search being enriched - the SAME value the reader had on POST /v2/people/search. It decides which people are \"the first `limit`\" when the match set is larger than the cap.",
+      "enum": [
+       "person_first_name",
+       "person_last_name",
+       "person_seniority",
+       "company_employee_count",
+       "company_name",
+       "company_industry",
+       "person_country",
+       "company_founded",
+       "person_email_available",
+       "person_job_title",
+       "company_country",
+       "company_type"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Sort direction, as on POST /v2/people/search. Ignored when sort_by is omitted.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "Profile ids to skip. The reader unticked these out of the selection, so they are inside the match set and must not be enriched or charged for. Applied after the filter resolves."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many people to enrich at most (1-100,000; 25,000 with `max_person_per_company`). Defaults to the maximum."
+     }
+    },
+    "required": [
+     "filters"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/enrich-search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "exclude_ids",
+     "limit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_enrichments_create",
+   "name": "Create people enrichment",
+   "description": "Starts a job that matches up to 10,000 people against GetProspect and, with `enrich_email` (the default), reveals and finds their emails; `enrich_phone` adds mobile numbers. The job runs at once and the answer carries no estimate: poll it at `Location` (`GET /v2/jobs/{id}`) or read it at `GET /v2/enrichments/{id}`, or subscribe once to `job.finished` with `POST /v2/webhooks`. A row with no usable ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "name": {
+      "type": "string",
+      "description": "A label for the job."
+     },
+     "data": {
+      "type": "array",
+      "description": "Array of person lookup rows (1-10000). Each row is matched independently."
+     },
+     "enrich_email": {
+      "type": "boolean",
+      "description": "Enrich a verified business email for every matched row; set false to skip."
+     },
+     "enrich_phone": {
+      "type": "boolean",
+      "description": "If true, attempt to enrich a mobile phone for every matched row."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/enrichments",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "name",
+     "data",
+     "enrich_email",
+     "enrich_phone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_export",
+   "name": "Export people",
+   "description": "Starts an async CSV export of people: a selection (`ids`, up to 25,000) or a whole search (`filters`, up to 100,000, or 25,000 with `max_person_per_company`; a whole list up to 1,000,000). Answers 202 at once with `{id, status, requested}` and `Location: /v2/jobs/{id}` to poll; a search of more than 1,000 people is read in the background after that answer, and `requested` is then its counted size,",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "ids": {
+      "type": "array",
+      "description": "contacts-v2 person ids (1-25000). Exactly one of `ids` and `filters`."
+     },
+     "filters": {
+      "type": "object",
+      "description": "The filter object `POST /v2/people/search` takes: everyone it matches. Exactly one of `ids` and `filters`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "With `filters`: which people are \"the first `limit`\".",
+      "enum": [
+       "person_first_name",
+       "person_last_name",
+       "person_seniority",
+       "company_employee_count",
+       "company_name",
+       "company_industry",
+       "person_country",
+       "company_founded",
+       "person_email_available",
+       "person_job_title",
+       "company_country",
+       "company_type"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Ignored without `sort_by`.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "With `filters`: how many people to export at most (1-100,000, or 25,000 with `max_person_per_company`; defaults to the maximum). A WHOLE-LIST export - `filters` holding nothing but `lists`, naming exactly one list in `include` or `saved: 'any'` / `saved: 'without_list'` alone, with no `exclude_ids` or `extra_ids` - may go up to 1000000 and defaults to that; every other request over that is a 400."
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "With `filters`: person ids taken out of the match."
+     },
+     "extra_ids": {
+      "type": "array",
+      "description": "With `filters`: hand-ticked person ids outside the match, added to it."
+     },
+     "pins": {
+      "type": "array",
+      "description": "Which position to write for a person (at most one pin per person is kept - the last sent wins). With `ids`: the rows the reader saw. With `filters`: the search itself remembers the matched position for everyone it resolves, so pins are only needed for `extra_ids`. Unpinned people fall back to the position the workspace saved them under, then to the search's company filters."
+     },
+     "scope": {
+      "type": "string",
+      "description": "`all` exports every selected record; `with_email` only people with a stored valid email.",
+      "enum": [
+       "all",
+       "with_email"
+      ]
+     },
+     "columns": {
+      "type": "array",
+      "description": "Column keys from the people-EXPORT catalog (a superset of the search catalog). Omit to use the saved export view, then the shipped defaults - which are every column. Locked columns are always exported: `name` and `email` (the export charges for every email it serves). `other_positions` is one key but not one column: the file carries a numbered block per other active role of a person (`Job title 1`"
+     },
+     "file_format": {
+      "type": "string",
+      "description": "The file the export builds: `csv` (the default) or an Excel workbook, `xlsx`.",
+      "enum": [
+       "csv",
+       "xlsx"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "File and history-row name. Defaults to a dated name."
+     },
+     "source": {
+      "type": "object",
+      "description": "Where the export was started from, shown in the export history."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/export",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "ids",
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "limit",
+     "exclude_ids",
+     "extra_ids",
+     "pins",
+     "scope",
+     "columns",
+     "file_format",
+     "name",
+     "source"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_get",
+   "name": "Get a person",
+   "description": "Read one person by GetProspect id: the People Enrich profile, with your workspace's saved block and edits and any email or phone your workspace already owns. Costs no credits: it never reveals or charges anything - to reveal an email or a phone, call People Enrich. Uses 1 unit of the enrich rate limit, none when your workspace already owns the person. Returns 404 when the id names no person we can",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The GetProspect person id (24 hex characters)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/people/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_lists_add",
+   "name": "Add people to list",
+   "description": "Adds people the workspace has already saved to one people list. Never saves, reveals or charges: a person the workspace has not saved comes back `not_saved` (save them with `POST /v2/people/save`). Safe to repeat: a person already in the list comes back `already_in_list` and nothing changes. Every requested id comes back once in `items`, in request order. Free: costs no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "string",
+      "description": "The people list: an `id` from `GET /v2/lists?type=people`."
+     },
+     "ids": {
+      "type": "array",
+      "description": "Person ids (24 hex characters, as `POST /v2/people/search` answers them), 1-500."
+     }
+    },
+    "required": [
+     "ids",
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/lists/add",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "list_id",
+     "ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_lists_remove",
+   "name": "Remove people from list",
+   "description": "Takes people out of one people list. They stay saved, and stay in their other lists. `removed` counts the people who were in the list. Safe to repeat. Free: costs no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_id": {
+      "type": "string",
+      "description": "The people list: an `id` from `GET /v2/lists?type=people`."
+     },
+     "ids": {
+      "type": "array",
+      "description": "Person ids (24 hex characters, as `POST /v2/people/search` answers them), 1-500."
+     }
+    },
+    "required": [
+     "ids",
+     "list_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/lists/remove",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "list_id",
+     "ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_lists_set",
+   "name": "Set people lists",
+   "description": "Sets the lists of a selection of saved people to exactly `list_ids` (1-100 people lists): each selected record ends up in those lists and in no other. Select by `ids` (up to 25,000), or by `filters` (everything `POST /v2/people/search` matches, with the optional `sort_by`, `sort_direction`, `limit`, `exclude_ids` and `extra_ids`): exactly one of the two. Answers a job: 200 with the `done` job when",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "ids": {
+      "type": "array",
+      "description": "contacts-v2 person ids (1-25000). Exactly one of `ids` and `filters`."
+     },
+     "filters": {
+      "type": "object",
+      "description": "The filter object `POST /v2/people/search` takes: everyone it matches. Exactly one of `ids` and `filters`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "With `filters`: which people are \"the first `limit`\".",
+      "enum": [
+       "person_first_name",
+       "person_last_name",
+       "person_seniority",
+       "company_employee_count",
+       "company_name",
+       "company_industry",
+       "person_country",
+       "company_founded",
+       "person_email_available",
+       "person_job_title",
+       "company_country",
+       "company_type"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Ignored without `sort_by`.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "With `filters`: how many people at most."
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "With `filters`: person ids taken out of the match."
+     },
+     "extra_ids": {
+      "type": "array",
+      "description": "With `filters`: hand-ticked person ids outside the match, added to it."
+     },
+     "list_ids": {
+      "type": "array",
+      "description": "The people lists the selection ends up in, exactly (1-100)."
+     }
+    },
+    "required": [
+     "list_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/lists/set",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "ids",
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "limit",
+     "exclude_ids",
+     "extra_ids",
+     "list_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_save",
+   "name": "Save people",
+   "description": "Saves up to 500 people into 1-20 of your v2 lists, by GetProspect id or by LinkedIn profile URL (at most 50 URL items). Credits: 1 email credit per person whose stored valid email your workspace does not own yet; people are saved in request order until one needs a credit your balance does not have: the save stops there, and that person and everyone after them (people without an email included) com",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "People to save (1-500): person id strings or items with exactly one of `id` / `linkedin_url` (at most 50 `linkedin_url` items)."
+     },
+     "list_ids": {
+      "type": "array",
+      "description": "v2 list ids to attach every saved person to (1-20)."
+     }
+    },
+    "required": [
+     "data",
+     "list_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/save",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data",
+     "list_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_save_search",
+   "name": "Save a whole search",
+   "description": "Saves everyone a filter set matches (the `POST /v2/people/search` filter object), up to 100,000 (25,000 with `max_person_per_company`) people, into 1-20 of your v2 lists. Answers 202 at once with a running `Job` and `Location: /v2/jobs/{id}`; the selection is read in the background, so poll the job until it is `done`. Credits: as POST /v2/people/save, walked in search order: 1 email credit per per",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filters": {
+      "type": "object",
+      "description": "The same filter object `POST /v2/people/search` takes. Everyone it matches is saved, oldest constraint first, up to `limit`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "The sort key of the search being saved - the SAME value the reader had on POST /v2/people/search. It decides which people are \"the first `limit`\" when the match set is larger than the cap, so omitting it while the reader sorted saves a different set than the one they were looking at. Omit only when the search itself ran unsorted (followers desc).",
+      "enum": [
+       "person_first_name",
+       "person_last_name",
+       "person_seniority",
+       "company_employee_count",
+       "company_name",
+       "company_industry",
+       "person_country",
+       "company_founded",
+       "person_email_available",
+       "person_job_title",
+       "company_country",
+       "company_type"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Sort direction, as on POST /v2/people/search. Ignored when sort_by is omitted.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "list_ids": {
+      "type": "array",
+      "description": "Saved contacts list ids to attach every saved person to."
+     },
+     "search_id": {
+      "type": "string",
+      "description": "v2 search to attribute this run to - its stats accumulate what the run saved and charged, recorded once at the end of the run (partial runs record what landed). App-internal."
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "Profile ids to skip. The reader unticked these out of the selection, so they are inside the match set and must not be saved or charged for. Applied after the filter resolves, so the run saves `limit` minus however many of these it met."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many people to save at most (1-100,000; 25,000 with `max_person_per_company`). Defaults to the maximum."
+     }
+    },
+    "required": [
+     "filters"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/save-search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "list_ids",
+     "search_id",
+     "exclude_ids",
+     "limit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.people_search",
+   "name": "People search",
+   "description": "Search our people database by who a person is, what they do and where they work. Combine person filters (name, location), job filters (title, seniority, department, tenure, recent job change) and company filters (industry, headcount, location, keywords and more): filters AND together, and at least one include condition is required. Searching is free and every result reports email availability; set",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filters": {
+      "type": "object",
+      "description": "Filter configuration. Active filters AND together and at least one include condition is required. Job filters (person_job_title, person_seniority, person_department, tenure) and company filters must all match within the same position: a person qualifies only when one of their jobs satisfies every one of them at once. A request can carry at most 20,000 filter values in total. See GET /v2/enums for "
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort key. Omit for the default: followers desc. Sorting applies when the result set is under 500,000 people; larger result sets fall back to the default order, and the response says so in `metadata.sort_ignored` (the sort you asked for, `reason: too_many_results`, `max_results`).",
+      "enum": [
+       "person_first_name",
+       "person_last_name",
+       "person_seniority",
+       "company_employee_count",
+       "company_name",
+       "company_industry",
+       "person_country",
+       "company_founded",
+       "person_email_available",
+       "person_job_title",
+       "company_country",
+       "company_type"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Sort direction. Per-key defaults apply; ignored when sort_by is omitted.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, 1-based. The deepest reachable page is 100,000 / per_page: 4,000 at 25, 2,000 at 50 and 1,000 at 100 (metadata.pagination.max_page); a People search with max_person_per_company reaches 25,000 / per_page, and its pages past that are empty. A result set that runs past max_page has total_pages clamped to it and pagination.truncated=true, while total_count stays the real match count - nar"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Results per page: 25, 50 or 100. Above 25 is not available with enrich_email or enrich_phone.",
+      "enum": [
+       25,
+       50,
+       100
+      ]
+     },
+     "enrich_email": {
+      "type": "boolean",
+      "description": "When true, reveal each result's stored email and charge 1 credit per revealed email."
+     },
+     "enrich_phone": {
+      "type": "boolean",
+      "description": "When true, reveal each result's phone via a live lookup and charge 1 phone credit per result with a LinkedIn URL. Up to 25 lookups per page - slow."
+     }
+    },
+    "required": [
+     "filters"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/people/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "page",
+     "per_page",
+     "enrich_email",
+     "enrich_phone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.phone_find",
+   "name": "Find phone",
+   "description": "Find a person's mobile phone number. Look the person up by GetProspect id, LinkedIn id or URL, email, or first name + last name + company, as in People Enrich. `success` is true only when a number is served: a person with no mobile number answers 200 with `NOT_FOUND` in `errors` and the person in `data`, and nobody matching answers `NOT_FOUND` with `data: null`. Charged only when a number is found",
+   "input": {
+    "type": "object",
+    "properties": {
+     "data": {
+      "type": "object",
+      "description": "Lookup identifiers. Provide at least one of id, linkedin_id, linkedin_url, email, or (first_name + last_name + company_domain|company_name)."
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/phone/find",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "data"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.rate_limits_get",
+   "name": "Get rate limits",
+   "description": "The workspace's request rate limits and current usage. Tier, plan name, which channels get a real rejection and whether yours does (`enforced`), and per bucket (search, enrich, jobs, poll, email) the limits, the units used in the current minute and UTC day, and the seconds until each window resets. On `search` and `enrich`, `month` shows the billing period of the Free and Limited plans. The Free p",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/rate-limits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.search_matching_titles",
+   "name": "Matching job titles",
+   "description": "Preview which job titles a boolean / Cartesian expression matches before you search with it. Send the same expression you would pass as person_job_title.boolean_search and get back the most common matching titles with a count for each. Counts are estimates over the whole database and do not take any of your other filters into account, so use them to sanity-check an expression, not to predict a res",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boolean_search": {
+      "type": "string",
+      "description": "Boolean / Cartesian title query to preview, e.g. \"(CEO OR CTO) AND !Intern\". Same syntax as person_job_title.boolean_search: bareword=contains, 'single quotes'=contains a multi-word title, \"double quotes\"=exact, `backticks`=words in order with connectors bridged (`vp marketing` finds \"VP of Marketing\" but not \"VP Sales and Marketing\"), !=exclude, AND/OR, ()=grouping. Must contain at least one non-"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum titles to return, most common first."
+     }
+    },
+    "required": [
+     "boolean_search"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/search/matching-titles",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "boolean_search",
+     "limit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.search_smart_job_titles",
+   "name": "Smart job titles",
+   "description": "AI-suggested job titles that reach more of the people your titles are meant to find: other ways the same role is written (synonyms, abbreviations, plurals, translations into the languages of your locations), closely related roles, and broader roles in the same function. Each title carries the narrowest `smart_level` that includes it (SAME_ROLE, SIMILAR, RELATED) and `new_people`: how many people i",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_titles": {
+      "type": "array",
+      "description": "Your own job-title terms (what you would send as person_job_title.include). 1-20 items, 2-100 characters each."
+     },
+     "exclude_job_titles": {
+      "type": "array",
+      "description": "Your own excluded job-title terms (person_job_title.exclude). Nothing they reject is suggested, and `exclude_titles` answers their other spellings (\"Intern\" -> \"Trainee\", \"Praktikant\"). Up to 20 items, 2-100 characters each. Absent: the exclude inside `filters`."
+     },
+     "filters": {
+      "type": "object",
+      "description": "The People Search filters you will search with (same shape as POST /v2/people/search `filters`). Locations decide which languages the suggestions come in, industry, seniority and department sharpen the intent, and every filter scopes the counts. `person_job_title` in here is ignored apart from its `exclude` (used when `exclude_job_titles` is absent)."
+     }
+    },
+    "required": [
+     "job_titles"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/search/smart-job-titles",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "job_titles",
+     "exclude_job_titles",
+     "filters"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.search_suggest",
+   "name": "Search suggestions",
+   "description": "Typeahead suggestions for the open-ended People Search and Company Search filters, plus person and company lookups by name. Send the text the user has typed so far (or nothing - an empty query browses each vocabulary, most popular first for locations, job titles and company keywords, so a picker can open pre-filled; `person` and `company` are the exceptions and need at least 2 characters) and one ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Which vocabulary to suggest from. `location` = unified location strings for person_location / company_location, with structured parts and a level (region / country / state / city; regions like EMEA or APAC also carry `country_codes` - their member countries); `job_title` = catalog titles for person_job_title (typing an abbreviation like \"ceo\" suggests its canonical title); `industry` = accepted co",
+      "enum": [
+       "location",
+       "job_title",
+       "industry",
+       "company_keywords",
+       "person",
+       "company",
+       "technology"
+      ]
+     },
+     "query": {
+      "type": "string",
+      "description": "The text typed so far, matched case-insensitively. Location, job_title, industry and company_keywords also ignore diacritics; `person` and `company` do not, so type \"Nestl\u00e9\", not \"Nestle\". Job-title and industry suggestions also survive a rephrasing: connector words and punctuation are ignored and the words may come in any order, so \"VP of Marketing\", \"VP, Marketing\" and \"Marketing VP\" all suggest"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum suggestions to return."
+     },
+     "ids": {
+      "type": "array",
+      "description": "`technology` only: answer the rows of these ids (the `value`s company_technologies and company_technology_categories take) instead of matching `query`, in the order given, so a saved filter can show its names. A category and a technology sharing an id both answer (`kind` tells them apart); unknown ids answer nothing. `query` and `limit` are ignored. Up to 500 ids. Any other `type` answers 400 `con"
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/search/suggest",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "query",
+     "limit",
+     "ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.trash_companies_add",
+   "name": "Delete companies to trash",
+   "description": "Moves saved companies to Trash: they stop being saved in this workspace and can be restored for 90 days. The selection is `ids` (up to 25,000) or every company a `filters` search matches. Up to 1,000 companies are applied inline (200, `done`); more are queued (202, `running`, poll `Location`). One bulk action runs per workspace at a time. With an `Idempotency-Key`, a retry answers the job it start",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "ids": {
+      "type": "array",
+      "description": "companies-v2 company ids (1-25000). Exactly one of `ids` and `filters`."
+     },
+     "filters": {
+      "type": "object",
+      "description": "The filter object `POST /v2/companies/search` takes: every company it matches. Exactly one of `ids` and `filters`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "With `filters`: which companies are \"the first `limit`\".",
+      "enum": [
+       "company_name",
+       "company_employee_count",
+       "company_industry",
+       "company_country",
+       "company_founded",
+       "company_saved_at"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Ignored without `sort_by`.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "With `filters`: how many companies at most."
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "With `filters`: company ids taken out of the match."
+     },
+     "extra_ids": {
+      "type": "array",
+      "description": "With `filters`: hand-ticked company ids outside the match, added to it."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/trash/companies",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "ids",
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "limit",
+     "exclude_ids",
+     "extra_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.trash_list",
+   "name": "List trash",
+   "description": "Lists the deleted people, companies or lists (`kind`) of the workspace, newest first, for the 90 days they can be restored. `search` is a case-insensitive name prefix, `since` a lower bound on the deletion date; `per_page` up to 100. Free; a `poll` (0 rate-limit units, per-second window only).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "description": "Which Trash tab: deleted people, companies or lists.",
+      "enum": [
+       "person",
+       "company",
+       "list"
+      ]
+     },
+     "search": {
+      "type": "string",
+      "description": "Name prefix, case-insensitive."
+     },
+     "since": {
+      "type": "string",
+      "description": "Only rows deleted at or after this ISO date (a single lower bound)."
+     },
+     "page": {
+      "type": "integer",
+      "description": "The page, 1-based. Past the end: `[]` with the totals."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Rows per page."
+     }
+    },
+    "required": [
+     "kind"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/trash",
+    "path": [],
+    "query": [
+     "kind",
+     "search",
+     "since",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.trash_people_add",
+   "name": "Delete people to trash",
+   "description": "Moves saved people to Trash: they stop being saved in this workspace and can be restored for 90 days. The selection is `ids` (up to 25,000) or everyone a `filters` search matches. Up to 1,000 people are applied inline (200, `done`); more are queued (202, `running`, poll `Location`). One bulk action runs per workspace at a time. With an `Idempotency-Key`, a retry answers the job it started. Free; 1",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "ids": {
+      "type": "array",
+      "description": "contacts-v2 person ids (1-25000). Exactly one of `ids` and `filters`."
+     },
+     "filters": {
+      "type": "object",
+      "description": "The filter object `POST /v2/people/search` takes: everyone it matches. Exactly one of `ids` and `filters`."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "With `filters`: which people are \"the first `limit`\".",
+      "enum": [
+       "person_first_name",
+       "person_last_name",
+       "person_seniority",
+       "company_employee_count",
+       "company_name",
+       "company_industry",
+       "person_country",
+       "company_founded",
+       "person_email_available",
+       "person_job_title",
+       "company_country",
+       "company_type"
+      ]
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Ignored without `sort_by`.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "With `filters`: how many people at most."
+     },
+     "exclude_ids": {
+      "type": "array",
+      "description": "With `filters`: person ids taken out of the match."
+     },
+     "extra_ids": {
+      "type": "array",
+      "description": "With `filters`: hand-ticked person ids outside the match, added to it."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/trash/people",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "ids",
+     "filters",
+     "sort_by",
+     "sort_direction",
+     "limit",
+     "exclude_ids",
+     "extra_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.trash_restore",
+   "name": "Restore from trash",
+   "description": "Restores Trash rows of one `kind`: by `ids` (Trash row ids from `GET /v2/trash`), or `all: true` with the listing filters (`search`, `since`). Restored records are saved in the workspace again, in the lists they were in. Small restores are applied inline (200, `done`); larger ones are queued (202, `running`, poll `Location`). One bulk action runs per workspace at a time. With an `Idempotency-Key`,",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique value per operation (a UUID). A retry with the same key and the same request answers the resource it created, with `Idempotent-Replayed: true`, instead of creating another."
+     },
+     "kind": {
+      "type": "string",
+      "description": "Which Trash tab the rows are in.",
+      "enum": [
+       "person",
+       "company",
+       "list"
+      ]
+     },
+     "ids": {
+      "type": "array",
+      "description": "Trash row ids (`id` of `GET /v2/trash` items). Exactly one of `ids` and `all: true`."
+     },
+     "all": {
+      "type": "boolean",
+      "description": "Restore every row of `kind` the listing filters match."
+     },
+     "search": {
+      "type": "string",
+      "description": "With `all`: a case-insensitive name prefix."
+     },
+     "since": {
+      "type": "string",
+      "description": "With `all`: only rows deleted at or after this ISO 8601 date."
+     }
+    },
+    "required": [
+     "kind"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/trash/restore",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "kind",
+     "ids",
+     "all",
+     "search",
+     "since"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.usage_summary_get",
+   "name": "Get usage summary",
+   "description": "Credits spent and requests made, from the per-day rollup, over an inclusive UTC day range of at most 62 days. Free: no credits. `group_by=day` returns a time series; `group_by=source` one row per channel|action|entity. Workspace admins may filter by `users`; a member always sees their own usage.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "First UTC day, inclusive, YYYY-MM-DD."
+     },
+     "to": {
+      "type": "string",
+      "description": "Last UTC day, inclusive, YYYY-MM-DD. The range spans at most 62 days."
+     },
+     "users": {
+      "type": "string",
+      "description": "Comma-separated user ids. Workspace admins only; a member always sees their own rows."
+     },
+     "channel": {
+      "type": "string",
+      "description": "Only this channel.",
+      "enum": [
+       "app",
+       "extension",
+       "sheets",
+       "api",
+       "mcp"
+      ]
+     },
+     "action": {
+      "type": "string",
+      "description": "Only this action.",
+      "enum": [
+       "search",
+       "enrich",
+       "enrichment",
+       "save",
+       "export",
+       "csv_enrichment",
+       "email_verify",
+       "lookup",
+       "other"
+      ]
+     },
+     "entity": {
+      "type": "string",
+      "description": "Only this entity.",
+      "enum": [
+       "people",
+       "companies"
+      ]
+     },
+     "group_by": {
+      "type": "string",
+      "description": "`day` for a time series, `source` for channel|action|entity rows.",
+      "enum": [
+       "day",
+       "source"
+      ]
+     }
+    },
+    "required": [
+     "from",
+     "group_by",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/usage/summary",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "users",
+     "channel",
+     "action",
+     "entity",
+     "group_by"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_create",
+   "name": "Create webhook",
+   "description": "Subscribes an https URL on a public host to event types. Answers 201 with the signing `secret`, shown only here; subscribing the same URL to the same events again, with the same credential, answers 200 with that webhook and its secret, so a retried create never makes a second one. At most 25 active webhooks per workspace. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Where events are POSTed: an https URL on a public host."
+     },
+     "events": {
+      "type": "array",
+      "description": "A webhook event type: `person.saved` (a person entered the saved set), `person.email_found` (a saved person has a valid email the workspace owns), `company.saved` (a company entered the saved set), `job.finished` (an enrichment or email verification job completed, failed or was cancelled). A webhook takes 1-10, no repeats."
+     },
+     "description": {
+      "type": "string",
+      "description": "A note for people reading the webhook list."
+     },
+     "api_version": {
+      "type": "string",
+      "description": "The payload version of the events (`2026-10`); defaults to the current one.",
+      "enum": [
+       "2026-10"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "description": "`https`: the signed event JSON. `slack`: a Slack incoming webhook (`https://hooks.slack.com/services/...`) gets a Slack message instead; sequence events only. Cannot be changed later.",
+      "enum": [
+       "https",
+       "slack"
+      ]
+     },
+     "sequence_ids": {
+      "type": "array",
+      "description": "The sequences it is sent for (campaign level); empty or omitted: every sequence of the workspace. Only with sequence events (`sequence.*`) only; each must be a sequence of the workspace."
+     },
+     "reply_categories": {
+      "type": "array",
+      "description": "Send `sequence.email_replied` and `sequence.lead_category_updated` only when the lead's reply category is one of these; empty or omitted: every category."
+     }
+    },
+    "required": [
+     "events",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/webhooks",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "events",
+     "description",
+     "api_version",
+     "type",
+     "sequence_ids",
+     "reply_categories"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_delete",
+   "name": "Delete webhook",
+   "description": "Unsubscribes; deliveries stop at once. Idempotent for the workspace's own webhooks. Also accepts the id of a subscription made through the retired v1 hooks API (older Zapier Zaps), which it stops the same way. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook id (24 hex characters)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.getprospect.com/v2/webhooks/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_deliveries_list",
+   "name": "List webhook deliveries",
+   "description": "Delivery attempts of the last 30 days, newest first: event type, status, attempt number, the coarse outcome of the last attempt and when the next one is due. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook id (24 hex characters)."
+     },
+     "page": {
+      "type": "integer",
+      "description": "The page, 1-based."
+     },
+     "per_page": {
+      "type": "number",
+      "description": "Items per page.",
+      "enum": [
+       25,
+       50,
+       100
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "`pending` is waiting for an attempt or a retry; `succeeded` and `failed` are final.",
+      "enum": [
+       "succeeded",
+       "failed",
+       "pending"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/webhooks/{id}/deliveries",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "page",
+     "per_page",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_get",
+   "name": "Get webhook",
+   "description": "One webhook subscription, without its secret. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook id (24 hex characters)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/webhooks/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_list",
+   "name": "List webhooks",
+   "description": "The workspace's webhook subscriptions, newest first. Secrets are never listed. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page, 1-based."
+     },
+     "per_page": {
+      "type": "number",
+      "description": "Items per page.",
+      "enum": [
+       25,
+       50,
+       100
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "`active` receives events, `paused` was paused by a member, `disabled` was stopped by GetProspect (see `disabled_reason`).",
+      "enum": [
+       "active",
+       "paused",
+       "disabled"
+      ]
+     },
+     "sequence_id": {
+      "type": "string",
+      "description": "Only the webhooks sent for this sequence: scoped to it, or to every sequence with a sequence event."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.getprospect.com/v2/webhooks",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "status",
+     "sequence_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_rotate_secret",
+   "name": "Rotate webhook secret",
+   "description": "Replaces the signing secret and answers the webhook with the new `secret`, shown only here. The old secret stops at once; deliveries still being retried are signed with the new one. Only the member or API key that created the webhook. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook id (24 hex characters)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/webhooks/{id}/rotate-secret",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_test",
+   "name": "Send test event",
+   "description": "Sends a signed `webhook.test` event now and reports whether it was delivered, the HTTP status class and a coarse error code. Works on a paused or disabled webhook too, so a fixed receiver can be checked before re-activating it. 10 per webhook and 30 per workspace per minute. Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook id (24 hex characters)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.getprospect.com/v2/webhooks/{id}/test",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getprospect.webhooks_update",
+   "name": "Update webhook",
+   "description": "Changes the URL, events, description or status (`active` / `paused`). Re-activating a disabled webhook resets its failure counters; one whose creator or API key is gone answers 409 `creator_removed`. The URL and events can be changed only by the member or API key that created the webhook (403 `creator_mismatch` otherwise). Free: no credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook id (24 hex characters)."
+     },
+     "url": {
+      "type": "string",
+      "description": "A new https URL on a public host. Only the creating member or API key may change it."
+     },
+     "events": {
+      "type": "array",
+      "description": "Replaces the event types (1-10, no repeats). Only the creating member or API key may change them."
+     },
+     "description": {
+      "type": "string",
+      "description": "A note for people reading the webhook list; null clears it."
+     },
+     "status": {
+      "type": "string",
+      "description": "Pause or resume deliveries. Re-activating a disabled webhook resets its failure counters.",
+      "enum": [
+       "active",
+       "paused"
+      ]
+     },
+     "api_version": {
+      "type": "string",
+      "description": "Move the webhook to another payload version.",
+      "enum": [
+       "2026-10"
+      ]
+     },
+     "sequence_ids": {
+      "type": "array",
+      "description": "The sequences it is sent for (campaign level); empty or omitted: every sequence of the workspace. Only with sequence events (`sequence.*`) only; each must be a sequence of the workspace. Only the creating member or API key may change it."
+     },
+     "reply_categories": {
+      "type": "array",
+      "description": "Send `sequence.email_replied` and `sequence.lead_category_updated` only when the lead's reply category is one of these; empty or omitted: every category. Only the creating member or API key may change it."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.getprospect.com/v2/webhooks/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "events",
+     "description",
+     "status",
+     "api_version",
+     "sequence_ids",
+     "reply_categories"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

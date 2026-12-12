@@ -10,7 +10,7 @@ return {
   provider = "atlas-so",
   name = "Atlas.so",
   base = "https://api.atlas.so/v1",
-  docs = "https://nango.dev/docs/integrations/all/atlas-so",
+  docs = "https://nango.dev/docs/api-integrations/atlas-so",
   auth = {
     kind = "key",
     header = "authorization",

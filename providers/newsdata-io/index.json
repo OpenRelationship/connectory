@@ -1,0 +1,2902 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "newsdata-io",
+ "source": "https://newsdata.io/openapi.json",
+ "operations": [
+  {
+   "slug": "newsdata-io.connect_websocket_stream",
+   "name": "Real time news stream (web socket)",
+   "description": "WebSocket endpoint \u2014 described here as its HTTP handshake because OpenAPI cannot model WebSocket traffic. Connect with a WebSocket client: `wss://ws.newsdata.io/ws/event?apikey=YOUR_API_KEY&registration_id=YOUR_REGISTRATION_ID` Whenever newly collected articles match the registered query, the server pushes one JSON message per batch: `{\"status\": \"success\", \"total_results\": N, \"results\": [ ... ]}`,",
+   "input": {
+    "type": "object",
+    "properties": {
+     "registration_id": {
+      "type": "string",
+      "description": "The `registration_id` returned by `/2/websocket/register` (32-character identifier)."
+     }
+    },
+    "required": [
+     "registration_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/ws/event",
+    "path": [],
+    "query": [
+     "registration_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.delete_websocket_query_v2",
+   "name": "Delete a registered real time query",
+   "description": "Deletes one WebSocket query registration by its `registration_id`; articles stop being delivered for it. Available on plans with WebSocket access. Consumes no API credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "registration_id": {
+      "type": "string",
+      "description": "The `registration_id` returned by `/2/websocket/register` (32-character identifier)."
+     }
+    },
+    "required": [
+     "registration_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://newsdata.io/api/2/websocket/delete",
+    "path": [],
+    "query": [
+     "registration_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_archive",
+   "name": "Historical news archive",
+   "description": "Search past news articles by date range. Available on plans with archive access; how far back you can search depends on your plan. Without `from_date`/`to_date`, your plan's whole history up to now is searched. At least one of the following parameters is required: `q`, `qInTitle`, `qInMeta`, `country`, `category`, `language`, `domainurl`, `prioritydomain`, `id`, `url`, `image`, `video`, `full_cont",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "qInTitle": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "qInMeta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `excludecountry`."
+     },
+     "excludecountry": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `excludecategory`."
+     },
+     "excludecategory": {
+      "type": "array",
+      "description": "Exclude categories. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `category`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "excludelanguage": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "excludedomainurl": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `domainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "id": {
+      "type": "array",
+      "description": "Fetch specific articles by their `article_id`. Comma-separated, up to your plan's page-size limit (default 50 paid, 10 free). Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "url": {
+      "type": "string",
+      "description": "Fetch a single article by its URL. Send the full URL, including `http://` or `https://` (otherwise 422 `MalformedUrl`); tracking parameters such as `utm_*` are ignored. Maximum length 512. Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Get articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date or later than `to_date`. How far back you can search depends on your plan; an older date returns 403. Cannot be combined with `timeframe`."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Get articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date. Cannot be combined with `timeframe`."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `pubDate` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`). Defaults to `UTC`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return the `image_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return the `video_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "full_content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "removeduplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "region": {
+      "type": "array",
+      "description": "Filter by AI-extracted geographic region. Join sub-regions with `-` to require them together (e.g. `paris-france`). Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of articles per page: 1 to 50 on paid plans, 1 to 10 on the free plan. Defaults to your plan's maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination. With the default sort, pass the `nextPage` value from the previous response. With `sort=relevancy|source|fetched_at`, pass a page number instead."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Result ordering: `pubdatedesc` (default, newest first), `pubdateasc`, `relevancy` (requires `q`/`qInTitle`/`qInMeta`), `source` (highest-ranked sources first), or `fetched_at` (most recently collected first). `relevancy`, `source`, and `fetched_at` are limited to the first 10,000 results. `fetched_at` is available on `/latest`, `/archive`, and `/market` only.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc",
+       "relevancy",
+       "source",
+       "fetched_at"
+      ]
+     },
+     "excludefield": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article. `article_id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/archive",
+    "path": [],
+    "query": [
+     "q",
+     "qInTitle",
+     "qInMeta",
+     "country",
+     "excludecountry",
+     "category",
+     "excludecategory",
+     "language",
+     "excludelanguage",
+     "domainurl",
+     "excludedomainurl",
+     "prioritydomain",
+     "id",
+     "url",
+     "from_date",
+     "to_date",
+     "timezone",
+     "image",
+     "video",
+     "full_content",
+     "removeduplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "region",
+     "organization",
+     "creator",
+     "datatype",
+     "size",
+     "page",
+     "sort",
+     "excludefield"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_count",
+   "name": "News article count",
+   "description": "Returns the number of news articles matching the filters. With `interval=all` (default) a single total is returned; with `interval=hour` or `interval=day` a count-per-hour/day breakdown is returned. `from_date` and `to_date` are required, and at least one of the following parameters as well: `q`, `qInTitle`, `qInMeta`, `country`, `category`, `language`, `domainurl`, `prioritydomain`, `image`, `vid",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "qInTitle": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "qInMeta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `excludecountry`."
+     },
+     "excludecountry": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `excludecategory`."
+     },
+     "excludecategory": {
+      "type": "array",
+      "description": "Exclude categories. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `category`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "excludelanguage": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "excludedomainurl": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `domainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Count articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date or later than `to_date`. How far back you can go depends on your plan; an older date returns 403."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Count articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return the `image_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return the `video_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "full_content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "removeduplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "region": {
+      "type": "array",
+      "description": "Filter by AI-extracted geographic region. Join sub-regions with `-` to require them together (e.g. `paris-france`). Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "interval": {
+      "type": "string",
+      "description": "How to count: `all` (default) returns a single total; `hour` or `day` returns a count-per-hour or count-per-day breakdown.",
+      "enum": [
+       "all",
+       "hour",
+       "day"
+      ]
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of histogram entries per page when `interval=hour` or `day`: 1 to 50 on paid plans, 1 to 10 on the free plan."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination for the histogram. Pass the `nextPage` value from the previous response."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Ordering of the histogram: `pubdatedesc` (default, newest first) or `pubdateasc`.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc"
+      ]
+     }
+    },
+    "required": [
+     "from_date",
+     "to_date"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/count",
+    "path": [],
+    "query": [
+     "q",
+     "qInTitle",
+     "qInMeta",
+     "country",
+     "excludecountry",
+     "category",
+     "excludecategory",
+     "language",
+     "excludelanguage",
+     "domainurl",
+     "excludedomainurl",
+     "prioritydomain",
+     "from_date",
+     "to_date",
+     "image",
+     "video",
+     "full_content",
+     "removeduplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "region",
+     "organization",
+     "creator",
+     "datatype",
+     "interval",
+     "size",
+     "page",
+     "sort"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_crypto",
+   "name": "Cryptocurrency news articles",
+   "description": "Returns cryptocurrency news articles. Available on plans with crypto access. On the free plan, articles cover the last 7 days with a 12-hour delay, and `from_date`, `to_date`, and `timeframe` cannot be used. On paid plans, use either `from_date`/`to_date` or `timeframe` (not both); without them, your plan's whole history up to now is searched. Consumes **1** API credit per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "qInTitle": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "qInMeta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "coin": {
+      "type": "array",
+      "description": "Filter by cryptocurrency. Comma-separated coin ticker symbols, up to your plan's filter limit (default 5)."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "excludelanguage": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "excludedomainurl": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `domainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "id": {
+      "type": "array",
+      "description": "Fetch specific articles by their `article_id`. Comma-separated, up to your plan's page-size limit (default 50 paid, 10 free). Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "url": {
+      "type": "string",
+      "description": "Fetch a single article by its URL. Send the full URL, including `http://` or `https://` (otherwise 422 `MalformedUrl`); tracking parameters such as `utm_*` are ignored. Maximum length 512. Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Get articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date or later than `to_date`. How far back you can search depends on your plan; an older date returns 403. Cannot be combined with `timeframe`."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Get articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date. Cannot be combined with `timeframe`."
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-48); add an `m` suffix for minutes (1-2880), e.g. `15m`. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `pubDate` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`). Defaults to `UTC`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return the `image_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return the `video_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "full_content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "removeduplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of articles per page: 1 to 50 on paid plans, 1 to 10 on the free plan. Defaults to your plan's maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination. With the default sort, pass the `nextPage` value from the previous response. With `sort=relevancy|source|fetched_at`, pass a page number instead."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Result ordering: `pubdatedesc` (default, newest first), `pubdateasc`, `relevancy` (requires `q`/`qInTitle`/`qInMeta`), or `source` (highest-ranked sources first). `relevancy` and `source` are limited to the first 10,000 results.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc",
+       "relevancy",
+       "source"
+      ]
+     },
+     "excludefield": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article. `article_id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/crypto",
+    "path": [],
+    "query": [
+     "q",
+     "qInTitle",
+     "qInMeta",
+     "coin",
+     "language",
+     "excludelanguage",
+     "domainurl",
+     "excludedomainurl",
+     "prioritydomain",
+     "id",
+     "url",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "timezone",
+     "image",
+     "video",
+     "full_content",
+     "removeduplicate",
+     "sentiment",
+     "tag",
+     "size",
+     "page",
+     "sort",
+     "excludefield"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_crypto_count",
+   "name": "Cryptocurrency article count",
+   "description": "Returns the number of cryptocurrency news articles matching the filters. With `interval=all` (default) a single total is returned; with `interval=hour` or `interval=day` a count-per-hour/day breakdown is returned. `from_date` and `to_date` are required. Available on plans with count access. Consumes **50** API credits per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "qInTitle": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "qInMeta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "coin": {
+      "type": "array",
+      "description": "Filter by cryptocurrency. Comma-separated coin ticker symbols, up to your plan's filter limit (default 5)."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "excludelanguage": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "excludedomainurl": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `domainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Count articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date or later than `to_date`. How far back you can go depends on your plan; an older date returns 403."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Count articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return the `image_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return the `video_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "full_content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "removeduplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "interval": {
+      "type": "string",
+      "description": "How to count: `all` (default) returns a single total; `hour` or `day` returns a count-per-hour or count-per-day breakdown.",
+      "enum": [
+       "all",
+       "hour",
+       "day"
+      ]
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of histogram entries per page when `interval=hour` or `day`: 1 to 50 on paid plans, 1 to 10 on the free plan."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination for the histogram. Pass the `nextPage` value from the previous response."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Ordering of the histogram: `pubdatedesc` (default, newest first) or `pubdateasc`.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc"
+      ]
+     }
+    },
+    "required": [
+     "from_date",
+     "to_date"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/crypto/count",
+    "path": [],
+    "query": [
+     "q",
+     "qInTitle",
+     "qInMeta",
+     "coin",
+     "language",
+     "excludelanguage",
+     "domainurl",
+     "excludedomainurl",
+     "prioritydomain",
+     "from_date",
+     "to_date",
+     "image",
+     "video",
+     "full_content",
+     "removeduplicate",
+     "sentiment",
+     "tag",
+     "interval",
+     "size",
+     "page",
+     "sort"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_crypto_count_v2",
+   "name": "Cryptocurrency article count",
+   "description": "Returns how many cryptocurrency news articles match the filters: `total_results` over the whole date range (the same on every page), plus one `{date_time, count}` entry per `interval` bucket (`month`, `day` or `hour`, in UTC; `day` by default; empty buckets included). Dates work as on `/2/crypto` and are optional: without `from_date`, `to_date` or `timeframe` the last 30 days are counted. Availabl",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "q_in_title": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "q_in_meta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "coin": {
+      "type": "array",
+      "description": "Filter by cryptocurrency. Comma-separated coin ticker symbols, up to your plan's filter limit (default 5)."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "exclude_language": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "exclude_source_url": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `source_url`."
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Count articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Optional: without `from_date`, `to_date` and `timeframe`, the last 30 days are counted (from 00:00 UTC 30 days ago). How far back you can go depends on your plan; an older date returns 403. Cannot be a future date or later than `to_date`. Cannot be combined with `timeframe`."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Count articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Optional; defaults to now. With `to_date` but no `from_date`, counting starts at your plan's history start. Cannot be a future date. Cannot be combined with `timeframe`."
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-720); add an `m` suffix for minutes (1-43200), e.g. `15m`. At most 30 days. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return `media.image_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return `media.video_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default; other plans get 403. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "remove_duplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "interval": {
+      "type": "string",
+      "description": "Bucket size: `month`, `day` (default) or `hour`. Buckets start at the first of the month, at midnight or on the full hour, in UTC.",
+      "enum": [
+       "month",
+       "day",
+       "hour"
+      ]
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of buckets per page, from 1 to your plan's page size (50 on paid plans). Defaults to the maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination of the buckets. Pass the `next_page` value from the previous response."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Ordering of the histogram: `pubdatedesc` (default, newest first) or `pubdateasc`.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/count/crypto",
+    "path": [],
+    "query": [
+     "q",
+     "q_in_title",
+     "q_in_meta",
+     "coin",
+     "language",
+     "exclude_language",
+     "source_url",
+     "exclude_source_url",
+     "source_priority",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "image",
+     "video",
+     "content",
+     "remove_duplicate",
+     "sentiment",
+     "tag",
+     "interval",
+     "size",
+     "page",
+     "sort"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_crypto_v2",
+   "name": "Cryptocurrency news articles",
+   "description": "Returns cryptocurrency news articles in the version 2 layout, with the coins they mention in `coin`. Dates and plans work as on `/2/news`: without `from_date`, `to_date` or `timeframe` the last 30 days are searched; paid plans can search their plan's history with `from_date`/`to_date` or use `timeframe` (up to 30 days); the free plan gets the last 30 days with a 12-hour delay and no `timeframe`. A",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "q_in_title": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "q_in_meta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "coin": {
+      "type": "array",
+      "description": "Filter by cryptocurrency. Comma-separated coin ticker symbols, up to your plan's filter limit (default 5)."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "exclude_language": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "exclude_source_url": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `source_url`."
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "id": {
+      "type": "array",
+      "description": "Fetch specific articles by their `id`. Comma-separated, up to your plan's page-size limit (default 50 paid, 10 free). Can be combined only with `from_date` and `to_date`; without them only the last 30 days are searched, so add them to find older articles."
+     },
+     "url": {
+      "type": "string",
+      "description": "Fetch a single article by its URL. Send the full URL, including `http://` or `https://` (otherwise 422 `MalformedUrl`); tracking parameters such as `utm_*` are ignored. Maximum length 512. Can be combined only with `from_date` and `to_date`; without them only the last 30 days are searched."
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Get articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Without `from_date`, `to_date` and `timeframe`, the last 30 days are searched (from 00:00 UTC 30 days ago). Paid plans can go back as far as their plan's history allows; an older date returns 403. On the free plan the date must fall within those last 30 days and at least 12 hours bef"
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Get articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, but never past the latest time allowed) or `YYYY-MM-DD HH:MM:SS`, in UTC. The latest time allowed, and the default, is now on paid plans and 12 hours ago on the free plan; a later date returns 422. On paid plans, `to_date` without `from_date` searches from your plan's history start, which usually costs "
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-720); add an `m` suffix for minutes (1-43200), e.g. `15m`. At most 30 days. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `published_at` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`), as RFC 3339 times with that zone's offset, e.g. `2026-10-22T11:45:00+05:30`. Defaults to `UTC`, shown as `Z`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return `media.image_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return `media.video_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default; other plans get 403. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "remove_duplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of articles per page: 1 to 50 on paid plans, 1 to 10 on the free plan. Defaults to your plan's maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination. With the default sort, pass the `next_page` value from the previous response. With `sort=relevancy|source|fetched_at`, pass a page number instead."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Result ordering: `pubdatedesc` (default, newest first), `pubdateasc`, `relevancy` (requires `q`/`q_in_title`/`q_in_meta`), or `source` (highest-ranked sources first). `relevancy` and `source` are limited to the first 10,000 results.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc",
+       "relevancy",
+       "source"
+      ]
+     },
+     "exclude_field": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article: a top-level field (e.g. `content`), a whole group (`media`, `source` or `ai`), or one field of a group (e.g. `ai.summary`). `id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/crypto",
+    "path": [],
+    "query": [
+     "q",
+     "q_in_title",
+     "q_in_meta",
+     "coin",
+     "language",
+     "exclude_language",
+     "source_url",
+     "exclude_source_url",
+     "source_priority",
+     "id",
+     "url",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "timezone",
+     "image",
+     "video",
+     "content",
+     "remove_duplicate",
+     "sentiment",
+     "tag",
+     "size",
+     "page",
+     "sort",
+     "exclude_field"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_latest",
+   "name": "Latest news articles",
+   "description": "Returns the most recent news articles from the past 48 hours. On the free plan, articles are available with a 12-hour delay. Paid plans can narrow the window with the `timeframe` parameter. This endpoint does not accept `from_date` / `to_date`. Consumes **1** API credit per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "qInTitle": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "qInMeta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `excludecountry`."
+     },
+     "excludecountry": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `excludecategory`."
+     },
+     "excludecategory": {
+      "type": "array",
+      "description": "Exclude categories. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `category`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "excludelanguage": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "excludedomainurl": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `domainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "id": {
+      "type": "array",
+      "description": "Fetch specific articles by their `article_id`. Comma-separated, up to your plan's page-size limit (default 50 paid, 10 free). Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "url": {
+      "type": "string",
+      "description": "Fetch a single article by its URL. Send the full URL, including `http://` or `https://` (otherwise 422 `MalformedUrl`); tracking parameters such as `utm_*` are ignored. Maximum length 512. Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-48); add an `m` suffix for minutes (1-2880), e.g. `15m`. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `pubDate` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`). Defaults to `UTC`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return the `image_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return the `video_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "full_content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "removeduplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "region": {
+      "type": "array",
+      "description": "Filter by AI-extracted geographic region. Join sub-regions with `-` to require them together (e.g. `paris-france`). Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of articles per page: 1 to 50 on paid plans, 1 to 10 on the free plan. Defaults to your plan's maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination. With the default sort, pass the `nextPage` value from the previous response. With `sort=relevancy|source|fetched_at`, pass a page number instead."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Result ordering: `pubdatedesc` (default, newest first), `pubdateasc`, `relevancy` (requires `q`/`qInTitle`/`qInMeta`), `source` (highest-ranked sources first), or `fetched_at` (most recently collected first). `relevancy`, `source`, and `fetched_at` are limited to the first 10,000 results. `fetched_at` is available on `/latest`, `/archive`, and `/market` only.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc",
+       "relevancy",
+       "source",
+       "fetched_at"
+      ]
+     },
+     "excludefield": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article. `article_id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/latest",
+    "path": [],
+    "query": [
+     "q",
+     "qInTitle",
+     "qInMeta",
+     "country",
+     "excludecountry",
+     "category",
+     "excludecategory",
+     "language",
+     "excludelanguage",
+     "domainurl",
+     "excludedomainurl",
+     "prioritydomain",
+     "id",
+     "url",
+     "timeframe",
+     "timezone",
+     "image",
+     "video",
+     "full_content",
+     "removeduplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "region",
+     "organization",
+     "creator",
+     "datatype",
+     "size",
+     "page",
+     "sort",
+     "excludefield"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_market",
+   "name": "Financial market news articles",
+   "description": "Returns financial-market news articles tagged with stock ticker symbols. Available on plans with market access. On the free plan, articles cover the last 7 days with a 12-hour delay, and `from_date`, `to_date`, and `timeframe` cannot be used. On paid plans, use either `from_date`/`to_date` or `timeframe` (not both); when no dates are given, articles from the last 48 hours are returned. Consumes **",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "qInTitle": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "qInMeta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "market_id": {
+      "type": "array",
+      "description": "Filter by market identifier (`market_id`, the unique symbol id). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `excludecountry`."
+     },
+     "excludecountry": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "excludelanguage": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "excludedomainurl": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `domainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "id": {
+      "type": "array",
+      "description": "Fetch specific articles by their `article_id`. Comma-separated, up to your plan's page-size limit (default 50 paid, 10 free). Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "url": {
+      "type": "string",
+      "description": "Fetch a single article by its URL. Send the full URL, including `http://` or `https://` (otherwise 422 `MalformedUrl`); tracking parameters such as `utm_*` are ignored. Maximum length 512. Must be used alone \u2014 cannot be combined with any other filter."
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Get articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date or later than `to_date`. How far back you can search depends on your plan; an older date returns 403. Cannot be combined with `timeframe`."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Get articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date. Cannot be combined with `timeframe`."
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-48); add an `m` suffix for minutes (1-2880), e.g. `15m`. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `pubDate` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`). Defaults to `UTC`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return the `image_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return the `video_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "full_content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "removeduplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of articles per page: 1 to 50 on paid plans, 1 to 10 on the free plan. Defaults to your plan's maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination. With the default sort, pass the `nextPage` value from the previous response. With `sort=relevancy|source|fetched_at`, pass a page number instead."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Result ordering: `pubdatedesc` (default, newest first), `pubdateasc`, `relevancy` (requires `q`/`qInTitle`/`qInMeta`), `source` (highest-ranked sources first), or `fetched_at` (most recently collected first). `relevancy`, `source`, and `fetched_at` are limited to the first 10,000 results. `fetched_at` is available on `/latest`, `/archive`, and `/market` only.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc",
+       "relevancy",
+       "source",
+       "fetched_at"
+      ]
+     },
+     "excludefield": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article. `article_id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/market",
+    "path": [],
+    "query": [
+     "q",
+     "qInTitle",
+     "qInMeta",
+     "market_id",
+     "country",
+     "excludecountry",
+     "language",
+     "excludelanguage",
+     "domainurl",
+     "excludedomainurl",
+     "prioritydomain",
+     "id",
+     "url",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "timezone",
+     "image",
+     "video",
+     "full_content",
+     "removeduplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "organization",
+     "creator",
+     "datatype",
+     "size",
+     "page",
+     "sort",
+     "excludefield"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_market_count",
+   "name": "Financial market article count",
+   "description": "Returns the number of financial-market news articles matching the filters. With `interval=all` (default) a single total is returned; with `interval=hour` or `interval=day` a count-per-hour/day breakdown is returned. `from_date` and `to_date` are required. Available on plans with count access. Consumes **50** API credits per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "qInTitle": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "qInMeta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `qInTitle`, `qInMeta`."
+     },
+     "market_id": {
+      "type": "array",
+      "description": "Filter by market identifier (`market_id`, the unique symbol id). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `excludecountry`."
+     },
+     "excludecountry": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "excludelanguage": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "excludedomainurl": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `domainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Count articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date or later than `to_date`. How far back you can go depends on your plan; an older date returns 403."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Count articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Cannot be a future date."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return the `image_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return the `video_url` field as `null`.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "full_content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "removeduplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "interval": {
+      "type": "string",
+      "description": "How to count: `all` (default) returns a single total; `hour` or `day` returns a count-per-hour or count-per-day breakdown.",
+      "enum": [
+       "all",
+       "hour",
+       "day"
+      ]
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of histogram entries per page when `interval=hour` or `day`: 1 to 50 on paid plans, 1 to 10 on the free plan."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination for the histogram. Pass the `nextPage` value from the previous response."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Ordering of the histogram: `pubdatedesc` (default, newest first) or `pubdateasc`.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc"
+      ]
+     }
+    },
+    "required": [
+     "from_date",
+     "to_date"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/market/count",
+    "path": [],
+    "query": [
+     "q",
+     "qInTitle",
+     "qInMeta",
+     "market_id",
+     "country",
+     "excludecountry",
+     "language",
+     "excludelanguage",
+     "domainurl",
+     "excludedomainurl",
+     "prioritydomain",
+     "from_date",
+     "to_date",
+     "image",
+     "video",
+     "full_content",
+     "removeduplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "organization",
+     "creator",
+     "datatype",
+     "interval",
+     "size",
+     "page",
+     "sort"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_market_count_v2",
+   "name": "Financial market article count",
+   "description": "Returns how many financial-market news articles match the filters: `total_results` over the whole date range (the same on every page), plus one `{date_time, count}` entry per `interval` bucket (`month`, `day` or `hour`, in UTC; `day` by default; empty buckets included). Dates work as on `/2/market` and are optional: without `from_date`, `to_date` or `timeframe` the last 30 days are counted. Availa",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "q_in_title": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "q_in_meta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "market_id": {
+      "type": "array",
+      "description": "Filter by market identifier (`market_id`, the unique symbol id). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_country`."
+     },
+     "exclude_country": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "exclude_language": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "exclude_source_url": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `source_url`."
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Count articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Optional: without `from_date`, `to_date` and `timeframe`, the last 30 days are counted (from 00:00 UTC 30 days ago). How far back you can go depends on your plan; an older date returns 403. Cannot be a future date or later than `to_date`. Cannot be combined with `timeframe`."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Count articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Optional; defaults to now. With `to_date` but no `from_date`, counting starts at your plan's history start. Cannot be a future date. Cannot be combined with `timeframe`."
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-720); add an `m` suffix for minutes (1-43200), e.g. `15m`. At most 30 days. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return `media.image_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return `media.video_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default; other plans get 403. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "remove_duplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "interval": {
+      "type": "string",
+      "description": "Bucket size: `month`, `day` (default) or `hour`. Buckets start at the first of the month, at midnight or on the full hour, in UTC.",
+      "enum": [
+       "month",
+       "day",
+       "hour"
+      ]
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of buckets per page, from 1 to your plan's page size (50 on paid plans). Defaults to the maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination of the buckets. Pass the `next_page` value from the previous response."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Ordering of the histogram: `pubdatedesc` (default, newest first) or `pubdateasc`.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/count/market",
+    "path": [],
+    "query": [
+     "q",
+     "q_in_title",
+     "q_in_meta",
+     "market_id",
+     "country",
+     "exclude_country",
+     "language",
+     "exclude_language",
+     "source_url",
+     "exclude_source_url",
+     "source_priority",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "image",
+     "video",
+     "content",
+     "remove_duplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "organization",
+     "creator",
+     "datatype",
+     "interval",
+     "size",
+     "page",
+     "sort"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_market_v2",
+   "name": "Financial market news articles",
+   "description": "Returns financial-market news articles in the version 2 layout; only articles tagged with stock symbols are returned, with their `market_id` and `ticker` values. Dates and plans work as on `/2/news`: without `from_date`, `to_date` or `timeframe` the last 30 days are searched; paid plans can search their plan's history with `from_date`/`to_date` or use `timeframe` (up to 30 days); the free plan get",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "q_in_title": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "q_in_meta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "market_id": {
+      "type": "array",
+      "description": "Filter by market identifier (`market_id`, the unique symbol id). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_country`."
+     },
+     "exclude_country": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "exclude_language": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "exclude_source_url": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `source_url`."
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "id": {
+      "type": "array",
+      "description": "Fetch specific articles by their `id`. Comma-separated, up to your plan's page-size limit (default 50 paid, 10 free). Can be combined only with `from_date` and `to_date`; without them only the last 30 days are searched, so add them to find older articles."
+     },
+     "url": {
+      "type": "string",
+      "description": "Fetch a single article by its URL. Send the full URL, including `http://` or `https://` (otherwise 422 `MalformedUrl`); tracking parameters such as `utm_*` are ignored. Maximum length 512. Can be combined only with `from_date` and `to_date`; without them only the last 30 days are searched."
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Get articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Without `from_date`, `to_date` and `timeframe`, the last 30 days are searched (from 00:00 UTC 30 days ago). Paid plans can go back as far as their plan's history allows; an older date returns 403. On the free plan the date must fall within those last 30 days and at least 12 hours bef"
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Get articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, but never past the latest time allowed) or `YYYY-MM-DD HH:MM:SS`, in UTC. The latest time allowed, and the default, is now on paid plans and 12 hours ago on the free plan; a later date returns 422. On paid plans, `to_date` without `from_date` searches from your plan's history start, which usually costs "
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-720); add an `m` suffix for minutes (1-43200), e.g. `15m`. At most 30 days. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `published_at` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`), as RFC 3339 times with that zone's offset, e.g. `2026-10-22T11:45:00+05:30`. Defaults to `UTC`, shown as `Z`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return `media.image_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return `media.video_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default; other plans get 403. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "remove_duplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of articles per page: 1 to 50 on paid plans, 1 to 10 on the free plan. Defaults to your plan's maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination. With the default sort, pass the `next_page` value from the previous response. With `sort=relevancy|source|fetched_at`, pass a page number instead."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Result ordering: `pubdatedesc` (default, newest first), `pubdateasc`, `relevancy` (requires `q`/`q_in_title`/`q_in_meta`), `source` (highest-ranked sources first), or `fetched_at` (most recently collected first). `relevancy`, `source`, and `fetched_at` are limited to the first 10,000 results.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc",
+       "relevancy",
+       "source",
+       "fetched_at"
+      ]
+     },
+     "exclude_field": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article: a top-level field (e.g. `content`), a whole group (`media`, `source` or `ai`), or one field of a group (e.g. `ai.summary`). `id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/market",
+    "path": [],
+    "query": [
+     "q",
+     "q_in_title",
+     "q_in_meta",
+     "market_id",
+     "country",
+     "exclude_country",
+     "language",
+     "exclude_language",
+     "source_url",
+     "exclude_source_url",
+     "source_priority",
+     "id",
+     "url",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "timezone",
+     "image",
+     "video",
+     "content",
+     "remove_duplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "organization",
+     "creator",
+     "datatype",
+     "size",
+     "page",
+     "sort",
+     "exclude_field"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_news_count_v2",
+   "name": "News article count",
+   "description": "Returns how many news articles match the filters: `total_results` over the whole date range (the same on every page), plus one `{date_time, count}` entry per `interval` bucket (`month`, `day` or `hour`, in UTC; `day` by default; empty buckets included). Dates work as on `/2/news` and are optional: without `from_date`, `to_date` or `timeframe` the last 30 days are counted; `from_date`/`to_date` can",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "q_in_title": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "q_in_meta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_country`."
+     },
+     "exclude_country": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `exclude_category`."
+     },
+     "exclude_category": {
+      "type": "array",
+      "description": "Exclude categories. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `category`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "exclude_language": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "exclude_source_url": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `source_url`."
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Count articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Optional: without `from_date`, `to_date` and `timeframe`, the last 30 days are counted (from 00:00 UTC 30 days ago). How far back you can go depends on your plan; an older date returns 403. Cannot be a future date or later than `to_date`. Cannot be combined with `timeframe`."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Count articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, or up to now for today) or `YYYY-MM-DD HH:MM:SS`, in UTC. Optional; defaults to now. With `to_date` but no `from_date`, counting starts at your plan's history start. Cannot be a future date. Cannot be combined with `timeframe`."
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-720); add an `m` suffix for minutes (1-43200), e.g. `15m`. At most 30 days. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return `media.image_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return `media.video_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default; other plans get 403. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "remove_duplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "region": {
+      "type": "array",
+      "description": "Filter by AI-extracted geographic region. Join sub-regions with `-` to require them together (e.g. `paris-france`). Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "interval": {
+      "type": "string",
+      "description": "Bucket size: `month`, `day` (default) or `hour`. Buckets start at the first of the month, at midnight or on the full hour, in UTC.",
+      "enum": [
+       "month",
+       "day",
+       "hour"
+      ]
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of buckets per page, from 1 to your plan's page size (50 on paid plans). Defaults to the maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination of the buckets. Pass the `next_page` value from the previous response."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Ordering of the histogram: `pubdatedesc` (default, newest first) or `pubdateasc`.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/count/news",
+    "path": [],
+    "query": [
+     "q",
+     "q_in_title",
+     "q_in_meta",
+     "country",
+     "exclude_country",
+     "category",
+     "exclude_category",
+     "language",
+     "exclude_language",
+     "source_url",
+     "exclude_source_url",
+     "source_priority",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "image",
+     "video",
+     "content",
+     "remove_duplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "region",
+     "organization",
+     "creator",
+     "datatype",
+     "interval",
+     "size",
+     "page",
+     "sort"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_news_v2",
+   "name": "News articles",
+   "description": "Returns news articles in the version 2 layout. Without `from_date`, `to_date` or `timeframe`, articles published in the last 30 days are searched (from 00:00 UTC 30 days ago up to now). Paid plans can set `from_date`/`to_date` anywhere within their plan's history (an older date returns 403) or narrow the window with `timeframe` (up to 30 days; not together with dates). On the free plan only those ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "q_in_title": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "q_in_meta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_country`."
+     },
+     "exclude_country": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `exclude_category`."
+     },
+     "exclude_category": {
+      "type": "array",
+      "description": "Exclude categories. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `category`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "exclude_language": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "exclude_source_url": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `source_url`."
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "id": {
+      "type": "array",
+      "description": "Fetch specific articles by their `id`. Comma-separated, up to your plan's page-size limit (default 50 paid, 10 free). Can be combined only with `from_date` and `to_date`; without them only the last 30 days are searched, so add them to find older articles."
+     },
+     "url": {
+      "type": "string",
+      "description": "Fetch a single article by its URL. Send the full URL, including `http://` or `https://` (otherwise 422 `MalformedUrl`); tracking parameters such as `utm_*` are ignored. Maximum length 512. Can be combined only with `from_date` and `to_date`; without them only the last 30 days are searched."
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Get articles published on or after this date. Format `YYYY-MM-DD` (from 00:00:00) or `YYYY-MM-DD HH:MM:SS`, in UTC. Without `from_date`, `to_date` and `timeframe`, the last 30 days are searched (from 00:00 UTC 30 days ago). Paid plans can go back as far as their plan's history allows; an older date returns 403. On the free plan the date must fall within those last 30 days and at least 12 hours bef"
+     },
+     "to_date": {
+      "type": "string",
+      "description": "Get articles published on or before this date. Format `YYYY-MM-DD` (up to 23:59:59 of that day, but never past the latest time allowed) or `YYYY-MM-DD HH:MM:SS`, in UTC. The latest time allowed, and the default, is now on paid plans and 12 hours ago on the free plan; a later date returns 422. On paid plans, `to_date` without `from_date` searches from your plan's history start, which usually costs "
+     },
+     "timeframe": {
+      "type": "string",
+      "description": "Get articles from the last N hours or minutes. A plain number means hours (1-720); add an `m` suffix for minutes (1-43200), e.g. `15m`. At most 30 days. Paid plans only. Cannot be combined with `from_date`/`to_date`."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `published_at` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`), as RFC 3339 times with that zone's offset, e.g. `2026-10-22T11:45:00+05:30`. Defaults to `UTC`, shown as `Z`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return `media.image_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return `media.video_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default; other plans get 403. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "remove_duplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "region": {
+      "type": "array",
+      "description": "Filter by AI-extracted geographic region. Join sub-regions with `-` to require them together (e.g. `paris-france`). Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Number of articles per page: 1 to 50 on paid plans, 1 to 10 on the free plan. Defaults to your plan's maximum."
+     },
+     "page": {
+      "type": "string",
+      "description": "Pagination. With the default sort, pass the `next_page` value from the previous response. With `sort=relevancy|source|fetched_at`, pass a page number instead."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Result ordering: `pubdatedesc` (default, newest first), `pubdateasc`, `relevancy` (requires `q`/`q_in_title`/`q_in_meta`), `source` (highest-ranked sources first), or `fetched_at` (most recently collected first). `relevancy`, `source`, and `fetched_at` are limited to the first 10,000 results.",
+      "enum": [
+       "pubdatedesc",
+       "pubdateasc",
+       "relevancy",
+       "source",
+       "fetched_at"
+      ]
+     },
+     "exclude_field": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article: a top-level field (e.g. `content`), a whole group (`media`, `source` or `ai`), or one field of a group (e.g. `ai.summary`). `id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/news",
+    "path": [],
+    "query": [
+     "q",
+     "q_in_title",
+     "q_in_meta",
+     "country",
+     "exclude_country",
+     "category",
+     "exclude_category",
+     "language",
+     "exclude_language",
+     "source_url",
+     "exclude_source_url",
+     "source_priority",
+     "id",
+     "url",
+     "from_date",
+     "to_date",
+     "timeframe",
+     "timezone",
+     "image",
+     "video",
+     "content",
+     "remove_duplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "region",
+     "organization",
+     "creator",
+     "datatype",
+     "size",
+     "page",
+     "sort",
+     "exclude_field"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_sources",
+   "name": "News sources",
+   "description": "Returns up to 100 news sources matching the filters, chosen and ordered at random. Consumes **1** API credit per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `excludecountry`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `excludecategory`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `excludelanguage`."
+     },
+     "domainurl": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `excludedomainurl`."
+     },
+     "prioritydomain": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/1/sources",
+    "path": [],
+    "query": [
+     "country",
+     "category",
+     "language",
+     "domainurl",
+     "prioritydomain"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_sources_v2",
+   "name": "News sources",
+   "description": "Returns up to 100 news sources matching the filters, in the version 2 layout: picked at random, then listed best-ranked first (lowest `priority` first, sources without a priority last). Without filters, only sources that have a country, a category and a language are listed. A source matches a list filter when it covers any of its values. Sources are not paginated, so the response has no `next_page",
+   "input": {
+    "type": "object",
+    "properties": {
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_country`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `exclude_category`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/sources",
+    "path": [],
+    "query": [
+     "country",
+     "category",
+     "language",
+     "source_url",
+     "source_priority"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.get_websocket_queries_v2",
+   "name": "List registered real time queries",
+   "description": "Returns every active WebSocket query registration of your account (`total_results` carries the count), each with its `registration_id`, `active_clients` \u2014 the number of devices currently connected to the stream for it, `last_used` \u2014 when a client last connected to it (RFC 3339, UTC), `news_type` \u2014 the type of news it streams, and `query` \u2014 the parameters it was registered with. Available on plans ",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://newsdata.io/api/2/websocket/fetch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "newsdata-io.register_websocket_query_v2",
+   "name": "Register a real time query",
+   "description": "Registers a standing query for the real-time WebSocket stream and returns its `registration_id`. Use that id to connect to the stream at `wss://ws.newsdata.io/ws/event` and to manage the registration with `/2/websocket/fetch` and `/2/websocket/delete`. Available on plans with WebSocket access. The parameters take the version 2 names and the same values, limits and plan rules as on `/2/news`; versi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search articles by keywords or phrases (matches title, description, content, keywords, and URL). All words must match unless joined with `OR`; supports the `AND`, `OR` and `NOT` operators, quoted phrases and parentheses. Characters such as `*`, `?`, `+`, `-`, `:` and `/` have no special meaning (no wildcards). A query with invalid syntax, e.g. unbalanced quotes or parentheses, returns 400 `Malform"
+     },
+     "q_in_title": {
+      "type": "string",
+      "description": "Search articles by keywords in the title only, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "q_in_meta": {
+      "type": "string",
+      "description": "Search articles by keywords in the title, description, keywords, and URL, with the same syntax as `q`. Maximum length depends on your plan (default 100 characters). Use only one of `q`, `q_in_title`, `q_in_meta`."
+     },
+     "country": {
+      "type": "array",
+      "description": "Filter by country. Comma-separated ISO 3166-1 alpha-2 country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_country`."
+     },
+     "exclude_country": {
+      "type": "array",
+      "description": "Exclude countries. Comma-separated ISO country codes or country names (e.g. `in` or `india`), up to your plan's filter limit (default 5). Cannot be combined with `country`."
+     },
+     "category": {
+      "type": "array",
+      "description": "Filter by category. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `exclude_category`."
+     },
+     "exclude_category": {
+      "type": "array",
+      "description": "Exclude categories. Comma-separated category names, up to your plan's filter limit (default 5). Cannot be combined with `category`."
+     },
+     "language": {
+      "type": "array",
+      "description": "Filter by language. Comma-separated ISO 639-1 language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `exclude_language`."
+     },
+     "exclude_language": {
+      "type": "array",
+      "description": "Exclude languages. Comma-separated language codes or language names (e.g. `en` or `english`), up to your plan's filter limit (default 5). Cannot be combined with `language`."
+     },
+     "source_url": {
+      "type": "array",
+      "description": "Filter by news source URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional), so an article's `source.url` or a `/2/sources` result's `url` can be sent as it is. A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's"
+     },
+     "exclude_source_url": {
+      "type": "array",
+      "description": "Exclude news sources by URL. Use the source's exact URL: host plus path, e.g. `bbc.com`, `vice.com/de`, `fr.investing.com` (scheme, `www.` and a trailing `/` are optional). A value that doesn't match a source exactly returns 422 with the matching source URLs under `recommendations`. Comma-separated, up to your plan's filter limit (default 5). Cannot be combined with `source_url`."
+     },
+     "source_priority": {
+      "type": "string",
+      "description": "Restrict results to news sources by rank (quality and popularity): `top` keeps only the highest-ranked sources, `medium` adds mid-ranked sources, and `low` adds lower-ranked sources as well.",
+      "enum": [
+       "top",
+       "medium",
+       "low"
+      ]
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Show `published_at` and `fetched_at` in this timezone (IANA name, e.g. `Asia/Kolkata`), as RFC 3339 times with that zone's offset, e.g. `2026-10-22T11:45:00+05:30`. Defaults to `UTC`, shown as `Z`. It does not change how `from_date`/`to_date` are read; those are always UTC."
+     },
+     "image": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include an image, or `0` to return `media.image_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "video": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include a video, or `0` to return `media.video_url` as `null`. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "content": {
+      "type": "string",
+      "description": "Set to `1` to return only articles that include full content, or `0` to return the `content` field as `null`. Available on plans with full-content access, where `content` is included by default; other plans get 403. On the count endpoints `0` has no effect.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "remove_duplicate": {
+      "type": "string",
+      "description": "Set to `1` to exclude duplicate articles.",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "sentiment": {
+      "type": "string",
+      "description": "Filter articles by sentiment.",
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "sentiment_score": {
+      "type": "number",
+      "description": "Minimum sentiment confidence (1-100) for the chosen `sentiment`. Requires the `sentiment` parameter."
+     },
+     "tag": {
+      "type": "array",
+      "description": "Filter by AI-classified topic tags (e.g. `politics,technology`; the crypto endpoints use the crypto tag set, e.g. `blockchain,mining`). Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "region": {
+      "type": "array",
+      "description": "Filter by AI-extracted geographic region. Join sub-regions with `-` to require them together (e.g. `paris-france`). Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "organization": {
+      "type": "array",
+      "description": "Filter by AI-extracted organization names. Comma-separated, up to your plan's filter limit (default 5). Available on Corporate plans."
+     },
+     "creator": {
+      "type": "array",
+      "description": "Filter by article author / byline. Comma-separated, up to your plan's filter limit (default 5); all values together can be at most your plan's maximum query length (default 100 characters)."
+     },
+     "datatype": {
+      "type": "array",
+      "description": "Filter by content type, e.g. `news`, `blog`, `podcast`. Comma-separated, up to your plan's filter limit (default 5)."
+     },
+     "exclude_field": {
+      "type": "array",
+      "description": "Comma-separated list of response fields to leave out of each article: a top-level field (e.g. `content`), a whole group (`media`, `source` or `ai`), or one field of a group (e.g. `ai.summary`). `id` cannot be excluded."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://newsdata.io/api/2/websocket/register",
+    "path": [],
+    "query": [
+     "q",
+     "q_in_title",
+     "q_in_meta",
+     "country",
+     "exclude_country",
+     "category",
+     "exclude_category",
+     "language",
+     "exclude_language",
+     "source_url",
+     "exclude_source_url",
+     "source_priority",
+     "timezone",
+     "image",
+     "video",
+     "content",
+     "remove_duplicate",
+     "sentiment",
+     "sentiment_score",
+     "tag",
+     "region",
+     "organization",
+     "creator",
+     "datatype",
+     "exclude_field"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

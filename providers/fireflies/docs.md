@@ -14,8 +14,6 @@ vouches for**: read it, then read their reference.
 ---
 # Fireflies
 
-## Docs
-
 - [Introduction](https://docs.fireflies.ai/getting-started/introduction.md): Welcome to Fireflies public API documentation.
 - [Docs MCP Server](https://docs.fireflies.ai/getting-started/docs-mcp-server.md): Connect your AI tools to Fireflies documentation using MCP for instant access to API references, guides, and code examples.
 - [Join the Developer Program](https://docs.fireflies.ai/getting-started/developer-program.md): Join the Developer Program to build integrations with Fireflies.ai
@@ -26,8 +24,8 @@ vouches for**: read it, then read their reference.
 - [Authorization](https://docs.fireflies.ai/fundamentals/authorization.md): Authenticating your requests with the Fireflies API
 - [Introspection](https://docs.fireflies.ai/fundamentals/introspection.md): Query generation and API exploration.
 - [Overview](https://docs.fireflies.ai/examples/overview.md): Library of API usecases
-- [MCP Tools](https://docs.fireflies.ai/mcp-tools/overview.md): Complete reference for all available tools in the Fireflies MCP Server
 - [Active Meetings](https://docs.fireflies.ai/graphql-api/query/active-meetings.md): Query active meetings in progress
+- [Upcoming Meetings](https://docs.fireflies.ai/graphql-api/query/upcoming-meetings.md): Query upcoming calendar meetings for the authenticated user
 - [Analytics](https://docs.fireflies.ai/graphql-api/query/analytics.md): Querying conversation and meeting analytics for teams and users
 - [AI Apps](https://docs.fireflies.ai/graphql-api/query/apps.md): Querying list of AI App outputs
 - [AskFred Threads](https://docs.fireflies.ai/graphql-api/query/askfred-threads.md): Get a summary of all AskFred conversation threads for the current user
@@ -45,7 +43,14 @@ vouches for**: read it, then read their reference.
 - [Live Action Items](https://docs.fireflies.ai/graphql-api/query/live_action_items.md): Query live action items for a meeting
 - [Rule Executions by Meeting](https://docs.fireflies.ai/graphql-api/query/rule-executions-by-meeting.md): Query rule execution logs grouped by meeting for team automation workflows
 - [Audit Events (Beta)](https://docs.fireflies.ai/graphql-api/query/audit-events.md): Query OCSF-compliant audit events for your team — meetings, teammates, and settings changes
+- [Scheduler Profile](https://docs.fireflies.ai/graphql-api/query/scheduler-profile.md): Querying your Fireflies scheduler profile
+- [Scheduler Booking Links](https://docs.fireflies.ai/graphql-api/query/scheduler-booking-links.md): Querying your Fireflies scheduler booking links
+- [Scheduler Available Slots](https://docs.fireflies.ai/graphql-api/query/scheduler-available-slots.md): Querying open booking slots on a scheduler booking link
+- [Scheduler Bookings](https://docs.fireflies.ai/graphql-api/query/scheduler-bookings.md): Querying meetings booked through Fireflies scheduler
+- [Scheduler Busy Times](https://docs.fireflies.ai/graphql-api/query/scheduler-busy-times.md): Querying busy times from your connected calendar
 - [Add to Live](https://docs.fireflies.ai/graphql-api/mutation/add-to-live.md): Use the API to add the Fireflies.ai bot to an ongoing meeting
+- [Add User to User Group](https://docs.fireflies.ai/graphql-api/mutation/add-user-to-user-group.md): Use the API to add users to a user group
+- [Remove User from User Group](https://docs.fireflies.ai/graphql-api/mutation/remove-user-from-user-group.md): Use the API to remove users from a user group
 - [Create AskFred Thread](https://docs.fireflies.ai/graphql-api/mutation/create-askfred-thread.md): Create a new AskFred conversation thread with a question about your meetings
 - [Continue AskFred Thread](https://docs.fireflies.ai/graphql-api/mutation/continue-askfred-thread.md): Continue an existing AskFred conversation with follow-up questions
 - [Delete AskFred Thread](https://docs.fireflies.ai/graphql-api/mutation/delete-askfred-thread.md): Delete an AskFred conversation thread and all its messages
@@ -59,9 +64,11 @@ vouches for**: read it, then read their reference.
 - [Update Meeting Channel](https://docs.fireflies.ai/graphql-api/mutation/update-meeting-channel.md): Use the API to update meeting channel assignments
 - [Update Meeting Title](https://docs.fireflies.ai/graphql-api/mutation/update-meeting-title.md): Use the API to update meeting titles
 - [Update Meeting Privacy](https://docs.fireflies.ai/graphql-api/mutation/update-meeting-privacy.md): Use the API to update meeting privacy settings
-- [Share Meeting](https://docs.fireflies.ai/graphql-api/mutation/share-meeting.md): Use the API to share meeting transcripts with external users via email
+- [Share Meeting](https://docs.fireflies.ai/graphql-api/mutation/share-meeting.md): Use the API to share meeting transcripts with external users via email or a password-protected link
 - [Revoke Shared Meeting Access](https://docs.fireflies.ai/graphql-api/mutation/revoke-shared-meeting-access.md): Use the API to revoke shared access to a meeting transcript
-- [Webhooks](https://docs.fireflies.ai/graphql-api/webhooks.md): Webhook events for the Fireflies.ai API
+- [Scheduler Create Booking](https://docs.fireflies.ai/graphql-api/mutation/scheduler-create-booking.md): Booking a meeting on one of your scheduler booking links
+- [Scheduler Cancel Booking](https://docs.fireflies.ai/graphql-api/mutation/scheduler-cancel-booking.md): Cancelling a meeting booked through Fireflies scheduler
+- [Webhooks V1 (deprecated)](https://docs.fireflies.ai/graphql-api/webhooks.md): Legacy webhook events for the Fireflies.ai API
 - [Webhooks V2](https://docs.fireflies.ai/graphql-api/webhooks-v2.md): Configure event-driven webhooks with granular event subscriptions using Webhooks V2
 - [Overview](https://docs.fireflies.ai/realtime-api/overview.md): Learn about Fireflies.ai's Realtime API for live transcription
 - [Getting Started](https://docs.fireflies.ai/realtime-api/getting-started.md): Learn how to connect to Fireflies.ai's Realtime API for live transcription
@@ -73,6 +80,4 @@ vouches for**: read it, then read their reference.
 - [Language codes](https://docs.fireflies.ai/miscellaneous/language-codes.md): Language code abbreviations for the Fireflies.ai API
 - [Changelog](https://docs.fireflies.ai/additional-info/change-log.md): Recent updates to the Fireflies API
 
-## OpenAPI Specs
-
-- [openapi](https://docs.fireflies.ai/api-reference/openapi.json)
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

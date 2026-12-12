@@ -1,0 +1,92 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "enforcedflow",
+ "source": "https://docs.enforcedflow.com/api/openapi.json",
+ "operations": [
+  {
+   "slug": "enforcedflow.get_me",
+   "name": "Get the key's member",
+   "description": "The name and email of the member whose key this is. Use it to check a key works. What the key may do depends on its member's role: see Keys and roles. Takes any member's key. No side effects.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.list_routing_groups",
+   "name": "List routing groups",
+   "description": "Your routing groups, by id and name, a page at a time. Use it to let someone pick a group to route leads to. Takes a key the account owner or an admin made. No side effects.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `nextCursor`; none for the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many groups the page holds, from 1 to 100; none for 100."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/routing-groups",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.route_lead",
+   "name": "Route lead",
+   "description": "Sends one lead to a routing group. EnforcedFlow picks an agent and answers with who it picked, so your next step can use them. Takes a key the account owner or an admin made. Side effects: a routing run and the lead are recorded, the lead assigned to the picked agent; the group's rotation moves on; the picked agent is emailed the lead, when they have an email; the call counts as one operation of u",
+   "input": {
+    "type": "object",
+    "properties": {
+     "routing_group_id": {
+      "type": "string",
+      "description": "The routing group to route the lead to: its id from List routing groups."
+     },
+     "lead_information": {
+      "type": "string",
+      "description": "The lead's details, free text in any format: at most 10,000 characters, not only whitespace, no null character (U+0000). Sent back exactly as given."
+     }
+    },
+    "required": [
+     "lead_information",
+     "routing_group_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/routing-groups/{routing_group_id}/route-lead",
+    "path": [
+     "routing_group_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "lead_information"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

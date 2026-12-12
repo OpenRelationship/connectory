@@ -1,0 +1,299 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "railway",
+ "source": "https://railway.com/openapi.json",
+ "operations": [
+  {
+   "slug": "railway.authorize_oauth",
+   "name": "Oauth 2 0 authorization endpoint",
+   "description": "Start the authorization-code flow (PKCE S256 required). Redirects the user to grant access to selected workspaces or projects.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "client_id": {
+      "type": "string",
+      "description": ""
+     },
+     "redirect_uri": {
+      "type": "string",
+      "description": ""
+     },
+     "response_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "code"
+      ]
+     },
+     "scope": {
+      "type": "string",
+      "description": "Space-delimited OAuth scopes."
+     },
+     "code_challenge": {
+      "type": "string",
+      "description": "PKCE code challenge. Required for public clients \u2014 every CLI, editor, and MCP client \u2014 and used by agents."
+     },
+     "code_challenge_method": {
+      "type": "string",
+      "description": "Must be S256 when code_challenge is present.",
+      "enum": [
+       "S256"
+      ]
+     },
+     "state": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "client_id",
+     "redirect_uri",
+     "response_type",
+     "scope"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://backboard.railway.com/oauth/auth",
+    "path": [],
+    "query": [
+     "client_id",
+     "redirect_uri",
+     "response_type",
+     "scope",
+     "code_challenge",
+     "code_challenge_method",
+     "state"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "railway.exchange_oauth_token",
+   "name": "Oauth 2 0 token endpoint",
+   "description": "Exchange an authorization code (or refresh token, or device code) for an access token. Access tokens expire after one hour; request `offline_access` with `prompt=consent` for a refresh token.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "grant_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "authorization_code",
+       "refresh_token",
+       "urn:ietf:params:oauth:grant-type:device_code"
+      ]
+     },
+     "code": {
+      "type": "string",
+      "description": ""
+     },
+     "redirect_uri": {
+      "type": "string",
+      "description": ""
+     },
+     "client_id": {
+      "type": "string",
+      "description": ""
+     },
+     "code_verifier": {
+      "type": "string",
+      "description": ""
+     },
+     "refresh_token": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "grant_type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://backboard.railway.com/oauth/token",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "grant_type",
+     "code",
+     "redirect_uri",
+     "client_id",
+     "code_verifier",
+     "refresh_token"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "railway.execute_graph_ql",
+   "name": "Execute a graph ql query or mutation",
+   "description": "The single entrypoint for Railway's public API. POST a GraphQL query or mutation; the schema is available by introspection against this same endpoint. Authorization failures return HTTP 200 with an `errors` array; validation failures return HTTP 400 with `extensions.code`. Every response carries a `traceId`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "The GraphQL query or mutation."
+     },
+     "variables": {
+      "type": "object",
+      "description": ""
+     },
+     "operationName": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://backboard.railway.com/graphql/v2",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "query",
+     "variables",
+     "operationName"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "railway.get_open_id_configuration",
+   "name": "Open id connect discovery document",
+   "description": "RFC 8414 authorization-server metadata: every OAuth endpoint, the JWKS URI, and the authoritative `scopes_supported` list.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://backboard.railway.com/oauth/.well-known/openid-configuration",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "railway.get_user_info",
+   "name": "Open id connect user info endpoint",
+   "description": "Return the claims (per the granted OIDC scopes) for the access token in the Authorization header.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://backboard.railway.com/oauth/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "railway.push_authorization_request",
+   "name": "Pushed authorization request endpoint (rfc 9126)",
+   "description": "Push authorization parameters and receive a `request_uri` to use at `/oauth/auth`, keeping request parameters off the front channel. Optional; standard authorization via `/oauth/auth` also works.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://backboard.railway.com/oauth/request",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "railway.register_oauth_client",
+   "name": "Dynamic client registration (rfc 7591)",
+   "description": "Register an OAuth client dynamically. Used by MCP clients and other agents that don't have a pre-provisioned client id.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "client_name": {
+      "type": "string",
+      "description": ""
+     },
+     "redirect_uris": {
+      "type": "array",
+      "description": ""
+     },
+     "grant_types": {
+      "type": "array",
+      "description": ""
+     },
+     "token_endpoint_auth_method": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://backboard.railway.com/oauth/register",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "client_name",
+     "redirect_uris",
+     "grant_types",
+     "token_endpoint_auth_method"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "railway.start_device_authorization",
+   "name": "Oauth 2 0 device authorization endpoint (rfc 8628)",
+   "description": "Start the device-code flow: returns a `device_code`, a `user_code`, and a `verification_uri` the user visits to approve. Poll `/oauth/token` with grant_type `urn:ietf:params:oauth:grant-type:device_code`. This is how the Railway CLI authenticates.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "client_id": {
+      "type": "string",
+      "description": ""
+     },
+     "scope": {
+      "type": "string",
+      "description": "Space-delimited OAuth scopes."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://backboard.railway.com/oauth/device/auth",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "client_id",
+     "scope"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

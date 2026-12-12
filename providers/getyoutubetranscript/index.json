@@ -1,0 +1,758 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "getyoutubetranscript",
+ "source": "https://getyoutubetranscript.com/openapi.json",
+ "operations": [
+  {
+   "slug": "getyoutubetranscript.create_batch",
+   "name": "Queue transcripts for up to 100 videos",
+   "description": "Returns immediately with a batch_id; transcripts are fetched in the background. Poll GET /batch?id=... or pass webhook_url to be notified when it finishes. The call itself is free: 1 credit is charged per video that returns a transcript, and failed videos are never charged (e.g. 10 videos, 8 with captions = 8 credits; temporary failures are retried for you and never billed). Duplicate videos are f",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Repeat a request with the same key to get the original batch back instead of a new one."
+     },
+     "videos": {
+      "type": "array",
+      "description": "Video URLs or 11-character IDs."
+     },
+     "language": {
+      "type": "string",
+      "description": ""
+     },
+     "timestamps": {
+      "type": "boolean",
+      "description": "Include per-line 'segments' in results."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "Public https URL (port 443) notified on completion."
+     }
+    },
+    "required": [
+     "videos"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://getyoutubetranscript.com/api/v1/batch",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "videos",
+     "language",
+     "timestamps",
+     "webhook_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_batch",
+   "name": "Batch status and a page of results",
+   "description": "Items come back in submission order. Succeeded items include the transcript (and 'segments' if the batch asked for timestamps); failed items carry an error_code such as TRANSCRIPT_DISABLED, VIDEO_UNAVAILABLE, LANGUAGE_NOT_AVAILABLE or PAYMENT_REQUIRED. Free.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "offset": {
+      "type": "integer",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/batch",
+    "path": [],
+    "query": [
+     "id",
+     "offset",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_channel_banner",
+   "name": "Get a channel's banner and avatar",
+   "description": "Costs 1 credit per successful call. The channel's uncropped banner, every crop size YouTube serves, and its avatar. Remembered for a day. has_banner is false for a channel with no banner.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel @handle, URL, or UC... id."
+     }
+    },
+    "required": [
+     "channel"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/channel/banner",
+    "path": [],
+    "query": [
+     "channel"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_channel_latest_videos",
+   "name": "Get a channel's metadata and latest uploads",
+   "description": "Costs 1 credit per successful call. Returns the channel's details (title, handle, description, subscribers, video count, avatar) and its 15 newest uploads, remembered for an hour. For the complete, paginated upload history use /channel/videos instead.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel @handle, channel URL, or UC... id."
+     }
+    },
+    "required": [
+     "channel"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/channel/latest",
+    "path": [],
+    "query": [
+     "channel"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_credits",
+   "name": "Check the remaining credit balance for this key",
+   "description": "Free (0 credits) - still requires an API key and is still rate-limited. Same data the MCP get_credits tool returns. Credits come from two separate buckets - plan_credits_left (this period's plan allowance) and topup_credits_left (purchased top-ups, spent only once the plan allowance is 0) - so check total_credits_left, not plan_credits_left alone, for the real spendable balance.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/credits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_related_videos",
+   "name": "Get the videos you tube suggests next to a video",
+   "description": "Costs 1 credit per successful call. Returns the suggested videos with their id, title, link, channel, views, age, length and thumbnail. Pass an id to /transcript for what it says.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "v": {
+      "type": "string",
+      "description": "YouTube video ID or full URL."
+     }
+    },
+    "required": [
+     "v"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/video/related",
+    "path": [],
+    "query": [
+     "v"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_tik_tok_transcript",
+   "name": "Get a tik tok video's transcript",
+   "description": "Costs 1 credit per successful call. The captions as timed segments, plus the author, description and caption language. Remembered for 7 days. A TikTok without captions is a 404 and is not charged.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "TikTok video URL, short link (vm.tiktok.com/...) or numeric video id."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/tiktok/transcript",
+    "path": [],
+    "query": [
+     "url"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_transcript",
+   "name": "Get a you tube video transcript",
+   "description": "Full transcript for one video, plus title/author/thumbnail metadata. One block of text by default; add 'timestamps=true' to also get 'segments', one {start, duration, text} per caption line (times in seconds). Same credit cost either way. Provenance: language_code is the caption track actually returned and can differ from requested_language (YouTube falls back to the track it has); caption_type is",
+   "input": {
+    "type": "object",
+    "properties": {
+     "v": {
+      "type": "string",
+      "description": "YouTube video URL (full or short) or an 11-character video ID."
+     },
+     "language": {
+      "type": "string",
+      "description": "Caption language code, e.g. 'en', 'es'."
+     },
+     "timestamps": {
+      "type": "boolean",
+      "description": "Set to 'true' to include 'segments': per-line {start, duration, text} timestamps in seconds, e.g. for citing a moment in the video. Off by default because it roughly doubles the response size."
+     },
+     "translate": {
+      "type": "string",
+      "description": "Language code to machine-translate the transcript into, e.g. 'es', 'de', 'zh-CN'. Each caption line is translated in place, so timestamps stay aligned. The response adds 'translated_to'; 'language_code' stays the source track. Same 1-credit cost. Cannot be combined with mode=generate or mode=auto."
+     },
+     "mode": {
+      "type": "string",
+      "description": "'native': captions only (1 credit). 'auto': captions if the video has any (1 credit), otherwise an AI speech-to-text transcript. 'generate': always an AI transcript. AI transcripts cost 3 credits per minute of video (rounded up, minimum 3). With an AI mode, 'language' is the language spoken; omit it to use the video's own audio language.",
+      "enum": [
+       "native",
+       "generate",
+       "auto"
+      ]
+     }
+    },
+    "required": [
+     "v"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/transcript",
+    "path": [],
+    "query": [
+     "v",
+     "language",
+     "timestamps",
+     "translate",
+     "mode"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_transcript_job",
+   "name": "Status or result of an ai transcript job",
+   "description": "Poll this with the job_id from a 202 answer of GET /transcript?mode=generate|auto. Answers 200 with the transcript when the job is done, 202 while it is queued or running, or the job's error (e.g. AI_FAILED, AUDIO_UNAVAILABLE) when it failed; credits are refunded then. Free: the credits were taken when the job started. Only the account that started a job can read it. Jobs are kept 7 days.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The job_id."
+     },
+     "timestamps": {
+      "type": "boolean",
+      "description": "Set to 'true' to include 'segments' in the finished transcript."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/transcript/jobs",
+    "path": [],
+    "query": [
+     "id",
+     "timestamps"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_transcript_languages",
+   "name": "List a video's caption languages",
+   "description": "The caption languages a video offers, creator-uploaded ('manual') and YouTube speech recognition ('auto'), so you can pick one before calling /transcript. One entry per language and caption type. default_language_code is what /transcript returns when no language is given. A video with captions turned off returns an empty list. Costs 1 credit per successful call, like /transcript.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "v": {
+      "type": "string",
+      "description": "YouTube video URL (full or short) or an 11-character video ID."
+     }
+    },
+    "required": [
+     "v"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/transcript/languages",
+    "path": [],
+    "query": [
+     "v"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_video_comments",
+   "name": "Get a page of a video's comments",
+   "description": "Costs 1 credit per successful page. Top comments first: text, commenter, likes, reply count and age. For the next page pass the same 'v' plus 'continuation' (the previous response's data.continuation_token); has_more is false on the last page. A 404 COMMENTS_DISABLED means comments are turned off or the video does not exist.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "v": {
+      "type": "string",
+      "description": "YouTube video ID or full URL."
+     },
+     "continuation": {
+      "type": "string",
+      "description": "Short opaque cursor (data.continuation_token) from the previous page. Expires after 24 hours; a 400 CURSOR_EXPIRED means start again from the first page."
+     }
+    },
+    "required": [
+     "v"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/video/comments",
+    "path": [],
+    "query": [
+     "v",
+     "continuation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_video_details",
+   "name": "Get a video's details",
+   "description": "Costs 1 credit per successful call. Title, description, channel (with subscriber label), views, likes, upload date, duration, thumbnails and tags. views is an exact digit string; likes and subscribers are the rounded labels YouTube shows. Remembered for an hour.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "v": {
+      "type": "string",
+      "description": "YouTube video ID or full URL."
+     }
+    },
+    "required": [
+     "v"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/video",
+    "path": [],
+    "query": [
+     "v"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.get_video_dislikes",
+   "name": "Get a video's estimated likes and dislikes",
+   "description": "Costs 1 credit per successful call. YouTube no longer publishes dislikes, so these are estimates from Return YouTube Dislike (estimated is always true). Remembered for an hour.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "v": {
+      "type": "string",
+      "description": "YouTube video ID or full URL."
+     }
+    },
+    "required": [
+     "v"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/video/dislikes",
+    "path": [],
+    "query": [
+     "v"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.list_channel_playlists",
+   "name": "List a channel's playlists",
+   "description": "The channel's Playlists tab, paginated. Pass a playlist's id to /playlist to list its videos. Provide 'channel' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel @handle, URL, or UC... id. Required unless 'continuation' is set."
+     },
+     "continuation": {
+      "type": "string",
+      "description": "Short opaque cursor (data.continuation_token) from the previous page. Expires after 24 hours; a 400 CURSOR_EXPIRED means start again from the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/channel/playlists",
+    "path": [],
+    "query": [
+     "channel",
+     "continuation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.list_channel_posts",
+   "name": "List a channel's community posts",
+   "description": "The channel's Posts tab, paginated: text, links, likes, comments and the attached image or poll. Provide 'channel' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel @handle, URL, or UC... id. Required unless 'continuation' is set."
+     },
+     "continuation": {
+      "type": "string",
+      "description": "Short opaque cursor (data.continuation_token) from the previous page. Expires after 24 hours; a 400 CURSOR_EXPIRED means start again from the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/channel/posts",
+    "path": [],
+    "query": [
+     "channel",
+     "continuation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.list_channel_videos",
+   "name": "List every video a channel has uploaded",
+   "description": "The channel's full upload list, paginated - not just the home-tab shelf /channel/latest returns. Provide 'channel' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page. 'tab' and 'sort' choose the list and its order; they apply to a first page only, since a continuation already carries them.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel @handle, URL, or UC... id. Required unless 'continuation' is set."
+     },
+     "tab": {
+      "type": "string",
+      "description": "Which list: 'videos' (uploads), 'shorts', or 'streams' (the Live tab). First page only.",
+      "enum": [
+       "videos",
+       "shorts",
+       "streams"
+      ]
+     },
+     "sort": {
+      "type": "string",
+      "description": "Order: 'latest', 'popular' or 'oldest'. First page only.",
+      "enum": [
+       "latest",
+       "popular",
+       "oldest"
+      ]
+     },
+     "continuation": {
+      "type": "string",
+      "description": "Short opaque cursor (data.continuation_token) from the previous page. Expires after 24 hours; a 400 CURSOR_EXPIRED means start again from the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/channel/videos",
+    "path": [],
+    "query": [
+     "channel",
+     "tab",
+     "sort",
+     "continuation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.list_playlist_videos",
+   "name": "List every video in a playlist",
+   "description": "Fully paginated. Provide 'list' for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page. The token is opaque - don't inspect or construct it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list": {
+      "type": "string",
+      "description": "Playlist ID or URL. Required unless 'continuation' is set."
+     },
+     "continuation": {
+      "type": "string",
+      "description": "Short opaque cursor (data.continuation_token) from the previous page. Expires after 24 hours; a 400 CURSOR_EXPIRED means start again from the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/playlist",
+    "path": [],
+    "query": [
+     "list",
+     "continuation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.request_signup_otp",
+   "name": "Agent self signup, step 1: request an email otp",
+   "description": "No API key required - this is how a new caller gets one. Sends a 6-digit code good for 10 minutes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://getyoutubetranscript.com/api/v1/signup",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.resolve_channel_handle",
+   "name": "Resolve a channel handle url to a channel id",
+   "description": "Costs 1 credit per successful call. The answer for a handle is remembered for a week.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "handle": {
+      "type": "string",
+      "description": "Channel @handle, channel URL, or UC... id."
+     }
+    },
+    "required": [
+     "handle"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/resolve",
+    "path": [],
+    "query": [
+     "handle"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.search_channel_videos",
+   "name": "Search within one channel's videos",
+   "description": "Provide ('channel' and 'q') for a first page, or 'continuation' (from a previous response's data.continuation_token) to fetch the next page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel @handle, URL, or UC... id. Required unless 'continuation' is set."
+     },
+     "q": {
+      "type": "string",
+      "description": "Query to search within the channel. Required unless 'continuation' is set."
+     },
+     "continuation": {
+      "type": "string",
+      "description": "Short opaque cursor (data.continuation_token) from the previous page. Expires after 24 hours; a 400 CURSOR_EXPIRED means start again from the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/channel/search",
+    "path": [],
+    "query": [
+     "channel",
+     "q",
+     "continuation"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.search_youtube",
+   "name": "Search you tube videos or channels",
+   "description": "Provide 'q' for a first page, or 'page_token' (from a previous response's data.continuation_token) to continue. 'type' restricts results to one kind - it does not mix both.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Search query. Required unless 'page_token' is set."
+     },
+     "page_token": {
+      "type": "string",
+      "description": "Short opaque cursor (data.continuation_token) from the previous page. Do not construct it. Expires after 24 hours; a 400 CURSOR_EXPIRED means start again from the first page."
+     },
+     "type": {
+      "type": "string",
+      "description": "'video' (default) or 'channel'.",
+      "enum": [
+       "video",
+       "channel"
+      ]
+     },
+     "country": {
+      "type": "string",
+      "description": "Two-letter region code, e.g. us."
+     },
+     "language": {
+      "type": "string",
+      "description": "Result language hint, e.g. en."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Max results for this page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://getyoutubetranscript.com/api/v1/search",
+    "path": [],
+    "query": [
+     "q",
+     "page_token",
+     "type",
+     "country",
+     "language",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "getyoutubetranscript.verify_signup_otp",
+   "name": "Agent self signup, step 2: verify the otp and mint an api key",
+   "description": "On success, creates the account if it does not exist yet (or signs in an existing one) and returns a freshly minted API key. The raw key is shown once - store it, it cannot be retrieved again.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     },
+     "otp": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": "Optional display name for a new account. Ignored if the account already has a name."
+     }
+    },
+    "required": [
+     "email",
+     "otp"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://getyoutubetranscript.com/api/v1/signup/verify",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email",
+     "otp",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

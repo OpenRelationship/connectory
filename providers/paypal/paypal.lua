@@ -10,7 +10,7 @@ return {
   provider = "paypal",
   name = "Paypal",
   base = "https://api-m.paypal.com",
-  docs = "https://nango.dev/docs/integrations/all/paypal",
+  docs = "https://nango.dev/docs/api-integrations/paypal",
   auth = {
     kind = "oauth",
     header = "authorization",

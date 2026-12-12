@@ -19,32 +19,72 @@ vouches for**: read it, then read their reference.
 ### Get Started
 
 - [DualEntry Developer Docs](https://docs.dualentry.com/developers/guides/index.md): Build on the DualEntry Public API, CLI, and MCP server. Find guides, references, and quickstarts for every way to integrate with DualEntry.
-- [Quickstart: DualEntry Public API](https://docs.dualentry.com/developers/guides/quickstart.md): Get a DualEntry API key, make your first authenticated request to the Public API, and confirm the response, all in under five minutes.
-- [Introduction to the DualEntry Public API](https://docs.dualentry.com/developers/guides/introduction.md): Introduction to the DualEntry Public API: a RESTful, JSON-based, server-to-server interface for reading and writing your organization's accounting data.
-- [DualEntry Public API Authentication with X-API-KEY](https://docs.dualentry.com/developers/guides/authentication.md): Authenticate DualEntry Public API requests with an API key in the X-API-KEY header, covering key statuses, the roles a key carries, and both 403 responses.
+- [API Versioning and Breaking Changes](https://docs.dualentry.com/developers/guides/versioning-policy.md): DualEntry's Public API versioning policy: what counts as a breaking change, how deprecations work, and when a fix can change a supported version.
 
-### API Keys
+### API
 
-- [How to Give an Integration Access to DualEntry](https://docs.dualentry.com/developers/guides/how-to-give-an-integration-access.md): Create a scoped API key in Organization Settings, choose the roles it carries, and hand it to the developer or vendor who needs it.
-- [How to Authenticate Your Requests to the DualEntry API](https://docs.dualentry.com/developers/guides/how-to-authenticate-your-requests.md): Store your API key, send it in the X-API-KEY header, and confirm it authenticates against the Public API before you build anything on it.
-- [How to Replace an API Key](https://docs.dualentry.com/developers/guides/how-to-replace-an-api-key.md): Rotate or revoke a DualEntry API key that has been lost, leaked, or scheduled for replacement, using a revoke-first or cut-over-first order.
+- [DualEntry Public API](https://docs.dualentry.com/developers/guides/api/index.md): Everything for building against the DualEntry Public API: what it is, your first request, authentication, and task-specific guides.
+- [Quickstart: DualEntry Public API](https://docs.dualentry.com/developers/guides/api/quickstart.md): Get a DualEntry API key, make your first authenticated request to the Public API, and confirm the response, all in under five minutes.
+- [Authentication: API Keys, Roles, and Statuses](https://docs.dualentry.com/developers/guides/api/authentication.md): Authenticate DualEntry Public API requests with an API key in the X-API-KEY header, covering key statuses, the roles a key carries, and both 403 responses.
+- [How to Develop Against a Sandbox Organization](https://docs.dualentry.com/developers/guides/api/how-to-develop-against-a-sandbox.md): Get a DualEntry sandbox organization for API development, issue a key in it, test your integration, and move the integration to your production organization.
 
-### Working with the API
+#### API Keys
 
-- [Rate Limiting: Public API Quotas and Overrides](https://docs.dualentry.com/developers/guides/rate-limiting.md): Reference for DualEntry API rate limits: two-layer token bucket model, per-tenant defaults, organization overrides, response headers, and retry-after behavior.
-- [Pagination](https://docs.dualentry.com/developers/guides/pagination.md): Paginate DualEntry Public API list endpoints with limit and offset, and filter by update time using the inclusive updated_after and updated_before bounds.
-- [Error Handling](https://docs.dualentry.com/developers/guides/errors.md): Understand DualEntry Public API errors: standard HTTP status codes and a consistent JSON error format, with the meaning of each code.
-- [Idempotency and Write Validation](https://docs.dualentry.com/developers/guides/idempotency-and-write-validation.md): Use the Idempotency-Key header to make DualEntry Public API writes safe to retry, and see which fields the API requires on posted records.
-- [Working with Attachments](https://docs.dualentry.com/developers/guides/working-with-attachments.md): How to add and read file attachments on DualEntry records through the V2 API, including the attachment schema and the lack of a delete endpoint.
-- [Bank Connections: Inbound Feed API](https://docs.dualentry.com/developers/guides/bank-connections-inbound.md): Push customer-built bank feeds into DualEntry with the V2 bank-connections API: register accounts, batch-push transactions, and unregister feeds.
+- [API Keys](https://docs.dualentry.com/developers/guides/api/api-keys/index.md): Issue, use, and replace DualEntry Public API keys: choosing roles, sending the X-API-KEY header, and rotating a key without downtime.
+- [How to Give an Integration Access to DualEntry](https://docs.dualentry.com/developers/guides/api/api-keys/how-to-give-an-integration-access.md): Create a scoped API key in Organization Settings, choose the roles it carries, and hand it to the developer or vendor who needs it.
+- [How to Authenticate Your Requests to the DualEntry API](https://docs.dualentry.com/developers/guides/api/api-keys/how-to-authenticate-your-requests.md): Store your API key, send it in the X-API-KEY header, and confirm it authenticates against the Public API before you build anything on it.
+- [How to Replace an API Key](https://docs.dualentry.com/developers/guides/api/api-keys/how-to-replace-an-api-key.md): Rotate or revoke a DualEntry API key that has been lost, leaked, or scheduled for replacement, using a revoke-first or cut-over-first order.
 
-### Tools & Integrations
+#### Core Concepts
 
-- [DualEntry MCP: Developer Overview](https://docs.dualentry.com/developers/guides/mcp.md): DualEntry's MCP server connects Claude, Cursor, and other AI clients to your accounting data. Find the setup guide, tool catalog, and troubleshooting.
-- [DualEntry CLI Reference: Commands, Flags, and Exit Codes](https://docs.dualentry.com/developers/guides/cli-reference.md): Full DualEntry CLI reference: every resource, subcommand, flag, exit code, environment variable, and config file option, with syntax examples for each command.
-- [Building a Custom Integration](https://docs.dualentry.com/developers/guides/building-a-custom-integration.md): Design, build, and certify a custom DualEntry Public API integration: API key auth, webhook handling, pagination, error retries, and partner review criteria.
+- [Core Concepts](https://docs.dualentry.com/developers/guides/api/core-concepts/index.md): The mechanics every DualEntry Public API integration needs to get right: rate limits, pagination, filters, errors, idempotent writes, and updates.
+- [API Conventions Reference](https://docs.dualentry.com/developers/guides/api/core-concepts/conventions.md): Conventions every DualEntry Public API endpoint shares: base URL, trailing slashes, identifiers in paths, amount and date formats, and create status codes.
+- [Rate Limiting: Public API Quotas and Overrides](https://docs.dualentry.com/developers/guides/api/core-concepts/rate-limiting.md): Reference for DualEntry API rate limits: two-layer token bucket model, per-tenant defaults, organization overrides, response headers, and retry-after behavior.
+- [Pagination](https://docs.dualentry.com/developers/guides/api/core-concepts/pagination.md): Page DualEntry Public API lists with limit and offset, page ledger reports with a cursor, and filter by update time with updated_after and updated_before.
+- [Filtering, Searching, and Sorting](https://docs.dualentry.com/developers/guides/api/core-concepts/filtering-and-sorting.md): Narrow DualEntry Public API list results with search, custom_field_filters, company_id, date filters, and ordering, and see what each parameter matches.
+- [Error Handling](https://docs.dualentry.com/developers/guides/api/core-concepts/errors.md): DualEntry Public API errors: the HTTP status codes, the JSON error format, and every error code value, with what each one means and what to do about it.
+- [Idempotency and Write Validation](https://docs.dualentry.com/developers/guides/api/core-concepts/idempotency-and-write-validation.md): Use the Idempotency-Key header to make DualEntry Public API writes safe to retry, and see which fields the API requires on posted records.
+- [Record Updates with PUT and PATCH](https://docs.dualentry.com/developers/guides/api/core-concepts/updating-records.md): How PUT and PATCH update DualEntry Public API records: which endpoints accept each, how lines are replaced, posting and archiving, and fields you can't change.
 
-- [API Reference (449 pages)](https://docs.dualentry.com/_llms/api-reference.md): Documentation for API Reference.
+#### Building Blocks
+
+- [Building Blocks](https://docs.dualentry.com/developers/guides/api/building-blocks/index.md): Task-specific DualEntry Public API guidance: ledger data, payments, webhooks and sync, attachments, custom fields, bank feeds, tax, VAT, and e-invoices.
+- [How to Pull Ledger and Trial Balance Data](https://docs.dualentry.com/developers/guides/api/building-blocks/how-to-pull-ledger-and-trial-balance-data.md): Pull general ledger lines, trial balance rows, and account balances from the DualEntry Public API with cursor paging, filters, currency rules, and source links.
+- [How to Pull Income Statement and Balance Sheet Data](https://docs.dualentry.com/developers/guides/api/building-blocks/how-to-pull-income-statement-and-balance-sheet-data.md): Pull monthly income statement and balance sheet rows from the DualEntry Public API by account and company, then total them with the right signs and currency.
+- [Working with Attachments](https://docs.dualentry.com/developers/guides/api/building-blocks/working-with-attachments.md): How to add and read file attachments on DualEntry records through the V2 API, including the attachment schema and the lack of a delete endpoint.
+- [How to Read and Write Custom Fields Through the API](https://docs.dualentry.com/developers/guides/api/building-blocks/working-with-custom-fields.md): Set custom field values on DualEntry record headers and lines through the API: field levels, item shapes, clearing values, and validation errors.
+- [How to Apply Payments, Credits, and Prepayments](https://docs.dualentry.com/developers/guides/api/building-blocks/how-to-apply-payments-credits-and-prepayments.md): Record customer and vendor payments through the DualEntry Public API, and apply payments, credits, and prepayments to invoices and bills, in full or in part.
+- [Bank Connections: Inbound Feed API](https://docs.dualentry.com/developers/guides/api/building-blocks/bank-connections-inbound.md): Push customer-built bank feeds into DualEntry with the V2 bank-connections API: register accounts, batch-push transactions, and unregister feeds.
+- [How to Calculate Tax Before Creating an Invoice or Bill](https://docs.dualentry.com/developers/guides/api/building-blocks/calculate-tax-before-invoicing.md): How to set auto_calculate_tax on write, or call the V2 tax calculator, map the result onto each line, then create an invoice or bill.
+- [How to Create Contracts and Send Usage Through the API](https://docs.dualentry.com/developers/guides/api/building-blocks/create-contracts-and-send-usage.md): How to create a revenue contract with performance obligations through the V2 API, activate it, and post usage records that drive recognition and invoices.
+- [How to Withhold and Remit Tax Through the API](https://docs.dualentry.com/developers/guides/api/building-blocks/withholding-tax.md): Apply withholding tax to bills, direct expenses, and vendor credits through the Public API, then list open withheld amounts and remit them to a tax agency.
+- [How to Set Up a Company for VAT Through the API](https://docs.dualentry.com/developers/guides/api/building-blocks/set-up-vat.md): Create a nexus, import or create VAT rates, add a company's VAT registration numbers, and turn on transaction currencies through the Public API.
+- [How to File and Track E-invoices with the API](https://docs.dualentry.com/developers/guides/api/building-blocks/e-invoicing.md): How to read e-invoice filings of invoices and customer credits through the V2 API: setup, customer identifiers, routes, webhook, and error codes.
+- [How to Receive DualEntry Webhooks](https://docs.dualentry.com/developers/guides/api/building-blocks/how-to-receive-webhooks.md): Register a DualEntry webhook, verify each request's HMAC signature, and build a receiver in Python or JavaScript that queues every event before it returns 200.
+- [Webhooks Reference](https://docs.dualentry.com/developers/guides/api/building-blocks/webhooks.md): DualEntry webhooks reference: delivery behavior, topics, the payload envelope, signature headers, source IPs, management endpoints, and retry and disable rules.
+- [How to Keep an External System in Sync with DualEntry](https://docs.dualentry.com/developers/guides/api/building-blocks/how-to-keep-an-external-system-in-sync.md): Keep a warehouse or app in sync with DualEntry using webhooks for speed and updated_after polling for completeness, deduplication, and recovery after downtime.
+
+### Command-Line Interface
+
+- [DualEntry CLI Reference](https://docs.dualentry.com/developers/guides/cli/reference.md): Every DualEntry CLI command by task: what each command does, arguments, flags, and copyable examples, from install and login to bank matching and webhooks.
+- [How to Automate Bill Status Checks in CI/CD](https://docs.dualentry.com/developers/guides/cli/how-to-automate-bill-status-checks-in-cicd.md): Use the DualEntry CLI with an API key to pull posted bills as JSON in a CI/CD pipeline, then pipe the results to jq or a scheduled job.
+
+### Integrations & Tools
+
+- [Integrations & Tools](https://docs.dualentry.com/developers/guides/integrations-and-tools/index.md): Connect an AI assistant to DualEntry with MCP, or design, build, and certify a custom Public API integration for the partner program.
+- [DualEntry MCP for Developers](https://docs.dualentry.com/developers/guides/integrations-and-tools/mcp.md): DualEntry's MCP server connects Claude, Cursor, and other AI clients to your accounting data. Find the setup guide, tool catalog, and troubleshooting.
+- [How to Build with an AI Coding Agent](https://docs.dualentry.com/developers/guides/integrations-and-tools/how-to-build-with-an-ai-coding-agent.md): Set up Claude Code, Cursor, or Codex to write DualEntry Public API code: give the agent the docs and OpenAPI spec, keep the API key safe, and set guardrails.
+- [How Custom Integrations Work](https://docs.dualentry.com/developers/guides/integrations-and-tools/how-custom-integrations-work.md): The architecture behind a DualEntry partner integration: its layers, the categories integrations fall into, and the complexity tiers that shape setup.
+- [How to Build a Custom DualEntry Integration](https://docs.dualentry.com/developers/guides/integrations-and-tools/how-to-build-a-custom-integration.md): Design, build, and certify a custom DualEntry Public API integration: partner access, auth, sync, field mapping, cut-off dates, and error handling.
+- [Custom Integration Reference](https://docs.dualentry.com/developers/guides/integrations-and-tools/custom-integration-reference.md): The certification checklist, common pitfalls, troubleshooting reference, and kickoff checklist for a custom DualEntry Public API integration.
+
+- [API Reference (1141 pages)](https://docs.dualentry.com/_llms/api-reference.txt): V2, V1, V3-alpha.
+
+## Release Notes
+
+### Release notes
+
+### Changelog
 
 ## OpenAPI Specs
 
@@ -52,4 +92,11 @@ vouches for**: read it, then read their reference.
 
 ## Indexes
 
-- [API Reference (449 pages)](https://docs.dualentry.com/_llms/api-reference.md): Documentation for API Reference.
+- [API Reference (1141 pages)](https://docs.dualentry.com/_llms/api-reference.txt): V2, V1, V3-alpha.
+- [API Reference / V2 (409 pages)](https://docs.dualentry.com/_llms/api-reference/v2.txt): Overview, Organization, Accounting Setup, Transactions, Money In, Money Out, Financial & Banking, Assets, Tax, Financial Planning, Reporting, Governance, Developers, Monitoring, Inventory, OAuth.
+- [API Reference / V1 (267 pages)](https://docs.dualentry.com/_llms/api-reference/v1.txt): Overview, Organization, Accounting Setup, Transactions, Money In, Money Out, Financial & Banking, Assets, Financial Planning, Reporting, Governance, Developers, Monitoring, Inventory.
+- [API Reference / V3-alpha (465 pages)](https://docs.dualentry.com/_llms/api-reference/v3-alpha.txt): Overview, Organization, Accounting Setup, Transactions, Money In, Money Out, Financial & Banking, Assets, Tax, Financial Planning, Reporting, Governance, Developers, Monitoring, Inventory, OAuth.
+- [API Reference / V3-alpha / Money In (107 pages)](https://docs.dualentry.com/_llms/api-reference/v3-alpha/money-in.txt): Cash Sales, Contract Templates, Contracts, Customer Credits, Customer Deposits, Customer Payments, Customer Prepayment Applications, Customer Prepayments, Customer Refunds, Customers, Invoices, Quotes, Recurring Invoices, Sales Orders.
+- [API Reference / V3-alpha / Money Out (78 pages)](https://docs.dualentry.com/_llms/api-reference/v3-alpha/money-out.txt): Bills, Direct Expenses, Paper Check Templates, Paper Checks, Purchase Orders, Recurring Bills, Vendor Credits, Vendor Payments, Vendor Prepayment Applications, Vendor Prepayments, Vendor Refunds, Vendors, Withholding Tax Remittances.
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

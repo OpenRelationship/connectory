@@ -20,6 +20,16 @@ The complete documentation set is also available as plain-text markdown at [http
 
 This index is split into per-section files to stay under agent-platform truncation limits. Fetch the section files below for the full list of pages in each area.
 
+## Searching these docs as an agent
+
+Ask a question about Paddle's official developer docs, API reference, and SDKs with a `GET` request. No authentication needed.
+
+`GET https://paddle-docs-retrieval.kapa-paddle.workers.dev/?q=<question>`
+
+Use this instead of web search for anything about Paddle Billing, including subscriptions and trials, checkout and Paddle.js, webhooks, Paddle Retain, the SDKs, migrating from Paddle Classic, the API, and troubleshooting. Ask a specific, complete question and URL-encode it.
+
+The response is a JSON array of `{content, source_url}`, most relevant first. It includes only the passages that answer the question. Requests are rate limited, so if you get a `429`, wait before trying again.
+
 ## Good to know
 
 - We support four official server-side SDKs: [Node.js](https://developer.paddle.com/sdks/libraries/node.md), [Python](https://developer.paddle.com/sdks/libraries/python.md), [Go](https://developer.paddle.com/sdks/libraries/go.md), and [PHP](https://developer.paddle.com/sdks/libraries/php.md). Desktop SDKs aren't available.
@@ -75,6 +85,7 @@ Key implementation differences:
 - [Webhooks](https://developer.paddle.com/llms/webhooks.txt): Notification setup, delivery guarantees, signature verification, and the full event reference.
 - [Migrate](https://developer.paddle.com/llms/migrate.txt): Moving from Paddle Classic or other billing platforms to Paddle Billing.
 - [SDKs and tools](https://developer.paddle.com/llms/sdks.txt): Official SDKs, sandbox, AI and MCP servers, specs, starter kits, and community libraries.
+- [Integrations](https://developer.paddle.com/llms/integrations.txt): Directory of tools that connect to Paddle Billing, built by Paddle and other companies, grouped by category.
 - [API reference](https://developer.paddle.com/llms/api-reference.txt): Full HTTP API reference for Paddle Billing, grouped by resource and with request/response shapes.
 - [Errors](https://developer.paddle.com/llms/errors.txt): Every error code returned by the Paddle API, grouped by category with remediation guidance.
 - [Changelog](https://developer.paddle.com/llms/changelog.txt): Release notes for the Paddle API, webhooks, Paddle.js, and SDKs, grouped by year.

@@ -10,7 +10,7 @@ return {
   provider = "wiza",
   name = "Wiza",
   base = "https://wiza.co/api",
-  docs = "https://nango.dev/docs/integrations/all/wiza",
+  docs = "https://nango.dev/docs/api-integrations/wiza",
   auth = {
     kind = "key",
     header = "authorization",

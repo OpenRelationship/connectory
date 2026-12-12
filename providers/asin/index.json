@@ -1,0 +1,775 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "asin",
+ "source": "https://asin.dev/openapi.json",
+ "operations": [
+  {
+   "slug": "asin.add_channel",
+   "name": "Add a chat channel",
+   "description": "Adds a Discord or Slack incoming webhook, or a Telegram bot and chat, at most 5 per account. Only these services' own addresses are accepted. Anyone with the address or token can post in that chat: it is stored encrypted, and adding one through the API is logged. Send a test next. A webhook's address or a bot's token is never sent back: only its last characters (ending_in). Needs a plan or a credi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "service": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "discord",
+       "slack",
+       "telegram"
+      ]
+     },
+     "url": {
+      "type": "string",
+      "description": "Discord or Slack: the incoming webhook's address"
+     },
+     "chat_id": {
+      "type": "string",
+      "description": "Telegram: the chat's id (a number, -100\u2026 for a group) or @channel"
+     },
+     "receives": {
+      "type": "object",
+      "description": "What the channel receives. Every alert when a field is left out; account notices only when asked for."
+     }
+    },
+    "required": [
+     "service"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.asin.dev/api/v1/channels",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "service",
+     "url",
+     "chat_id",
+     "receives"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.check_product",
+   "name": "Check the price now",
+   "description": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=true the answer waits for it. Read last_error if it didn't go through.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "wait": {
+      "type": "boolean",
+      "description": "Answer once the check is done (up to 45 seconds). Counts as a history read (600 per hour)."
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.asin.dev/api/v1/products/{id}/check",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "wait"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.delete_product",
+   "name": "Stop tracking a product",
+   "description": "Removes the product and its price history.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.asin.dev/api/v1/products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.fetch_offers",
+   "name": "Read every offer from amazon",
+   "description": "Reads the offers on Amazon for 1 credit, refunded if it doesn't answer. A read made in the last 3 hours, by anyone, is returned instead, for free (charged: false). The answer is the same as GET /offers.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "asin": {
+      "type": "string",
+      "description": "10-character ASIN"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Amazon store, e.g. com for amazon.com",
+      "enum": [
+       "com",
+       "co.uk",
+       "de",
+       "fr",
+       "it",
+       "es",
+       "ca",
+       "co.jp",
+       "com.br",
+       "com.mx",
+       "in"
+      ]
+     },
+     "refresh": {
+      "type": "boolean",
+      "description": "Read Amazon again unless the last read is under 5 minutes old (1 credit)"
+     }
+    },
+    "required": [
+     "asin"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.asin.dev/api/v1/offers",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "asin",
+     "marketplace",
+     "refresh"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.get_account",
+   "name": "Plan and remaining credits",
+   "description": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read, and the API and MCP requests made this month out of the plan's. Not counted as a request. Requests are counted per calendar month (UTC) and per minute, in the space a key works in, on its owner's plan: 200 a",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.asin.dev/api/v1/account",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.get_asin_history",
+   "name": "Price history of any asin",
+   "description": "Every price Asin read for an ASIN on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't part of it. A history of more than 5000 points is thinned evenly, keeping its first and last point. No credit is used and nothing is read from Amazon, so an ASIN nobody trac",
+   "input": {
+    "type": "object",
+    "properties": {
+     "asin": {
+      "type": "string",
+      "description": "10-character ASIN"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Amazon store, e.g. com for amazon.com",
+      "enum": [
+       "com",
+       "co.uk",
+       "de",
+       "fr",
+       "it",
+       "es",
+       "ca",
+       "co.jp",
+       "com.br",
+       "com.mx",
+       "in"
+      ]
+     },
+     "days": {
+      "type": "integer",
+      "description": "History period in days. The free plan reads the last 30: history_days says which period was returned."
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "asin"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.asin.dev/api/v1/history",
+    "path": [],
+    "query": [
+     "asin",
+     "marketplace",
+     "days"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.get_offers",
+   "name": "Offers already known",
+   "description": "Who sells the product and at what price, as last read, cheapest first, with Amazon's own price and the cheapest new and used offers (used is only known for Amazon's own outlet). Free: this never reads Amazon or spends a credit. When nobody read this product's offers yet, the list is empty and fetched_at is null: POST /offers reads them.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "asin": {
+      "type": "string",
+      "description": "10-character ASIN"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Amazon store, e.g. com for amazon.com",
+      "enum": [
+       "com",
+       "co.uk",
+       "de",
+       "fr",
+       "it",
+       "es",
+       "ca",
+       "co.jp",
+       "com.br",
+       "com.mx",
+       "in"
+      ]
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "asin"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.asin.dev/api/v1/offers",
+    "path": [],
+    "query": [
+     "asin",
+     "marketplace"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.get_product",
+   "name": "Get a product and its price history",
+   "description": "The product's latest state and every price read of the period, oldest first. The history covers every read of this ASIN on this marketplace, including those made before you added it, so a product added today can come with months of prices; created_at says when you added it. A price the store gave in another currency than the marketplace's isn't part of it. A history of more than 5000 points is thi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "days": {
+      "type": "integer",
+      "description": "History period in days. The free plan reads the last 30: history_days says which period was returned."
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.asin.dev/api/v1/products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "days"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.list_channels",
+   "name": "List your chat channels",
+   "description": "Where your alerts go besides email: Discord or Slack webhooks and Telegram chats, with what each receives and whether it was stopped. A webhook's address or a bot's token is never sent back: only its last characters (ending_in). Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.asin.dev/api/v1/channels",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.list_products",
+   "name": "List tracked products",
+   "description": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with asin (and marketplace) to know if a product is tracked, or with filter to get the same lists as the app's tabs.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "asin": {
+      "type": "string",
+      "description": "Only this ASIN"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Only this Amazon store",
+      "enum": [
+       "com",
+       "co.uk",
+       "de",
+       "fr",
+       "it",
+       "es",
+       "ca",
+       "co.jp",
+       "com.br",
+       "com.mx",
+       "in"
+      ]
+     },
+     "filter": {
+      "type": "string",
+      "description": "Only the products of one of the app's watchlist filters. all: Every tracked product (default). drops: Cheaper now than when the product was added. target: At or below its target price. out_of_stock: No offer at the last check. attention: The last check didn't go through (last_error is set): no credits, not found or Amazon unavailable. paused: Paused by you: not checked, not charged.",
+      "enum": [
+       "all",
+       "drops",
+       "target",
+       "out_of_stock",
+       "attention",
+       "paused"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Products per page"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.asin.dev/api/v1/products",
+    "path": [],
+    "query": [
+     "asin",
+     "marketplace",
+     "filter",
+     "page",
+     "limit"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.remove_channel",
+   "name": "Remove a chat channel",
+   "description": "Deletes the channel, its address or token and its history.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.asin.dev/api/v1/channels/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.search_amazon",
+   "name": "Search amazon",
+   "description": "Amazon search results (up to 60, sponsored included), to find the ASIN of a product. Free, limited to 30 searches per hour.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Keywords"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Amazon store, e.g. com for amazon.com",
+      "enum": [
+       "com",
+       "co.uk",
+       "de",
+       "fr",
+       "it",
+       "es",
+       "ca",
+       "co.jp",
+       "com.br",
+       "com.mx",
+       "in"
+      ]
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.asin.dev/api/v1/search",
+    "path": [],
+    "query": [
+     "query",
+     "marketplace"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.test_channel",
+   "name": "Send a test message",
+   "description": "Posts a short test message to the channel, at most once every 20 seconds (rate_limited otherwise). A failed test doesn't count against the channel. Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.asin.dev/api/v1/channels/{id}/test",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.track_product",
+   "name": "Track a product",
+   "description": "Adds an ASIN, an Amazon link or a short link (amzn.to, a.co\u2026) to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seconds). Each price check of a tracked product costs 1 credit; a product checked daily uses about 30 credits a month. Each alert email costs 60 cr",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "product": {
+      "type": "string",
+      "description": "ASIN (B09DFCB66S) or Amazon product link."
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Amazon store, e.g. com for amazon.com. A product link sets it on its own.",
+      "enum": [
+       "com",
+       "co.uk",
+       "de",
+       "fr",
+       "it",
+       "es",
+       "ca",
+       "co.jp",
+       "com.br",
+       "com.mx",
+       "in"
+      ]
+     },
+     "target_price": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it."
+     },
+     "interval_minutes": {
+      "type": "integer",
+      "description": "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.",
+      "enum": [
+       5,
+       30,
+       60,
+       360,
+       720,
+       1440
+      ]
+     },
+     "wait": {
+      "type": "boolean",
+      "description": "Answer once the first check is done (up to 45 seconds). Counts as a history read (600 per hour)."
+     }
+    },
+    "required": [
+     "product"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.asin.dev/api/v1/products",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "product",
+     "marketplace",
+     "target_price",
+     "interval_minutes",
+     "wait"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.update_channel",
+   "name": "Turn a channel on or off, or choose what it receives",
+   "description": "enabled: false stops it; true starts it again, its failures counted from zero. receives replaces what it receives. Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": ""
+     },
+     "receives": {
+      "type": "object",
+      "description": "What the channel receives. Every alert when a field is left out; account notices only when asked for."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.asin.dev/api/v1/channels/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "enabled",
+     "receives"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "asin.update_product",
+   "name": "Change alerts and checks",
+   "description": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back in stock, target price) email for the first 5 products added among the active ones with an alert set; the others stay tracked, without emails (alerts_paused: true), until one of those has its alert turned off or is paused. A plan or a credit pack alerts on every product. alert_on",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "target_price": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it."
+     },
+     "interval_minutes": {
+      "type": "integer",
+      "description": "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.",
+      "enum": [
+       5,
+       30,
+       60,
+       360,
+       720,
+       1440
+      ]
+     },
+     "alert_on_drop": {
+      "type": "boolean",
+      "description": "Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)"
+     },
+     "paused": {
+      "type": "boolean",
+      "description": "Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.asin.dev/api/v1/products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "target_price",
+     "interval_minutes",
+     "alert_on_drop",
+     "paused"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

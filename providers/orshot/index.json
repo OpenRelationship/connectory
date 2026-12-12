@@ -1,0 +1,5982 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "orshot",
+ "source": "https://orshot.com/openapi.json",
+ "operations": [
+  {
+   "slug": "orshot.ai_presets_list",
+   "name": "List ai presets",
+   "description": "The role and look presets for AI video, with preview clips, plus the current AI credit rate card.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/ai/presets",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.ai_video_estimate",
+   "name": "Estimate ai video credits",
+   "description": "Send the same body as Generate an AI Video and get the credits it would cost, without generating anything.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "What to generate."
+     },
+     "imageRef": {
+      "type": "string",
+      "description": "Reference image for animation or speech."
+     },
+     "script": {
+      "type": "string",
+      "description": "Spoken text; its length decides the clip length for speech."
+     },
+     "duration": {
+      "type": "number",
+      "description": "Any whole number of seconds from 3 to 15, capped by your plan."
+     },
+     "fullHd": {
+      "type": "boolean",
+      "description": "1080p output at 2x credits."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/ai/video/estimate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt",
+     "imageRef",
+     "script",
+     "duration",
+     "fullHd"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.ai_video_generate",
+   "name": "Generate an ai video",
+   "description": "Generate a short clip from a prompt, animate an image, or make a photo speak. Billed in AI credits per second; returns a job to poll.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "What to generate. Optional when you only animate an image or make it speak."
+     },
+     "imageRef": {
+      "type": "string",
+      "description": "Reference image: the first frame to animate, or the portrait for speech. An https URL, a data URI, a brand asset reference like `brand:image:123`, or a `gen://` reference."
+     },
+     "lastImageRef": {
+      "type": "string",
+      "description": "Reference image for the last frame of a transition."
+     },
+     "references": {
+      "type": "array",
+      "description": "Extra style or product images, same formats as `imageRef`."
+     },
+     "script": {
+      "type": "string",
+      "description": "Text the person should say. Runs through text to speech first (1 AI credit per started 10 seconds, 2 for premium voices)."
+     },
+     "voice": {
+      "type": "string",
+      "description": "Voice id for the script. See the voice catalog on the audio endpoints."
+     },
+     "audio": {
+      "type": "string",
+      "description": "Your own audio track instead of a script."
+     },
+     "consent": {
+      "type": "boolean",
+      "description": "Required for speech. Confirms you may use this person's likeness."
+     },
+     "duration": {
+      "type": "number",
+      "description": "Any whole number of seconds from 3 to 15, capped by your plan. Default 5. Speech follows the audio length."
+     },
+     "preset": {
+      "type": "string",
+      "description": "Role preset id from [List AI Presets](/docs/api-reference/ai-presets-list). Default `cinematic-scene`."
+     },
+     "look": {
+      "type": "string",
+      "description": "Look preset id from [List AI Presets](/docs/api-reference/ai-presets-list)."
+     },
+     "aspect": {
+      "type": "string",
+      "description": "`1:1`, `16:9`, `9:16`, `4:3` or `3:4`."
+     },
+     "fullHd": {
+      "type": "boolean",
+      "description": "1080p output at 2x credits."
+     },
+     "fresh": {
+      "type": "boolean",
+      "description": "Skip the cache and generate a new take."
+     },
+     "sync": {
+      "type": "boolean",
+      "description": "Wait for the result instead of returning a job (up to 120 seconds)."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "Called with the job when it finishes."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/ai/video",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt",
+     "imageRef",
+     "lastImageRef",
+     "references",
+     "script",
+     "voice",
+     "audio",
+     "consent",
+     "duration",
+     "preset",
+     "look",
+     "aspect",
+     "fullHd",
+     "fresh",
+     "sync",
+     "webhook_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_comments_create",
+   "name": "Comment",
+   "description": "Adds a comment or a reply (parentId) to a template, optionally pinned to a page or element. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The template's id."
+     },
+     "body": {
+      "type": "string",
+      "description": "Comment text. @mention up to 20 people as `@[Name](user:)`. Each name is replaced with the person's profile name when saved. Up to 5000 characters."
+     },
+     "parentId": {
+      "type": "integer",
+      "description": "Reply to this comment."
+     },
+     "anchor": {
+      "type": "object",
+      "description": "Fields in the table below."
+     },
+     "flow": {
+      "type": "string",
+      "description": "Approval flow this comment is about, if any. A number is an id, anything else a slug."
+     }
+    },
+    "required": [
+     "body",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/comments",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "body",
+     "parentId",
+     "anchor",
+     "flow"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_comments_delete",
+   "name": "Delete a comment",
+   "description": "Deletes your own comment. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "comment": {
+      "type": "integer",
+      "description": "The comment's id."
+     }
+    },
+    "required": [
+     "comment"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/comments/{comment}",
+    "path": [
+     "comment"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_comments_list",
+   "name": "List comments",
+   "description": "Lists comment threads on a template, oldest first, with replies and resolved state. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The template's id."
+     },
+     "includeResolved": {
+      "type": "boolean",
+      "description": "Include resolved threads. Default `true`."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's nextCursor. A cursor the API didn't write starts again from the first page. Up to 200 characters."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results per page (1 to 100). Default `50`."
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/comments",
+    "path": [
+     "templateId"
+    ],
+    "query": [
+     "includeResolved",
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_comments_resolve",
+   "name": "Resolve a comment thread",
+   "description": "Marks a comment thread resolved, or reopens it with resolved: false. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "comment": {
+      "type": "integer",
+      "description": "The comment's id."
+     },
+     "resolved": {
+      "type": "boolean",
+      "description": "false reopens the thread. Default `true`."
+     }
+    },
+    "required": [
+     "comment"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/comments/{comment}/resolve",
+    "path": [
+     "comment"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "resolved"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_comments_update",
+   "name": "Edit a comment",
+   "description": "Edits the text of a comment the signed-in person wrote. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "comment": {
+      "type": "integer",
+      "description": "The comment's id."
+     },
+     "body": {
+      "type": "string",
+      "description": "Comment text. @mention up to 20 people as `@[Name](user:)`. Each name is replaced with the person's profile name when saved. Up to 5000 characters."
+     }
+    },
+    "required": [
+     "body",
+     "comment"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/comments/{comment}",
+    "path": [
+     "comment"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "body"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_decisions_approve",
+   "name": "Approve",
+   "description": "Approves a template in its current review stage. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "item": {
+      "type": "integer",
+      "description": "The approval item's id (one template in one approval flow)."
+     },
+     "reviewedVersion": {
+      "type": "string",
+      "description": "The template's currentVersion the reviewer looked at. The decision is refused with stale_review if the design changed since."
+     },
+     "outputs": {
+      "type": "array",
+      "description": "Output kinds this approval covers (image, pdf, video). Omit for every kind the stage allows."
+     },
+     "conditions": {
+      "type": "object",
+      "description": "What the approval is conditional on, e.g. `{ fields: { headline: { maxLength: 40 } } }`. A field name is at most 200 characters, and the whole object at most 32000 characters as JSON."
+     },
+     "comment": {
+      "type": "string",
+      "description": "Optional note. Up to 5000 characters."
+     }
+    },
+    "required": [
+     "flow",
+     "item",
+     "reviewedVersion"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/{item}/approve",
+    "path": [
+     "flow",
+     "item"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "reviewedVersion",
+     "outputs",
+     "conditions",
+     "comment"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_decisions_bulk_approve",
+   "name": "Approve several",
+   "description": "Approves up to 100 templates at once, each with the reviewedVersion the person looked at. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "items": {
+      "type": "array",
+      "description": "Up to 100 items."
+     },
+     "outputs": {
+      "type": "array",
+      "description": "Output kinds this approval covers (image, pdf, video). Omit for every kind the stage allows."
+     },
+     "comment": {
+      "type": "string",
+      "description": "Optional note on every approval. Up to 5000 characters."
+     }
+    },
+    "required": [
+     "flow",
+     "items"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/bulk-approve",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "items",
+     "outputs",
+     "comment"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_decisions_request_changes",
+   "name": "Request changes",
+   "description": "Sends a template back with changes requested, from its current review stage. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "item": {
+      "type": "integer",
+      "description": "The approval item's id (one template in one approval flow)."
+     },
+     "reviewedVersion": {
+      "type": "string",
+      "description": "The template's currentVersion the reviewer looked at. The decision is refused with stale_review if the design changed since."
+     },
+     "comment": {
+      "type": "string",
+      "description": "What needs to change (required). Up to 5000 characters."
+     }
+    },
+    "required": [
+     "flow",
+     "item",
+     "reviewedVersion"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/{item}/request-changes",
+    "path": [
+     "flow",
+     "item"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "reviewedVersion",
+     "comment"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_decisions_revoke",
+   "name": "Withdraw an approval",
+   "description": "Withdraws the signed-in person's own approval of a template in the current round. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "item": {
+      "type": "integer",
+      "description": "The approval item's id (one template in one approval flow)."
+     },
+     "reason": {
+      "type": "string",
+      "description": "Why the approval is withdrawn. Up to 1000 characters."
+     }
+    },
+    "required": [
+     "flow",
+     "item"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/{item}/revoke",
+    "path": [
+     "flow",
+     "item"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "reason"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_events_list",
+   "name": "Activity",
+   "description": "The audit history: who added, moved, approved or commented, when, and through which channel or agent. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "Only this template's history."
+     },
+     "flow": {
+      "type": "string",
+      "description": "Only this approval flow's history. A number is an id, anything else a slug."
+     },
+     "kind": {
+      "type": "string",
+      "description": "One of `approval.item.added`, `approval.item.moved`, `approval.item.removed`, `approval.decision.created`, `approval.decision.revoked`, `approval.edit.started`, `approval.override.used`, `approval.render.blocked`, `template.edited`, `template.render_gate.changed`, `comment.created`, `comment.resolved`, `comment.hidden`, `approval_flow.created`, `approval_flow.updated`, `approval_flow.archived`, `a"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's nextCursor. A cursor the API didn't write starts again from the first page. Up to 200 characters."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results per page (1 to 100). Default `50`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/activity",
+    "path": [],
+    "query": [
+     "templateId",
+     "flow",
+     "kind",
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_flows_archive",
+   "name": "Archive an approval flow",
+   "description": "Archives an approval flow: it disappears from the sidebar, its templates stop being gated by it, and its slug can be reused. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "confirm": {
+      "type": "boolean",
+      "description": "Must be true. Confirms you want to archive this approval flow."
+     }
+    },
+    "required": [
+     "confirm",
+     "flow"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/archive",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "confirm"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_flows_create",
+   "name": "Create an approval flow",
+   "description": "Creates an approval flow with the stages you list, in order. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     },
+     "slug": {
+      "type": "string",
+      "description": "Stable id for the API and MCP; generated from the name when omitted."
+     },
+     "description": {
+      "type": "string",
+      "description": "Optional description. Up to 500 characters."
+     },
+     "color": {
+      "type": "string",
+      "description": "Chip colour. One of `subtle`, `blue`, `green`, `amber`, `rose`, `orange`, `purple`. Can be `null`."
+     },
+     "blocksRenders": {
+      "type": "boolean",
+      "description": "Templates in this flow render through the API only from stages that allow it. Default `true`."
+     },
+     "settings": {
+      "type": "object",
+      "description": "Flow settings to change (partial)."
+     },
+     "stages": {
+      "type": "array",
+      "description": "Stages in board order. Up to 30 items."
+     }
+    },
+    "required": [
+     "name",
+     "stages"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "slug",
+     "description",
+     "color",
+     "blocksRenders",
+     "settings",
+     "stages"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_flows_duplicate",
+   "name": "Copy an approval flow to another workspace",
+   "description": "Copies an approval flow's structure (stages, rules, and approvers matched by email) into another workspace you manage. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "targetWorkspaceId": {
+      "type": "integer",
+      "description": "Workspace to copy the structure into (you must manage approval flows there)."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     },
+     "slug": {
+      "type": "string",
+      "description": "Slug in the target workspace."
+     },
+     "includeGrants": {
+      "type": "boolean",
+      "description": "Copy who may approve, matched by email; unmatched people are listed. Default `true`."
+     }
+    },
+    "required": [
+     "flow",
+     "targetWorkspaceId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/duplicate",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "targetWorkspaceId",
+     "name",
+     "slug",
+     "includeGrants"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_flows_from_preset",
+   "name": "Create an approval flow from a preset",
+   "description": "Creates an approval flow from a ready-made preset (simple, brand-legal, agency-client, marketing; see list presets). Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "preset": {
+      "type": "string",
+      "description": "Preset to copy. One of `simple`, `brand-legal`, `agency-client`, `marketing`."
+     },
+     "version": {
+      "type": "integer",
+      "description": "Preset version; latest when omitted."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     },
+     "slug": {
+      "type": "string",
+      "description": "Stable id; generated from the name when omitted."
+     }
+    },
+    "required": [
+     "preset"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/from-preset",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "preset",
+     "version",
+     "name",
+     "slug"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_flows_get",
+   "name": "Get an approval flow",
+   "description": "Returns one approval flow with its stages in board order, each stage's rules and how many templates sit in it. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     }
+    },
+    "required": [
+     "flow"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_flows_list",
+   "name": "List approval flows",
+   "description": "Lists the workspace's approval flows (for example Brand, Legal) in sidebar order, without stages. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "includeArchived": {
+      "type": "boolean",
+      "description": "Include archived approval flows. Default `false`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approval-flows",
+    "path": [],
+    "query": [
+     "includeArchived"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_flows_update",
+   "name": "Update an approval flow",
+   "description": "Changes an approval flow's name, description, colour, whether it blocks API renders, or its settings (how templates enter). Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     },
+     "description": {
+      "type": "string",
+      "description": "Optional description. Up to 500 characters."
+     },
+     "color": {
+      "type": "string",
+      "description": "Chip colour. One of `subtle`, `blue`, `green`, `amber`, `rose`, `orange`, `purple`. Can be `null`."
+     },
+     "blocksRenders": {
+      "type": "boolean",
+      "description": ""
+     },
+     "settings": {
+      "type": "object",
+      "description": "Flow settings to change (partial)."
+     },
+     "makeDefault": {
+      "type": "boolean",
+      "description": "Make this the workspace's default approval flow: first in the list, the one the Approvals page opens. Must be `true`."
+     }
+    },
+    "required": [
+     "flow"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "color",
+     "blocksRenders",
+     "settings",
+     "makeDefault"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_groups_archive",
+   "name": "Archive a group",
+   "description": "Archives a group; its approval grants stop applying. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "group": {
+      "type": "string",
+      "description": "The group's id or slug. A number is an id, anything else a slug."
+     },
+     "confirm": {
+      "type": "boolean",
+      "description": "Must be true. Confirms you want to archive this group."
+     }
+    },
+    "required": [
+     "confirm",
+     "group"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/workspace-groups/{group}/archive",
+    "path": [
+     "group"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "confirm"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_groups_create",
+   "name": "Create a group",
+   "description": "Creates an empty group of workspace members. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     },
+     "slug": {
+      "type": "string",
+      "description": "Stable id; generated from the name when omitted."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/workspace-groups",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "slug"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_groups_get",
+   "name": "Get a group",
+   "description": "Returns one group of workspace members (for example Legal) with everyone in it, by the group's id or slug. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "group": {
+      "type": "string",
+      "description": "The group's id or slug. A number is an id, anything else a slug."
+     }
+    },
+    "required": [
+     "group"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workspace-groups/{group}",
+    "path": [
+     "group"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_groups_list",
+   "name": "List groups",
+   "description": "Lists the workspace's groups of members (for example Legal), used as approvers. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "includeArchived": {
+      "type": "boolean",
+      "description": "Include archived groups. Default `false`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workspace-groups",
+    "path": [],
+    "query": [
+     "includeArchived"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_groups_members_add",
+   "name": "Add people to a group",
+   "description": "Adds workspace members to a group by user id. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "group": {
+      "type": "string",
+      "description": "The group's id or slug. A number is an id, anything else a slug."
+     },
+     "userIds": {
+      "type": "array",
+      "description": "Up to 200 items."
+     }
+    },
+    "required": [
+     "group",
+     "userIds"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/workspace-groups/{group}/members",
+    "path": [
+     "group"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "userIds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_groups_members_remove",
+   "name": "Remove people from a group",
+   "description": "Removes people from a group. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "group": {
+      "type": "string",
+      "description": "The group's id or slug. A number is an id, anything else a slug."
+     },
+     "userIds": {
+      "type": "array",
+      "description": "Up to 200 items."
+     }
+    },
+    "required": [
+     "group",
+     "userIds"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/workspace-groups/{group}/members/remove",
+    "path": [
+     "group"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "userIds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_groups_update",
+   "name": "Rename a group",
+   "description": "Renames a group of workspace members. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "group": {
+      "type": "string",
+      "description": "The group's id or slug. A number is an id, anything else a slug."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     }
+    },
+    "required": [
+     "group",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/workspace-groups/{group}",
+    "path": [
+     "group"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_inbox_get",
+   "name": "Waiting on me",
+   "description": "Lists what needs the signed-in person: templates waiting on their approval (default), comments that mention them, or everything. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filter": {
+      "type": "string",
+      "description": "One of `waiting_on_me`, `mentions`, `all`. Default `\"waiting_on_me\"`."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's nextCursor. A cursor the API didn't write starts again from the first page. Up to 200 characters."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results per page (1 to 100). Default `50`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approvals/inbox",
+    "path": [],
+    "query": [
+     "filter",
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_add",
+   "name": "Add a template to an approval flow",
+   "description": "Puts a template into an approval flow at its entry stage (or the stage you name). Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "templateId": {
+      "type": "integer",
+      "description": "The template's id."
+     },
+     "stage": {
+      "type": "string",
+      "description": "Starting stage; the flow's entry stage when omitted. A number is an id, anything else a slug."
+     },
+     "comment": {
+      "type": "string",
+      "description": "Optional note. Up to 5000 characters."
+     },
+     "reviewedVersion": {
+      "type": "string",
+      "description": "Required when the destination is an approved stage: the item.template.currentVersion you looked at. Refused with stale_review if the design changed since."
+     }
+    },
+    "required": [
+     "flow",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "templateId",
+     "stage",
+     "comment",
+     "reviewedVersion"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_bulk_add",
+   "name": "Add templates to an approval flow",
+   "description": "Adds up to 200 templates to an approval flow in one call. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "templateIds": {
+      "type": "array",
+      "description": "Up to 200 items."
+     },
+     "stage": {
+      "type": "string",
+      "description": "Starting stage; the flow's entry stage when omitted. A number is an id, anything else a slug."
+     }
+    },
+    "required": [
+     "flow",
+     "templateIds"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/bulk",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "templateIds",
+     "stage"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_bulk_move",
+   "name": "Move templates to another stage",
+   "description": "Moves up to 200 templates to one stage, with the same comment rules as a single move. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "items": {
+      "type": "array",
+      "description": "Up to 200 items."
+     },
+     "toStage": {
+      "type": "string",
+      "description": "Destination stage. A number is an id, anything else a slug."
+     },
+     "comment": {
+      "type": "string",
+      "description": "Required when the destination stage asks for one. Up to 5000 characters."
+     }
+    },
+    "required": [
+     "flow",
+     "items",
+     "toStage"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/bulk-move",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "items",
+     "toStage",
+     "comment"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_finish_edit",
+   "name": "Finish editing an approved template",
+   "description": "Ends an edit started with start editing an approved template. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "item": {
+      "type": "integer",
+      "description": "The approval item's id (one template in one approval flow)."
+     },
+     "action": {
+      "type": "string",
+      "description": "approve: approve the edited design where it is (it renders from now on). submit: send it to the review before its stage."
+     },
+     "reviewedVersion": {
+      "type": "string",
+      "description": "Required to approve: the template's currentVersion you looked at. Refused with stale_review if the design changed since."
+     },
+     "revision": {
+      "type": "integer",
+      "description": "The item's revision you last saw; refused with state_conflict if it changed."
+     }
+    },
+    "required": [
+     "action",
+     "flow",
+     "item"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/{item}/finish-edit",
+    "path": [
+     "flow",
+     "item"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "action",
+     "reviewedVersion",
+     "revision"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_list",
+   "name": "List templates in an approval flow",
+   "description": "Lists templates in an approval flow, one board column at a time when stage is given (50 per page, follow nextCursor). Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "stage": {
+      "type": "string",
+      "description": "Only this stage (one board column). A number is an id, anything else a slug."
+     },
+     "q": {
+      "type": "string",
+      "description": "Filter by template name. Up to 100 characters."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's nextCursor. A cursor the API didn't write starts again from the first page. Up to 200 characters."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results per page (1 to 100). Default `50`."
+     }
+    },
+    "required": [
+     "flow"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items",
+    "path": [
+     "flow"
+    ],
+    "query": [
+     "stage",
+     "q",
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_move",
+   "name": "Move a template to another stage",
+   "description": "Moves a template to another stage, for example \"Submit for review\" into a review stage. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "item": {
+      "type": "integer",
+      "description": "The approval item's id (one template in one approval flow)."
+     },
+     "toStage": {
+      "type": "string",
+      "description": "Destination stage. A number is an id, anything else a slug."
+     },
+     "revision": {
+      "type": "integer",
+      "description": "The item's revision you last saw; refused with state_conflict if it changed."
+     },
+     "comment": {
+      "type": "string",
+      "description": "Required when the destination stage asks for one. Up to 5000 characters."
+     },
+     "after": {
+      "type": "integer",
+      "description": "Place after this item in the column; null for the top. Can be `null`."
+     },
+     "reviewedVersion": {
+      "type": "string",
+      "description": "Required when the destination is an approved stage: the item.template.currentVersion you looked at. Refused with stale_review if the design changed since."
+     }
+    },
+    "required": [
+     "flow",
+     "item",
+     "revision",
+     "toStage"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/{item}/move",
+    "path": [
+     "flow",
+     "item"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "toStage",
+     "revision",
+     "comment",
+     "after",
+     "reviewedVersion"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_remove",
+   "name": "Take a template out of an approval flow",
+   "description": "Takes a template out of an approval flow. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "item": {
+      "type": "integer",
+      "description": "The approval item's id (one template in one approval flow)."
+     },
+     "reason": {
+      "type": "string",
+      "description": "Why it is being taken out. Up to 1000 characters."
+     },
+     "confirm": {
+      "type": "boolean",
+      "description": "Must be true. Confirms you want to take this template out of the approval flow."
+     }
+    },
+    "required": [
+     "confirm",
+     "flow",
+     "item"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/{item}/remove",
+    "path": [
+     "flow",
+     "item"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "reason",
+     "confirm"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_items_start_edit",
+   "name": "Start editing an approved template",
+   "description": "Starts editing a template that is ready for automation, once the person picks what happens after the edit. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "item": {
+      "type": "integer",
+      "description": "The approval item's id (one template in one approval flow)."
+     },
+     "mode": {
+      "type": "string",
+      "description": "What happens after the edit: keep (edit it where it is; approvers of the stage, owners and admins), review (edit it where it is, then send it to the review before its stage) or draft (move it to Draft now)."
+     },
+     "revision": {
+      "type": "integer",
+      "description": "The item's revision you last saw; refused with state_conflict if it changed."
+     }
+    },
+    "required": [
+     "flow",
+     "item",
+     "mode"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/items/{item}/start-edit",
+    "path": [
+     "flow",
+     "item"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "mode",
+     "revision"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_notifications_archive",
+   "name": "Archive notifications",
+   "description": "Archives the signed-in person's notifications by id so they leave the inbox. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "ids": {
+      "type": "array",
+      "description": "Up to 500 items."
+     }
+    },
+    "required": [
+     "ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/notifications/archive",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_notifications_list",
+   "name": "List notifications",
+   "description": "Lists the signed-in person's in-app notifications, newest first, across the workspaces this connection can reach. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "unread": {
+      "type": "boolean",
+      "description": "Only unread. Default `false`."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's nextCursor. A cursor the API didn't write starts again from the first page. Up to 200 characters."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results per page (1 to 100). Default `50`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/notifications",
+    "path": [],
+    "query": [
+     "unread",
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_notifications_read",
+   "name": "Mark notifications read",
+   "description": "Marks notifications read by id, or all of them with all: true. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "ids": {
+      "type": "array",
+      "description": "Up to 500 items."
+     },
+     "all": {
+      "type": "boolean",
+      "description": "Mark everything read. Must be `true`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/notifications/read",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "ids",
+     "all"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_people_list",
+   "name": "List people to mention",
+   "description": "Lists the people you can @mention in a comment or an approval note: the workspace team and reviewers, sorted by name. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approvals/people",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_permissions_get",
+   "name": "Get approvers and access",
+   "description": "Lists who may manage, approve, review, contribute to or watch an approval flow, per flow or per stage. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     }
+    },
+    "required": [
+     "flow"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/permissions",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_permissions_set",
+   "name": "Set approvers and access",
+   "description": "Replaces the full list of grants on an approval flow. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "grants": {
+      "type": "array",
+      "description": "The complete list of grants; replaces the current one. Up to 500 items."
+     }
+    },
+    "required": [
+     "flow",
+     "grants"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/permissions",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "grants"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_preferences_get",
+   "name": "Get notification preferences",
+   "description": "Returns how the signed-in person is notified per channel (instant, daily digest, off) and their time zone for the digest. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/notification-preferences",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_preferences_set",
+   "name": "Set notification preferences",
+   "description": "Changes how the signed-in person gets approval emails: instant, daily digest or off, optionally per workspace and event kind. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "preferences": {
+      "type": "array",
+      "description": "Up to 200 items."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA time zone for the daily digest, e.g. Europe/Berlin. Can be `null`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.orshot.com/v1/notification-preferences",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "preferences",
+     "timezone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_presets_list",
+   "name": "List presets",
+   "description": "Lists ready-made approval flow structures (simple, brand-legal, agency-client, marketing) with their stages. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approval-presets",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_stages_archive",
+   "name": "Archive a stage",
+   "description": "Archives a stage. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "stage": {
+      "type": "string",
+      "description": "The stage's id or slug. A number is an id, anything else a slug."
+     },
+     "moveItemsTo": {
+      "type": "string",
+      "description": "Where templates in this stage go. Required when it has templates. A number is an id, anything else a slug."
+     },
+     "confirm": {
+      "type": "boolean",
+      "description": "Must be true. Confirms you want to archive this stage."
+     }
+    },
+    "required": [
+     "confirm",
+     "flow",
+     "stage"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/stages/{stage}/archive",
+    "path": [
+     "flow",
+     "stage"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "moveItemsTo",
+     "confirm"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_stages_create",
+   "name": "Add a stage",
+   "description": "Adds a stage to an approval flow. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     },
+     "slug": {
+      "type": "string",
+      "description": "Stable id; generated from the name when omitted."
+     },
+     "category": {
+      "type": "string",
+      "description": "open, review, approved, done, rejected or archived."
+     },
+     "color": {
+      "type": "string",
+      "description": "The stage's color, on its chips and the dot on its board column. Leave it out or send null for no color (the default): a plain chip. One of `subtle`, `blue`, `green`, `amber`, `rose`, `orange`, `purple`. Can be `null`."
+     },
+     "rules": {
+      "type": "object",
+      "description": "Stage rules to change (partial)."
+     },
+     "after": {
+      "type": "string",
+      "description": "Place after this stage; null for first, omit for last. A number is an id, anything else a slug. Can be `null`."
+     }
+    },
+    "required": [
+     "category",
+     "flow",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/stages",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "slug",
+     "category",
+     "color",
+     "rules",
+     "after"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_stages_list",
+   "name": "List stages",
+   "description": "Lists an approval flow's stages in board order with their rules and template counts. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "includeArchived": {
+      "type": "boolean",
+      "description": "Include archived stages. Default `false`."
+     }
+    },
+    "required": [
+     "flow"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/stages",
+    "path": [
+     "flow"
+    ],
+    "query": [
+     "includeArchived"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_stages_reorder",
+   "name": "Reorder stages",
+   "description": "Sets the board order of an approval flow's stages. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "order": {
+      "type": "array",
+      "description": "Every live stage, in the new order. Up to 50 items."
+     }
+    },
+    "required": [
+     "flow",
+     "order"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/stages/order",
+    "path": [
+     "flow"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "order"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_stages_update",
+   "name": "Update a stage",
+   "description": "Renames a stage or changes its color (null for none), category or rules (partial rules are merged). Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "flow": {
+      "type": "string",
+      "description": "The approval flow's id or slug. A number is an id, anything else a slug."
+     },
+     "stage": {
+      "type": "string",
+      "description": "The stage's id or slug. A number is an id, anything else a slug."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name. Up to 80 characters."
+     },
+     "color": {
+      "type": "string",
+      "description": "The stage's color, on its chips and the dot on its board column. Leave it out or send null for no color (the default): a plain chip. One of `subtle`, `blue`, `green`, `amber`, `rose`, `orange`, `purple`. Can be `null`."
+     },
+     "category": {
+      "type": "string",
+      "description": "One of `open`, `review`, `approved`, `done`, `rejected`, `archived`."
+     },
+     "rules": {
+      "type": "object",
+      "description": "Stage rules to change (partial)."
+     }
+    },
+    "required": [
+     "flow",
+     "stage"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/approval-flows/{flow}/stages/{stage}",
+    "path": [
+     "flow",
+     "stage"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "color",
+     "category",
+     "rules"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_templates_approval_status",
+   "name": "Get a template's approval status",
+   "description": "Tells you where a template stands: which approval flows it is in, its stage in each and who it waits on. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The template's id."
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/approval",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.approvals_watchers_set",
+   "name": "Follow or mute a template",
+   "description": "Follows a template (get its notifications), mutes it, or clears the choice with none. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The template's id."
+     },
+     "state": {
+      "type": "string",
+      "description": "none clears your choice. One of `watching`, `muted`, `none`."
+     }
+    },
+    "required": [
+     "state",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/watch",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "state"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.async_render_job_cancel",
+   "name": "Cancel a render job",
+   "description": "Cancel an async render job that has not started yet. Running renders complete and bill normally.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/render-jobs/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.async_render_job_get",
+   "name": "Get a render job",
+   "description": "Poll a single async render job by id until it finalizes, then read its result or its actionable error.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/render-jobs/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.async_render_jobs_list",
+   "name": "List render jobs",
+   "description": "List your workspace's async render jobs, newest first, with optional status filter and cursor pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Optional filter: `queued`, `processing`, `succeeded`, `failed`, or `canceled`. An unknown value answers `400` (`invalid-status-filter`)."
+     },
+     "limit": {
+      "type": "number",
+      "description": "How many to return. Default `20`, max `100`."
+     },
+     "cursor": {
+      "type": "number",
+      "description": "For the next page, pass the `next_cursor` from the previous response. A value that is not a job id answers `400` (`invalid-cursor`)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/render-jobs",
+    "path": [],
+    "query": [
+     "status",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_assets_delete",
+   "name": "Delete brand image",
+   "description": "Learn how to delete brand assets from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the brand asset to delete"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/brand-assets/images/delete/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_assets_direct_upload",
+   "name": "Direct upload",
+   "description": "Upload a brand image, font, video or audio file in three steps, without sending the bytes through a JSON body",
+   "input": {
+    "type": "object",
+    "properties": {
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope the asset to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/brand-assets/upload-url",
+    "path": [],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_assets_get",
+   "name": "Get brand images",
+   "description": "Learn how to retrieve brand assets from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Comma-separated list of tags to filter by. Returns only assets that have all specified tags."
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/brand-assets/images/get",
+    "path": [],
+    "query": [
+     "tag",
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_assets_post",
+   "name": "Upload brand image",
+   "description": "Learn how to upload brand assets to your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "file": {
+      "type": "string",
+      "description": "URL, binary or base64-encoded string of the image"
+     },
+     "fileName": {
+      "type": "string",
+      "description": "Custom filename for the asset (default: auto-generated based on timestamp)"
+     },
+     "fileType": {
+      "type": "string",
+      "description": "MIME type of the file (e.g., \"image/png\"). If omitted, the type comes from the URL's Content-Type or extension, or from the `data:` prefix. Raw base64 without a prefix is treated as PNG, so pass `fileType` for SVG, JPEG, WebP or GIF"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to associate with the asset (e.g., `[\"logo\", \"brand\"]`)"
+     },
+     "meta": {
+      "type": "object",
+      "description": "Arbitrary metadata to store with the asset (e.g., `{ \"source\": \"product-catalog\" }`)"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/brand-assets/images/add",
+    "path": [],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "file",
+     "fileName",
+     "fileType",
+     "tags",
+     "meta"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_assets_search",
+   "name": "Search brand assets",
+   "description": "Search across all brand asset types (images, colors, fonts, videos, audio) in your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search keyword (case-insensitive). File names, font families, color values and video/audio names match on any part of the text. Tags match only when the whole tag equals the query. Omit to list all assets."
+     },
+     "types": {
+      "type": "string",
+      "description": "Comma-separated asset types to search: `image`, `color`, `font`, `video`, `audio`. Defaults to all types if omitted. Unknown types are ignored. If none are valid, the request returns `400`."
+     },
+     "page": {
+      "type": "number",
+      "description": "Page number for pagination (starts at 1). Defaults to `1`."
+     },
+     "limit": {
+      "type": "number",
+      "description": "Number of results per type per page (1\u201350). Defaults to `10`."
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/brand-assets/search",
+    "path": [],
+    "query": [
+     "query",
+     "types",
+     "page",
+     "limit",
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_assets_update",
+   "name": "Update image tags",
+   "description": "Learn how to update tags on a brand asset image",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the brand asset to update"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to set on the asset (replaces any existing tags)"
+     }
+    },
+    "required": [
+     "id",
+     "tags"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/brand-assets/images/update/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_audio_delete",
+   "name": "Delete audio",
+   "description": "Learn how to delete a brand audio file from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the audio to delete"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/brand-assets/audio/delete/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_audio_get",
+   "name": "Get audio",
+   "description": "Learn how to retrieve brand audio from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Comma-separated list of tags to filter by. Returns only audio that has all specified tags."
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/brand-assets/audio/get",
+    "path": [],
+    "query": [
+     "tag",
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_audio_post",
+   "name": "Upload audio",
+   "description": "Learn how to upload brand audio to your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "file": {
+      "type": "string",
+      "description": "URL, base64-encoded string, or binary upload of the audio file"
+     },
+     "name": {
+      "type": "string",
+      "description": "Custom name for the audio. Defaults to the uploaded file's name for multipart uploads. URL and base64 uploads get an auto-generated name"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to associate with the audio (e.g., `[\"intro\", \"music\"]`)"
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Custom metadata to attach to the audio (can include `duration`)"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/brand-assets/audio/add",
+    "path": [],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "file",
+     "name",
+     "tags",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_audio_update",
+   "name": "Update audio tags",
+   "description": "Learn how to update tags on a brand audio file",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the audio to update"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to set on the audio (replaces any existing tags)"
+     }
+    },
+    "required": [
+     "id",
+     "tags"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/brand-assets/audio/update/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_colors_delete",
+   "name": "Delete color",
+   "description": "Learn how to delete a saved brand color from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the color to delete"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/brand-assets/colors/delete/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_colors_get",
+   "name": "Get colors",
+   "description": "Learn how to retrieve saved brand colors from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Comma-separated list of tags to filter by. Returns only colors that have all specified tags."
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/brand-assets/colors/get",
+    "path": [],
+    "query": [
+     "tag",
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_colors_post",
+   "name": "Add color",
+   "description": "Learn how to save brand colors to your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "value": {
+      "type": "string",
+      "description": "The color value (e.g., `#FF5733`, `rgb(255, 87, 51)`, or a CSS gradient)"
+     },
+     "type": {
+      "type": "string",
+      "description": "Color type: `hex`, `rgb`, `hsl`, or `gradient`. Defaults to `hex`"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to associate with the color (e.g., `[\"primary\", \"brand\"]`)"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/brand-assets/colors/add",
+    "path": [],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "value",
+     "type",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_colors_update",
+   "name": "Update color tags",
+   "description": "Learn how to update tags on a saved brand color",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the color to update"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to set on the color (replaces any existing tags)"
+     }
+    },
+    "required": [
+     "id",
+     "tags"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/brand-assets/colors/update/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_videos_delete",
+   "name": "Delete video",
+   "description": "Learn how to delete a brand video from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the video to delete"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/brand-assets/videos/delete/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_videos_get",
+   "name": "Get videos",
+   "description": "Learn how to retrieve brand videos from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Comma-separated list of tags to filter by. Returns only videos that have all specified tags."
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/brand-assets/videos/get",
+    "path": [],
+    "query": [
+     "tag",
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_videos_post",
+   "name": "Upload video",
+   "description": "Learn how to upload brand videos to your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "file": {
+      "type": "string",
+      "description": "URL, base64-encoded string, or binary upload of the video file"
+     },
+     "name": {
+      "type": "string",
+      "description": "Custom name for the video. Defaults to the uploaded file's name for multipart uploads. URL and base64 uploads get an auto-generated name"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to associate with the video (e.g., `[\"intro\", \"brand\"]`)"
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Custom metadata to attach to the video (can include `width`, `height`, `duration`)"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/brand-assets/videos/add",
+    "path": [],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "file",
+     "name",
+     "tags",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.brand_videos_update",
+   "name": "Update video tags",
+   "description": "Learn how to update tags on a brand video",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the video to update"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to set on the video (replaces any existing tags)"
+     }
+    },
+    "required": [
+     "id",
+     "tags"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/brand-assets/videos/update/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.custom_fonts_delete",
+   "name": "Delete font",
+   "description": "Learn how to delete a custom font from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the font to delete"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/brand-assets/fonts/delete/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.custom_fonts_get",
+   "name": "Get fonts",
+   "description": "Learn how to retrieve custom fonts from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Comma-separated list of tags to filter by. Returns only fonts that have all specified tags."
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/brand-assets/fonts/get",
+    "path": [],
+    "query": [
+     "tag",
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.custom_fonts_post",
+   "name": "Upload font",
+   "description": "Learn how to upload custom fonts to your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "file": {
+      "type": "string",
+      "description": "URL, base64-encoded string, or binary upload of the font file"
+     },
+     "name": {
+      "type": "string",
+      "description": "Custom name for the font. It becomes the `font_family` without its extension. Defaults to the uploaded file's name for multipart uploads. URL and base64 uploads get an auto-generated name, so pass `name` to choose the font family"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to associate with the font (e.g., `[\"heading\", \"brand\"]`)"
+     },
+     "readFromFile": {
+      "type": "boolean",
+      "description": "`true` reads the family name, weight and style from the font file, so every weight of a family lands under one `font_family` (see below). Defaults to `false`"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/brand-assets/fonts/add",
+    "path": [],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "file",
+     "name",
+     "tags",
+     "readFromFile"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.custom_fonts_update",
+   "name": "Update font tags",
+   "description": "Learn how to update tags on a custom font",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "number",
+      "description": "The unique identifier of the font to update"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID. Pair with `embedUserId` to scope this call to one embed user"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "The same `userId` your app passes to the embed URL. Requires `embedId`"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags to set on the font (replaces any existing tags)"
+     }
+    },
+    "required": [
+     "id",
+     "tags"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/brand-assets/fonts/update/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_canva_import",
+   "name": "Import a canva design",
+   "description": "Turn a public Canva share link into a studio template with one API call. Images are copied to your workspace and fonts matched to your library. Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, a thumbnail for every page is rendered before the response is sent (about 1 to 2 seconds per page). When `false` or absent, thumbnails are generated in the background."
+     },
+     "url": {
+      "type": "string",
+      "description": "Public Canva share link: `https://www.canva.com/design//view` or a `canva.link` short link. In Canva, open Share, set access to Anyone with the link, and copy the link."
+     },
+     "name": {
+      "type": "string",
+      "description": "Template name, up to 255 characters. Defaults to the design's title in Canva."
+     },
+     "convertPlaceholders": {
+      "type": "boolean",
+      "description": "When `true`, placeholder text in the design such as `[City Name]`, `{{city_name}}` or `{City Name}` becomes its own parameter (`city_name`), so you can fill just that word when rendering. Default `false`."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Tag strings for the new template, e.g. `[\"social\", \"flyer\"]`."
+     },
+     "dryRun": {
+      "type": "boolean",
+      "description": "When `true`, the design is read and converted but nothing is saved or copied. Use it to check pages, size and font matches before importing. Default `false`."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/import/canva",
+    "path": [],
+    "query": [
+     "includeThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "url",
+     "name",
+     "convertPlaceholders",
+     "tags",
+     "dryRun"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_generate_variants",
+   "name": "Generate template variants",
+   "description": "Generate multiple size variants of a template using AI Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, thumbnails are rendered for each newly created variant and returned inline in the response. When `false` or absent, thumbnails are generated asynchronously. Shape of the inline thumbnail depends on `output` mode (see below)."
+     },
+     "variants": {
+      "type": "array",
+      "description": "Array of target dimensions for variants"
+     },
+     "page_number": {
+      "type": "integer",
+      "description": "Which page of the template to use as source"
+     },
+     "output": {
+      "type": "string",
+      "description": "Output mode: `\"pages\"` or `\"templates\"`"
+     }
+    },
+    "required": [
+     "templateId",
+     "variants"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/generate-variants",
+    "path": [
+     "templateId"
+    ],
+    "query": [
+     "includeThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "variants",
+     "page_number",
+     "output"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_template_bulk_create",
+   "name": "Bulk create studio templates",
+   "description": "Create up to 50 studio templates in one JSON request Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, thumbnails for every page of every template are rendered before the response is sent. Templates are processed sequentially to bound concurrency; expect ~1\u20132 seconds per page. When `false` or absent, thumbnails are generated in the background."
+     },
+     "templates": {
+      "type": "array",
+      "description": "Array of template objects to create"
+     }
+    },
+    "required": [
+     "templates"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/bulk-create",
+    "path": [],
+    "query": [
+     "includeThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "templates"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_template_create",
+   "name": "Create studio template",
+   "description": "Create a single studio template programmatically via API Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, the endpoint renders a thumbnail for every page and waits for all uploads before responding. When `false` or absent, thumbnails are generated asynchronously after the response is sent."
+     },
+     "includeVideoThumbnails": {
+      "type": "boolean",
+      "description": "When `true` and at most 2 pages are animated, the response waits up to 60 seconds for their animated previews and returns them in `template.pages_meta[].video_thumbnail_url`. Otherwise, or when they take longer, they are generated in the background and saved to the template."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the template (max 255 characters)"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the template"
+     },
+     "canvas_width": {
+      "type": "integer",
+      "description": "Width of the canvas in pixels (1-5000)"
+     },
+     "canvas_height": {
+      "type": "integer",
+      "description": "Height of the canvas in pixels (1-5000)"
+     },
+     "pages_data": {
+      "type": "array",
+      "description": "Array of page objects with elements. If not provided, a blank page is created"
+     },
+     "film": {
+      "type": "object",
+      "description": "Makes the template a [film](/docs/definitions/film): the pages play as one video, joined by each page's `transitionIn`. `{ \"v\": 1, \"background\"?, \"output\"?: { \"profile\": \"film\", \"fps\"? }, \"tracks\"? }`. Validated with the pages; problems fail with `400`"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tag strings to categorize the template (e.g. `[\"social\", \"marketing\"]`)"
+     },
+     "thumbnail_url": {
+      "type": "string",
+      "description": "Ignored on create. Orshot renders a thumbnail for each page from your design"
+     },
+     "embed_user_id": {
+      "type": "string",
+      "description": "Assign the template to an embed user. Accepts your external user ID or an Orshot internal ID (prefixed with `eui_`). Needs an embed with Per-User Data turned on and a plan that includes per-user data. A new external ID creates the embed user and counts toward your plan's embed user limit. External IDs use letters, numbers, `_`, `-`, `@` and `.`, up to 256 characters"
+     }
+    },
+    "required": [
+     "canvas_height",
+     "canvas_width",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/create",
+    "path": [],
+    "query": [
+     "includeThumbnails",
+     "includeVideoThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "canvas_width",
+     "canvas_height",
+     "pages_data",
+     "film",
+     "tags",
+     "thumbnail_url",
+     "embed_user_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_template_update",
+   "name": "Update template",
+   "description": "Update template metadata, dimensions or complete page structure Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, the endpoint renders thumbnails synchronously and waits for all uploads before responding. When `false` or absent, thumbnails are generated asynchronously if visual content changed."
+     },
+     "includeVideoThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, `pages_data` was sent and at most 2 of its pages are animated, the response waits up to 60 seconds for their animated previews and returns them in `template.pages_meta[].video_thumbnail_url`. Otherwise, or when they take longer, they are generated in the background and saved to the template."
+     },
+     "name": {
+      "type": "string",
+      "description": "New name for the template (max 255 characters)"
+     },
+     "description": {
+      "type": "string",
+      "description": "New description for the template"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tag strings to categorize the template (e.g. `[\"social\", \"marketing\"]`)"
+     },
+     "canvas_width": {
+      "type": "integer",
+      "description": "The template's default width in pixels, 1 to 5000. Pages that have their own canvas size keep it (every page created through the API has one). To resize a page, use [Update Pages](/docs/api-reference/enterprise-update-pages) with `{ \"op\": \"update\", \"set\": { \"canvas\": { \"width\": 1200, \"height\": 628 } } }`, or send `pages_data`"
+     },
+     "canvas_height": {
+      "type": "integer",
+      "description": "The template's default height in pixels, 1 to 5000. Same rule as `canvas_width`"
+     },
+     "pages_data": {
+      "type": "array",
+      "description": "Full array of page objects with elements (replaces existing pages). Must contain at least one page; to change or delete individual pages use [Update Pages](/docs/api-reference/enterprise-update-pages)"
+     },
+     "film": {
+      "type": "object",
+      "description": "The template's [film](/docs/definitions/film) block, on its own or with `pages_data`. An object makes or changes the film; `null` turns it back into separate pages (each page keeps its `transitionIn`). Validated against the pages the template will have"
+     },
+     "embed_user_id": {
+      "type": "string",
+      "description": "No"
+     },
+     "base_updated_at": {
+      "type": "string",
+      "description": "The template's `updated_at` from your last read. If the template changed since, nothing is written and you get `409`"
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/update",
+    "path": [
+     "templateId"
+    ],
+    "query": [
+     "includeThumbnails",
+     "includeVideoThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "tags",
+     "canvas_width",
+     "canvas_height",
+     "pages_data",
+     "film",
+     "embed_user_id",
+     "base_updated_at"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_update_layers",
+   "name": "Update layers",
+   "description": "Add, duplicate, replace, edit, delete or restack layers on a template's pages, including saved animation timing Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, the response waits for the new thumbnails of the changed pages. Otherwise they are generated in the background."
+     },
+     "includeVideoThumbnails": {
+      "type": "boolean",
+      "description": "When `true` and at most 2 changed pages are animated, the response waits up to 60 seconds for their animated previews and returns them in `template.pages_meta[].video_thumbnail_url`. Otherwise, or when they take longer, they are generated in the background and saved to the template."
+     },
+     "operations": {
+      "type": "array",
+      "description": "1 to 50 layer operations, applied in order. See [Operations](#operations)."
+     },
+     "base_updated_at": {
+      "type": "string",
+      "description": "The template's `updated_at` from your last read. If the template changed since, nothing is written and you get `409`. Without it, operations apply to the latest version."
+     },
+     "embed_user_id": {
+      "type": "string",
+      "description": "Assign the template to an embed user, same as [Update Template Modifications](/docs/api-reference/enterprise-update-modifications)."
+     }
+    },
+    "required": [
+     "operations",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/update-layers",
+    "path": [
+     "templateId"
+    ],
+    "query": [
+     "includeThumbnails",
+     "includeVideoThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "operations",
+     "base_updated_at",
+     "embed_user_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_update_modifications",
+   "name": "Update template modifications",
+   "description": "Update text, images, videos, styles and spoken narration in template layers Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, thumbnails are regenerated for the pages that had modifications applied, and the response waits for all renders to complete. When `false` or absent, thumbnails regenerate asynchronously after the response."
+     },
+     "data": {
+      "type": "array",
+      "description": "Array of page modification objects"
+     },
+     "embed_user_id": {
+      "type": "string",
+      "description": "Assign or update the template's embed user. Accepts either an external user ID (resolved using your workspace's embed configuration) or an Orshot internal ID (prefixed with `eui_`). Same rules as in [Create Studio Template](/docs/api-reference/enterprise-template-create): a new external ID needs Per-User Data turned on and counts toward your plan's embed user limit. Stored even when the modificati"
+     },
+     "base_updated_at": {
+      "type": "string",
+      "description": "The template's `updated_at` from your last read of [Get Studio Template](/docs/api-reference/studio-template-get). If the template changed since, nothing is written and you get `409`. Must be a timestamp string: `null` is refused with `400`. Without it, the patch applies to the latest version."
+     }
+    },
+    "required": [
+     "data",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/update-modifications",
+    "path": [
+     "templateId"
+    ],
+    "query": [
+     "includeThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "data",
+     "embed_user_id",
+     "base_updated_at"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.enterprise_update_pages",
+   "name": "Update pages",
+   "description": "Add, duplicate, replace, edit, delete or reorder pages of a template without re-sending the whole design Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "includeThumbnails": {
+      "type": "boolean",
+      "description": "When `true`, the response waits for the new thumbnails of the changed pages. Otherwise they are generated in the background."
+     },
+     "includeVideoThumbnails": {
+      "type": "boolean",
+      "description": "When `true` and at most 2 changed pages are animated, the response waits up to 60 seconds for their animated previews and returns them in `template.pages_meta[].video_thumbnail_url`. Otherwise, or when they take longer, they are generated in the background and saved to the template."
+     },
+     "operations": {
+      "type": "array",
+      "description": "1 to 50 page operations, applied in order. See [Operations](#operations)."
+     },
+     "allow_reindex": {
+      "type": "boolean",
+      "description": "Required (`true`) when the operations change the number of any existing page: deleting a page that isn't the last, inserting or duplicating somewhere other than the end, or moving."
+     },
+     "base_updated_at": {
+      "type": "string",
+      "description": "The template's `updated_at` from your last read. If the template changed since, nothing is written and you get `409`. Without it, operations apply to the latest version."
+     },
+     "embed_user_id": {
+      "type": "string",
+      "description": "Assign the template to an embed user, same as [Update Template Modifications](/docs/api-reference/enterprise-update-modifications)."
+     }
+    },
+    "required": [
+     "operations",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/update-pages",
+    "path": [
+     "templateId"
+    ],
+    "query": [
+     "includeThumbnails",
+     "includeVideoThumbnails"
+    ],
+    "header": [],
+    "body": [
+     "operations",
+     "allow_reindex",
+     "base_updated_at",
+     "embed_user_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.generate_signed_url",
+   "name": "Generate signed url",
+   "description": "Learn how you can make a POST request to generate a signed URL",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/signed-url/create",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.get_profile_workspace",
+   "name": "Get profile and workspaces",
+   "description": "Retrieve your profile and workspace details using your API key or OAuth token",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.profile_update",
+   "name": "Update profile",
+   "description": "Update the profile name, work role and work URL using your API key or OAuth token",
+   "input": {
+    "type": "object",
+    "properties": {
+     "full_name": {
+      "type": "string",
+      "description": "Your full name, up to 300 characters"
+     },
+     "work_role": {
+      "type": "string",
+      "description": "What you do, e.g. \"Founder\", \"Marketing lead\", up to 300 characters"
+     },
+     "work_url": {
+      "type": "string",
+      "description": "Your company or personal site as an http(s) URL. Empty string clears it"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "full_name",
+     "work_role",
+     "work_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.render_from_studio_template",
+   "name": "Render from studio template",
+   "description": "Render any template you've designed in Orshot Studio by making a POST request \u2014 as an image, PDF, or video, at any size, and optionally publish it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "number",
+      "description": "Your template's ID \u2014 shown on the template's page and in the playground."
+     },
+     "modifications": {
+      "type": "object",
+      "description": "Your dynamic values, keyed by parameter ID. Multi-page templates prefix keys with the page, e.g. `page2@title`. You can also set [style parameters](/docs/orshot-studio/style-parameters) to change layer styles at render time."
+     },
+     "response": {
+      "type": "object",
+      "description": "What to render and how to return it (format, type, size, \u2026). See below."
+     },
+     "pdfOptions": {
+      "type": "object",
+      "description": "PDF-only output controls (document title, margins, DPI, color mode, outlined text, page range). See [Render as a PDF](#render-as-a-pdf)."
+     },
+     "videoOptions": {
+      "type": "object",
+      "description": "Video-only output controls (fps, trim, audio, subtitles, page transitions). See [Render as a video](#render-as-a-video)."
+     },
+     "publish": {
+      "type": "object",
+      "description": "Publish the render to connected social accounts. See [Publish to social](#publish-to-social)."
+     },
+     "connections": {
+      "type": "array",
+      "description": "Send the render to connected storage, such as [Dropbox](/docs/integrations/dropbox), [Google Drive](/docs/integrations/google-drive) or [S3](/docs/integrations/s3-storage)."
+     },
+     "webhook_url, metadata": {
+      "type": "string",
+      "description": "Async mode only. See [Start an Async Render](/docs/api-reference/async-render-start)."
+     },
+     "lang": {
+      "type": "string",
+      "description": "Language of the template's text, as a language tag such as `el`, `ja`, `zh-Hant` or `tr`. Leave it out to use the template language set in the Studio, if any. See [Set the text language](#set-the-text-language)."
+     },
+     "translate": {
+      "type": "string",
+      "description": "No"
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/render",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "templateId",
+     "modifications",
+     "response",
+     "pdfOptions",
+     "videoOptions",
+     "publish",
+     "connections",
+     "webhook_url, metadata",
+     "lang",
+     "translate"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.render_from_template",
+   "name": "Render from a utility template",
+   "description": "Learn how you can make a POST request to render from a template",
+   "input": {
+    "type": "object",
+    "properties": {
+     "renderType": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "renderType"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/generate/{renderType}",
+    "path": [
+     "renderType"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_account_disconnect",
+   "name": "Disconnect a social account",
+   "description": "Remove a connected social account from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/social/accounts/2291",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_accounts_list",
+   "name": "List social accounts",
+   "description": "Retrieve connected social accounts for your workspace",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/accounts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_analytics_accounts",
+   "name": "Social analytics accounts",
+   "description": "Follower counts, growth and daily follower history per connected account",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Start of the history window, `YYYY-MM-DD`"
+     },
+     "to": {
+      "type": "string",
+      "description": "End of the history window, `YYYY-MM-DD`"
+     },
+     "refresh": {
+      "type": "string",
+      "description": "Pass `1` to bypass the cache and pull fresh numbers from the platforms"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/analytics/accounts",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "refresh"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_analytics_daily",
+   "name": "Social analytics daily",
+   "description": "Day-by-day metrics across your accounts, with a per-platform breakdown",
+   "input": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "string",
+      "description": "Only this platform, e.g. `linkedin`"
+     },
+     "account_id": {
+      "type": "integer",
+      "description": "Only this connected account"
+     },
+     "source": {
+      "type": "string",
+      "description": "`all` (default), `orshot` (published through Orshot) or `external` (synced from platform)"
+     },
+     "from": {
+      "type": "string",
+      "description": "Start date, `YYYY-MM-DD`"
+     },
+     "to": {
+      "type": "string",
+      "description": "End date, `YYYY-MM-DD`"
+     },
+     "refresh": {
+      "type": "string",
+      "description": "Pass `1` to bypass the cache and pull fresh numbers from the platforms"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/analytics/daily",
+    "path": [],
+    "query": [
+     "platform",
+     "account_id",
+     "source",
+     "from",
+     "to",
+     "refresh"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_analytics_insights",
+   "name": "Social analytics insights",
+   "description": "Best time to post, posting frequency and engagement decay, computed from your own history",
+   "input": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "string",
+      "description": "Only this platform, e.g. `linkedin`"
+     },
+     "account_id": {
+      "type": "integer",
+      "description": "Only this connected account"
+     },
+     "source": {
+      "type": "string",
+      "description": "`all` (default), `orshot` (published through Orshot) or `external` (synced from platform)"
+     },
+     "refresh": {
+      "type": "string",
+      "description": "Pass `1` to bypass the cache and recompute"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/analytics/insights",
+    "path": [],
+    "query": [
+     "platform",
+     "account_id",
+     "source",
+     "refresh"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_analytics_list",
+   "name": "Social analytics overview",
+   "description": "Cross-account analytics for your social posts. Totals, per-post metrics and follower counts",
+   "input": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "string",
+      "description": "Only posts on this platform, e.g. `linkedin`"
+     },
+     "account_id": {
+      "type": "integer",
+      "description": "Only posts from this connected account"
+     },
+     "source": {
+      "type": "string",
+      "description": "`all` (default), `orshot` (published through Orshot) or `external` (synced from platform)"
+     },
+     "from": {
+      "type": "string",
+      "description": "Start date, `YYYY-MM-DD`"
+     },
+     "to": {
+      "type": "string",
+      "description": "End date, `YYYY-MM-DD`"
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort order: `date`, `engagement`, `impressions`, `reach`, `likes`, `comments`, `shares`, `saves`, `clicks` or `views`"
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "refresh": {
+      "type": "string",
+      "description": "Pass `1` to bypass the cache and pull fresh numbers from the platforms"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/analytics",
+    "path": [],
+    "query": [
+     "platform",
+     "account_id",
+     "source",
+     "from",
+     "to",
+     "sort",
+     "page",
+     "refresh"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_analytics_post",
+   "name": "Social analytics for a post",
+   "description": "One post's full metrics plus its day-by-day timeline",
+   "input": {
+    "type": "object",
+    "properties": {
+     "postId": {
+      "type": "string",
+      "description": ""
+     },
+     "from": {
+      "type": "string",
+      "description": "Timeline start date, `YYYY-MM-DD`"
+     },
+     "to": {
+      "type": "string",
+      "description": "Timeline end date, `YYYY-MM-DD`"
+     },
+     "refresh": {
+      "type": "string",
+      "description": "Pass `1` to bypass the cache and pull fresh numbers from the platforms"
+     }
+    },
+    "required": [
+     "postId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/analytics/posts/{postId}",
+    "path": [
+     "postId"
+    ],
+    "query": [
+     "from",
+     "to",
+     "refresh"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_community_count_open_items",
+   "name": "Social community api: count open items",
+   "description": "List, reply to, hide, like, resolve and delete comments, mentions and reviews on your connected social accounts. Items, the can block and errors.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/community/summary",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_community_delete",
+   "name": "Social community api: delete",
+   "description": "List, reply to, hide, like, resolve and delete comments, mentions and reviews on your connected social accounts. Items, the can block and errors.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/social/community/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_community_get_one_item",
+   "name": "Social community api: get one item",
+   "description": "List, reply to, hide, like, resolve and delete comments, mentions and reviews on your connected social accounts. Items, the can block and errors.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Item id from the list"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/community/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_community_hide_like_or_resolve",
+   "name": "Social community api: hide, like or resolve",
+   "description": "List, reply to, hide, like, resolve and delete comments, mentions and reviews on your connected social accounts. Items, the can block and errors.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "hidden": {
+      "type": "boolean",
+      "description": "`true` hides it on the platform, `false` shows it again. Needs `can.hide`"
+     },
+     "liked": {
+      "type": "boolean",
+      "description": "`true` likes it as the account, `false` removes the like. Needs `can.like`"
+     },
+     "state": {
+      "type": "string",
+      "description": "`resolved` or `open`. Changes the state in Orshot only; nothing changes on the platform"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/social/community/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "hidden",
+     "liked",
+     "state"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_community_list_items",
+   "name": "Social community api: list items",
+   "description": "List, reply to, hide, like, resolve and delete comments, mentions and reviews on your connected social accounts. Items, the can block and errors.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "state": {
+      "type": "string",
+      "description": "`open` (default: not answered yet), `answered`, `hidden`, `resolved`, or `all` (every state but deleted)"
+     },
+     "kind": {
+      "type": "string",
+      "description": "`comment`, `mention` or `review`"
+     },
+     "platform": {
+      "type": "string",
+      "description": "Only this platform, for example `instagram`"
+     },
+     "accountId": {
+      "type": "integer",
+      "description": "Only this connected account"
+     },
+     "postId": {
+      "type": "integer",
+      "description": "Only items on this Orshot post. Items read from history before you connected have no `postId`; use `providerPostId` to group them"
+     },
+     "q": {
+      "type": "string",
+      "description": "Words to find in the text"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Items per page, 1 to 100 (default 25)"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "`nextCursor` from the previous page"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/community",
+    "path": [],
+    "query": [
+     "state",
+     "kind",
+     "platform",
+     "accountId",
+     "postId",
+     "q",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_community_private_reply",
+   "name": "Social community api: private reply",
+   "description": "List, reply to, hide, like, resolve and delete comments, mentions and reviews on your connected social accounts. Items, the can block and errors.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "text": {
+      "type": "string",
+      "description": "The message, plain text. Private replies are text only"
+     }
+    },
+    "required": [
+     "id",
+     "text"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/social/community/{id}/private-reply",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "text"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_community_reply",
+   "name": "Social community api: reply",
+   "description": "List, reply to, hide, like, resolve and delete comments, mentions and reviews on your connected social accounts. Items, the can block and errors.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "text": {
+      "type": "string",
+      "description": "The reply, plain text, up to 10,000 characters (the platform may allow fewer)"
+     },
+     "attachmentUrl": {
+      "type": "string",
+      "description": "One public `https://` image, such as a render URL. Only where `can.attach` is true"
+     }
+    },
+    "required": [
+     "id",
+     "text"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/social/community/{id}/reply",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "text",
+     "attachmentUrl"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_connect_session_cancel",
+   "name": "Cancel a connect session",
+   "description": "Stop a connect link from working Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/social/connect-sessions/cs_9kq2N0xYv3b8ZtQ1mL7wPA",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_connect_session_create",
+   "name": "Create a connect link",
+   "description": "Get a one-time link that lets someone connect a social account to your workspace without logging in to Orshot Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "string",
+      "description": "One of `twitter`, `instagram`, `facebook`, `linkedin`, `tiktok`, `youtube`, `pinterest`, `reddit`, `threads`. Other platforms are connected from the dashboard."
+     },
+     "return_url": {
+      "type": "string",
+      "description": "Where the person's browser goes once the connection has an outcome. `https` only, up to 512 characters, no credentials or fragment. The host must be one of your workspace's allowed domains (Embed settings) or `orshot.com`. Without it the person sees Orshot's own result page."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "Your reference for the person or account, up to 128 characters of letters, digits, `_`, `.`, `:` or `-`. Stored on the connected account and returned by [List Social Accounts](/docs/api-reference/social-accounts-list). Do not put emails or other personal data in it."
+     },
+     "reconnect_account_id": {
+      "type": "integer",
+      "description": "An existing account of this workspace and platform. The login is pinned to that account's identity; signing in as anyone else fails with `account_mismatch`."
+     },
+     "expected_username": {
+      "type": "string",
+      "description": "The handle the person must sign in with. Any other identity fails with `account_mismatch`."
+     },
+     "post_id": {
+      "type": "integer",
+      "description": "A waiting post of this workspace. Echoed back on the session; waiting posts for the platform attach to the new account on their own."
+     }
+    },
+    "required": [
+     "platform"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/social/connect-sessions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "platform",
+     "return_url",
+     "external_id",
+     "reconnect_account_id",
+     "expected_username",
+     "post_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_connect_session_get",
+   "name": "Get a connect session",
+   "description": "Read the status and outcome of a connect link Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/connect-sessions/cs_9kq2N0xYv3b8ZtQ1mL7wPA",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_conversations_get_one_conversation",
+   "name": "Social inbox api: get one conversation",
+   "description": "Read and answer direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Conversations, messages, reply windows, errors and pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Conversation id from the list"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/conversations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_conversations_list_conversations",
+   "name": "Social inbox api: list conversations",
+   "description": "Read and answer direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Conversations, messages, reply windows, errors and pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "state": {
+      "type": "string",
+      "description": "`open` (default), `done` or `all`"
+     },
+     "platform": {
+      "type": "string",
+      "description": "`instagram`, `facebook`, `whatsapp`, `tiktok` or `telegram`"
+     },
+     "accountId": {
+      "type": "integer",
+      "description": "Only this connected account"
+     },
+     "unread": {
+      "type": "boolean",
+      "description": "`true`: only conversations with unread messages. `false`: only read ones"
+     },
+     "q": {
+      "type": "string",
+      "description": "Words to find in the last message or the person's name"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Conversations per page, 1 to 100 (default 25)"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "`nextCursor` from the previous page"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/conversations",
+    "path": [],
+    "query": [
+     "state",
+     "platform",
+     "accountId",
+     "unread",
+     "q",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_conversations_list_messages",
+   "name": "Social inbox api: list messages",
+   "description": "Read and answer direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Conversations, messages, reply windows, errors and pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/conversations/{id}/messages",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_conversations_mark_done_or_read",
+   "name": "Social inbox api: mark done or read",
+   "description": "Read and answer direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Conversations, messages, reply windows, errors and pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "state": {
+      "type": "string",
+      "description": "`done` or `open`"
+     },
+     "read": {
+      "type": "boolean",
+      "description": "`true` marks its messages read, in Orshot and on the platform where it keeps read state"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/social/conversations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "state",
+     "read"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_conversations_send_amessage",
+   "name": "Social inbox api: send a message",
+   "description": "Read and answer direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Conversations, messages, reply windows, errors and pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "text": {
+      "type": "string",
+      "description": "Plain text. Instagram takes up to 1,000 characters, Messenger 2,000, others 4,096"
+     },
+     "attachmentUrl": {
+      "type": "string",
+      "description": "One public `https://` URL to attach, such as a render URL"
+     },
+     "attachmentType": {
+      "type": "string",
+      "description": "`image`, `video` or `file`, when the URL does not make it clear. Needs `attachmentUrl`"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/social/conversations/{id}/messages",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "text",
+     "attachmentUrl",
+     "attachmentType"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_post_discard",
+   "name": "Discard a social post",
+   "description": "Delete a draft or cancel a scheduled post",
+   "input": {
+    "type": "object",
+    "properties": {
+     "postId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "postId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/social/posts/{postId}",
+    "path": [
+     "postId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_post_get",
+   "name": "Get a social post",
+   "description": "Read one social post, including per-account status and live post URLs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "postId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "postId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/posts/{postId}",
+    "path": [
+     "postId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_post_publish",
+   "name": "Publish a held post",
+   "description": "Send a draft or scheduled post to its platforms now",
+   "input": {
+    "type": "object",
+    "properties": {
+     "postId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "postId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/social/posts/{postId}/publish",
+    "path": [
+     "postId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_post_update",
+   "name": "Edit a social post",
+   "description": "Change a draft or scheduled post before it goes out",
+   "input": {
+    "type": "object",
+    "properties": {
+     "postId": {
+      "type": "string",
+      "description": ""
+     },
+     "content": {
+      "type": "string",
+      "description": "Replacement caption, max 5000 characters"
+     },
+     "media_urls": {
+      "type": "array",
+      "description": "Replacement media. Send an empty array to remove the media"
+     },
+     "media_url": {
+      "type": "string",
+      "description": "Single-media shorthand for `media_urls`"
+     },
+     "accounts": {
+      "type": "array",
+      "description": "Replacement target account IDs. Replaces the existing set rather than adding to it. On a post saved without an account (`needs_accounts: true`), this is what sends it on its way"
+     },
+     "platforms": {
+      "type": "array",
+      "description": "Replacement platform ids for a post that has no account yet"
+     },
+     "status": {
+      "type": "string",
+      "description": "`draft` or `scheduled`. Omit to keep the post's current timing"
+     },
+     "scheduled_for": {
+      "type": "string",
+      "description": "New ISO 8601 publish time, at least 60 seconds ahead. Required with `status: \"scheduled\"`"
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone for the schedule"
+     },
+     "platformOptions": {
+      "type": "object",
+      "description": "Per-account platform options, keyed by account ID. Sending it rebuilds the post (see below)"
+     },
+     "tiktokSettings": {
+      "type": "object",
+      "description": "Replacement TikTok options, same as [creating a post](/docs/api-reference/social-publish)"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Replacement labels. Up to 10"
+     }
+    },
+    "required": [
+     "postId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/social/posts/{postId}",
+    "path": [
+     "postId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "content",
+     "media_urls",
+     "media_url",
+     "accounts",
+     "platforms",
+     "status",
+     "scheduled_for",
+     "timezone",
+     "platformOptions",
+     "tiktokSettings",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_posts_list",
+   "name": "List social posts",
+   "description": "List the social posts in your workspace, newest first",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Only posts in this state: `draft`, `scheduled`, `published`, `processing`, `partial`, `failed`"
+     },
+     "platform": {
+      "type": "string",
+      "description": "Only posts targeting this platform, e.g. `linkedin`"
+     },
+     "account_id": {
+      "type": "integer",
+      "description": "Only posts targeting this connected account"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Posts per page, 1\u201350 (default 25)"
+     },
+     "cursor": {
+      "type": "integer",
+      "description": "`next_cursor` from a previous response, to fetch the next older page"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/social/posts",
+    "path": [],
+    "query": [
+     "status",
+     "platform",
+     "account_id",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.social_publish",
+   "name": "Publish to social",
+   "description": "Publish images or videos directly to connected social accounts",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accounts": {
+      "type": "array",
+      "description": "Account IDs to publish to (see [List Social Accounts](/docs/api-reference/social-accounts-list)). A `draft` or `scheduled` post may leave it out and name `platforms` instead"
+     },
+     "platforms": {
+      "type": "array",
+      "description": "Platform ids (`instagram`, `tiktok`, ...) for a draft or scheduled post saved before any account is connected. Ignored when `accounts` is sent"
+     },
+     "content": {
+      "type": "string",
+      "description": "Caption/text for the post (max 5000 characters). Each platform has a lower limit. See [Caption limits](#caption-limits)"
+     },
+     "media_url": {
+      "type": "string",
+      "description": "URL of the image or video to publish"
+     },
+     "media_urls": {
+      "type": "array",
+      "description": "Multiple media URLs for carousel posts (use instead of `media_url`)"
+     },
+     "status": {
+      "type": "string",
+      "description": "`published` (default), `draft` or `scheduled` \u2014 see [above](#choosing-when-it-goes-out)"
+     },
+     "scheduled_for": {
+      "type": "string",
+      "description": "ISO 8601 timestamp, at least 60 seconds ahead. Required with `status: \"scheduled\"`, invalid otherwise"
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone string for scheduling (e.g., `\"America/New_York\"`, `\"Europe/London\"`)"
+     },
+     "platformOptions": {
+      "type": "object",
+      "description": "Per-account options keyed by account ID (see below). `platform_options` also accepted"
+     },
+     "tiktokSettings": {
+      "type": "object",
+      "description": "Root-level TikTok options for photo posts. `autoAddMusic: true` asks TikTok to add recommended music. `photoCoverIndex` picks which image is the cover (default `0`)"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Up to 10 labels for your own reporting, e.g. `[\"launch\"]`. Each is lowercased and cut to 40 characters"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/social/publish",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "accounts",
+     "platforms",
+     "content",
+     "media_url",
+     "media_urls",
+     "status",
+     "scheduled_for",
+     "timezone",
+     "platformOptions",
+     "tiktokSettings",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.studio_template_delete",
+   "name": "Delete studio template",
+   "description": "Learn how to delete a studio template from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The unique identifier of the studio template to delete"
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/delete",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.studio_template_duplicate",
+   "name": "Duplicate studio template",
+   "description": "Duplicate a studio template to create a new one Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "workspaceId": {
+      "type": "integer",
+      "description": "Target workspace ID. Defaults to current workspace if omitted. User must be the owner of target workspace."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name for the new template. Defaults to \"Copy of original_name\"."
+     },
+     "description": {
+      "type": "string",
+      "description": "Description for the new template. Defaults to original description."
+     },
+     "embed_user_id": {
+      "type": "string",
+      "description": "Assign the duplicated template to an embed user. Accepts either an external user ID (resolved using your workspace's embed configuration) or an Orshot internal ID (prefixed with `eui_`)."
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/duplicate",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "name",
+     "description",
+     "embed_user_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.studio_template_get",
+   "name": "Get studio template",
+   "description": "Retrieve a specific studio template by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.studio_templates_list",
+   "name": "Get all studio templates",
+   "description": "Retrieve studio templates from your workspace with pagination",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number (must be > 0)"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Templates per page (max: 40, must be > 0)"
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter templates by name (case-insensitive substring match, server-side)"
+     },
+     "tags": {
+      "type": "string",
+      "description": "Comma-separated list of tags. Returns templates that have all of the specified tags"
+     },
+     "embedId": {
+      "type": "string",
+      "description": "Embed instance ID (for user-specific filtering)"
+     },
+     "embedUserId": {
+      "type": "string",
+      "description": "User ID to filter templates for a specific user"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/templates/all",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "search",
+     "tags",
+     "embedId",
+     "embedUserId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_folder_assign",
+   "name": "Move template to folder",
+   "description": "Move a studio template into a folder, or out of its current folder",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The unique ID of the studio template"
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Target folder ID, or `null` to remove the template from its folder"
+     }
+    },
+    "required": [
+     "folder_id",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/folder",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "folder_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_folders_delete",
+   "name": "Delete template folder",
+   "description": "Delete a template folder from your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folderId": {
+      "type": "integer",
+      "description": "The unique ID of the folder"
+     }
+    },
+    "required": [
+     "folderId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/studio/folders/{folderId}",
+    "path": [
+     "folderId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_folders_get",
+   "name": "List template folders",
+   "description": "List all template folders in your workspace",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/folders",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_folders_post",
+   "name": "Create template folder",
+   "description": "Create a new template folder in your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Folder name, up to 50 characters, unique per workspace"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/folders",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_folders_update",
+   "name": "Rename template folder",
+   "description": "Rename a template folder in your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folderId": {
+      "type": "integer",
+      "description": "The unique ID of the folder"
+     },
+     "name": {
+      "type": "string",
+      "description": "New folder name, up to 50 characters, unique per workspace"
+     }
+    },
+    "required": [
+     "folderId",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/studio/folders/{folderId}",
+    "path": [
+     "folderId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_sharing_get",
+   "name": "Get template sharing",
+   "description": "Get the public sharing state, links and stats for a studio template",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The unique ID of the studio template"
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/share",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_sharing_post",
+   "name": "Update template sharing",
+   "description": "Enable or disable public sharing and duplication for a studio template",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "integer",
+      "description": "The unique ID of the studio template"
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Turn public sharing on or off"
+     },
+     "allow_duplication": {
+      "type": "boolean",
+      "description": "Let visitors save a copy of the template to their own workspace. Requires a paid plan. Off by default."
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/share",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "enabled",
+     "allow_duplication"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_version_create",
+   "name": "Name the current version",
+   "description": "Keep the template as it is now under a name. Named versions are never pruned Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": "Name of the version, 1 to 80 characters"
+     }
+    },
+    "required": [
+     "label",
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/versions",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "label"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_version_delete",
+   "name": "Delete template version",
+   "description": "Remove one version from a template's timeline Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "versionId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "templateId",
+     "versionId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/versions/{versionId}",
+    "path": [
+     "templateId",
+     "versionId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_version_duplicate",
+   "name": "Copy a version to a new template",
+   "description": "Create a new template from an earlier version without touching the live template Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "versionId": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the new template. Longer names are cut to 80 characters. Default: ` ()`"
+     }
+    },
+    "required": [
+     "templateId",
+     "versionId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/versions/{versionId}/duplicate",
+    "path": [
+     "templateId",
+     "versionId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_version_get",
+   "name": "Get template version",
+   "description": "One version of a studio template, optionally with its full design Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "versionId": {
+      "type": "string",
+      "description": ""
+     },
+     "snapshot": {
+      "type": "boolean",
+      "description": "Include the version's design under `snapshot`"
+     }
+    },
+    "required": [
+     "templateId",
+     "versionId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/versions/{versionId}",
+    "path": [
+     "templateId",
+     "versionId"
+    ],
+    "query": [
+     "snapshot"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_version_restore",
+   "name": "Restore template version",
+   "description": "Put an earlier design back on the template as a new step on its timeline Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "versionId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "templateId",
+     "versionId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/versions/{versionId}/restore",
+    "path": [
+     "templateId",
+     "versionId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_version_update",
+   "name": "Name or rename a version",
+   "description": "Give a version a name, or rename a named version Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "versionId": {
+      "type": "string",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": "Name of the version, 1 to 80 characters"
+     }
+    },
+    "required": [
+     "label",
+     "templateId",
+     "versionId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/versions/{versionId}",
+    "path": [
+     "templateId",
+     "versionId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "label"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.template_versions_list",
+   "name": "List template versions",
+   "description": "The version timeline of a studio template, with what each version changed and whether your plan can restore it Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/studio/templates/{templateId}/versions",
+    "path": [
+     "templateId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_create",
+   "name": "Create workflow",
+   "description": "Create a workflow programmatically Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Workflow name, up to 200 characters. Defaults to \"Untitled workflow\""
+     },
+     "description": {
+      "type": "string",
+      "description": "Optional description"
+     },
+     "steps": {
+      "type": "array",
+      "description": "Ordered steps, each `{ key, type, config }`. The first step must be a trigger or data source"
+     },
+     "status": {
+      "type": "string",
+      "description": "`draft`, `active`, `paused` or `archived`. Defaults to `draft`"
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Your own metadata. Server-managed keys (`health`, `poll`, `share`, `schema`) are ignored"
+     }
+    },
+    "required": [
+     "steps"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/workflows",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "steps",
+     "status",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_delete",
+   "name": "Delete workflow",
+   "description": "Delete a workflow from your workspace Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.orshot.com/v1/workflows/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_get",
+   "name": "Get workflow",
+   "description": "Get a single workflow with its full steps Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workflows/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_run",
+   "name": "Run workflow",
+   "description": "Trigger a workflow run manually Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/workflows/{id}/run",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_run_get",
+   "name": "Get workflow run",
+   "description": "Get one run's step-by-step detail to see which step failed and why Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     },
+     "runId": {
+      "type": "integer",
+      "description": "The unique ID of the run"
+     }
+    },
+    "required": [
+     "id",
+     "runId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workflows/{id}/runs/{runId}",
+    "path": [
+     "id",
+     "runId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_runs_list",
+   "name": "List workflow runs",
+   "description": "List recent runs of a workflow with their results Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results to return, 1 to 100. Defaults to 20"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workflows/{id}/runs",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_sharing_get",
+   "name": "Get workflow sharing",
+   "description": "Get the public sharing state and links for a workflow Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workflows/{id}/share",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_sharing_post",
+   "name": "Update workflow sharing",
+   "description": "Enable or disable public sharing for a workflow Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Turn public sharing on or off"
+     },
+     "includeTemplate": {
+      "type": "boolean",
+      "description": "Include the workflow's template when someone copies it"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.orshot.com/v1/workflows/{id}/share",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "enabled",
+     "includeTemplate"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflow_update",
+   "name": "Update workflow",
+   "description": "Update a workflow's steps, status or details Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique ID of the workflow"
+     },
+     "name": {
+      "type": "string",
+      "description": "New name, up to 200 characters"
+     },
+     "description": {
+      "type": "string",
+      "description": "New description"
+     },
+     "steps": {
+      "type": "array",
+      "description": "Full replacement steps array (validated the same way as create)"
+     },
+     "status": {
+      "type": "string",
+      "description": "`draft`, `active`, `paused` or `archived`. Activating enforces the same rules as create"
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Merged into the stored metadata. Server-managed keys (`health`, `poll`, `share`, `schema`) are ignored"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/workflows/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "steps",
+     "status",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workflows_list",
+   "name": "List workflows",
+   "description": "List all workflows in your workspace Available only to Enterprise-plan workspaces and first-party clients.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Filter by status: `draft`, `active`, `paused` or `archived`"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results per page, 1 to 200. Defaults to 50"
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Number of results to skip. Defaults to 0"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workflows",
+    "path": [],
+    "query": [
+     "status",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workspace_get",
+   "name": "Get workspace",
+   "description": "Retrieve the active workspace's details",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workspace",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workspace_logs",
+   "name": "List workspace logs",
+   "description": "Retrieve a paginated, trimmed list of render and API logs for your workspace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": "Number of logs to return. `1`\u2013`50`, defaults to `50`."
+     },
+     "cursor": {
+      "type": "number",
+      "description": "`next_cursor` from a previous response \u2014 fetches the next (older) page."
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by outcome: `200` for successful renders, `error` for failures."
+     },
+     "source": {
+      "type": "string",
+      "description": "Filter by request source, e.g. `api`, `signed-url`, `orshot-webhook`."
+     },
+     "source_client": {
+      "type": "string",
+      "description": "Filter by the app that made the request, e.g. `claude-code`."
+     },
+     "template_id": {
+      "type": "string",
+      "description": "Filter by template \u2014 matches both library and studio template ids."
+     },
+     "format": {
+      "type": "string",
+      "description": "Filter by output format, e.g. `png`, `jpg`, `pdf`, `mp4`."
+     },
+     "from": {
+      "type": "string",
+      "description": "ISO timestamp \u2014 only return logs created at or after this time."
+     },
+     "to": {
+      "type": "string",
+      "description": "ISO timestamp \u2014 only return logs created at or before this time."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.orshot.com/v1/workspace/logs",
+    "path": [],
+    "query": [
+     "limit",
+     "cursor",
+     "status",
+     "source",
+     "source_client",
+     "template_id",
+     "format",
+     "from",
+     "to"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "orshot.workspace_update",
+   "name": "Update workspace",
+   "description": "Rename the workspace or change its slug",
+   "input": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": "New display name, 1 to 100 characters"
+     },
+     "slug": {
+      "type": "string",
+      "description": "New URL slug: lowercase letters, numbers and hyphens, 3 to 48 characters, unique across Orshot"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.orshot.com/v1/workspace",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "slug"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

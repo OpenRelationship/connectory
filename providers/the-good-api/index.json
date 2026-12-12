@@ -1,0 +1,872 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "the-good-api",
+ "source": "https://api.thegoodapi.com/openapi.json",
+ "operations": [
+  {
+   "slug": "the-good-api.create_donation",
+   "name": "Record a charity donation",
+   "description": "Record a donation to a charity for the authenticated organization. At least one of `ein` or `nonprofit_id` must be supplied; the charity is validated against the search provider before the donation is created, so calling `GET /charities/search` first is a safe pre-check. Charities whose `approval_state.status` is not `approved` require prior organization-level approval (in both live and test modes",
+   "input": {
+    "type": "object",
+    "properties": {
+     "amount_cents": {
+      "type": "integer",
+      "description": "Donation amount in cents (must be > 0)."
+     },
+     "ein": {
+      "type": "string",
+      "description": "Employer Identification Number of the charity. At least one of `ein` or `nonprofit_id` is required."
+     },
+     "nonprofit_id": {
+      "type": "string",
+      "description": "Provider-specific nonprofit identifier. At least one of `ein` or `nonprofit_id` is required."
+     },
+     "charity_name": {
+      "type": "string",
+      "description": "Human-readable charity name. Auto-filled from the search result if omitted."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Unique key to prevent duplicate donations."
+     },
+     "attribution": {
+      "type": "string",
+      "description": "Free-form tag for grouping donations."
+     },
+     "campaign_name": {
+      "type": "string",
+      "description": "Optional donation campaign name. Whitespace is trimmed; when empty it falls back to `metadata[\"campaign_name\"]`. For Change payouts made through the API, the campaign is sent to the charity as `, campaign: ` (or just `` when omitted)."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs stored with the donation."
+     },
+     "donor_email": {
+      "type": "string",
+      "description": "Optional donor email. When set on a consumer-funded donation, GoodAPI sends a payment confirmation via Resend. The email is labeled **not a tax receipt**. Receipt send failures are ignored."
+     },
+     "payment": {
+      "type": "object",
+      "description": "Opt into consumer-funded payment. An empty object (`{}`) returns HTTP 402 with an MPP Stripe charge challenge. Retry with `shared_payment_token` set to a Stripe Shared Payment Token (`spt_\u2026`). Alias: `shared_payment_granted_token`."
+     }
+    },
+    "required": [
+     "amount_cents"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/charities/donate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "amount_cents",
+     "ein",
+     "nonprofit_id",
+     "charity_name",
+     "idempotency_key",
+     "attribution",
+     "campaign_name",
+     "metadata",
+     "donor_email",
+     "payment"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.dismiss_charity_approval_alert",
+   "name": "Dismiss a blocked charity donation alert",
+   "description": "Marks a blocked donation alert for the given `nonprofit_id` as dismissed for the authenticated organization.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "nonprofit_id": {
+      "type": "string",
+      "description": "Nonprofit identifier of the blocked alert to dismiss."
+     }
+    },
+    "required": [
+     "nonprofit_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/charities/approval-alerts/{nonprofit_id}/dismiss",
+    "path": [
+     "nonprofit_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.get_dashboard_url",
+   "name": "Get the public impact dashboard url",
+   "description": "Return the public impact dashboard URL for the authenticated organization. The dashboard is a shareable page showing total impact, monthly trends, and per-attribution breakdowns. Use this to link customers or visitors to the impact page from your own site. The URL is stable for the lifetime of the organization. Unlike most endpoints, a missing `Authorization` header returns `401` here (other endpo",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/dashboard_url",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.get_evidence",
+   "name": "Get aggregated planting evidence",
+   "description": "Return aggregated tree-planting verification statistics and per-region evidence (photos, videos, field reports) from our field-operations partner. Use this to power a verified-planting page on your site, build trust with customers, or pull a one-shot impact report. The response is cached for 30 days at the platform level \u2014 consecutive calls return identical responses until the cache expires. The d",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/evidence",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.get_planted_trees",
+   "name": "List planted trees",
+   "description": "Retrieve planted tree registrations and rolling totals. Use this for impact dashboards, reconciliation against your own records, or backfilling missed events. Combine `created_at` + `end_at` for a date range (inclusive), `attribution_key` for a single grouping dimension, or `metadata` (JSON-encoded) for free-form filters. Without filters, returns every registration for the organization \u2014 there is ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "attribution_key": {
+      "type": "string",
+      "description": "Filter by attribution tag."
+     },
+     "id": {
+      "type": "string",
+      "description": "Fetch a single registration by ID."
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Registrations created on or after this date (YYYY-MM-DD)."
+     },
+     "end_at": {
+      "type": "string",
+      "description": "Registrations created on or before this date (YYYY-MM-DD)."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "JSON-encoded metadata filter, e.g. `{\"order_id\":\"ord_123\"}`."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Filter registrations by project identifier (e.g. 'veritree-kenya', 'veritree-us')."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/plant/trees",
+    "path": [],
+    "query": [
+     "attribution_key",
+     "id",
+     "created_at",
+     "end_at",
+     "metadata",
+     "project_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.get_rescued_bottles",
+   "name": "List rescued bottles",
+   "description": "Retrieve rescued bottle registrations and rolling totals. Behaves identically to `GET /plant/trees`: combine `created_at` + `end_at` for a date range (inclusive), `attribution_key` for a single grouping dimension, or `metadata` (JSON-encoded) for free-form filters. Without filters, returns every registration \u2014 there is no pagination, so use filters when the result set is large.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "attribution_key": {
+      "type": "string",
+      "description": "Filter by attribution tag."
+     },
+     "id": {
+      "type": "string",
+      "description": "Fetch a single registration by ID."
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Registrations created on or after this date (YYYY-MM-DD)."
+     },
+     "end_at": {
+      "type": "string",
+      "description": "Registrations created on or before this date (YYYY-MM-DD)."
+     },
+     "metadata": {
+      "type": "string",
+      "description": "JSON-encoded metadata filter, e.g. `{\"order_id\":\"ord_123\"}`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/rescue/plastic_bottles",
+    "path": [],
+    "query": [
+     "attribution_key",
+     "id",
+     "created_at",
+     "end_at",
+     "metadata"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.get_tree_evidence",
+   "name": "Get tree planting timeline and evidence",
+   "description": "Retrieve the full verifiably-tracked milestone timeline and event-specific field evidence (funds distribution records, planting site locations, community team details, and field verification media) for a specific planted tree registration. As the tree moves through its lifecycle from initial order to nursery allocation to active planting in the ground, milestones update from `pending` to `complete",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique tree registration ID."
+     },
+     "evidence_stage": {
+      "type": "string",
+      "description": "Optional testing parameter to return a mocked evidence response at a specific milestone stage (`registered`, `funds_distributed`, or `planted`). Only permitted for test API keys. Seeded from a verified Kenya planting registration.",
+      "enum": [
+       "registered",
+       "funds_distributed",
+       "planted",
+       "planted_and_verified"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/evidence/tree/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "evidence_stage"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.get_tree_project_by_id",
+   "name": "Get tree planting project by id",
+   "description": "Retrieve details of a specific tree planting project by its identifier.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Project identifier (e.g. 'veritree-kenya', 'veritree-us')."
+     },
+     "locale": {
+      "type": "string",
+      "description": "Locale code for localized text (e.g. 'en', 'fr', 'de', 'es'). Defaults to 'en'."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/tree/projects/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "locale"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.get_tree_projects",
+   "name": "List tree planting projects",
+   "description": "Retrieve available tree planting projects with their pricing, region, and metadata. By default, returns public projects. Pass `locale` for localized titles and descriptions.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "locale": {
+      "type": "string",
+      "description": "Locale code for localized text (e.g. 'en', 'fr', 'de', 'es', 'ja', 'nl', 'zh-CN'). Defaults to 'en'."
+     },
+     "all": {
+      "type": "boolean",
+      "description": "If true, includes private projects."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/tree/projects",
+    "path": [],
+    "query": [
+     "locale",
+     "all"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.list_charity_approval_requests",
+   "name": "List charity approval requests and active blocked alerts",
+   "description": "Returns all charity approval requests submitted by the authenticated organization (keyed to its live or test API key) along with active (unresolved and undismissed) blocked donation attempt alerts.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/charities/approval-requests",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.list_donations",
+   "name": "List donations",
+   "description": "List donations recorded by the authenticated organization, with filtering and pagination. Use this for reconciliation, impact reporting, or showing a user their donation history. Filter by `attribution`, `campaign_name`, a `metadata_key` (with optional `metadata_value`), or a date range (`start_date`/`end_date`, both inclusive, YYYY-MM-DD). Combine with pagination for large result sets. Refunded d",
+   "input": {
+    "type": "object",
+    "properties": {
+     "attribution": {
+      "type": "string",
+      "description": "Filter by attribution tag."
+     },
+     "metadata_key": {
+      "type": "string",
+      "description": "Filter by metadata key (existence check unless `metadata_value` is also provided)."
+     },
+     "metadata_value": {
+      "type": "string",
+      "description": "Filter by metadata value. Requires `metadata_key`."
+     },
+     "campaign_name": {
+      "type": "string",
+      "description": "Filter donations by exact `campaign_name` match."
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Filter donations on or after this date (YYYY-MM-DD)."
+     },
+     "end_date": {
+      "type": "string",
+      "description": "Filter donations on or before this date (YYYY-MM-DD, inclusive)."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number (1-indexed)."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "Number of results per page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/charities/donations",
+    "path": [],
+    "query": [
+     "attribution",
+     "metadata_key",
+     "metadata_value",
+     "campaign_name",
+     "start_date",
+     "end_date",
+     "page",
+     "page_size"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.plant_trees",
+   "name": "Plant trees",
+   "description": "Plant trees and record the impact against the authenticated organization. Call this when a user completes an action that should generate impact (e.g. completing checkout, finishing a campaign goal, signing up). The response includes both the newly-created registration and rolling totals (`total_planted_trees` all-time, `total_planted_trees_month` for the current calendar month) so you can confirm ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "Number of trees to plant."
+     },
+     "project_id": {
+      "type": "string",
+      "description": "Optional project identifier to direct the tree planting to a specific project (e.g. 'veritree-kenya', 'veritree-us', 'veritree-bc-kelp', 'samauma-brazil', 'arbor-michigan', 'veritree-haiti'). Defaults to 'veritree-kenya'."
+     },
+     "attribution": {
+      "type": "string",
+      "description": "Free-form tag for grouping registrations (e.g. order ID, campaign)."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs stored with the registration."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Unique key to prevent duplicate registrations."
+     }
+    },
+    "required": [
+     "count"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/plant/trees",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "count",
+     "project_id",
+     "attribution",
+     "metadata",
+     "idempotency_key"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.public_consumer_donate",
+   "name": "Public keyless consumer donation",
+   "description": "Charge a donor via Stripe Shared Payment Token and pay out to a verified Change nonprofit. **No `Authorization` header.** First call with empty `payment` returns HTTP 402 plus `WWW-Authenticate: Payment` (MPP Stripe charge) and JSON `challenge.id`. Retry with `payment.shared_payment_token` (`spt_\u2026`), `payment.challenge_id`, and the same `idempotency_key`. Books under the GoodAPI-owned org in `CONS",
+   "input": {
+    "type": "object",
+    "properties": {
+     "amount_cents": {
+      "type": "integer",
+      "description": "Donation amount in cents ($1\u2013$500 USD)."
+     },
+     "currency": {
+      "type": "string",
+      "description": "Must be USD when set.",
+      "enum": [
+       "usd",
+       "USD"
+      ]
+     },
+     "ein": {
+      "type": "string",
+      "description": "Charity EIN. At least one of ein or nonprofit_id is required. Must resolve as a verified Change nonprofit."
+     },
+     "nonprofit_id": {
+      "type": "string",
+      "description": "Change nonprofit id (`n_\u2026`). At least one of ein or nonprofit_id is required."
+     },
+     "charity_name": {
+      "type": "string",
+      "description": "Optional. Auto-filled from Change when omitted."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Required. Bound to the SPT for storage so callers cannot replay each other's donations."
+     },
+     "donor_email": {
+      "type": "string",
+      "description": "Optional. Sends a GoodAPI payment confirmation that is not a tax receipt. Responses never echo the full address."
+     },
+     "test": {
+      "type": "boolean",
+      "description": "When true, books under CONSUMER_TEST_ORG_ID (503 if that env is unset). Test mode (Stripe test key, skip Change) follows org.IsTest."
+     },
+     "payment": {
+      "type": "object",
+      "description": "Empty or omitted \u2192 HTTP 402 MPP challenge. Retry with shared_payment_token and challenge_id."
+     }
+    },
+    "required": [
+     "amount_cents",
+     "idempotency_key"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/consumer/donate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "amount_cents",
+     "currency",
+     "ein",
+     "nonprofit_id",
+     "charity_name",
+     "idempotency_key",
+     "donor_email",
+     "test",
+     "payment"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.refund_donation",
+   "name": "Refund a donation",
+   "description": "Refund a charity donation by setting its status to refunded. Pass the donation `id`. This is a soft-delete in Firestore; it does not automatically reverse the Stripe metered usage. **Early access** \u2014 signature may change.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique donation ID to refund."
+     },
+     "reason": {
+      "type": "string",
+      "description": "Reason for refund."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Unique key to prevent duplicate refund processing."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs stored with the refund."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/refund/donations",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "id",
+     "reason",
+     "idempotency_key",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.refund_plastic_bottles",
+   "name": "Refund a plastic bottle registration",
+   "description": "Refund a bottle registration and zero the corresponding Stripe usage record. Behaves identically to `POST /refund/trees`: succeeds only when the registration is in the **current Stripe billing cycle** (typically up to ~30 days, depending on your billing day) and has an attached Stripe usage record. Registrations outside the current cycle return `403`; registrations created before the enhanced refu",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Registration ID to refund."
+     },
+     "count": {
+      "type": "integer",
+      "description": "Optional partial refund count. If omitted, the full registration is refunded."
+     },
+     "reason": {
+      "type": "string",
+      "description": "Optional human-readable reason for the refund."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Unique key to prevent duplicate refund processing."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs stored with the refund."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/refund/plastic_bottles",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "id",
+     "count",
+     "reason",
+     "idempotency_key",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.refund_trees",
+   "name": "Refund a tree registration",
+   "description": "Refund a tree registration and zero the corresponding Stripe usage record. Pass the tree `id` from a `POST /plant/trees` response or `GET /plant/trees`. Refunds succeed only when the registration is in the **current Stripe billing cycle** (typically up to ~30 days, depending on your billing day) and has an attached Stripe usage record. Registrations outside the current cycle return `403`; registra",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Registration ID to refund."
+     },
+     "count": {
+      "type": "integer",
+      "description": "Optional partial refund count. If omitted, the full registration is refunded."
+     },
+     "reason": {
+      "type": "string",
+      "description": "Optional human-readable reason for the refund."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Unique key to prevent duplicate refund processing."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs stored with the refund."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/refund/trees",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "id",
+     "count",
+     "reason",
+     "idempotency_key",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.rescue_plastic_bottles",
+   "name": "Rescue ocean bound plastic bottles",
+   "description": "Rescue plastic bottles and record the impact against the authenticated organization. Behaves identically to `POST /plant/trees`: same request shape, same idempotency model, same attribution/metadata conventions, same async Stripe usage reporting. The integer `count` is what's reported to Stripe; `fractional_count` in the response is for proportional impact accounting if your organization has fract",
+   "input": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "Number of plastic bottles to rescue."
+     },
+     "attribution": {
+      "type": "string",
+      "description": "Free-form tag for grouping registrations."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Arbitrary key-value pairs stored with the registration."
+     },
+     "idempotency_key": {
+      "type": "string",
+      "description": "Unique key to prevent duplicate registrations."
+     }
+    },
+    "required": [
+     "count"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/rescue/plastic_bottles",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "count",
+     "attribution",
+     "metadata",
+     "idempotency_key"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.search_charities",
+   "name": "Search charities",
+   "description": "Search for charities by name or EIN. Results come from the configured search provider (Change.org or PayPal Giving Fund, depending on your account). Use this to validate that a charity exists before calling `POST /charities/donate`, or to power a charity picker in your UI. Each result includes both `nonprofit_id` (provider-specific) and `ein` (universal); either can identify the charity in the don",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Search by charity name."
+     },
+     "id": {
+      "type": "string",
+      "description": "Change nonprofit ID for direct lookup (detail mode). Returns a curated nonprofit object and your organization's `approval_state` instead of a paginated search."
+     },
+     "ein": {
+      "type": "string",
+      "description": "Search by Employer Identification Number."
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "Number of results per page."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number (1-indexed)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.thegoodapi.com/charities/search",
+    "path": [],
+    "query": [
+     "name",
+     "id",
+     "ein",
+     "page_size",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.submit_charity_approval_request",
+   "name": "Submit a charity approval request",
+   "description": "Submits (or resubmits after rejection) an organization-level approval request for a charity whose `approval_state.status` is not yet `approved`. Requires a `business_description` between 15 and 1000 characters explaining the donation use case.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "nonprofit_id": {
+      "type": "string",
+      "description": "Change nonprofit identifier."
+     },
+     "business_description": {
+      "type": "string",
+      "description": "Description of how your business plans to donate to this charity (15-1000 characters)."
+     },
+     "source": {
+      "type": "string",
+      "description": "Submission origin.",
+      "enum": [
+       "api",
+       "dashboard"
+      ]
+     },
+     "org_website": {
+      "type": "string",
+      "description": "Optional organization website URL."
+     }
+    },
+    "required": [
+     "business_description",
+     "nonprofit_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/charities/approval-requests",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "nonprofit_id",
+     "business_description",
+     "source",
+     "org_website"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.subscribe_donations",
+   "name": "Subscribe to donations billing",
+   "description": "Provisions the Stripe subscription items for flat-rate and metered billing on the organization's existing subscription. This must be called once before making any live donations. Rate-limited to 20 req/sec per API key. **Early access** \u2014 signature may change.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.thegoodapi.com/charities/subscribe",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "the-good-api.withdraw_charity_approval_request",
+   "name": "Withdraw a pending or dismiss a rejected charity approval request",
+   "description": "Withdraws and deletes an existing `pending` charity approval request, or soft-dismisses a `rejected` request for the dashboard while preserving internal audit history, for the authenticated organization.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "nonprofit_id": {
+      "type": "string",
+      "description": "Nonprofit identifier whose pending or rejected request should be withdrawn or dismissed."
+     }
+    },
+    "required": [
+     "nonprofit_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.thegoodapi.com/charities/approval-requests/{nonprofit_id}",
+    "path": [
+     "nonprofit_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+-- Forem — every call this API accepts, as data.
+--
+-- GENERATED from https://api.apis.guru/v2/specs/dev.to/1.0.0/openapi.json
+-- APIs.guru's mirror of dev.to, matched on dev.to. A mirror lags the vendor.
+-- 40 operations · do not edit
+--
+-- The credential is never in here. `auth.env` names an environment variable; the value
+-- stays in the environment, which is what makes this file safe to publish.
+return {
+  provider = "forem",
+  name = "Forem",
+  base = "https://dev.to/api",
+  docs = "https://nango.dev/docs/api-integrations/forem",
+  auth = {
+    kind = "key",
+    header = "api-key",
+    format = "{token}",
+    env = "FOREM_API_KEY",
+    user_env = nil,
+    pass_env = nil,
+    param = nil,
+  },
+  config = {},
+  headers = {},
+  operations = {
+    ["forem.create_article"] = { method = "POST", url = "https://dev.to/api/api/articles", body = {"article"} },
+    ["forem.delete_api_pages_id"] = { method = "DELETE", url = "https://dev.to/api/api/pages/{id}", path = {"id"} },
+    ["forem.get_api_display_ads"] = { method = "GET", url = "https://dev.to/api/api/display_ads" },
+    ["forem.get_api_display_ads_id"] = { method = "GET", url = "https://dev.to/api/api/display_ads/{id}", path = {"id"} },
+    ["forem.get_api_pages"] = { method = "GET", url = "https://dev.to/api/api/pages" },
+    ["forem.get_api_pages_id"] = { method = "GET", url = "https://dev.to/api/api/pages/{id}", path = {"id"} },
+    ["forem.get_article_by_id"] = { method = "GET", url = "https://dev.to/api/api/articles/{id}", path = {"id"} },
+    ["forem.get_article_by_path"] = { method = "GET", url = "https://dev.to/api/api/articles/{username}/{slug}", path = {"username", "slug"} },
+    ["forem.get_articles"] = { method = "GET", url = "https://dev.to/api/api/articles", query = {"page", "per_page", "tag", "tags", "tags_exclude", "username", "state", "top", "collection_id"} },
+    ["forem.get_comment_by_id"] = { method = "GET", url = "https://dev.to/api/api/comments/{id}", path = {"id"} },
+    ["forem.get_comments_by_article_id"] = { method = "GET", url = "https://dev.to/api/api/comments", query = {"a_id", "p_id"} },
+    ["forem.get_followed_tags"] = { method = "GET", url = "https://dev.to/api/api/follows/tags" },
+    ["forem.get_followers"] = { method = "GET", url = "https://dev.to/api/api/followers/users", query = {"page", "per_page", "sort"} },
+    ["forem.get_latest_articles"] = { method = "GET", url = "https://dev.to/api/api/articles/latest", query = {"page", "per_page"} },
+    ["forem.get_org_articles"] = { method = "GET", url = "https://dev.to/api/api/organizations/{username}/articles", path = {"username"}, query = {"page", "per_page"} },
+    ["forem.get_org_users"] = { method = "GET", url = "https://dev.to/api/api/organizations/{username}/users", path = {"username"}, query = {"page", "per_page"} },
+    ["forem.get_organization"] = { method = "GET", url = "https://dev.to/api/api/organizations/{username}", path = {"username"} },
+    ["forem.get_podcast_episodes"] = { method = "GET", url = "https://dev.to/api/api/podcast_episodes", query = {"page", "per_page", "username"} },
+    ["forem.get_profile_image"] = { method = "GET", url = "https://dev.to/api/api/profile_images/{username}", path = {"username"} },
+    ["forem.get_readinglist"] = { method = "GET", url = "https://dev.to/api/api/readinglist", query = {"page", "per_page"} },
+    ["forem.get_tags"] = { method = "GET", url = "https://dev.to/api/api/tags", query = {"page", "per_page"} },
+    ["forem.get_user"] = { method = "GET", url = "https://dev.to/api/api/users/{id}", path = {"id"} },
+    ["forem.get_user_all_articles"] = { method = "GET", url = "https://dev.to/api/api/articles/me/all", query = {"page", "per_page"} },
+    ["forem.get_user_articles"] = { method = "GET", url = "https://dev.to/api/api/articles/me", query = {"page", "per_page"} },
+    ["forem.get_user_me"] = { method = "GET", url = "https://dev.to/api/api/users/me" },
+    ["forem.get_user_published_articles"] = { method = "GET", url = "https://dev.to/api/api/articles/me/published", query = {"page", "per_page"} },
+    ["forem.get_user_unpublished_articles"] = { method = "GET", url = "https://dev.to/api/api/articles/me/unpublished", query = {"page", "per_page"} },
+    ["forem.post_admin_users_create"] = { method = "POST", url = "https://dev.to/api/api/admin/users", body = {"email", "name"} },
+    ["forem.post_api_display_ads"] = { method = "POST", url = "https://dev.to/api/api/display_ads", body = {"approved", "body_markdown", "creator_id", "display_to", "name", "organization_id", "placement_area", "published", "tag_list", "type_of"} },
+    ["forem.post_api_pages"] = { method = "POST", url = "https://dev.to/api/api/pages", body = {"body_json", "body_markdown", "description", "is_top_level_path", "slug", "template", "title"} },
+    ["forem.post_api_reactions"] = { method = "POST", url = "https://dev.to/api/api/reactions", query = {"category", "reactable_id", "reactable_type"} },
+    ["forem.post_api_reactions_toggle"] = { method = "POST", url = "https://dev.to/api/api/reactions/toggle", query = {"category", "reactable_id", "reactable_type"} },
+    ["forem.put_api_display_ads_id"] = { method = "PUT", url = "https://dev.to/api/api/display_ads/{id}", path = {"id"}, body = {"approved", "body_markdown", "creator_id", "display_to", "name", "organization_id", "placement_area", "published", "tag_list"} },
+    ["forem.put_api_display_ads_id_unpublish"] = { method = "PUT", url = "https://dev.to/api/api/display_ads/{id}/unpublish", path = {"id"} },
+    ["forem.put_api_pages_id"] = { method = "PUT", url = "https://dev.to/api/api/pages/{id}", path = {"id"}, body = {"body_json", "body_markdown", "description", "is_top_level_path", "slug", "social_image", "template", "title"} },
+    ["forem.suspend_user"] = { method = "PUT", url = "https://dev.to/api/api/users/{id}/suspend", path = {"id"} },
+    ["forem.unpublish_article"] = { method = "PUT", url = "https://dev.to/api/api/articles/{id}/unpublish", path = {"id"}, query = {"note"} },
+    ["forem.unpublish_user"] = { method = "PUT", url = "https://dev.to/api/api/users/{id}/unpublish", path = {"id"} },
+    ["forem.update_article"] = { method = "PUT", url = "https://dev.to/api/api/articles/{id}", path = {"id"}, body = {"article"} },
+    ["forem.videos"] = { method = "GET", url = "https://dev.to/api/api/videos", query = {"page", "per_page"} },
+  },
+}

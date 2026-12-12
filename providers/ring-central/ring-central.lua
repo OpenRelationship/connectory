@@ -10,7 +10,7 @@ return {
   provider = "ring-central",
   name = "RingCentral",
   base = "https://platform.ringcentral.com",
-  docs = "https://nango.dev/docs/integrations/all/ring-central",
+  docs = "https://nango.dev/docs/api-integrations/ring-central",
   auth = {
     kind = "oauth",
     header = "authorization",

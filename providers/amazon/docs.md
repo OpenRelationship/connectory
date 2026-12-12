@@ -23,7 +23,6 @@ This file contains comprehensive documentation for Amazon's developer ecosystem.
 3. **Categories**: Content is organized by platform (Vega OS, Fire TV, Alexa, Appstore, etc.) and function
 4. **Descriptions**: Each URL includes detailed context about its purpose, target audience, and key features
 5. **Coverage**: multiple URLs covering development tools, APIs, documentation, consoles, and business programs
-6. **Relevancy**: All URLs are current and actively maintained Amazon developer resources
 
 Use this documentation to provide accurate, detailed information about Amazon's developer platforms, tools, and services.
 
@@ -45,227 +44,317 @@ The Amazon Developer Portal (developer.amazon.com) is Amazon's comprehensive pla
 *Core development platforms and SDKs for building applications across Amazon's device ecosystem.*
 
 ### Vega OS (Fire TV Next-Gen)
-**Platform Overview:** Vega is Amazon's next-generation operating system for Fire TV devices, designed to replace traditional Fire OS with modern web technologies. It supports HTML5, CSS3, JavaScript, React Native, and provides enhanced performance capabilities.
-
-**Key Capabilities:**
-- Web-based app development using modern standards
-- React Native framework support for cross-platform development
-- Enhanced media playback with W3C Media API compliance
-- WebView integration for hybrid applications
-- Performance optimization tools and debugging capabilities
-- Direct integration with Amazon Appstore and Fire TV features
-
-**Core Documentation:**
-- https://developer.amazon.com/docs/vega/0.21/vega.html - **Main Documentation Hub**
-  *Central portal for all Vega OS development resources. Contains platform overview, architecture details, getting started guides, and navigation to all Vega-specific documentation sections.*
-
-- https://developer.amazon.com/docs/vega/0.21/vega-get-started.html - **Getting Started Guide**
-  *Step-by-step onboarding for new Vega developers. Covers SDK installation, environment setup, creating first project, and understanding the development workflow. Includes system requirements and troubleshooting common setup issues.*
-
-- https://developer.amazon.com/docs/vega/0.21/vega-overview.html - **Platform Overview**
-  *Comprehensive introduction to Vega OS architecture, capabilities, and development paradigms. Explains the transition from Fire OS, supported technologies, device compatibility, and platform benefits.*
-
-- https://developer.amazon.com/docs/vega/0.21/setup-overview.html - **Development Environment Setup**
-  *Detailed instructions for configuring development environment including SDK installation, IDE setup, emulator configuration, and device connection procedures.*
-
-- https://developer.amazon.com/docs/vega/0.21/hello-world.html - **Hello World Tutorial**
-  *Complete walkthrough for creating your first Vega application. Covers project structure, basic components, build process, and running the app on emulator and device.*
-
-- https://developer.amazon.com/docs/vega/0.21/sample-app-home.html - **Sample Applications**
-  *Collection of ready-to-use sample applications demonstrating various Vega capabilities including media playback, UI components, API usage, and best practices.*
-
-- https://developer.amazon.com/docs/vega-tutorial/0.21/introduction.html - **Comprehensive Tutorial Series**
-  *Progressive learning path covering basic to advanced Vega development concepts with hands-on exercises and real-world examples.*
-
-- https://developer.amazon.com/docs/vega/0.21/vega-release-notes.html - **Release Notes and Updates**
-  *Latest SDK versions, new features, API changes, bug fixes, breaking changes, and migration guides for keeping apps up-to-date.*
-
-**Development Workflow:**
-- https://developer.amazon.com/docs/vega/0.21/vega-develop.html - **Core Development Concepts**
-  *Fundamental development patterns, architecture guidelines, coding standards, and best practices for building robust Vega applications.*
-
-- https://developer.amazon.com/docs/vega/0.21/build-apps-overview.html - **Build Process Overview**
-  *Complete guide to compiling, packaging, and optimizing Vega applications. Covers build configurations, asset optimization, and deployment preparation.*
-
-- https://developer.amazon.com/docs/vega/0.21/run-apps-overview.html - **Running and Testing Applications**
-  *Instructions for running apps during development including local testing, device deployment, emulator usage, and debugging setup.*
-
-- https://developer.amazon.com/docs/vega/0.21/debug-apps-overview.html - **Debugging Tools and Techniques**
-  *Comprehensive debugging guide covering development tools, error handling, performance profiling, and troubleshooting common issues.*
-
-- https://developer.amazon.com/docs/vega/0.21/vega-test-tools-overview.html - **Testing Frameworks**
-  *Overview of testing tools including unit testing frameworks, integration testing, automated testing, and quality assurance processes.*
-
-- https://developer.amazon.com/docs/vega/0.21/dev-guides-overview.html - **Developer Guides**
-  *Advanced development topics, architectural patterns, performance optimization, and expert-level implementation guidance.*
-
-**Advanced Features:**
-- https://developer.amazon.com/docs/vega/0.21/improve-performance-overview.html - **Performance Optimization**
-  *Detailed strategies for optimizing app performance including memory management, rendering optimization, asset loading, and performance monitoring tools.*
-
-- https://developer.amazon.com/docs/vega/0.21/media-player.html - **W3C Media API Implementation**
-  *Complete guide to implementing video and audio playback using W3C Media API standards. Covers streaming protocols, codec support, DRM integration, and media controls.*
-
-- https://developer.amazon.com/docs/vega/0.21/overview-of-webview.html - **WebView Integration**
-  *Guide for embedding web content in Vega applications including JavaScript bridge setup, security considerations, and hybrid app development patterns.*
-
-- https://developer.amazon.com/docs/vega/0.21/app-security-overview.html - **Security Guidelines**
-  *Comprehensive security best practices covering data protection, secure coding, authentication, authorization, and compliance requirements.*
-
-- https://developer.amazon.com/docs/vega/0.21/appstore-integrations-overview.html - **Appstore Integrations**
-  *Integration with Amazon Appstore features including in-app purchasing, content discovery, recommendations, and Fire TV specific capabilities.*
-
-- https://developer.amazon.com/docs/vega/0.21/app-submission.html - **App Submission for Vega**
-  *Complete process for submitting Vega applications to Amazon Appstore including requirements, review process, and publishing guidelines.*
-
-**React Native Support:**
-- https://developer.amazon.com/docs/react-native-vega/0.72/react_overview.html - **React Native Overview**
-  *Introduction to React Native development for Vega OS including setup, component architecture, and platform-specific considerations.*
-
-- https://developer.amazon.com/docs/react-native-vega/0.72/components_apis.html - **Components and APIs**
-  *Complete reference for React Native components and APIs available in Vega including UI components, native modules, and platform integrations.*
-
-- https://developer.amazon.com/docs/react-native-vega/0.72/react_overview.html - **React Native for Vega (Direct Link)**
-  *Direct access to React Native documentation for Vega OS development with comprehensive guides and API references.*
-
-**Tools and APIs:**
-- https://developer.amazon.com/docs/vega/0.21/cli-overview.html - **Command Line Tools**
-  *Comprehensive guide to Vega CLI tools for project management, build automation, deployment, and development utilities.*
-
-- https://developer.amazon.com/docs/vega-api/0.21/vega-apis-overview.html - **API Reference**
-  *Complete API documentation for Vega platform services including system APIs, device capabilities, and integration points.*
-
-- https://developer.amazon.com/docs/vega-api/0.21/supported-libraries.html - **Supported Libraries**
-  *Comprehensive list of supported third-party libraries, frameworks, native modules, and service integrations with compatibility information.*
-
-- https://developer.amazon.com/docs/vega/0.21/troubleshoot-overview.html - **Troubleshooting Guide**
-  *Common issues, error resolution, debugging tips, performance problems, and support resources for Vega development.*
-
-### Fire TV Development
-**Platform Overview:** Fire TV is Amazon's streaming media platform running Fire OS (Android-based). It supports native Android app development, streaming media applications, games, and TV-optimized user experiences. Fire TV devices include Fire TV Stick, Fire TV Cube, and Fire TV Edition smart TVs.
-
-**Key Capabilities:**
-- Native Android app development with Fire OS extensions
-- 4K video streaming with HDR support
-- Voice control integration with Alexa
-- Content personalization and recommendation systems
-- Linear TV and live events integration
-- Gaming support with controller input
-- Smart home device control
+**Platform Overview:** Vega OS is the operating system on Vega-powered Fire TV devices. You build Vega apps with the Vega SDK (current version 2.0, generally available) using React Native for Vega (React Native 0.83 or 0.72), web apps in Vega WebView, or C++ native code through Turbo Modules and Vega native APIs, and you publish them through the Amazon Appstore Developer Console.
 
 **Getting Started:**
-- https://developer.amazon.com/docs/fire-tv/get-started-with-fire-tv.html - **Fire TV Development Overview**
-  *Comprehensive introduction to Fire TV app development including platform capabilities, development options (native Android, web apps), device ecosystem, and getting started workflow.*
+- https://developer.amazon.com/docs/vega/latest/vega-get-started - **Get Started with Vega**
+  *Starting point for new Vega developers, linking to the SDK overview, the Hello World and video app tutorials, focus management guides, and sample apps.*
 
-- https://developer.amazon.com/docs/fire-tv/fire-os-overview.html - **Fire OS Platform Details**
-  *Deep dive into Fire OS architecture, Android compatibility layers, Fire TV specific APIs, system services, and platform differences from standard Android.*
+- https://developer.amazon.com/docs/vega/latest/vega-overview - **About the Vega SDK**
+  *Summarizes the tools in the Vega SDK, including Vega Studio, Vega CLI, the package and lifecycle manager, testing and debugging tools, APIs, libraries, and sample apps.*
 
-**Integration SDK and Advanced Features:**
-- https://developer.amazon.com/docs/fire-tv/get-started-with-firetv-integration-sdk.html - **Fire TV Integration SDK Setup**
-  *Setup guide for Fire TV Integration SDK enabling advanced TV features like content discovery, recommendations, voice search integration, and home screen presence.*
+- https://developer.amazon.com/docs/vega/latest/install-vega-sdk - **Install the Vega Developer Tools**
+  *Installs the Vega Developer Tools suite, including the Vega SDK, Vega SDK Manager, Vega Studio, and Vega Virtual Device, with system requirements for each installation scenario.*
 
-- https://developer.amazon.com/docs/fire-tv/set-up-sample-app.html - **Sample App Configuration**
-  *Step-by-step guide for setting up and configuring the Fire TV Integration SDK sample reference application with code examples and implementation details.*
+- https://developer.amazon.com/docs/vega/latest/hello-world - **Create a Hello World App**
+  *Walks through creating, building, and running a first Vega app from a React Native template in Vega Studio on the Vega Virtual Device.*
 
-- https://developer.amazon.com/docs/fire-tv/test-cases-integration.html - **Integration Testing Guidelines**
-  *Comprehensive testing procedures for Fire TV Integration SDK features including validation criteria, test scenarios, and certification requirements.*
+- https://developer.amazon.com/docs/vega-tutorial/latest/introduction - **Build a Vega Video App (Tutorial)**
+  *Multi-part tutorial that builds a video app covering components, props and state, focus, navigation, and video playback.*
 
-- https://developer.amazon.com/docs/fire-tv/introduction-content-personalization.html - **Content Personalization**
-  *Implementation guide for content recommendation systems, user preference learning, personalized content discovery, and integration with Fire TV home screen.*
+- https://developer.amazon.com/docs/vega/latest/sample-app-home - **Sample Apps**
+  *Catalog of prebuilt Vega sample apps on GitHub, filterable by feature, that you can modify as a starting point.*
 
-- https://developer.amazon.com/docs/fire-tv/introduction-linear-tv-integration.html - **Linear TV Integration**
-  *Guide for integrating live TV channels, electronic program guides (EPG), channel surfing, and traditional TV viewing experiences.*
+- https://developer.amazon.com/docs/vega/latest/vega-release-notes - **Vega SDK Release Notes**
+  *Release notes for Vega SDK 2.0 and Vega OS 2.0, covering announcements, breaking changes, new features, resolved and known issues, and OS build numbers.*
 
-- https://developer.amazon.com/docs/fire-tv/live-events-integration.html - **Live Events Integration**
-  *Implementation of sports events, live streaming, real-time updates, and event-specific user interfaces for Fire TV applications.*
+**Core Concepts and App Structure:**
+- https://developer.amazon.com/docs/vega/latest/vega-rn-overview - **React Native for Vega Overview**
+  *Explains React Native for Vega, its Vega-specific extensions, supported developer tools, and how versions and upgrades work.*
 
-- https://developer.amazon.com/docs/fire-tv/overview-of-matter-casting.html - **Matter Casting Overview**
-  *Integration with Matter standard for casting content from mobile devices to Fire TV, including setup, protocols, and implementation details.*
+- https://developer.amazon.com/docs/vega/latest/build-an-app - **Build Your App**
+  *Covers app templates and the two build approaches, Vega Studio and Vega CLI, plus running, stopping, and debugging the built app.*
 
-- https://developer.amazon.com/docs/fire-tv/general-troubleshooting-firetv-integration.html - **General Troubleshooting**
-  *Common issues, error resolution, debugging techniques, and solutions for Fire TV Integration SDK development problems.*
+- https://developer.amazon.com/docs/vega/latest/app-manifest - **Vega App Manifest File Overview**
+  *Introduces the required manifest.toml file and links to the reference for each manifest section.*
 
-**Design and User Experience:**
-- https://developer.amazon.com/docs/fire-tv/design-and-user-experience-guidelines.html - **Fire TV UX Guidelines**
-  *Comprehensive design guidelines for Fire TV applications including navigation patterns, remote control interaction, visual design principles, and accessibility requirements.*
+- https://developer.amazon.com/docs/vega/latest/target-os-version - **Target OS Versions**
+  *Explains OS version compatibility, the [os.version] manifest section, the version compatibility matrix, and guarding newer APIs with isPresentOnOS.*
 
-- https://developer.amazon.com/docs/fire-tv/automotive-ux-guidelines.html - **Automotive UX Guidelines**
-  *Specialized design guidelines for Fire TV applications in automotive environments including safety considerations, driver distraction guidelines, and in-vehicle user experience patterns.*
+- https://developer.amazon.com/docs/vega/latest/rn-migration - **Migrate Apps to React Native 0.83**
+  *Guides migrating a Vega app from React Native 0.72 to 0.83, either with the AI Assisted Upgrade Helper in Amazon Devices Builder Tools or through step-by-step manual pages.*
 
-- https://developer.amazon.com/docs/fire-tv/creating-media-streaming-app.html - **Media Streaming App Creation**
-  *Step-by-step guide for creating streaming media applications including video player implementation, content catalogs, user authentication, and streaming protocols.*
+- https://developer.amazon.com/docs/vega/latest/overview-of-webview - **Overview of Vega Web Apps**
+  *Explains how Vega WebView displays HTML, JavaScript, and CSS content, how to start from the WebView template, and supported media formats.*
 
-### Fire Tablets
-**Platform Overview:** Fire Tablets run Fire OS (Android-based) optimized for tablet form factors. Supports Android app development with Amazon-specific extensions and services. Includes various screen sizes from 7" to 10" with different performance tiers.
+- https://developer.amazon.com/docs/vega-native/latest/vega-overview - **About Vega Native Development**
+  *Introduces the C++ native lane of the Vega SDK, which uses Turbo Modules to access Vega system interfaces for audio, graphics, media playback, Bluetooth, and connectivity.*
 
-**Key Capabilities:**
-- Android app development with Fire OS optimizations
-- Multi-touch interface support
-- Amazon services integration (Appstore, Prime Video, Kindle)
-- Parental controls and kid-safe features
-- Offline content support
-- Amazon ecosystem integration
+**Focus, Navigation, and UI:**
+- https://developer.amazon.com/docs/vega/latest/focus-management - **Focus Management**
+  *Explains D-pad focus handling in Vega, including making components focusable, indicating focus, setting focus imperatively, and Cartesian focus navigation.*
 
-- https://developer.amazon.com/docs/fire-tablets/ft-get-started.html - **Getting Started with Fire Tablets**
-  *Introduction to Fire Tablet development including platform overview, development environment setup, device specifications, and first app creation.*
+- https://developer.amazon.com/docs/vega-api/latest/tvfocusguideview - **TVFocusGuideView**
+  *API reference for TVFocusGuideView, which supports autofocus, focus memory, focus trapping, and focus redirection.*
 
-- https://developer.amazon.com/docs/fire-tablets/fire-os-8.html - **Fire OS 8 Features**
-  *Comprehensive guide to Fire OS 8 capabilities, new APIs, performance improvements, security enhancements, and migration from previous versions.*
+- https://developer.amazon.com/docs/vega-api/latest/vega-carousel - **Get Started with Vega Carousel**
+  *Shows how to import and use the @amazon-devices/vega-carousel package for horizontal, vertical, and heterogeneous rows of content tiles.*
 
-- https://developer.amazon.com/docs/fire-tablets/ft-ux-specifications.html - **UX Specifications**
-  *Detailed user experience guidelines for Fire Tablet applications including touch interactions, navigation patterns, responsive design, and accessibility requirements.*
+- https://developer.amazon.com/docs/vega/latest/deep-links-vega-apps - **Deep Linking in Vega Apps**
+  *Explains how Vega uses the Vega Messaging Library for deep links from Fire TV, to Amazon clients, and between apps, with manifest and testing steps.*
+
+**APIs and Libraries:**
+- https://developer.amazon.com/docs/vega-api/latest/vega-apis-overview - **Vega APIs**
+  *Index of the APIs and components in the Vega SDK, from React Native for Vega to accessibility, account login, media, and Fire TV integration libraries.*
+
+- https://developer.amazon.com/docs/vega-api/latest/supported-libraries - **Supported Libraries and Services**
+  *Lists the React Native community, Expo, system-distributed, and media player libraries and third-party services supported on Vega.*
+
+**Media Playback:**
+- https://developer.amazon.com/docs/vega/latest/media-player - **W3C Media API in React Native for Vega**
+  *Describes the Vega Media Player, which supports HTMLMediaElement, Media Source Extensions, and Encrypted Media Extensions, with supported formats, codecs, and DRM.*
+
+- https://developer.amazon.com/docs/vega/latest/media-player-setup - **Media Player Setup**
+  *Lists the dependencies, Babel configuration, and permissions needed to add the W3C Media Player to a React Native for Vega app.*
+
+- https://developer.amazon.com/docs/vega/latest/headless-js-playback - **Implement Headless JavaScript Playback**
+  *Shows how to run media playback on a separate JavaScript thread from the UI using a headless service to reduce Time to First Video Frame.*
+
+- https://developer.amazon.com/docs/vega/latest/media-controls-guide - **Vega Media Controls Overview**
+  *Introduces Vega Media Controls, which integrates remote and voice input such as Alexa for controlling media playback.*
+
+**Appstore and Fire TV Integrations:**
+- https://developer.amazon.com/docs/vega/latest/appstore-integrations-overview - **Add Appstore and Fire TV Integrations**
+  *Overview of content discovery, Live TV, in-app purchasing, and subscription integrations available to Vega apps.*
+
+- https://developer.amazon.com/docs/vega/latest/vega-iap-overview - **IAP Overview**
+  *Introduces the In-App Purchasing API for Vega, its package dependencies, purchase response codes, and differences from IAP on Fire OS.*
+
+- https://developer.amazon.com/docs/vega/latest/content-launcher-overview - **Content Launcher Overview**
+  *Explains the Content Launcher API for search, browse, and voice content launch on Fire TV, and the required Account Login integration.*
+
+- https://developer.amazon.com/docs/vega/latest/live-tv-overview - **Vega Live TV Overview**
+  *Explains Live TV integration for linear channels and events, including the channel, EPG provider, and EPG sync scheduler APIs.*
+
+**Developer Tools:**
+- https://developer.amazon.com/docs/adbt/get-started - **Get Started with Amazon Devices Builder Tools for AI**
+  *Installs Amazon Devices Builder Tools (ADBT), an npm-distributed MCP server with agent skills and steering documents that gives AI coding agents Vega and Fire OS context.*
+
+- https://developer.amazon.com/docs/adbt/capabilities - **Amazon Devices Builder Tools Capabilities**
+  *Lists ADBT capabilities by OS, such as app porting, IAP, Content Launcher, Live TV, and documentation search, with example prompts.*
+
+- https://developer.amazon.com/docs/adbt/troubleshooting - **Troubleshoot Amazon Devices Builder Tools for AI**
+  *Resolves ADBT setup issues such as MCP connection errors, missing context documents, skills that don't trigger, and Node version problems.*
+
+- https://developer.amazon.com/docs/vega/latest/setup-extension - **Set Up Vega Studio**
+  *Sets up Vega Studio, the Vega extension for VS Code and Kiro, for project management, build modes, device management, and performance monitoring.*
+
+- https://developer.amazon.com/docs/vega/latest/cli-tools - **Vega SDK CLI Reference**
+  *Reference for Vega CLI commands to set up tools, generate projects from templates, build, clean, and run apps on the Vega Virtual Device.*
+
+- https://developer.amazon.com/docs/vega/latest/sdk-manager - **Manage Your SDK Versions**
+  *Explains the Vega SDK Manager for installing and switching SDK versions per project and integrating with CI/CD pipelines.*
+
+- https://developer.amazon.com/docs/vega/latest/vda-tools - **VDA Reference**
+  *Reference for the Vega Device Adapter (VDA) command line utility used to install, test, and debug apps on devices and the Vega Virtual Device.*
+
+- https://developer.amazon.com/docs/vega/latest/fast-refresh - **Set Up Fast Refresh to Build Apps Using Vega CLI**
+  *Shows how to connect the Vega Virtual Device or a Fire TV device to the Metro server so code changes appear without a rebuild.*
+
+- https://developer.amazon.com/docs/vega/latest/eslint-plugin - **Install and Configure the Vega ESLint Plugin**
+  *Installs eslint-plugin-kepler, which provides lint rules for performance, compatibility, and accessibility issues in Vega apps.*
+
+**Developer Mode and Devices:**
+- https://developer.amazon.com/docs/vega/latest/developer-mode - **Enable Developer Mode**
+  *Explains how to authenticate Developer Mode on a Fire TV device to sideload and debug apps, plus device limits and how to disable or deregister.*
+
+- https://developer.amazon.com/docs/vega/latest/run-apps - **Run Your App on Vega Virtual Device or Fire TV**
+  *Explains running apps on the Vega Virtual Device for fast iteration and on a Fire TV device, which is required before Appstore submission.*
+
+**Testing and Debugging:**
+- https://developer.amazon.com/docs/vega/latest/debug-apps-overview - **Debug Your App**
+  *Index of Vega debugging guides for crash analysis, line-by-line debugging, in-app developer tools, and logs.*
+
+- https://developer.amazon.com/docs/vega/latest/react-devtools - **Use React Native DevTools to Inspect Component Rendering**
+  *Sets up React Native DevTools, the recommended debugger for React Native 0.83 Vega apps, for component inspection, profiling, network, and memory analysis.*
+
+- https://developer.amazon.com/docs/vega/latest/debugger - **Perform Line-by-Line Debugging with Vega Studio**
+  *Configures the Vega Studio debugger, which uses GDB, to set breakpoints in Vega apps and Turbo Modules.*
+
+- https://developer.amazon.com/docs/vega/latest/crash-report - **Symbolicate App Crash Reports**
+  *Shows how to retrieve and symbolicate aggregated crash report (ACR) files in Vega Studio to find where an app crashed.*
+
+- https://developer.amazon.com/docs/vega/latest/vega-test-tools-overview - **Test Tools Overview**
+  *Explains when to use IAP App Tester, Appstore DevTest, Appium, and Live App Testing during development.*
+
+- https://developer.amazon.com/docs/vega/latest/appium-setup - **Set Up Testing with Appium**
+  *Sets up Appium to run automated UI tests on a Fire TV Stick or the Vega Virtual Device.*
+
+- https://developer.amazon.com/docs/vega/latest/troubleshoot-overview - **Troubleshoot Issues**
+  *Index of troubleshooting guides for runtime, build, SDK installation, CLI, Fast Refresh, Vega Virtual Device, and Fire TV Stick issues.*
+
+**Performance:**
+- https://developer.amazon.com/docs/vega/latest/best_practices - **App Performance Best Practices**
+  *React Native performance practices for Vega, such as avoiding re-renders, the React Compiler, memo, and hook usage, with differences from iOS and Android.*
+
+- https://developer.amazon.com/docs/vega/latest/measure-app-kpis - **Measure App KPIs**
+  *Explains the Vega App KPI Visualizer, which measures launch times, memory, UI and video fluidity, and responsiveness, with KPI guidelines.*
+
+- https://developer.amazon.com/docs/vega/latest/performance-cli - **Vega Studio Performance CLI**
+  *Reference for vega exec perf commands that record traces and run the activity monitor, memory monitor, and KPI visualizer.*
+
+**Submission and Publishing:**
+- https://developer.amazon.com/docs/vega/latest/test-before-submission - **Test Your App Before Submitting to the Appstore**
+  *Lists common submission failures tied to app lifecycle events, such as Alexa interruptions, backgrounding, screensaver, and HDMI disconnects, with test cases.*
+
+- https://developer.amazon.com/docs/vega/latest/app-submission - **App Submission for Vega**
+  *Explains submitting a Vega app (VPKG) through the Developer Console, prerequisites, and how to target both Fire OS and Vega OS devices.*
+
+- https://developer.amazon.com/docs/vega/latest/live-app-testing - **Get Started with Live App Testing for Vega**
+  *Shows how to create and manage a live app test to distribute a Vega app to testers through the Appstore before release.*
+
+**Migration from Fire OS:**
+- https://developer.amazon.com/docs/adbt/port-fire-os-app-to-vega - **Port Your Fire OS App to Vega**
+  *Describes App Porting (beta), an ADBT workflow that migrates Fire OS WebView, React Native, or Java/Kotlin apps, or a web URL, to a Vega app.*
+
+### Fire TV and Fire OS Development
+**Platform Overview:** Fire OS is the operating system that runs Amazon Fire TV devices and Fire tablets. It is a fork of Android, so apps that run on Android will most likely run on Fire devices, and you can build them as Android, HTML5 web, or React Native apps.
+
+**Getting Started:**
+- https://developer.amazon.com/docs/fire-os/documentation - **Fire OS Developer Documentation**
+  *Landing page for the Fire OS technical documentation, organized by develop, test, publish, monetize, and engage users.*
+
+- https://developer.amazon.com/docs/fire-tv/get-started-with-fire-tv - **Get Started with Fire TV**
+  *Overview of the frameworks and options for developing Fire TV apps, depending on your skillset, platform preference, and the features you want.*
+
+- https://developer.amazon.com/docs/fire-tv/differences-from-android-tv-development - **How Fire TV Development Differs from Android TV Development**
+  *Covers differences such as Google services, Leanback, voice and global search, and in-app purchasing when you target both the Amazon Appstore and Google Play.*
+
+- https://developer.amazon.com/docs/fire-tv/setting-up-your-development-environment - **Setting Up Your Development Environment (Fire TV)**
+  *Describes how to set up your development environment to build Android-based Fire TV apps.*
+
+**Fire OS Versions:**
+- https://developer.amazon.com/docs/fire-tv/fire-os-overview - **Fire OS Overview**
+  *Lists Fire OS versions from Fire OS 5 to Fire OS 16 with their Android API levels and shows which Fire TV devices run each version.*
+
+- https://developer.amazon.com/docs/fire-tv/fire-os-16 - **Developing for Amazon Fire TV Devices Running Fire OS 16**
+  *Covers important changes for Fire OS 16, which incorporates Android 15 (API 35) and Android 16 (API 36).*
+
+- https://developer.amazon.com/docs/fire-tv/fire-os-14 - **Developing for Amazon Fire TV Devices Running Fire OS 14**
+  *Covers important changes to consider when you build apps for Fire OS 14, which is based on API level 34.*
+
+**Device Specifications:**
+- https://developer.amazon.com/docs/device-specs/device-specifications - **Fire TV Device Specifications: Overview**
+  *Developer-level specifications for all Fire TV models, including streaming media players, Fire TV Cube, and smart TVs.*
+
+- https://developer.amazon.com/docs/device-specs/identify-fire-tv-devices - **Identify Fire TV Devices**
+  *Explains how to identify Amazon Fire TV devices in your app based on features, models, and API levels.*
+
+- https://developer.amazon.com/docs/device-specs/ft-device-specifications - **Fire Tablet Device Specifications: Overview**
+  *Developer-level specifications for all Fire tablet models.*
+
+**App Development:**
+- https://developer.amazon.com/docs/fire-tv/design-and-user-experience-guidelines - **Design and User Experience Guidelines (Fire TV)**
+  *Design principles for a 10-foot UI and for integrating your app into the Fire TV user interface.*
+
+- https://developer.amazon.com/docs/fire-tv/remote-input - **Remote Control Input (Fire TV)**
+  *Buttons, Android key events, and behavior guidelines for Fire TV remotes.*
+
+- https://developer.amazon.com/docs/fire-tv/game-controller-input - **Game Controller Input (Fire TV)**
+  *Buttons, motion, and key event constants for capturing input from Fire TV and Bluetooth HID game controllers.*
+
+- https://developer.amazon.com/docs/fire-tv/creating-media-streaming-app - **Create a Streaming Media App (Fire TV)**
+  *First step of a tutorial that builds a Leanback-enabled streaming media app for Fire TV in Android Studio.*
+
+- https://developer.amazon.com/docs/fire-tv/media-players - **Media Players (Fire TV)**
+  *Outlines media player options for Fire TV that use Android media playback and encryption APIs.*
+
+- https://developer.amazon.com/docs/fire-tv/multimedia-app-requirements - **Requirements for Multimedia Apps (Fire TV)**
+  *Required handling of activity lifecycle, audio focus, MediaSession, decoder instances, and wake locks.*
+
+- https://developer.amazon.com/docs/fire-tv/voice-enable-your-app-and-content - **Voice-enabling Your App and Content on Fire TV**
+  *Overview of techniques for voice-enabling Fire TV apps, including the Media Session API and in-app voice scrolling and selection.*
+
+- https://developer.amazon.com/docs/fire-tv/getting-started-with-web-apps - **Getting Started with Web Apps (Fire TV)**
+  *Explains how to port an HTML5 web app to Fire TV and submit it to the Amazon Appstore.*
+
+- https://developer.amazon.com/docs/fire-tv/get-started-with-react-native - **Get Started with React Native (Fire TV)**
+  *Describes building Fire TV apps with React Native using the react-native-tvos project or Expo.*
+
+- https://developer.amazon.com/docs/fire-tv/implement-accessibility-fire-os - **Implement Accessibility for Fire OS**
+  *Concepts, terms, and events you use to implement accessibility in Fire OS apps.*
+
+**Fire TV Integration Features:**
+- https://developer.amazon.com/docs/fire-tv/get-started-with-firetv-integration-sdk - **Get Started with the Fire TV Integration SDK**
+  *Prerequisites and integration steps for adding the Fire TV Integration SDK to your Fire TV app.*
+
+- https://developer.amazon.com/docs/fire-tv/introduction-content-personalization - **Introduction to Content Personalization**
+  *Explains how sharing watch activity, watchlist, and purchase data powers Continue Watching and recommendation rows on Fire TV.*
+
+- https://developer.amazon.com/docs/catalog/ember-catalog-integration-overview - **EMBER Catalog Integration Overview**
+  *How select partners submit media metadata in the EMBER XML format so customers can discover their content on Fire TV and other Amazon devices.*
+
+- https://developer.amazon.com/docs/fire-tv/introduction-linear-tv-integration - **Introduction to Linear Television**
+  *How select partners promote linear TV content throughout the Fire TV UI.*
+
+- https://developer.amazon.com/docs/fire-tv/live-events-integration - **Events Integration on Fire TV**
+  *How to surface live and rebroadcast events, such as sports and concerts, in the Fire TV UI.*
+
+- https://developer.amazon.com/docs/video-skills-fire-tv-apps/introduction - **Video Skills Kit (VSK) for Fire TV Overview**
+  *Lets customers search, play, and control your content by voice; no new partners are being onboarded.*
+
+- https://developer.amazon.com/docs/fire-tv/implementing-search - **Implementing Search (Fire TV)**
+  *Explains the differences between in-app text search and voice search on Fire TV.*
+
+- https://developer.amazon.com/docs/fire-tv/overview-of-matter-casting - **Overview of Matter Casting**
+  *Key concepts for casting content from iOS or Android phones to Fire TV and Echo Show, which replaces the discontinued Fling SDK.*
+
+**Testing and Developer Tools:**
+- https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device - **Connect to Fire TV Through ADB**
+  *How to enable debugging on a Fire TV device and connect with Android Debug Bridge to install, test, and debug apps.*
+
+- https://developer.amazon.com/docs/fire-tv/developer-tools - **Developer Tools Menu (Fire TV)**
+  *On-device menu with real-time metrics and information for troubleshooting, development, and testing.*
+
+- https://developer.amazon.com/docs/fire-tv/upgrade-fire-tv-app-with-adbt - **Upgrade Your Fire TV App with Amazon Devices Builder Tools**
+  *Uses ADBT to raise a Fire TV app's targetSdkVersion to API level 36 and test it on virtual devices.*
+
+**Appstore SDKs for Fire OS:**
+- https://developer.amazon.com/docs/appstore-sdk/appstore-sdk-overview - **Appstore SDK Overview**
+  *Provides DRM, In-App Purchasing, and Simple Sign-in for Java Android apps on Fire TV, Fire tablets, and third-party devices.*
+
+**Fire Tablets:**
+- https://developer.amazon.com/docs/fire-tablets/ft-get-started - **Get Started with Fire Tablets**
+  *Introduces Android, HTML5 web, and React Native app development for Fire tablets.*
+
+- https://developer.amazon.com/docs/fire-tablets/fire-os-8 - **Fire OS 8 for Fire Tablets**
+  *Important changes for Fire tablet apps on Fire OS 8, which incorporates Android 10 (API 29) and Android 11 (API 30).*
+
+- https://developer.amazon.com/docs/fire-tablets/ft-screen-layout-and-resolution - **Screen Layout and Resolution (Fire Tablets)**
+  *Guidance for apps that run well across Fire tablet screen sizes, pixel densities, and aspect ratios.*
+
+**Submission and Release Notes:**
+- https://developer.amazon.com/docs/fire-tv/submitting-your-app-to-the-amazon-appstore - **Submitting Your App to the Appstore (Fire TV)**
+  *Resources for preparing a Fire TV app for Appstore submission, including test criteria, image guidelines, and device filtering.*
+
+- https://developer.amazon.com/docs/fire-tv/whats-new - **What's New in Development (Fire TV)**
+  *Latest Fire TV device releases, announcements, and documentation updates.*
+
+- https://developer.amazon.com/docs/fire-os/release-notes - **Fire OS Release Notes**
+  *Index of release notes for Fire OS developer tools, SDKs, and services, including IAP, ADM, and the Appstore SDK.*
 
 ### Alexa Development
 Voice-first development platform for Alexa-enabled devices with comprehensive tools for skills, smart home, and voice services.
 
-**Alexa Skills Kit (ASK):**
-- https://developer.amazon.com/en-US/docs/alexa/ask-overviews/what-is-the-alexa-skills-kit.html - Skills Kit overview
-- https://developer.amazon.com/en-US/docs/alexa/conversations/about-alexa-conversations.html - Alexa Conversations AI dialog
-- https://developer.amazon.com/en-US/docs/alexa/devconsole/about-the-developer-console.html - Developer Console
-- https://developer.amazon.com/en-US/docs/alexa/ask-toolkit/get-started-with-the-ask-toolkit-for-visual-studio-code.html - VS Code toolkit
-- https://developer.amazon.com/en-US/docs/alexa/reference/custom-skill-developer-reference.html - Custom skills reference
-- https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-request-response-reference.html - APL reference
-
-**Alexa Voice Service:**
-- https://developer.amazon.com/en-US/docs/alexa/documentation-home.html - AVS documentation home
-- https://developer.amazon.com/en-US/alexa/alexa-voice-service - AVS overview
-- https://developer.amazon.com/alexa-voice-service/build - Build with AVS
-- https://developer.amazon.com/alexa-voice-service/design - Design AVS products
-- https://developer.amazon.com/alexa-voice-service/launch - Launch AVS products
-- https://developer.amazon.com/alexa-voice-service/learn - Learn AVS development
-- https://developer.amazon.com/alexa-voice-service/rqmts - AVS requirements
-- https://developer.amazon.com/alexa-voice-service/alexa-auto-sdk - Alexa Auto SDK
-- https://developer.amazon.com/alexa-voice-service/dev-kits - Development kits
-- https://developer.amazon.com/alexa-voice-service/sdk - AVS SDK
-
-**Smart Home Integration:**
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/what-is-smart-home.html - Smart home overview
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/dash-replenishment.html - Dash Replenishment service
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/wwa-connection-options.html - Local connectivity options
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/wwa-console.html - Works with Alexa certification
-
-**APIs and Development Tools:**
-- https://developer.amazon.com/en-US/docs/alexa/rest-apis/rest-apis.html - REST API reference
-- https://developer.amazon.com/en-US/docs/alexa/smapi/ask-cli-command-reference.html - ASK CLI reference
-- https://developer.amazon.com/docs/alexa/custom-skills/certification-requirements-for-custom-skills.html - Certification requirements
-- https://developer.amazon.com/docs/alexa/music-skills/api-reference-overview.html - Music skills API
-
 **Alexa Consoles and Management:**
-- https://developer.amazon.com/alexa/console/ask - Alexa Skills Kit Console
 - https://developer.amazon.com/alexa/console/ask/build/:skillId/:stage/:locale - Skill builder
 - https://developer.amazon.com/alexa/console/ask/certify/:skillId/:stage/:locale/validation - Skill certification
-- https://developer.amazon.com/alexa/console/ask/create-new-skill - Create new skill
 - https://developer.amazon.com/alexa/console/ask/devices/ - Device management
 - https://developer.amazon.com/alexa/console/ask/editor/:skillId/:stage/:locale - Code editor
 - https://developer.amazon.com/alexa/console/ask/measure/:skillId/:stage/:locale - Analytics
 - https://developer.amazon.com/alexa/console/ask/test/:skillId/:stage/:locale - Skill testing
-- https://developer.amazon.com/alexa/console/avs - AVS Console
-- https://developer.amazon.com/alexa/console/ack - Communications Kit Console
-- https://developer.amazon.com/alexa/console/wwa - Works with Alexa Console
 
 **Alexa Extended Platforms:**
-- https://developer.amazon.com/alexa - Main Alexa portal
-- https://developer.amazon.com/alexa-skills-kit - Skills Kit portal
 - https://developer.amazon.com/alexa-skills-kit/build - Build skills
 - https://developer.amazon.com/alexa-skills-kit/design - Design skills
 - https://developer.amazon.com/alexa-skills-kit/get-deeper - Advanced development
@@ -292,24 +381,11 @@ Voice-first development platform for Alexa-enabled devices with comprehensive to
 - https://developer.amazon.com/alexa/devices/connected-devices/whats-new - Connected devices updates
 
 **Alexa Business and Programs:**
-- https://developer.amazon.com/alexa/alexa-developer-documentation-welcome - Documentation welcome
-- https://developer.amazon.com/alexa/alexa-haus - Alexa Haus
-- https://developer.amazon.com/alexa/alexa-haus/natural-speech - Natural speech
-- https://developer.amazon.com/alexa/agencies-and-tools - Agencies and tools
-- https://developer.amazon.com/alexa/alexa-gadgets - Alexa Gadgets program
-- https://developer.amazon.com/alexa/alexa-startups/alexa-fund - Alexa Fund
-- https://developer.amazon.com/alexa/alexa-startups/alexa-fund/alexa-fellowship - Fellowship program
 - https://developer.amazon.com/alexa/alexa-startups/alexa-fund/next-stage - Next stage funding
 - https://developer.amazon.com/alexa/alexa-startups/alexa-fund/portfolio - Fund portfolio
 - https://developer.amazon.com/alexa/alexa-startups/alexa-fund/signup - Fund signup
-- https://developer.amazon.com/alexa/champions - Alexa Champions
 - https://developer.amazon.com/alexa/connected-devices - Connected devices program
-- https://developer.amazon.com/alexa/science - Alexa Science
-- https://developer.amazon.com/alexa/skill-building-agencies - Skill building agencies
-- https://developer.amazon.com/alexa/solution-providers - Solution providers
 - https://developer.amazon.com/alexa-fund - Alexa Fund main
-- https://developer.amazon.com/alexaprize - Alexa Prize competition
-- https://developer.amazon.com/alexalive - Alexa Live conference
 - https://developer.amazon.com/alexalive/registration - Conference registration
 
 ### App Submission and Publishing Workflow
@@ -333,9 +409,7 @@ Voice-first development platform for Alexa-enabled devices with comprehensive to
 - https://developer.amazon.com/docs/policy-center/understanding-content-policy.html - Content policy guidelines
 
 ### Appstore Portals and Navigation
-- https://developer.amazon.com/apps-and-games - Main apps and games portal
 - https://developer.amazon.com/apps-and-games/documentation - Documentation hub
-- https://developer.amazon.com/docs/apps-and-games/documentation.html - Apps documentation
 - https://developer.amazon.com/apps-and-games/console/apps/list.html - Apps console
 - https://developer.amazon.com/apps-and-games/devices - Supported devices
 - https://developer.amazon.com/apps-and-games/fire-tablets - Fire Tablets portal
@@ -377,7 +451,6 @@ Voice-first development platform for Alexa-enabled devices with comprehensive to
 - https://developer.amazon.com/apps-and-games/blogs/tag.how-to - How-to Guides
 - https://developer.amazon.com/apps-and-games/blogs/tag.make-money - Monetization
 - https://developer.amazon.com/apps-and-games/blogs/tag.react-native - React Native
-- https://developer.amazon.com/apps-and-games/blogs/tag.test - Testing
 - https://developer.amazon.com/apps-and-games/blogs/tag.testing - Testing Resources
 
 ### SDKs and Development Tools
@@ -389,37 +462,17 @@ Voice-first development platform for Alexa-enabled devices with comprehensive to
 
 ### Fire TV Devices
 - https://developer.amazon.com/docs/device-specs/device-specifications-comparison-table.html - Comparison table
-- https://developer.amazon.com/docs/device-specs/identify-fire-tv-devices.html - Device identification
-- https://developer.amazon.com/docs/device-specs/device-specifications.html - Fire TV specifications
 - https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-edition-soundbar.html - Soundbar specifications
 - https://developer.amazon.com/docs/device-specs/device-specifications-echo-show.html - Echo Show specifications
 
 ### Fire Tablets
-- https://developer.amazon.com/docs/device-specs/ft-device-specifications.html - Tablet specifications
 - https://developer.amazon.com/docs/device-specs/ft-identify-tablet-devices.html - Tablet identification
 
 ## Developer Services and Integration APIs
 *Authentication, messaging, payment, and other core services for app integration.*
 
-### Authentication and Identity
-- https://developer.amazon.com/docs/login-with-amazon/documentation-overview.html - Login with Amazon
-- https://developer.amazon.com/docs/a3l/understanding-a3l-sdks.html - A3L SDKs
-- https://developer.amazon.com/docs/ssi/understanding-ssi.html - Simple Sign-in
-
-### Messaging and Notifications
-- https://developer.amazon.com/docs/adm/overview.html - Device Messaging
-- https://developer.amazon.com/docs/app-porting/device-messaging.html - Messaging overview
-
-### Payment Services
-- https://developer.amazon.com/docs/amazon-pay/intro.html - Amazon Pay
-- https://developer.amazon.com/docs/incentives-api/incentives-api.html - Incentives API
-
 ### Data Services
-- https://developer.amazon.com/docs/amazon-data-portability/overview.html - Data Portability
 - https://developer.amazon.com/docs/catalog/getting-started-catalog-ingestion.html - Catalog ingestion
-
-### Device Setup
-- https://developer.amazon.com/docs/frustration-free-setup/understanding-ffs.html - Frustration-Free Setup
 
 ## Music and Media
 
@@ -448,20 +501,14 @@ Voice-first development platform for Alexa-enabled devices with comprehensive to
 - https://developer.amazon.com/en-US/alexa - **Alexa Developer Portal**
   *Comprehensive Alexa development portal with voice development resources, skills management, and device integration guides.*
 
-- https://developer.amazon.com/alexa - **Alexa Portal (Direct)**
-  *Direct access to Alexa development resources and documentation.*
-
 - https://developer.amazon.com/docs/apps-and-games/documentation.html - **Apps Documentation Hub**
   *Centralized documentation portal for apps and games development with organized access to all technical resources.*
 
 ### Support and Community
-- https://developer.amazon.com/en-US/support - Developer support
 - https://community.amazondeveloper.com/c/amazon-appstore/17 - Developer community
-- https://developer.amazon.com/apps-and-games/events - Developer events
 
 ### Legal and Policies
 - https://developer.amazon.com/support/legal/da - Developer Services Agreement
-- https://developer.amazon.com/support/legal/pml - Program Materials License
 - https://developer.amazon.com/support/legal/tou - Terms of Use
 
 ## Key Technologies Supported
@@ -562,9 +609,6 @@ This documentation covers the complete Amazon developer ecosystem for building, 
 - https://developer.amazon.com/docs/amazon-data-portability/user-transfer-preferences.html - User transfer preferences
 - https://developer.amazon.com/docs/amazon-data-portability/wait-notification.html - Wait for notification
 
-### Catalog and Content Management
-- https://developer.amazon.com/docs/catalog/getting-started-catalog-ingestion.html - Catalog ingestion
-
 ### Device Setup and IoT Services
 - https://developer.amazon.com/docs/frustration-free-setup/understanding-ffs.html - Frustration-Free Setup overview
 - https://developer.amazon.com/frustration-free-setup - FFS portal
@@ -590,16 +634,8 @@ This documentation covers the complete Amazon developer ecosystem for building, 
 ## Music and Media Services
 *APIs and programs for music streaming and media content integration.*
 
-### Amazon Music Developer Program
-- https://developer.amazon.com/docs/music/get_started_program-overview.html - Program overview
-- https://developer.amazon.com/docs/music/landing_home.html - Developer home
-- https://developer.amazon.com/docs/alexa/music-skills/api-reference-overview.html - Music API reference
-
 ## Physical Stores and Retail Technology
 *Technologies for physical retail environments and Just Walk Out solutions.*
-
-### Just Walk Out Technology
-- https://developer.amazon.com/docs/physicalstores/welcome.html - Just Walk Out overview
 
 ### Amazon Merch on Demand
 - https://developer.amazon.com/apps-and-games/merch - Merch on Demand portal
@@ -608,9 +644,6 @@ This documentation covers the complete Amazon developer ecosystem for building, 
 
 ### App Porting and Migration
 - https://developer.amazon.com/docs/app-porting/port-existing-app.html - Port existing Android apps
-- https://developer.amazon.com/docs/apps-and-games/sdk-external-compatible.html - Compatible Android SDKs
-- https://developer.amazon.com/docs/in-app-purchasing/appstore-billing-compatibility.html - Billing compatibility SDK
-- https://developer.amazon.com/docs/cross-platform-plugins/cpp-landing-page.html - Cross-platform plugins
 
 ## Community and Support Resources
 
@@ -620,21 +653,11 @@ This documentation covers the complete Amazon developer ecosystem for building, 
 
 ### Developer Support and Documentation
 - https://developer.amazon.com/en-US/support - Developer support portal
-- https://developer.amazon.com/apps-and-games/events - Developer events
 
 ### Legal and Policy Documentation
-- https://developer.amazon.com/support/legal/da - Developer Services Agreement
 - https://developer.amazon.com/support/legal/pml - Program Materials License Agreement
-- https://developer.amazon.com/support/legal/tou - Terms of Use
 
 ## Main Portal Navigation
-
-### Primary Developer Portals
-- https://developer.amazon.com/en-US/home - Main Amazon Developer Portal
-- https://developer.amazon.com/ - Developer Portal (alternate)
-- https://developer.amazon.com/apps-and-games - Apps and Games Portal
-- https://developer.amazon.com/en-US/alexa - Alexa Developer Portal
-- https://developer.amazon.com/alexa - Alexa Portal (alternate)
 
 ## Technology Stack and Capabilities
 
@@ -722,116 +745,86 @@ This documentation covers the complete Amazon developer ecosystem for building, 
   *Legal agreement governing the use of Amazon developer services including terms of service, privacy requirements, and compliance obligations.*
 
 This comprehensive documentation covers Amazon's complete developer ecosystem with over 500 URLs and detailed guidance for building, testing, and distributing applications across all Amazon platforms and services. The ecosystem supports multiple development frameworks, provides extensive monetization options, and offers global distribution capabilities for reaching millions of Amazon device users worldwide.
-### Alexa Development Platform
-**Platform Overview:** Alexa is Amazon's cloud-based voice service enabling developers to create voice-first experiences. The platform includes Alexa Skills Kit (ASK) for building voice applications, Alexa Voice Service (AVS) for device integration, and comprehensive smart home capabilities. Supports 15+ languages globally with millions of Alexa-enabled devices.
+### Alexa+ Development
+**Platform Overview:** Alexa+ add-ons connect your services to Alexa+, which uses Alexa-managed LLMs, orchestration, discovery, and personalization so customers reach your service through natural requests without invocation words or brand names. Add-ons are separate from classic Alexa skills built with the Alexa Skills Kit (see Alexa Development Platform below); you build them with the Category SDK or the MCP Toolkit, and Amazon currently works with select partners, who request Private Preview access to get the tooling.
 
-**Core Capabilities:**
-- Natural language understanding and processing
-- Voice interaction models and dialog management
-- Smart home device control and automation
-- Music and media streaming integration
-- Multi-modal experiences with screens and voice
-- Global deployment with localization support
-- Advanced AI features including Alexa Conversations
+**Get Started:**
+- https://developer.amazon.com/alexaplus/ - **Alexa+ for Builders**
+  *Landing page for building on Alexa+ that introduces the Category SDK, MCP Toolkit, and Smart Home AI integration paths and the Alexa+ Store.*
 
-**Alexa Skills Kit (ASK) - Voice Application Development:**
-- https://developer.amazon.com/en-US/docs/alexa/ask-overviews/what-is-the-alexa-skills-kit.html - **Skills Kit Overview**
-  *Comprehensive introduction to Alexa Skills Kit including skill types (custom, smart home, flash briefing, music), development workflow, voice interaction models, and global deployment capabilities.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/home - **Alexa+ Developer Docs Home**
+  *Documentation home that compares the Category SDK and MCP Toolkit paths and links to key topics.*
 
-- https://developer.amazon.com/en-US/docs/alexa/conversations/about-alexa-conversations.html - **Alexa Conversations AI Dialog**
-  *Advanced AI-driven dialog management system enabling natural, context-aware conversations. Reduces development complexity while creating more engaging user experiences through machine learning.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/overview - **Alexa+ Add-ons**
+  *Explains what add-ons are, how Alexa+ routes a user request to add-ons that can fulfill it, and how account linking works.*
 
-- https://developer.amazon.com/en-US/docs/alexa/devconsole/about-the-developer-console.html - **Developer Console**
-  *Browser-based development environment for creating, testing, and managing Alexa skills. Includes voice model training, intent management, slot type creation, and direct publishing capabilities.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/choose-the-proper-alexaplus-integration-approach - **Choose the Proper Alexa+ Integration Approach**
+  *Compares the Category SDK (action and MCP options) with the MCP Toolkit based on your service category, existing APIs, and MCP server investments.*
 
-- https://developer.amazon.com/en-US/docs/alexa/ask-toolkit/get-started-with-the-ask-toolkit-for-visual-studio-code.html - **VS Code Toolkit**
-  *Visual Studio Code extension for Alexa development providing integrated development environment with debugging, testing, and deployment capabilities.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/alexa-plus-add-on-development-stages - **Build Alexa+ Add-ons: Development Stages**
+  *Describes the five stages of building an add-on (Discover, Build, Test, Submit, Maintain), starting with a request for Private Preview access.*
 
-- https://developer.amazon.com/en-US/docs/alexa/reference/custom-skill-developer-reference.html - **Custom Skills Reference**
-  *Complete API reference for custom Alexa skills including request/response formats, built-in intents, slot types, and skill configuration options.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/set-up-your-development-environment - **Set Up Your Development Environment**
+  *Lists prerequisites, including macOS or Ubuntu, Node.js 24+, and an Alexa developer account, and the steps to install the Alexa AI CLI.*
 
-- https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-request-response-reference.html - **APL Reference**
-  *Alexa Presentation Language reference for creating visual interfaces on screen-enabled Alexa devices. Covers components, layouts, animations, and interactive elements.*
+**SDKs, CLI, and APIs:**
+- https://developer.amazon.com/docs/alexaplus/add-ons/alexa-ai-cli-reference - **Alexa AI CLI Reference**
+  *Reference for alexa-ai commands that create, deploy, test, and submit add-ons, plus catalog commands for Point of Interest and event data and metrics commands for usage data.*
 
-**Alexa Voice Service (AVS) - Device Integration:**
-- https://developer.amazon.com/en-US/docs/alexa/documentation-home.html - **AVS Documentation Home**
-  *Central hub for Alexa Voice Service documentation covering device integration, SDK usage, certification requirements, and commercial deployment guidelines.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/alexa-plus-addon-api-reference - **Alexa+ Add-on API Reference**
+  *REST reference for the Add-on API (AAPI) behind the Alexa AI CLI, for automating upload, build, deploy, test, and submit in CI/CD pipelines.*
 
-- https://developer.amazon.com/en-US/alexa/alexa-voice-service - **AVS Platform Overview**
-  *Introduction to integrating Alexa into custom devices including hardware requirements, software SDKs, certification process, and business considerations.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/overview-category-sdk - **Overview of the Category SDK**
+  *Explains how the Category SDK provides pre-built Alexa+ experiences, including multi-turn dialog and Payments integration, for categories such as food ordering and ride booking.*
 
-- https://developer.amazon.com/alexa-voice-service/build - **Build with AVS**
-  *Technical implementation guide for building Alexa-enabled devices including SDK integration, audio processing, wake word detection, and cloud connectivity.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/service-provider-interfaces - **Service Provider Interfaces**
+  *Reference for Category SDK service provider interfaces (SPIs) for restaurant reservation, food ordering, home services, local booking, and ticketing.*
 
-- https://developer.amazon.com/alexa-voice-service/design - **Design AVS Products**
-  *Design guidelines for Alexa-enabled devices covering industrial design, user experience, voice interaction patterns, and hardware considerations.*
+**MCP and AI Agent Integration:**
+- https://developer.amazon.com/docs/alexaplus/add-ons/mcp-toolkit-overview - **Alexa+ MCP Toolkit Overview**
+  *Explains how to connect an existing or new MCP server to Alexa+, which acts as the MCP client and supports the 2025-11-25 MCP specification and the MCP Apps extension.*
 
-- https://developer.amazon.com/alexa-voice-service/launch - **Launch AVS Products**
-  *Commercial launch process for Alexa-enabled devices including certification, compliance, marketing support, and go-to-market strategies.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/mcp-toolkit-quickstart - **Alexa+ MCP QuickStart Guide**
+  *Lists MCP server requirements, including Streamable HTTP, a remote URL, and OAuth 2.1 with PKCE (S256), and the steps to connect your MCP server to Alexa+.*
 
-- https://developer.amazon.com/alexa-voice-service/learn - **Learn AVS Development**
-  *Educational resources for AVS development including tutorials, best practices, case studies, and developer training materials.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/build-an-alexa-add-on-with-your-coding-assistant - **Build an Alexa+ MCP Add-on with Your Coding Assistant**
+  *Instructions for you and a coding assistant such as Kiro, Claude Code, Cursor, or Codex to turn your MCP server into an Alexa+ add-on with the Alexa AI CLI.*
 
-- https://developer.amazon.com/alexa-voice-service/rqmts - **AVS Requirements**
-  *Technical and business requirements for AVS integration including hardware specifications, software requirements, certification criteria, and compliance standards.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/category-sdk-create-addon-with-ai-agent - **Create a Category Add-on Using an AI Coding Agent**
+  *End-to-end guide for building an Alexa+ action add-on with the Add-on Agent Skill and an AI coding agent.*
 
-- https://developer.amazon.com/alexa-voice-service/alexa-auto-sdk - **Alexa Auto SDK**
-  *Specialized SDK for automotive integration enabling voice control in vehicles with safety considerations and automotive-specific features.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/mcp-addon-design-guide - **MCP Add-on Design Guide**
+  *Design guidelines for MCP add-ons covering the design language, rendering system, component patterns, and best practices.*
 
-- https://developer.amazon.com/alexa-voice-service/dev-kits - **Development Kits**
-  *Hardware development kits and reference designs for building Alexa-enabled devices with pre-validated components and accelerated development.*
+**Testing:**
+- https://developer.amazon.com/docs/alexaplus/add-ons/test-with-web-simulator - **Test in the Web Simulator**
+  *Test multi-turn conversations by text in the developer console simulator and view response details and device logs.*
 
-- https://developer.amazon.com/alexa-voice-service/sdk - **AVS SDK**
-  *Software development kit for integrating Alexa Voice Service into custom applications and devices with comprehensive API access.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/mcp-toolkit-test-add-ons - **Test Your MCP Add-ons**
+  *Validate your MCP server in isolation with the MCP Inspector, then test end to end in the web simulator or on a physical Alexa device.*
 
-**Smart Home Integration:**
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/what-is-smart-home.html - **Smart Home Overview**
-  *Introduction to Alexa smart home capabilities including device control, automation, scenes, routines, and integration with popular IoT platforms and protocols.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/mcp-toolkit-local-inspector - **Alexa+ Add-on Local Inspector**
+  *Command-line tool that renders your MCP server's widgets in Alexa device frames and produces a readiness report before you submit for certification.*
 
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/dash-replenishment.html - **Dash Replenishment Service**
-  *Automated reordering service for smart devices enabling Alexa to monitor supplies and automatically reorder replacement parts or consumables.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/test-category-action-addon - **Test Your Category Action Add-on**
+  *Covers SPI validation, account linking testing, and end-to-end testing for Category Action add-ons.*
 
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/wwa-connection-options.html - **Local Connectivity Options**
-  *Local connectivity protocols for smart home devices including WiFi, Zigbee, Thread, Matter, and direct device communication without cloud dependency.*
+**Certification and Publishing:**
+- https://developer.amazon.com/docs/alexaplus/add-ons/certification-guidelines - **Alexa+ Add-on Certification Guidelines**
+  *Defines the five customer experience principles and the certification requirements that apply across the Category SDK and MCP Toolkit paths.*
 
-- https://developer.amazon.com/en-US/docs/alexa/smarthome/wwa-console.html - **Works with Alexa Certification**
-  *Certification process for smart home devices to achieve "Works with Alexa" status including testing procedures, compliance requirements, and marketing benefits.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/functional-requirements - **Functional Requirements**
+  *Requirements an add-on must deliver to pass certification, such as maintaining conversational context, with differences by integration path.*
 
-**APIs and Development Tools:**
-- https://developer.amazon.com/en-US/docs/alexa/rest-apis/rest-apis.html - **REST API Reference**
-  *Complete REST API documentation for Alexa features including skill management, account linking, in-skill purchasing, and programmatic skill operations.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/policy-requirements - **Policy Requirements**
+  *Amazon content guidelines that your add-on must follow to pass certification.*
 
-- https://developer.amazon.com/en-US/docs/alexa/smapi/ask-cli-command-reference.html - **ASK CLI Reference**
-  *Command-line interface reference for Alexa Skills Kit including skill creation, deployment, testing, and management commands with examples and best practices.*
+- https://developer.amazon.com/docs/alexaplus/add-ons/mcp-toolkit-certify - **Certify and Publish Your MCP Add-ons**
+  *Describes how MCP add-ons move from In-Review to Certified status and the preliminary evaluation criteria.*
 
-- https://developer.amazon.com/docs/alexa/custom-skills/certification-requirements-for-custom-skills.html - **Certification Requirements**
-  *Detailed certification criteria for custom Alexa skills including functional requirements, user experience standards, content policy compliance, and submission guidelines.*
+**Smart Home for Alexa+:**
+- https://developer.amazon.com/docs/alexaplus/smarthome/what-is-smart-home - **What is an Alexa-Enabled Smart Home?**
+  *Overview of the options device makers can use to connect smart home devices to Alexa.*
 
-- https://developer.amazon.com/docs/alexa/music-skills/api-reference-overview.html - **Music Skills API Reference**
-  *API documentation for music streaming skills including playback control, playlist management, music catalog integration, and audio streaming protocols.*
-
-**Alexa Developer Consoles:**
-- https://developer.amazon.com/alexa/console/ask - **Alexa Skills Kit Console**
-  *Web-based development environment for creating and managing Alexa skills with visual interface builders, testing tools, and analytics dashboards.*
-
-- https://developer.amazon.com/alexa/console/ask/create-new-skill - **Create New Skill**
-  *Skill creation wizard guiding developers through skill setup, interaction model design, backend configuration, and initial testing.*
-
-- https://developer.amazon.com/alexa/console/avs - **AVS Console**
-  *Management console for Alexa Voice Service products including device registration, security profiles, and commercial deployment management.*
-
-- https://developer.amazon.com/alexa/console/ack - **Communications Kit Console**
-  *Console for Alexa Communications Kit enabling voice and video calling features in Alexa skills and devices.*
-
-- https://developer.amazon.com/alexa/console/wwa - **Works with Alexa Console**
-  *Management console for Works with Alexa certification process including device registration, testing coordination, and certification status tracking.*
-
-- https://developer.amazon.com/alexa/console/contact-us - **Developer Support Contact**
-  *Direct contact portal for Alexa developer support including technical assistance, certification help, and business inquiries.*
-
-- https://developer.amazon.com/alexa/console/get - **Console Access Portal**
-  *Entry point for accessing various Alexa developer consoles with authentication and account management features.*
-
-**Alexa Business Programs and Resources:**
-- https://developer.amazon.com/alexa - **Main Alexa Developer Portal**
-  *Primary entry point for all Alexa development resources including skills development, device integration, business programs, and developer suppo
+- https://developer.amazon.com/docs/alexaplus/smarthome/steps-to-build-addons - **Steps to Build Smart Home Add-ons**
+  *Map device features to capability interfaces and follow the steps to build, test, and publish a smart ho

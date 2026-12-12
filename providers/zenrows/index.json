@@ -1,0 +1,2116 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "zenrows",
+ "source": "https://docs.zenrows.com/api-reference/openapi.json",
+ "operations": [
+  {
+   "slug": "zenrows.add_batch_tasks",
+   "name": "Add urls to an open job",
+   "description": "Valid only when the job is `open` AND its latest run is `run_sequence == 1` AND `last_batch_received == false`. Targets the latest (initial) run. Closed jobs and jobs past their first run reject further adds with 409; a deleted job is a 404, like every other read of it. Setting `last_batch: true` closes the job (status \u2192 `closed`) and signals the run to flip to `completed` once tasks drain. Honors",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Optional opaque token scoping a single submit / rerun / add-tasks request, kept for 24 hours. A retry with the same key and the same body replays the original status and body. The same key with a different body, or while the original request is still being processed, returns `409 idempotency_key_conflict`. A request that is refused (any `4xx`, or a `503` before the job or run was created) gives th"
+     },
+     "tasks": {
+      "type": "array",
+      "description": "1 to 10,000 tasks per call by default (an account can have its own limit). An open job's run holds at most 100,000 tasks in total; going over returns `429 quota_exceeded`."
+     },
+     "last_batch": {
+      "type": "boolean",
+      "description": "Set true on the final batch. Closes the job (status \u2192 `closed`) and marks the run's `last_batch_received`."
+     }
+    },
+    "required": [
+     "job_id",
+     "tasks"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/tasks",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "tasks",
+     "last_batch"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.cancel_batch_job",
+   "name": "Cancel the current run",
+   "description": "User-facing alias for `/stop`. Same semantics, same terminal `stopped` state, same response shape.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/cancel",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.cancel_hmac_key_rotation",
+   "name": "Discard the pending candidate",
+   "description": "Drops the candidate slot. Idempotent: returns 204 even when no candidate is present.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.zenrows.com/v1/hmac/keys/rotate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.close_batch_job",
+   "name": "Close an open job (no more tasks coming)",
+   "description": "Flips `job.status` from `open` to `closed` and sets the initial run's `last_batch_received = true`, the same as an `addBatchTasks` call with `last_batch: true` on its last batch. (An `addBatchTasks` call needs at least one task, so with nothing left to add, call `/close`.) Does NOT stop the job: any pending or processing tasks continue. If all known tasks are already terminal, the run flips to `co",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/close",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.create_agent_account",
+   "name": "Sign your agent up and get an api key in one call",
+   "description": "Your agent signs itself up with this one call. It creates a Free plan account and returns a working API key straight away: no email, no login, no payment details. The account is on the Free plan from signup: 5,000 credits per month, renewed monthly. A person who wants to own it opens `claimUrl` and claims it; the same key keeps working. Contract published at https://app.zenrows.com/agent-onboardin",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-ZR-Agent-Id": {
+      "type": "string",
+      "description": "Optional provenance, anonymous and free of personal data."
+     },
+     "X-ZR-Client": {
+      "type": "string",
+      "description": "Optional name of the calling client."
+     },
+     "X-ZR-Source": {
+      "type": "string",
+      "description": "Optional origin of the signup."
+     },
+     "challenge_id": {
+      "type": "string",
+      "description": "The `challenge.id` from a `428` response."
+     },
+     "answer": {
+      "type": "string",
+      "description": "Your answer to `challenge.prompt`. Case and punctuation do not matter."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/api/agent/signup",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-ZR-Agent-Id",
+     "X-ZR-Client",
+     "X-ZR-Source"
+    ],
+    "body": [
+     "challenge_id",
+     "answer"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.create_batch_export",
+   "name": "Start an async results export",
+   "description": "Kicks off an async zip of every task body in the run for short-term download. Returns an `export_id` immediately; poll `getBatchExport` for status and the presigned download URL. Each export expires 12 h after creation (`expires_at`). After that a poll answers `410 result_expired`, and once the export is cleaned up the id is a `404`. There is no delete / update. The export fails with `error: \"resu",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "Assigned by the server when a run is created (submit or rerun)."
+     }
+    },
+    "required": [
+     "job_id",
+     "run_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs/{run_id}/exports",
+    "path": [
+     "job_id",
+     "run_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.create_batch_job",
+   "name": "Create a batch job (many urls in one request)",
+   "description": "Validates inputs and authenticates the caller, then persists the job, its first run, and (for small submits) all tasks before returning. Validation failures (4xx) create nothing. A `503` from a temporary failure usually creates nothing either, but a late-stage failure can leave the job visible with its run already `stopped`: safe to `DELETE`. A `503` that came before the job was created gives the ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Optional opaque token scoping a single submit / rerun / add-tasks request, kept for 24 hours. A retry with the same key and the same body replays the original status and body. The same key with a different body, or while the original request is still being processed, returns `409 idempotency_key_conflict`. A request that is refused (any `4xx`, or a `503` before the job or run was created) gives th"
+     },
+     "type": {
+      "type": "string",
+      "description": "- `regular`: a run is created at submit time. - `scheduled`: fires on a recurring or one-shot schedule. Submit stores the task list as a template on the job row; each scheduled fire produces a fresh Run. `schedule` field required. Read-only template: `addBatchTasks` and `close` return 409. `rerun` (full or filtered) and `stop` are allowed.",
+      "enum": [
+       "regular",
+       "scheduled"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "Initial state. `open` is only allowed for `regular` jobs; after the initial run, `open` has no meaning so the job is auto-closed.",
+      "enum": [
+       "open",
+       "closed"
+      ]
+     },
+     "zenrows_params": {
+      "type": "object",
+      "description": "Subset of the Fetch parameters (https://docs.zenrows.com/fetch/api-reference). The API pins the surface to a known set: unknown keys are rejected with `400 invalid_argument` (`unknown_param`). The `screenshot*` family is deliberately excluded; `mode` accepts `\"auto\"` only for now. Each value can be any JSON scalar (string, boolean, integral number); the API stores it as a string. Per-task `zenrows"
+     },
+     "schedule": {
+      "type": "object",
+      "description": "Structured scheduling block attached to `type: scheduled` jobs. Exactly one of `at`, `rate`, or `calendar` must be set."
+     },
+     "tasks": {
+      "type": "array",
+      "description": "Required for closed jobs (1 to 100,000 tasks by default; an account can have its own limit) unless `file_input_id` is provided. Optional for open jobs: may be empty if the caller will follow up with `addBatchTasks`. Mutually exclusive with `file_input_id`."
+     },
+     "file_input_id": {
+      "type": "string",
+      "description": "Reference to a previously-uploaded CSV input (see `POST /v1/job_inputs`). Mutually exclusive with `tasks`. Eligible only for regular-closed and scheduled job types. The uploaded CSV is parsed under the saved spec; its rows become the tasks (regular-closed) or the task template (scheduled)."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "Optional caller-supplied correlation id for the job: same semantics as `task.external_id`. Shape-checked, **not** required to be unique. Surfaced verbatim in `getBatchJob` / `listBatchJobs` responses."
+     },
+     "name": {
+      "type": "string",
+      "description": "Optional human-readable label for the job. Free-form: no shape rules. Up to 100 characters. Surfaced verbatim in `getBatchJob` / `listBatchJobs` responses. No uniqueness, no indexing; cannot be changed after submit."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Opaque user-supplied key/value pairs. Stored on the task; not forwarded."
+     },
+     "webhook": {
+      "type": "object",
+      "description": "The webhook block accepted at submit: `url` is required and `signature` defaults to `false`. `PUT /v1/jobs/{id}/webhook` takes `BatchWebhookConfig`, which requires both."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "type",
+     "status",
+     "zenrows_params",
+     "schedule",
+     "tasks",
+     "file_input_id",
+     "external_id",
+     "name",
+     "metadata",
+     "webhook"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.delete_batch_job",
+   "name": "Delete a job and all its artifacts (asynchronous)",
+   "description": "Flips the job to `deleted` immediately and **flips the latest run to `deleted`** if it was in-flight (so no new tasks get picked up), then returns 202. The job's stored result bodies and all of its data are deleted asynchronously in the background. Idempotent.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.delete_batch_run",
+   "name": "Delete one run and its artifacts (asynchronous)",
+   "description": "Async hard-delete of a single run. Synchronously: flips the run to `deleted` and (if this was the latest run) makes the next-newest non-deleted run the job's `latest_run`, or leaves the job with none. A later `/rerun` replays that run (`409 no_prior_run` when none is left). The run's stored result bodies and its per-task data are then deleted asynchronously. Distinct from `/stop`: this deletes the",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "Assigned by the server when a run is created (submit or rerun)."
+     }
+    },
+    "required": [
+     "job_id",
+     "run_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs/{run_id}",
+    "path": [
+     "job_id",
+     "run_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.delete_batch_webhook",
+   "name": "Clear the webhook config",
+   "description": "Idempotent: returns `204` whether or not a webhook was configured. After this call no further `run.completed` / `run.failed` deliveries are sent for this Job: including a currently-in-flight one that hasn't been delivered yet (a delivery whose Job no longer has a webhook configured is dropped).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/webhook",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.download_crawl",
+   "name": "Download all results",
+   "description": "Every result as one NDJSON file named `{crawl_id}.jsonl`, one JSON object per line. Each line has the `url`; with `output_format`, also `content_status` and, once fetched, the page HTML in `content`. While the crawl runs, a later download may hold more lines. Documented at https://docs.zenrows.com/crawl/endpoints#download-the-results.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "crawl_id": {
+      "type": "string",
+      "description": "The crawl's ID, as returned when it started."
+     }
+    },
+    "required": [
+     "crawl_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/crawls/{crawl_id}/download",
+    "path": [
+     "crawl_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.fetch_page",
+   "name": "Fetch a page",
+   "description": "Retrieve a URL through Zenrows and return its content. The same operation covers Extract (`extract=auto` or `css_extractor`), format conversion (`response_type`), screenshots and structured output, because they are configurations of one request rather than separate endpoints.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "The URL of the page to retrieve. Only `http` and `https` URLs are accepted."
+     },
+     "mode": {
+      "type": "string",
+      "description": "Adaptive Stealth Mode. `auto` starts from the cheapest viable configuration and escalates to JavaScript rendering or premium proxies only when the target requires it. You are billed for the configuration that succeeds. It manages `js_render` and `premium_proxy` itself, so setting either alongside it answers 400 `REQS004`; `proxy_country` is allowed.",
+      "enum": [
+       "auto"
+      ]
+     },
+     "js_render": {
+      "type": "boolean",
+      "description": "Render the page in a headless browser before returning it. Required for content that only exists after JavaScript runs. Not allowed with `mode=auto` (400 `REQS004`)."
+     },
+     "js_instructions": {
+      "type": "string",
+      "description": "JSON array of browser instructions (click, fill, scroll, wait) executed on the page before the content is returned. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`."
+     },
+     "custom_headers": {
+      "type": "boolean",
+      "description": "Forward your own request headers (cookies, referer) to the target."
+     },
+     "premium_proxy": {
+      "type": "boolean",
+      "description": "Route the request through residential IPs. Required by most protected sites. Not allowed with `mode=auto` (400 `REQS004`)."
+     },
+     "proxy_country": {
+      "type": "string",
+      "description": "Two-letter country code for the exit IP. Requires `premium_proxy=true` or `mode=auto`, which then routes through premium proxies, so the request costs at least 10 credits. Alone, or with only `js_render`, the request answers 400 `REQS004`."
+     },
+     "session_id": {
+      "type": "integer",
+      "description": "Reuse the same IP across requests for up to 10 minutes. Any integer you choose identifies the session."
+     },
+     "original_status": {
+      "type": "boolean",
+      "description": "Return the target's own HTTP status code instead of the Zenrows one."
+     },
+     "allowed_status_codes": {
+      "type": "string",
+      "description": "Comma-separated status codes whose body should be returned instead of raising an error, for example `404,500`."
+     },
+     "wait_for": {
+      "type": "string",
+      "description": "CSS selector to wait for before returning. Requires js_render."
+     },
+     "wait": {
+      "type": "integer",
+      "description": "Milliseconds to wait after load before returning. Requires js_render."
+     },
+     "block_resources": {
+      "type": "string",
+      "description": "Comma-separated resource types to block (for example `image,media,font`). Blocking is on by default."
+     },
+     "json_response": {
+      "type": "string",
+      "description": "Return a JSON envelope that also carries the network requests (XHR/fetch) the page made. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`."
+     },
+     "css_extractor": {
+      "type": "string",
+      "description": "JSON object mapping output keys to CSS selectors, applied to the retrieved page."
+     },
+     "extract": {
+      "type": "string",
+      "description": "Return structured JSON extracted from the page with no selectors to write (Extract). Omit it and Extract is off. `auto` and `native` return the website's own field names; `standard` returns a canonical schema shared by every website in a vertical (real estate only for now). Extract works on any prepared domain, with any active API key (prepare a new one with `POST /extract/prepared-domains`), and ",
+      "enum": [
+       "auto",
+       "native",
+       "standard"
+      ]
+     },
+     "extract_fields": {
+      "type": "string",
+      "description": "Comma-separated list of the fields `extract` should return, dot-notated for fields inside a group (for example `products.name,products.price`). Omit it to receive every field."
+     },
+     "autoparse": {
+      "type": "boolean",
+      "description": "Deprecated in favour of Extract (`extract=auto`). Returns general-purpose JSON parsed from the page, not tailored to the website."
+     },
+     "response_type": {
+      "type": "string",
+      "description": "Convert the page before returning it: Markdown, plaintext or PDF. `pdf` requires `js_render=true`; without it the request answers 400 `REQS004`. Any `response_type` together with `outputs` also answers 400 `REQS004`.",
+      "enum": [
+       "markdown",
+       "plaintext",
+       "pdf"
+      ]
+     },
+     "screenshot": {
+      "type": "boolean",
+      "description": "Return an above-the-fold screenshot of the page. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`. Do not send it with `outputs`: the request answers 200 with no image and an empty `outputs` result."
+     },
+     "screenshot_fullpage": {
+      "type": "boolean",
+      "description": "Return a full-page screenshot. Requires js_render."
+     },
+     "screenshot_selector": {
+      "type": "string",
+      "description": "Screenshot only the element matching this CSS selector. Requires js_render."
+     },
+     "screenshot_format": {
+      "type": "string",
+      "description": "Screenshot image format.",
+      "enum": [
+       "png",
+       "jpeg"
+      ]
+     },
+     "screenshot_quality": {
+      "type": "integer",
+      "description": "JPEG quality, 1 to 100. Only with screenshot_format=jpeg."
+     },
+     "outputs": {
+      "type": "string",
+      "description": "Comma-separated data types to pull out of the retrieved HTML (for example `emails,phone_numbers`). Not allowed with `response_type` (400 `REQS004`); with `screenshot` the request answers 200 with no image and an empty result."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/",
+    "path": [],
+    "query": [
+     "url",
+     "mode",
+     "js_render",
+     "js_instructions",
+     "custom_headers",
+     "premium_proxy",
+     "proxy_country",
+     "session_id",
+     "original_status",
+     "allowed_status_codes",
+     "wait_for",
+     "wait",
+     "block_resources",
+     "json_response",
+     "css_extractor",
+     "extract",
+     "extract_fields",
+     "autoparse",
+     "response_type",
+     "screenshot",
+     "screenshot_fullpage",
+     "screenshot_selector",
+     "screenshot_format",
+     "screenshot_quality",
+     "outputs"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.fetch_page_post",
+   "name": "Fetch a page with a post",
+   "description": "Send a POST to the target through Zenrows. Takes the same query parameters as fetchPage; the request body is forwarded to the target as is, and the response carries the target's content.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "The URL of the page to retrieve. Only `http` and `https` URLs are accepted."
+     },
+     "mode": {
+      "type": "string",
+      "description": "Adaptive Stealth Mode. `auto` starts from the cheapest viable configuration and escalates to JavaScript rendering or premium proxies only when the target requires it. You are billed for the configuration that succeeds. It manages `js_render` and `premium_proxy` itself, so setting either alongside it answers 400 `REQS004`; `proxy_country` is allowed.",
+      "enum": [
+       "auto"
+      ]
+     },
+     "js_render": {
+      "type": "boolean",
+      "description": "Render the page in a headless browser before returning it. Required for content that only exists after JavaScript runs. Not allowed with `mode=auto` (400 `REQS004`)."
+     },
+     "js_instructions": {
+      "type": "string",
+      "description": "JSON array of browser instructions (click, fill, scroll, wait) executed on the page before the content is returned. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`."
+     },
+     "custom_headers": {
+      "type": "boolean",
+      "description": "Forward your own request headers (cookies, referer) to the target."
+     },
+     "premium_proxy": {
+      "type": "boolean",
+      "description": "Route the request through residential IPs. Required by most protected sites. Not allowed with `mode=auto` (400 `REQS004`)."
+     },
+     "proxy_country": {
+      "type": "string",
+      "description": "Two-letter country code for the exit IP. Requires `premium_proxy=true` or `mode=auto`, which then routes through premium proxies, so the request costs at least 10 credits. Alone, or with only `js_render`, the request answers 400 `REQS004`."
+     },
+     "session_id": {
+      "type": "integer",
+      "description": "Reuse the same IP across requests for up to 10 minutes. Any integer you choose identifies the session."
+     },
+     "original_status": {
+      "type": "boolean",
+      "description": "Return the target's own HTTP status code instead of the Zenrows one."
+     },
+     "allowed_status_codes": {
+      "type": "string",
+      "description": "Comma-separated status codes whose body should be returned instead of raising an error, for example `404,500`."
+     },
+     "wait_for": {
+      "type": "string",
+      "description": "CSS selector to wait for before returning. Requires js_render."
+     },
+     "wait": {
+      "type": "integer",
+      "description": "Milliseconds to wait after load before returning. Requires js_render."
+     },
+     "block_resources": {
+      "type": "string",
+      "description": "Comma-separated resource types to block (for example `image,media,font`). Blocking is on by default."
+     },
+     "json_response": {
+      "type": "string",
+      "description": "Return a JSON envelope that also carries the network requests (XHR/fetch) the page made. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`."
+     },
+     "css_extractor": {
+      "type": "string",
+      "description": "JSON object mapping output keys to CSS selectors, applied to the retrieved page."
+     },
+     "extract": {
+      "type": "string",
+      "description": "Return structured JSON extracted from the page with no selectors to write (Extract). Omit it and Extract is off. `auto` and `native` return the website's own field names; `standard` returns a canonical schema shared by every website in a vertical (real estate only for now). Extract works on any prepared domain, with any active API key (prepare a new one with `POST /extract/prepared-domains`), and ",
+      "enum": [
+       "auto",
+       "native",
+       "standard"
+      ]
+     },
+     "extract_fields": {
+      "type": "string",
+      "description": "Comma-separated list of the fields `extract` should return, dot-notated for fields inside a group (for example `products.name,products.price`). Omit it to receive every field."
+     },
+     "autoparse": {
+      "type": "boolean",
+      "description": "Deprecated in favour of Extract (`extract=auto`). Returns general-purpose JSON parsed from the page, not tailored to the website."
+     },
+     "response_type": {
+      "type": "string",
+      "description": "Convert the page before returning it: Markdown, plaintext or PDF. `pdf` requires `js_render=true`; without it the request answers 400 `REQS004`. Any `response_type` together with `outputs` also answers 400 `REQS004`.",
+      "enum": [
+       "markdown",
+       "plaintext",
+       "pdf"
+      ]
+     },
+     "screenshot": {
+      "type": "boolean",
+      "description": "Return an above-the-fold screenshot of the page. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`. Do not send it with `outputs`: the request answers 200 with no image and an empty `outputs` result."
+     },
+     "screenshot_fullpage": {
+      "type": "boolean",
+      "description": "Return a full-page screenshot. Requires js_render."
+     },
+     "screenshot_selector": {
+      "type": "string",
+      "description": "Screenshot only the element matching this CSS selector. Requires js_render."
+     },
+     "screenshot_format": {
+      "type": "string",
+      "description": "Screenshot image format.",
+      "enum": [
+       "png",
+       "jpeg"
+      ]
+     },
+     "screenshot_quality": {
+      "type": "integer",
+      "description": "JPEG quality, 1 to 100. Only with screenshot_format=jpeg."
+     },
+     "outputs": {
+      "type": "string",
+      "description": "Comma-separated data types to pull out of the retrieved HTML (for example `emails,phone_numbers`). Not allowed with `response_type` (400 `REQS004`); with `screenshot` the request answers 200 with no image and an empty result."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/",
+    "path": [],
+    "query": [
+     "url",
+     "mode",
+     "js_render",
+     "js_instructions",
+     "custom_headers",
+     "premium_proxy",
+     "proxy_country",
+     "session_id",
+     "original_status",
+     "allowed_status_codes",
+     "wait_for",
+     "wait",
+     "block_resources",
+     "json_response",
+     "css_extractor",
+     "extract",
+     "extract_fields",
+     "autoparse",
+     "response_type",
+     "screenshot",
+     "screenshot_fullpage",
+     "screenshot_selector",
+     "screenshot_format",
+     "screenshot_quality",
+     "outputs"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.fetch_page_put",
+   "name": "Fetch a page with a put",
+   "description": "Send a PUT to the target through Zenrows. Takes the same query parameters as fetchPage; the request body is forwarded to the target as is, and the response carries the target's content.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "The URL of the page to retrieve. Only `http` and `https` URLs are accepted."
+     },
+     "mode": {
+      "type": "string",
+      "description": "Adaptive Stealth Mode. `auto` starts from the cheapest viable configuration and escalates to JavaScript rendering or premium proxies only when the target requires it. You are billed for the configuration that succeeds. It manages `js_render` and `premium_proxy` itself, so setting either alongside it answers 400 `REQS004`; `proxy_country` is allowed.",
+      "enum": [
+       "auto"
+      ]
+     },
+     "js_render": {
+      "type": "boolean",
+      "description": "Render the page in a headless browser before returning it. Required for content that only exists after JavaScript runs. Not allowed with `mode=auto` (400 `REQS004`)."
+     },
+     "js_instructions": {
+      "type": "string",
+      "description": "JSON array of browser instructions (click, fill, scroll, wait) executed on the page before the content is returned. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`."
+     },
+     "custom_headers": {
+      "type": "boolean",
+      "description": "Forward your own request headers (cookies, referer) to the target."
+     },
+     "premium_proxy": {
+      "type": "boolean",
+      "description": "Route the request through residential IPs. Required by most protected sites. Not allowed with `mode=auto` (400 `REQS004`)."
+     },
+     "proxy_country": {
+      "type": "string",
+      "description": "Two-letter country code for the exit IP. Requires `premium_proxy=true` or `mode=auto`, which then routes through premium proxies, so the request costs at least 10 credits. Alone, or with only `js_render`, the request answers 400 `REQS004`."
+     },
+     "session_id": {
+      "type": "integer",
+      "description": "Reuse the same IP across requests for up to 10 minutes. Any integer you choose identifies the session."
+     },
+     "original_status": {
+      "type": "boolean",
+      "description": "Return the target's own HTTP status code instead of the Zenrows one."
+     },
+     "allowed_status_codes": {
+      "type": "string",
+      "description": "Comma-separated status codes whose body should be returned instead of raising an error, for example `404,500`."
+     },
+     "wait_for": {
+      "type": "string",
+      "description": "CSS selector to wait for before returning. Requires js_render."
+     },
+     "wait": {
+      "type": "integer",
+      "description": "Milliseconds to wait after load before returning. Requires js_render."
+     },
+     "block_resources": {
+      "type": "string",
+      "description": "Comma-separated resource types to block (for example `image,media,font`). Blocking is on by default."
+     },
+     "json_response": {
+      "type": "string",
+      "description": "Return a JSON envelope that also carries the network requests (XHR/fetch) the page made. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`."
+     },
+     "css_extractor": {
+      "type": "string",
+      "description": "JSON object mapping output keys to CSS selectors, applied to the retrieved page."
+     },
+     "extract": {
+      "type": "string",
+      "description": "Return structured JSON extracted from the page with no selectors to write (Extract). Omit it and Extract is off. `auto` and `native` return the website's own field names; `standard` returns a canonical schema shared by every website in a vertical (real estate only for now). Extract works on any prepared domain, with any active API key (prepare a new one with `POST /extract/prepared-domains`), and ",
+      "enum": [
+       "auto",
+       "native",
+       "standard"
+      ]
+     },
+     "extract_fields": {
+      "type": "string",
+      "description": "Comma-separated list of the fields `extract` should return, dot-notated for fields inside a group (for example `products.name,products.price`). Omit it to receive every field."
+     },
+     "autoparse": {
+      "type": "boolean",
+      "description": "Deprecated in favour of Extract (`extract=auto`). Returns general-purpose JSON parsed from the page, not tailored to the website."
+     },
+     "response_type": {
+      "type": "string",
+      "description": "Convert the page before returning it: Markdown, plaintext or PDF. `pdf` requires `js_render=true`; without it the request answers 400 `REQS004`. Any `response_type` together with `outputs` also answers 400 `REQS004`.",
+      "enum": [
+       "markdown",
+       "plaintext",
+       "pdf"
+      ]
+     },
+     "screenshot": {
+      "type": "boolean",
+      "description": "Return an above-the-fold screenshot of the page. Requires `js_render=true` or `mode=auto`; without either the request answers 400 `REQS004`. Do not send it with `outputs`: the request answers 200 with no image and an empty `outputs` result."
+     },
+     "screenshot_fullpage": {
+      "type": "boolean",
+      "description": "Return a full-page screenshot. Requires js_render."
+     },
+     "screenshot_selector": {
+      "type": "string",
+      "description": "Screenshot only the element matching this CSS selector. Requires js_render."
+     },
+     "screenshot_format": {
+      "type": "string",
+      "description": "Screenshot image format.",
+      "enum": [
+       "png",
+       "jpeg"
+      ]
+     },
+     "screenshot_quality": {
+      "type": "integer",
+      "description": "JPEG quality, 1 to 100. Only with screenshot_format=jpeg."
+     },
+     "outputs": {
+      "type": "string",
+      "description": "Comma-separated data types to pull out of the retrieved HTML (for example `emails,phone_numbers`). Not allowed with `response_type` (400 `REQS004`); with `screenshot` the request answers 200 with no image and an empty result."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.zenrows.com/v1/",
+    "path": [],
+    "query": [
+     "url",
+     "mode",
+     "js_render",
+     "js_instructions",
+     "custom_headers",
+     "premium_proxy",
+     "proxy_country",
+     "session_id",
+     "original_status",
+     "allowed_status_codes",
+     "wait_for",
+     "wait",
+     "block_resources",
+     "json_response",
+     "css_extractor",
+     "extract",
+     "extract_fields",
+     "autoparse",
+     "response_type",
+     "screenshot",
+     "screenshot_fullpage",
+     "screenshot_selector",
+     "screenshot_format",
+     "screenshot_quality",
+     "outputs"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.finalize_hmac_key_rotation",
+   "name": "Promote the candidate to active",
+   "description": "Promotes the pending candidate to active; the prior active is discarded. Returns the new active's metadata; no secret. Returns 409 `no_candidate` if nothing is pending.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/hmac/keys/rotate/finalize",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_agent_account",
+   "name": "Check whether a person has claimed this account",
+   "description": "Report the claim state of an account created by createAgentAccount. Claiming does not rotate the key, so an agent keeps working across it; this is how it learns a human took ownership. Never contains an email or any secret.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/api/agent/account",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_export",
+   "name": "Poll a results export",
+   "description": "Returns the current status and (on `completed`) a freshly presigned `download_url`, valid for 2 hours. The URL is signed on every call, so callers may stash the metadata but should re-fetch right before downloading. An export is valid for 12 hours after `created_at` (its `expires_at`). Past that the poll answers `410 result_expired` with no download link; start a new export. Once the expired expor",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "Assigned by the server when a run is created (submit or rerun)."
+     },
+     "export_id": {
+      "type": "string",
+      "description": "Assigned by the server when a results export is started."
+     }
+    },
+    "required": [
+     "export_id",
+     "job_id",
+     "run_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs/{run_id}/exports/{export_id}",
+    "path": [
+     "job_id",
+     "run_id",
+     "export_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_job",
+   "name": "Read a job and its latest run",
+   "description": "Read a job and its latest run",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_results",
+   "name": "Page through per task results for the latest run of a job",
+   "description": "Shortcut for the latest run; see `getBatchRunResults` for the explicit form.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "status": {
+      "type": "string",
+      "description": "`processing` covers both `pending` and `processing` task states (anything not yet terminal).",
+      "enum": [
+       "all",
+       "successful",
+       "failed",
+       "processing"
+      ]
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque pagination token; echo `next_cursor`."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/results",
+    "path": [
+     "job_id"
+    ],
+    "query": [
+     "status",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_run",
+   "name": "Get one run by id",
+   "description": "Get one run by id",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "Assigned by the server when a run is created (submit or rerun)."
+     }
+    },
+    "required": [
+     "job_id",
+     "run_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs/{run_id}",
+    "path": [
+     "job_id",
+     "run_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_run_results",
+   "name": "Page through per task results for a specific run",
+   "description": "Page through per-task results for a specific run",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "Assigned by the server when a run is created (submit or rerun)."
+     },
+     "status": {
+      "type": "string",
+      "description": "`processing` covers both `pending` and `processing` task states (anything not yet terminal).",
+      "enum": [
+       "all",
+       "successful",
+       "failed",
+       "processing"
+      ]
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque pagination token; echo `next_cursor`."
+     }
+    },
+    "required": [
+     "job_id",
+     "run_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs/{run_id}/results",
+    "path": [
+     "job_id",
+     "run_id"
+    ],
+    "query": [
+     "status",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_run_task_content",
+   "name": "Fetch the scraped content for a task in a specific run",
+   "description": "Fetch the scraped content for a task in a specific run",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "Assigned by the server when a run is created (submit or rerun)."
+     },
+     "task_id": {
+      "type": "string",
+      "description": "Server-assigned task id within a run. Use `external_id` for your own correlation id."
+     }
+    },
+    "required": [
+     "job_id",
+     "run_id",
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs/{run_id}/tasks/{task_id}/content",
+    "path": [
+     "job_id",
+     "run_id",
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_run_task_history",
+   "name": "Get the attempt history for a task in a specific run",
+   "description": "Get the attempt history for a task in a specific run",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "Assigned by the server when a run is created (submit or rerun)."
+     },
+     "task_id": {
+      "type": "string",
+      "description": "Server-assigned task id within a run. Use `external_id` for your own correlation id."
+     }
+    },
+    "required": [
+     "job_id",
+     "run_id",
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs/{run_id}/tasks/{task_id}/history",
+    "path": [
+     "job_id",
+     "run_id",
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_task_content",
+   "name": "Fetch the scraped content for a task in the latest run",
+   "description": "Latest-run shortcut. See `getBatchRunTaskContent` for explicit-run form.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "task_id": {
+      "type": "string",
+      "description": "Server-assigned task id within a run. Use `external_id` for your own correlation id."
+     }
+    },
+    "required": [
+     "job_id",
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/tasks/{task_id}/content",
+    "path": [
+     "job_id",
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_task_history",
+   "name": "Get the attempt history for a task in the latest run",
+   "description": "Get the attempt history for a task in the latest run",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "task_id": {
+      "type": "string",
+      "description": "Server-assigned task id within a run. Use `external_id` for your own correlation id."
+     }
+    },
+    "required": [
+     "job_id",
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/tasks/{task_id}/history",
+    "path": [
+     "job_id",
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_batch_webhook",
+   "name": "Read the current webhook config",
+   "description": "Returns the job's webhook config or `404` when none is set. The same shape is also surfaced inline on `GET /v1/jobs/{id}` via the `webhook` field.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/webhook",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_crawl",
+   "name": "Read a crawl and its results",
+   "description": "The crawl, its coverage so far and one page of results. While it runs, `next_cursor` is never `null`: read again with the same cursor to get only the new URLs. Each URL is returned once. Documented at https://docs.zenrows.com/crawl/endpoints#read-a-crawl.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "crawl_id": {
+      "type": "string",
+      "description": "The crawl's ID, as returned when it started."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The `next_cursor` from the previous read. Omit it to start from the first result."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many results to return."
+     }
+    },
+    "required": [
+     "crawl_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/crawls/{crawl_id}",
+    "path": [
+     "crawl_id"
+    ],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_crawl_content",
+   "name": "Read one page's html",
+   "description": "The HTML of one kept page, for a crawl started with `output_format`. Take the path from the result's `content_url`. Documented at https://docs.zenrows.com/crawl/endpoints#read-a-page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "crawl_id": {
+      "type": "string",
+      "description": "The crawl's ID, as returned when it started."
+     },
+     "content_id": {
+      "type": "string",
+      "description": "From the result's `content_url`."
+     },
+     "download": {
+      "type": "boolean",
+      "description": "`true` returns the page as a file to save."
+     }
+    },
+    "required": [
+     "content_id",
+     "crawl_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/crawls/{crawl_id}/contents/{content_id}",
+    "path": [
+     "crawl_id",
+     "content_id"
+    ],
+    "query": [
+     "download"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_extract_allowance",
+   "name": "Read the monthly preparation allowance",
+   "description": "How many domains this account can still ask to have prepared this month. Costs no credits. Documented at https://docs.zenrows.com/extract/endpoints.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/extract/prepared-domains/allowance",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_extract_domain_status",
+   "name": "Track a domain's preparation",
+   "description": "How far a submission has got. Branch on `status` (`preparing`, `ready`, `failed`); `state` is the finer-grained step. Costs no credits. Documented at https://docs.zenrows.com/extract/endpoints.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "The domain, without scheme."
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/extract/prepared-domains/{domain}",
+    "path": [
+     "domain"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.get_subscription_details",
+   "name": "Read the plan behind the key",
+   "description": "Return the calling key's plan: credit allowance, credits used, and the concurrency it is allowed. Use it to budget before a large run.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/subscriptions/self/details",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.list_batch_jobs",
+   "name": "List batch jobs",
+   "description": "Newest first. Optional `status` / `type` filters.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "- `open`: initial run still accepting `addBatchTasks`. Only meaningful while `latest_run.run_sequence == 1`. - `closed`: no more tasks accepted (created closed, or closed via `/close` / `addTasks{last_batch}` / `/rerun`). - `deleted`: never returned. A deleted job disappears from every read and list the moment `DELETE` is accepted (reads answer 404); its data is cleaned up asynchronously after. Cl",
+      "enum": [
+       "open",
+       "closed",
+       "deleted"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "description": "- `regular`: a run is created at submit time. - `scheduled`: fires on a recurring or one-shot schedule. Submit stores the task list as a template on the job row; each scheduled fire produces a fresh Run. `schedule` field required. Read-only template: `addBatchTasks` and `close` return 409. `rerun` (full or filtered) and `stop` are allowed.",
+      "enum": [
+       "regular",
+       "scheduled"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100 (larger values are treated as 100). Not a positive integer \u2192 400."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque; echo the previous response's `next_cursor` to continue."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs",
+    "path": [],
+    "query": [
+     "status",
+     "type",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.list_batch_runs",
+   "name": "List runs of a job (newest first)",
+   "description": "List runs of a job (newest first)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size, 1 to 100 (larger values are treated as 100). Not a positive integer \u2192 400."
+     },
+     "cursor": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/runs",
+    "path": [
+     "job_id"
+    ],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.list_crawls",
+   "name": "List your crawls",
+   "description": "Your crawls, newest first, without their results. Documented at https://docs.zenrows.com/crawl/endpoints#list-your-crawls.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "The `next_cursor` from the previous page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many crawls to return."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/crawls",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.list_extract_domains",
+   "name": "List the domains extract serves",
+   "description": "The domains Extract lists publicly as ready. A domain in this list works with `extract=auto`. The list is not complete: some prepared domains are not listed and still work, so a domain missing from it is not proof it answers `REQS007`. Send the request and branch on `REQS007`, or prepare the domain with `requestExtractDomain`. Costs no credits. Documented at https://docs.zenrows.com/extract/endpoi",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/extract/domains",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.list_extract_preparations",
+   "name": "List the domains your account submitted",
+   "description": "Every domain this account has submitted for preparation, with the monthly allowance alongside it. This lists what you submitted, not every domain Extract serves (see `listExtractDomains`). Costs no credits. Documented at https://docs.zenrows.com/extract/endpoints.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/extract/prepared-domains",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.list_hmac_keys",
+   "name": "List the account's hmac key metadata",
+   "description": "Returns kid + created_at for whichever slots are populated (active and/or candidate). NEVER returns secret material: the only chance to capture a secret is the rotate response.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.zenrows.com/v1/hmac/keys",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.pause_batch_run",
+   "name": "Pause the current run",
+   "description": "Reversible suspend of the latest run. Sets `latest_run.pause_state = paused`; no new tasks start. The run's `status` (`running` / `pending`) is unchanged: pause is orthogonal. Already-in-flight tasks may still settle. Idempotent on already-paused runs. Returns 409 when the latest run is terminal (use `/rerun` to start fresh) and 404 on a deleted job. Billing note: requests already in flight still ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/pause",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.put_batch_schedule",
+   "name": "Replace the schedule of a scheduled job",
+   "description": "Wholesale replaces the schedule on a `type: scheduled` job. The body is the same `BatchJobSchedule` shape used at submit. Only valid on scheduled jobs: regular jobs reject with 409. An in-flight run keeps running; the new schedule only governs future fires. The response's `next_scheduled_run` reflects the new schedule. Naturally idempotent: re-applying the same body is a no-op success. No `Idempot",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "at": {
+      "type": "string",
+      "description": "One-shot fire at a specific wall-clock timestamp. Mutually exclusive with `rate` and `calendar`. **Must be tz-naive**: no trailing `Z`, no offset. The sibling `timezone` field (mandatory) is the single authoritative interpreter. This keeps DST transitions deterministic."
+     },
+     "rate": {
+      "type": "object",
+      "description": "Interval-based fire policy: every N units. The interval must be at least 60 minutes by default (an account can have its own minimum); a shorter one returns `400 invalid_argument`."
+     },
+     "calendar": {
+      "type": "object",
+      "description": "Calendar-style fire policy. Fires at every `times_of_day` entry on every day matching the cadence."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone name (e.g. `Europe/Berlin`, `UTC`). **Required** when `at` or `calendar` is set; ignored by `rate` (interval-based, no wall-clock meaning). Anchoring wall-clock times to a named zone (rather than a UTC offset baked into the string) keeps DST transitions deterministic."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/schedule",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "at",
+     "rate",
+     "calendar",
+     "timezone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.put_batch_webhook",
+   "name": "Replace the webhook config",
+   "description": "Replaces the webhook config wholesale. Both `url` and `signature` are required: no defaulting at the mutate boundary (preventing a `PUT {\"url\":\"...\"}` from silently disabling signing on a job that previously had it on). Validation matches submit: URL must be HTTPS with a host that resolves via DNS within 1 second. When `signature: true`, the account must already have an active HMAC key (`POST /v1/",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "url": {
+      "type": "string",
+      "description": "HTTPS only. Host must resolve via DNS within 1 second (1+ A/AAAA record)."
+     },
+     "signature": {
+      "type": "boolean",
+      "description": "Opt-in HMAC signing. When `true`, each delivery is signed with the account's active HMAC key (`POST /v1/hmac/keys/rotate`) and carries `X-Signature: t=,v1=,kid=`. The signed input is `t + \".\" + raw_body`, HMAC-SHA256, keyed with the secret's raw bytes: base64-decode the `secret` that `/rotate` returned before using it. When `false`, deliveries carry **no** `X-Signature` header: header absence is t"
+     }
+    },
+    "required": [
+     "job_id",
+     "signature",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/webhook",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "signature"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.request_extract_domain",
+   "name": "Ask for a domain to be prepared for extract",
+   "description": "Submit a domain for preparation, within a monthly allowance. The submission is accepted immediately and works through discovery, preparation and verification, typically in minutes: poll `getExtractDomainStatus` instead of blocking. Send `example_urls` when you can; they replace discovery. One URL works, but up to 5 related URLs work better: Extract compares the pages of one type against each other",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "The same key returns the original submission instead of spending a second allowance slot."
+     },
+     "domain": {
+      "type": "string",
+      "description": "The domain to prepare, without scheme."
+     },
+     "example_urls": {
+      "type": "array",
+      "description": "1 to 5 URLs on that domain. One works; at least 3 pages of your main page type work better, and other types can share the rest of the 5. When present, they replace discovery."
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/extract/prepared-domains",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "domain",
+     "example_urls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.rerun_batch_job",
+   "name": "Start a new run (full replay or partial retry of the previous run)",
+   "description": "Two modes share this endpoint, picked by the optional `?status=` filter: **Full rerun (no `status`).** Replays every task from the previous run into a fresh new run. Same `task_id` carries through together with `external_id`, `url`, `metadata`, and per-task `zenrows_params`. **No source-child link**: the new run is fully independent. For scheduled jobs with no prior run, builds from the job's task",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "status": {
+      "type": "string",
+      "description": "Optional comma-separated list of task statuses to retry. When omitted: full replay (no source-child link). When set: only matching statuses are reset to `pending`; everything else is inherited with `source_run_id`."
+     },
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Optional opaque token scoping a single submit / rerun / add-tasks request, kept for 24 hours. A retry with the same key and the same body replays the original status and body. The same key with a different body, or while the original request is still being processed, returns `409 idempotency_key_conflict`. A request that is refused (any `4xx`, or a `503` before the job or run was created) gives th"
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/rerun",
+    "path": [
+     "job_id"
+    ],
+    "query": [
+     "status"
+    ],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.resume_batch_run",
+   "name": "Resume a paused run",
+   "description": "Inverse of `/pause`. Sets `latest_run.pause_state = active`; the remaining tasks start again. Idempotent on already-active runs.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/resume",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.set_batch_schedule_state",
+   "name": "Pause or resume a scheduled job",
+   "description": "Flips `schedule_state` between `active` and `paused`. Only valid on `type: scheduled` jobs. While `paused`, scheduled fires are skipped; resuming makes the next scheduled fire produce a run normally. `next_scheduled_run` is omitted while paused: no fire is coming until you resume.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     },
+     "schedule_state": {
+      "type": "string",
+      "description": "Run/pause flag on a scheduled job. While `paused`, scheduled fires are skipped. Default at submit: `active`. Flip via `POST /v1/jobs/{id}/schedule/state`.",
+      "enum": [
+       "active",
+       "paused"
+      ]
+     }
+    },
+    "required": [
+     "job_id",
+     "schedule_state"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/schedule/state",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "schedule_state"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.start_crawl",
+   "name": "Start a crawl",
+   "description": "Start a crawl from one URL and return at once with `202 Accepted`, the crawl in the body and its path in the `Location` header. Each page it opens is one Fetch request with Adaptive Stealth Mode, billed 1 to 25 credits; failed pages are not billed. Documented at https://docs.zenrows.com/crawl/endpoints#start-a-crawl.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Makes a retry safe: a retry with the same key and body returns the same crawl and starts no second one. The same key with a different body is `422 idempotency_key_reused`."
+     },
+     "url": {
+      "type": "string",
+      "description": "The start URL: a public `http` or `https` URL. The crawl starts on this exact URL and stays on its domain, subdomains included."
+     },
+     "depth": {
+      "type": "integer",
+      "description": "How many link steps to follow from the start URL. At `1`, the links on the start page. Omit it to follow links until `max_items` or `max_pages` stops the crawl."
+     },
+     "max_items": {
+      "type": "integer",
+      "description": "Stop after keeping this many URLs."
+     },
+     "max_pages": {
+      "type": "integer",
+      "description": "Stop after fetching this many pages. Caps what the crawl costs. If both limits are reached together, `stop_reason` is `max_pages`."
+     },
+     "include_patterns": {
+      "type": "array",
+      "description": "Keep, and open, only URLs that contain at least one of these texts, such as `/product/`. The start URL is never returned."
+     },
+     "exclude_patterns": {
+      "type": "array",
+      "description": "Drop URLs that contain any of these texts, even when they match an include pattern."
+     },
+     "output_format": {
+      "type": "string",
+      "description": "`html` also returns the HTML of each kept page. Omit it to get URLs only.",
+      "enum": [
+       "html"
+      ]
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/crawls",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "url",
+     "depth",
+     "max_items",
+     "max_pages",
+     "include_patterns",
+     "exclude_patterns",
+     "output_format"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.start_hmac_key_rotation",
+   "name": "Generate the initial key, or stage a candidate",
+   "description": "Unified rotation endpoint: - No active key yet \u2192 generates the account's first active key. - Active exists, no candidate \u2192 generates a candidate for phased rotation. - Both slots populated \u2192 409 `candidate_pending`. Finalize or cancel first. The response body's `secret` is the **only** time the raw key value leaves the service. Capture it now or call rotate again to issue a new one.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/hmac/keys/rotate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.stop_batch_run",
+   "name": "Stop the current run",
+   "description": "Synchronously transitions `latest_run.status` from `running` or `pending` to terminal `stopped`. No new tasks are picked up; tasks already in flight may still finish and record their result. Pending tasks are left as-is: not re-queued, not synchronously failed. Result bodies are kept. To free the storage, follow up with `DELETE /v1/jobs/{id}/runs/{run_id}`. Idempotent on `stopped`. Returns `409 ru",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Assigned by the server on submit."
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/jobs/{job_id}/stop",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.stop_crawl",
+   "name": "Stop a crawl",
+   "description": "Stop a running crawl. No new page is fetched; pages already being fetched finish, are billed and are kept for up to 10 minutes. Read the crawl until `next_cursor` is `null` for its final results. A crawl that already ended returns its final state. Send no body. Documented at https://docs.zenrows.com/crawl/endpoints#stop-a-crawl.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "crawl_id": {
+      "type": "string",
+      "description": "The crawl's ID, as returned when it started."
+     }
+    },
+    "required": [
+     "crawl_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/crawls/{crawl_id}/stop",
+    "path": [
+     "crawl_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.test_webhook",
+   "name": "Send a synthetic test event to a webhook url",
+   "description": "Synchronous one-shot dispatch of a `webhook.test` event against a caller-supplied URL. Independent of any job: body carries the same `{ url, signature }` shape as the submit-time webhook field. Used by integrators to verify a receiver is reachable, terminates TLS, and validates the signature before attaching the URL to a real job. Validation is identical to submit (HTTPS, 1-second DNS lookup, acti",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "HTTPS only. Host must resolve via DNS within 1 second. Identical validation to the submit/PUT webhook URL."
+     },
+     "signature": {
+      "type": "boolean",
+      "description": "When `true`, the test event is signed with the account's active HMAC key: same `X-Signature: t,v1,kid` header real deliveries use. Returns `400 webhook_signing_requires_active_key` when no active key exists."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/webhook/test",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "signature"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zenrows.upload_batch_input",
+   "name": "Create a csv upload slot",
+   "description": "Allocates a `file_input_id`, persists the parse spec, and returns a presigned PUT URL the caller uploads the CSV body to. The slot lives 24 h; subsequent `POST /v1/jobs` references it by `file_input_id`. The CSV is parsed when the job is submitted, where a 50 MB / 100 000-row cap is enforced.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Only `csv` is supported in v1.",
+      "enum": [
+       "csv"
+      ]
+     },
+     "csv": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.zenrows.com/v1/job_inputs",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "csv"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

@@ -77,6 +77,90 @@
    }
   },
   {
+   "slug": "workos.agent_admin_controller_list_registrations",
+   "name": "List agent registrations",
+   "description": "List the agent registrations in the environment of the API key used to authenticate the request, optionally filtered by organization or user.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "before": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
+     },
+     "after": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `after=\"obj_123\"` to fetch a new batch of objects after `\"obj_123\"`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Upper limit on the number of objects to return, between `1` and `100`."
+     },
+     "order": {
+      "type": "string",
+      "description": "Order the results by the creation time. Supported values are `\"asc\"` (ascending), `\"desc\"` (descending), and `\"normal\"` (descending with reversed cursor semantics where `before` fetches older records and `after` fetches newer records). Defaults to `normal`.",
+      "enum": [
+       "normal",
+       "desc",
+       "asc"
+      ]
+     },
+     "user_id": {
+      "type": "string",
+      "description": "Only return registrations whose agent identity is bound to this user."
+     },
+     "organization_id": {
+      "type": "string",
+      "description": "Only return registrations belonging to this organization."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/agents/registrations",
+    "path": [],
+    "query": [
+     "before",
+     "after",
+     "limit",
+     "order",
+     "user_id",
+     "organization_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.agent_admin_controller_revoke_registration",
+   "name": "Revoke an agent registration",
+   "description": "Revoke an agent registration by ID. Revocation is permanent: the registration, its identity assertions, and every access token or API key issued from it stop working, and the agent must register again. Revoking an already revoked registration succeeds and returns the original `revoked_at`. The registration is scoped to the environment of the API key used to authenticate the request.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the agent registration."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/agents/registrations/{id}/revoke",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "workos.agent_admin_controller_validate_credential",
    "name": "Validate an agent credential",
    "description": "Validate an agent credential \u2014 an API key or access token \u2014 against the environment of the API key used to authenticate the request. This is a read-only check: it never consumes or mutates the credential.",
@@ -110,13 +194,29 @@
       "type": "string",
       "description": "Human-readable description of the agent blueprint."
      },
+     "permissions_enforcement": {
+      "type": "string",
+      "description": "How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. Defaults to `rbac`. `static` is only available to teams in the protected resources beta.",
+      "enum": [
+       "rbac",
+       "static"
+      ]
+     },
+     "allowed_auth_methods": {
+      "type": "array",
+      "description": "Authorization methods that may mint grants or sessions for this blueprint, within what the environment allows: `api_key`, `mcp`, `ema`, and `agent_registration`. Defaults to `api_key`, `mcp` and `ema`. An empty list allows none."
+     },
      "permissions": {
       "type": "array",
-      "description": "Permission slugs forming the ceiling on what sessions minted from this blueprint may do. Each slug must exist in the environment."
+      "description": "Permissions forming the ceiling on what sessions minted from this blueprint may do. Each slug must exist in the environment and may appear once."
      },
      "invocable_by": {
       "type": "object",
       "description": "Who may mint sessions from this blueprint."
+     },
+     "invocable_as": {
+      "type": "object",
+      "description": "How sessions may be minted from this blueprint."
      },
      "session_settings": {
       "type": "object",
@@ -136,8 +236,11 @@
     "body": [
      "name",
      "description",
+     "permissions_enforcement",
+     "allowed_auth_methods",
      "permissions",
      "invocable_by",
+     "invocable_as",
      "session_settings"
     ],
     "body_format": "json"
@@ -267,13 +370,33 @@
       ],
       "description": "Human-readable description of the agent blueprint. Pass `null` to clear it."
      },
+     "permissions_enforcement": {
+      "type": "string",
+      "description": "How delegated access token permissions are derived: `rbac` keeps only the permissions the user's current roles still hold, `static` keeps every delegated permission regardless of the user's roles. `static` is only available to teams in the protected resources beta.",
+      "enum": [
+       "rbac",
+       "static"
+      ]
+     },
+     "allowed_auth_methods": {
+      "type": "array",
+      "description": "Authorization methods that may mint grants or sessions for this blueprint. Removing a method refuses new grants and sessions through it at once; grants already issued through it stay live unless `revoke_existing_grants` is `true`."
+     },
+     "revoke_existing_grants": {
+      "type": "boolean",
+      "description": "When `true`, revokes the live grants of this blueprint's agents that were issued through an authorization method the blueprint no longer allows after this update. Defaults to `false`."
+     },
      "permissions": {
       "type": "array",
-      "description": "Permission slugs forming the ceiling on what sessions minted from this blueprint may do. Each slug must exist in the environment."
+      "description": "Permissions forming the ceiling on what sessions minted from this blueprint may do. Each slug must exist in the environment and may appear once."
      },
      "invocable_by": {
       "type": "object",
       "description": "Who may mint sessions from this blueprint. Omitted lists are left unchanged."
+     },
+     "invocable_as": {
+      "type": "object",
+      "description": "How sessions may be minted from this blueprint. Omitted lists are left unchanged."
      },
      "session_settings": {
       "type": "object",
@@ -295,8 +418,12 @@
     "body": [
      "name",
      "description",
+     "permissions_enforcement",
+     "allowed_auth_methods",
+     "revoke_existing_grants",
      "permissions",
      "invocable_by",
+     "invocable_as",
      "session_settings"
     ],
     "body_format": "json"
@@ -937,6 +1064,13 @@
        "null"
       ],
       "description": "Updated redirect URIs for the application. OAuth applications only."
+     },
+     "cors_origins": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Updated origins allowed to call the OAuth token endpoint for this application from a browser. Replaces the existing list. OAuth applications only."
      }
     },
     "required": [
@@ -955,7 +1089,8 @@
      "name",
      "description",
      "scopes",
-     "redirect_uris"
+     "redirect_uris",
+     "cors_origins"
     ],
     "body_format": "json"
    }
@@ -969,7 +1104,7 @@
     "properties": {
      "idempotency-key": {
       "type": "string",
-      "description": "A unique string to prevent duplicate requests. Each subsequent request matching this unique string will return the same response. We suggest using v4 UUIDs. Keys expire after 24 hours."
+      "description": "A unique string to prevent duplicate requests. Each subsequent request matching this unique string will return the same response. We suggest using v4 UUIDs."
      },
      "organization_id": {
       "type": "string",
@@ -1041,11 +1176,11 @@
      },
      "range_start": {
       "type": "string",
-      "description": "ISO-8601 value for start of the export range."
+      "description": "ISO-8601 value for start of the export range. The range must span no more than 31 days."
      },
      "range_end": {
       "type": "string",
-      "description": "ISO-8601 value for end of the export range."
+      "description": "ISO-8601 value for end of the export range. Must be no more than 31 days after the start."
      },
      "actions": {
       "type": "array",
@@ -1096,7 +1231,7 @@
   {
    "slug": "workos.audit_log_validator_versions_controller_create",
    "name": "Create schema",
-   "description": "Creates a new Audit Log schema used to validate the payload of incoming Audit Log Events. If the `action` does not exist, it will also be created.",
+   "description": "Creates an Audit Log schema used to validate incoming Audit Log events, or returns the latest version if the submitted schema matches it. If the schema differs from the latest version, creates and returns a new version. If the action does not exist, creates the action and its first schema version.",
    "input": {
     "type": "object",
     "properties": {
@@ -1950,6 +2085,45 @@
     ],
     "header": [],
     "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.authorization_group_role_assignments_controller_patch_group_role_assignments",
+   "name": "Update role assignments for a group",
+   "description": "Add and remove role assignments for a group in a single atomic operation. Additions that already exist and removals that match no assignment are skipped. An assignment in both lists is rejected. `add` and `remove` must contain between 1 and 100 entries combined.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "group_id": {
+      "type": "string",
+      "description": "The ID of the group."
+     },
+     "add": {
+      "type": "array",
+      "description": "Role assignments to add to the group. Assignments that already exist are skipped."
+     },
+     "remove": {
+      "type": "array",
+      "description": "Role assignments to remove from the group. Entries that match no assignment are skipped."
+     }
+    },
+    "required": [
+     "group_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.workos.com/authorization/groups/{group_id}/role_assignments",
+    "path": [
+     "group_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "add",
+     "remove"
+    ],
     "body_format": "json"
    }
   },
@@ -3104,7 +3278,7 @@
   {
    "slug": "workos.authorization_role_assignments_controller_assign_role",
    "name": "Assign a role",
-   "description": "Assign a role to an organization membership on a specific resource.",
+   "description": "Assign a role to an organization membership on a specific resource. If the role is already assigned to the membership on that resource, the existing role assignment is returned and no changes are made.",
    "input": {
     "type": "object",
     "properties": {
@@ -3332,6 +3506,45 @@
     ],
     "header": [],
     "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.authorization_role_assignments_controller_patch_role_assignments",
+   "name": "Update role assignments for an organization membership",
+   "description": "Add and remove role assignments for an organization membership in a single atomic operation. Each entry identifies a role and a resource, either by `resource_id` or by `resource_type_slug` and `resource_external_id`; to change an organization-level role, target the organization resource. Additions that already exist and removals that match no assignment are skipped. An assignment in both lists is ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_membership_id": {
+      "type": "string",
+      "description": "The ID of the organization membership."
+     },
+     "add": {
+      "type": "array",
+      "description": "Role assignments to add to the organization membership. Assignments that already exist are skipped."
+     },
+     "remove": {
+      "type": "array",
+      "description": "Role assignments to remove from the organization membership. Entries that match no assignment are skipped. Roles granted through a group cannot be removed."
+     }
+    },
+    "required": [
+     "organization_membership_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.workos.com/authorization/organization_memberships/{organization_membership_id}/role_assignments",
+    "path": [
+     "organization_membership_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "add",
+     "remove"
+    ],
     "body_format": "json"
    }
   },
@@ -3670,6 +3883,10 @@
        "desc",
        "asc"
       ]
+     },
+     "organization_id": {
+      "type": "string",
+      "description": "The ID of the organization to filter authorized applications by. When provided, only applications the user authorized for that organization are returned."
      }
     },
     "required": [
@@ -3686,7 +3903,8 @@
      "before",
      "after",
      "limit",
-     "order"
+     "order",
+     "organization_id"
     ],
     "header": [],
     "body": [],
@@ -3695,18 +3913,18 @@
   },
   {
    "slug": "workos.client_api_token_controller_issue_client_api_token",
-   "name": "Generate a client api token",
-   "description": "Generate a short-lived, session-bound token for the Client GraphQL API, scoped to an organization and user.",
+   "name": "Generate a widgets api token",
+   "description": "Generate a short-lived, session-bound token for the Widgets API, scoped to an organization and user.",
    "input": {
     "type": "object",
     "properties": {
      "organization_id": {
       "type": "string",
-      "description": "The ID of the organization to scope the Client API token to."
+      "description": "The ID of the organization to scope the Widgets API token to."
      },
      "user_id": {
       "type": "string",
-      "description": "The ID of the user to issue the Client API token for."
+      "description": "The ID of the user to issue the Widgets API token for."
      }
     },
     "required": [
@@ -3888,6 +4106,15 @@
      "search": {
       "type": "string",
       "description": "Searchable text to match against Connection names."
+     },
+     "state": {
+      "type": "string",
+      "description": "Filter Connections by their state.",
+      "enum": [
+       "active",
+       "inactive",
+       "validating"
+      ]
      }
     },
     "required": []
@@ -3904,7 +4131,8 @@
      "connection_type",
      "domain",
      "organization_id",
-     "search"
+     "search",
+     "state"
     ],
     "header": [],
     "body": [],
@@ -3992,6 +4220,34 @@
    }
   },
   {
+   "slug": "workos.cors_origins_controller_delete",
+   "name": "Delete a cors origin",
+   "description": "Deletes a CORS origin from the API key's application.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the CORS origin to delete."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/user_management/cors_origins/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "workos.cors_origins_controller_list",
    "name": "List cors origins",
    "description": "Lists the CORS origins for the current environment.",
@@ -4038,6 +4294,216 @@
    }
   },
   {
+   "slug": "workos.data_integrations_controller_create_api_key_connection",
+   "name": "Create another api key connected account",
+   "description": "Creates another API key-based connected account for the specified integration, owned by the user or, when `connection_owner` is `organization`, shared by the organization. Requires `connection_intent: add` and does not accept `connected_account_id`; use PUT to create or rotate the compatibility connection or to update an exact connection.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "The identifier of the integration."
+     },
+     "idempotency-key": {
+      "type": "string",
+      "description": "Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If th"
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique label. Omit to preserve an existing label; null clears it. Labels are never account identifiers."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested provider account identifier, never inferred from a label or credential. Omit to preserve an existing identifier; null clears it."
+     },
+     "user_id": {
+      "type": "string",
+      "description": "A [User](/reference/authkit/user) identifier."
+     },
+     "organization_id": {
+      "type": "string",
+      "description": "An [Organization](/reference/organization) identifier. Optional parameter to scope the connection to a specific organization. Required when `connection_owner` is `organization`."
+     },
+     "connection_owner": {
+      "type": "string",
+      "description": "Whose connection to create or rotate. `user` (the default) addresses the connection owned by `user_id`. `organization` addresses the connection shared by every member of `organization_id`; `user_id` then identifies the member performing the request and must be an active member of the organization.",
+      "enum": [
+       "user",
+       "organization"
+      ]
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Must be `add`: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard."
+     }
+    },
+    "required": [
+     "connection_intent",
+     "slug",
+     "user_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/data-integrations/{slug}/api-key",
+    "path": [
+     "slug"
+    ],
+    "query": [],
+    "header": [
+     "idempotency-key"
+    ],
+    "body": [
+     "account_display_name",
+     "account_identifier",
+     "user_id",
+     "organization_id",
+     "connection_owner",
+     "connection_intent"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.data_integrations_controller_create_client_credentials_connection",
+   "name": "Create another client credentials connected account",
+   "description": "Creates another client credentials-based connected account for the specified integration, owned by the user or, when `connection_owner` is `organization`, shared by the organization. Requires `connection_intent: add` and does not accept `connected_account_id`; use PUT to create or rotate the compatibility connection or to update an exact connection.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "The identifier of the integration."
+     },
+     "idempotency-key": {
+      "type": "string",
+      "description": "Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If th"
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique label. Omit to preserve an existing label; null clears it. Labels are never account identifiers."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested provider account identifier, never inferred from a label or credential. Omit to preserve an existing identifier; null clears it."
+     },
+     "user_id": {
+      "type": "string",
+      "description": "A [User](/reference/authkit/user) identifier."
+     },
+     "organization_id": {
+      "type": "string",
+      "description": "An [Organization](/reference/organization) identifier. Optional parameter to scope the connection to a specific organization. Required when `connection_owner` is `organization`."
+     },
+     "connection_owner": {
+      "type": "string",
+      "description": "Whose connection to create or rotate. `user` (the default) addresses the connection owned by `user_id`. `organization` addresses the connection shared by every member of `organization_id`; `user_id` then identifies the member performing the request and must be an active member of the organization.",
+      "enum": [
+       "user",
+       "organization"
+      ]
+     },
+     "client_id": {
+      "type": "string",
+      "description": "The OAuth client ID to store for this integration."
+     },
+     "client_secret": {
+      "type": "string",
+      "description": "The OAuth client secret to store for this integration."
+     },
+     "config": {
+      "type": "object",
+      "description": "Provider-specific configuration values collected for this installation, keyed by the provider's config field descriptors."
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Must be `add`: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard."
+     }
+    },
+    "required": [
+     "client_id",
+     "client_secret",
+     "connection_intent",
+     "slug",
+     "user_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/data-integrations/{slug}/client-credentials",
+    "path": [
+     "slug"
+    ],
+    "query": [],
+    "header": [
+     "idempotency-key"
+    ],
+    "body": [
+     "account_display_name",
+     "account_identifier",
+     "user_id",
+     "organization_id",
+     "connection_owner",
+     "client_id",
+     "client_secret",
+     "config",
+     "connection_intent"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.data_integrations_controller_finish_connection",
+   "name": "Finish connection",
+   "description": "Saves a connection that was started with `code_challenge`. After the user authorizes, WorkOS redirects them to `return_to` with a `connect_code` and `state`. Call this endpoint from your server with that `connect_code` and the `code_verifier` behind the challenge to save the connected account.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "connect_code": {
+      "type": "string",
+      "description": "The `connect_code` WorkOS added to `return_to` when the user finished authorizing. It can be used once and expires 90 seconds after the redirect."
+     },
+     "code_verifier": {
+      "type": "string",
+      "description": "The code verifier `code_challenge` was derived from: 43 to 128 characters from `A-Z`, `a-z`, `0-9`, `-`, `.`, `_` and `~`. A wrong verifier uses up the `connect_code`, and the user has to connect again."
+     },
+     "state": {
+      "type": "string",
+      "description": "The `state` WorkOS added to `return_to` alongside `connect_code`. Optional; it is only used to correlate the request in logs."
+     }
+    },
+    "required": [
+     "code_verifier",
+     "connect_code"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/data-integrations/finish",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "connect_code",
+     "code_verifier",
+     "state"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "workos.data_integrations_controller_get_data_integration_authorize_url",
    "name": "Get authorization url",
    "description": "Generates an OAuth authorization URL to initiate the connection flow for a user. Redirect the user to the returned URL to begin the OAuth flow with the third-party provider.",
@@ -4047,6 +4513,13 @@
      "slug": {
       "type": "string",
       "description": "The slug identifier of the provider (e.g., `github`, `slack`, `notion`)."
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique label. Omit to preserve an existing label; null clears it. Labels are never account identifiers."
      },
      "user_id": {
       "type": "string",
@@ -4066,11 +4539,31 @@
      },
      "return_to": {
       "type": "string",
-      "description": "The URL to redirect the user to after authorization."
+      "description": "The URL to redirect the user to after authorization. Required with `code_challenge`, and must then exactly match a redirect URI registered on one of the environment's applications. Loopback URLs match on any port; wildcard redirect URIs are not honored, and a `return_to` with a query string or fragment never matches."
+     },
+     "code_challenge": {
+      "type": "string",
+      "description": "A PKCE-style code challenge: the base64url-encoded SHA-256 of a `code_verifier` your app keeps. When set, the connection isn't saved when the user finishes authorizing. Instead, the user is redirected to `return_to` with a `connect_code` and `state`, and your app must call [Finish connection](/reference/pipes/connected-account/finish-connection) with the `connect_code` and `code_verifier` within 9"
+     },
+     "code_challenge_method": {
+      "type": "string",
+      "description": "The method used to derive `code_challenge`. Only `S256` is supported, and it is the default. Requires `code_challenge`."
      },
      "config": {
       "type": "object",
       "description": "Connect-time config values for the provider-declared `installation`-scope fields (e.g. a Zendesk `subdomain`), keyed by the config field. Only fields the provider declares may be supplied, and required fields must be provided unless already pinned on the integration."
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Which connection the request targets. Omit it to use the compatibility connection. Send `add` to create another connection: the first connection for an owner shape fills the compatibility slot, and later connections are standard. Send `reauthorize` with `connected_account_id` to reauthorize one exact connection.",
+      "enum": [
+       "add",
+       "reauthorize"
+      ]
+     },
+     "connected_account_id": {
+      "type": "string",
+      "description": "The exact connected account to reauthorize. Required with `connection_intent: reauthorize` and not accepted otherwise."
      }
     },
     "required": [
@@ -4087,11 +4580,16 @@
     "query": [],
     "header": [],
     "body": [
+     "account_display_name",
      "user_id",
      "organization_id",
      "connection_owner",
      "return_to",
-     "config"
+     "code_challenge",
+     "code_challenge_method",
+     "config",
+     "connection_intent",
+     "connected_account_id"
     ],
     "body_format": "json"
    }
@@ -4158,13 +4656,27 @@
   {
    "slug": "workos.data_integrations_controller_upsert_api_key",
    "name": "Upsert an api key for a connected account",
-   "description": "Creates or updates an API-key-based installation for the specified integration, owned by the user or, when `connection_owner` is `organization`, shared by the organization. If an installation already exists, the stored API key is rotated to the new value.",
+   "description": "Creates or updates an API-key-based installation for the specified integration, owned by the user or, when `connection_owner` is `organization`, shared by the organization. If an installation already exists, the stored API key is rotated to the new value. To create another connection, use POST.",
    "input": {
     "type": "object",
     "properties": {
      "slug": {
       "type": "string",
       "description": "The identifier of the integration."
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique label. Omit to preserve an existing label; null clears it. Labels are never account identifiers."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested provider account identifier, never inferred from a label or credential. Omit to preserve an existing identifier; null clears it."
      },
      "user_id": {
       "type": "string",
@@ -4174,10 +4686,6 @@
       "type": "string",
       "description": "An [Organization](/reference/organization) identifier. Optional parameter to scope the connection to a specific organization. Required when `connection_owner` is `organization`."
      },
-     "connected_account_id": {
-      "type": "string",
-      "description": "A [connected account](/reference/pipes/connected-account) identifier. Use this to rotate a specific existing connection."
-     },
      "connection_owner": {
       "type": "string",
       "description": "Whose connection to create or rotate. `user` (the default) addresses the connection owned by `user_id`. `organization` addresses the connection shared by every member of `organization_id`; `user_id` then identifies the member performing the request and must be an active member of the organization.",
@@ -4185,6 +4693,14 @@
        "user",
        "organization"
       ]
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Send `reauthorize` with `connected_account_id` to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route."
+     },
+     "connected_account_id": {
+      "type": "string",
+      "description": "The exact connected account to reauthorize. Required with `connection_intent: reauthorize`; it may also be sent on its own to reauthorize that connection."
      }
     },
     "required": [
@@ -4201,10 +4717,13 @@
     "query": [],
     "header": [],
     "body": [
+     "account_display_name",
+     "account_identifier",
      "user_id",
      "organization_id",
-     "connected_account_id",
-     "connection_owner"
+     "connection_owner",
+     "connection_intent",
+     "connected_account_id"
     ],
     "body_format": "json"
    }
@@ -4212,13 +4731,27 @@
   {
    "slug": "workos.data_integrations_controller_upsert_client_credentials",
    "name": "Upsert client credentials for a connected account",
-   "description": "Creates or updates a client-credentials-based installation for the specified integration, owned by the user or, when `connection_owner` is `organization`, shared by the organization. If an installation already exists, the stored client credentials are rotated to the new values.",
+   "description": "Creates or updates a client-credentials-based installation for the specified integration, owned by the user or, when `connection_owner` is `organization`, shared by the organization. If an installation already exists, the stored client credentials are rotated to the new values. To create another connection, use POST.",
    "input": {
     "type": "object",
     "properties": {
      "slug": {
       "type": "string",
       "description": "The identifier of the integration."
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique label. Omit to preserve an existing label; null clears it. Labels are never account identifiers."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested provider account identifier, never inferred from a label or credential. Omit to preserve an existing identifier; null clears it."
      },
      "user_id": {
       "type": "string",
@@ -4227,10 +4760,6 @@
      "organization_id": {
       "type": "string",
       "description": "An [Organization](/reference/organization) identifier. Optional parameter to scope the connection to a specific organization. Required when `connection_owner` is `organization`."
-     },
-     "connected_account_id": {
-      "type": "string",
-      "description": "A [connected account](/reference/pipes/connected-account) identifier. Use this to rotate a specific existing connection."
      },
      "connection_owner": {
       "type": "string",
@@ -4251,6 +4780,14 @@
      "config": {
       "type": "object",
       "description": "Provider-specific configuration values collected for this installation, keyed by the provider's config field descriptors."
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Send `reauthorize` with `connected_account_id` to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route."
+     },
+     "connected_account_id": {
+      "type": "string",
+      "description": "The exact connected account to reauthorize. Required with `connection_intent: reauthorize`; it may also be sent on its own to reauthorize that connection."
      }
     },
     "required": [
@@ -4269,13 +4806,16 @@
     "query": [],
     "header": [],
     "body": [
+     "account_display_name",
+     "account_identifier",
      "user_id",
      "organization_id",
-     "connected_account_id",
      "connection_owner",
      "client_id",
      "client_secret",
-     "config"
+     "config",
+     "connection_intent",
+     "connected_account_id"
     ],
     "body_format": "json"
    }
@@ -4283,7 +4823,7 @@
   {
    "slug": "workos.data_integrations_controller_vend_credentials",
    "name": "Vend credentials for a connected account",
-   "description": "Returns credentials for a user's connected account. Branches on the installation's `auth_method`: OAuth installations return an access token (refreshed if needed); API-key installations return the stored secret.",
+   "description": "Returns credentials for a user's connected account. Branches on the installation's `auth_method`: OAuth installations return an access token (refreshed if needed); API-key installations return the stored secret. Every active credential includes `config`: provider-declared, non-secret values from the installation snapshot, with current provider defaults for unset fields. Editing integration or orga",
    "input": {
     "type": "object",
     "properties": {
@@ -4707,7 +5247,7 @@
   {
    "slug": "workos.data_integrations_organization_controller_create_organization_data_installation",
    "name": "Import an organization connected account",
-   "description": "Imports an organization-owned [connected account](/reference/pipes/connected-account) by providing OAuth tokens directly. Use this to migrate existing connections or set up connections without going through the OAuth flow.",
+   "description": "Imports an organization-owned [connected account](/reference/pipes/connected-account) by providing OAuth tokens directly. Omit `connection_intent` to create only the compatibility connection, or set it to `add` to explicitly create another connection. This creation-only endpoint does not accept `connected_account_id` or reauthorization intent.",
    "input": {
     "type": "object",
     "properties": {
@@ -4718,6 +5258,28 @@
      "slug": {
       "type": "string",
       "description": "The slug identifier of the provider (e.g., `github`, `slack`, `notion`)."
+     },
+     "idempotency-key": {
+      "type": "string",
+      "description": "Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If th"
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique connection label; null clears it. Not an account identifier."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested account identifier; null clears it."
+     },
+     "config": {
+      "type": "object",
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted con"
      },
      "refresh_token": {
       "type": "string",
@@ -4738,11 +5300,24 @@
        "connected",
        "needs_reauthorization"
       ]
+     },
+     "user_id": {
+      "type": "string",
+      "description": "The [User](/reference/authkit/user) identifier of the organization member on whose behalf the connected account is being imported or updated. The user must be an active member of the organization."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update."
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Set to `add` to create another connected account. Omit this field for permanent compatibility behavior."
      }
     },
     "required": [
      "organization_id",
-     "slug"
+     "slug",
+     "user_id"
     ]
    },
    "request": {
@@ -4753,12 +5328,20 @@
      "slug"
     ],
     "query": [],
-    "header": [],
+    "header": [
+     "idempotency-key"
+    ],
     "body": [
+     "account_display_name",
+     "account_identifier",
+     "config",
      "refresh_token",
      "expires_at",
      "scopes",
-     "state"
+     "state",
+     "user_id",
+     "metadata",
+     "connection_intent"
     ],
     "body_format": "json"
    }
@@ -4890,7 +5473,7 @@
   {
    "slug": "workos.data_integrations_organization_controller_update_organization_data_installation",
    "name": "Update an organization connected account",
-   "description": "Updates an organization's [connected account](/reference/pipes/connected-account) tokens, scopes, or state for a specific provider.",
+   "description": "Updates an organization's [connected account](/reference/pipes/connected-account) tokens, scopes, state, or provider configuration for a specific provider.",
    "input": {
     "type": "object",
     "properties": {
@@ -4904,11 +5487,33 @@
      },
      "supports_multiple_connections": {
       "type": "boolean",
-      "description": "Set to `true` to use the plural connection contract. When omitted or `false`, only the compatibility connection is considered."
+      "description": "Accepted for compatibility; does not change update targeting. Omit intent and selector to update the compatibility connection, or supply `connected_account_id` to update an exact connection."
      },
      "connected_account_id": {
       "type": "string",
       "description": "A [connected account](/reference/pipes/connected-account) identifier. Use this to select the connection to update."
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Set to `reauthorize` with `connected_account_id` to update one exact connection. The intent may be omitted when supplying an ID. Omit both for permanent compatibility behavior."
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique connection label; null clears it. Not an account identifier."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested account identifier; null clears it."
+     },
+     "config": {
+      "type": "object",
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted con"
      },
      "refresh_token": {
       "type": "string",
@@ -4929,11 +5534,16 @@
        "connected",
        "needs_reauthorization"
       ]
+     },
+     "user_id": {
+      "type": "string",
+      "description": "The [User](/reference/authkit/user) identifier of the organization member on whose behalf the connected account is being imported or updated. The user must be an active member of the organization."
      }
     },
     "required": [
      "organization_id",
-     "slug"
+     "slug",
+     "user_id"
     ]
    },
    "request": {
@@ -4945,14 +5555,19 @@
     ],
     "query": [
      "supports_multiple_connections",
-     "connected_account_id"
+     "connected_account_id",
+     "connection_intent"
     ],
     "header": [],
     "body": [
+     "account_display_name",
+     "account_identifier",
+     "config",
      "refresh_token",
      "expires_at",
      "scopes",
-     "state"
+     "state",
+     "user_id"
     ],
     "body_format": "json"
    }
@@ -4976,6 +5591,28 @@
       "type": "string",
       "description": "An [Organization](/reference/organization) identifier. Optional parameter if the connection is scoped to an organization."
      },
+     "idempotency-key": {
+      "type": "string",
+      "description": "Makes retries of this explicit add return the connection the first attempt created instead of creating another. Reuse the same key for every retry of one request. A matching retry within 24 hours returns the existing connection; reusing the key for a different owner, integration, or authentication method, or after 24 hours while that connection exists, returns 409 `idempotency_key_conflict`. If th"
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique connection label; null clears it. Not an account identifier."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested account identifier; null clears it."
+     },
+     "config": {
+      "type": "object",
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted con"
+     },
      "refresh_token": {
       "type": "string",
       "description": "The OAuth refresh token for the connected account."
@@ -4995,6 +5632,14 @@
        "connected",
        "needs_reauthorization"
       ]
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Provider token-response metadata to preserve during import, such as Salesforce instance_url. Only allowlisted, non-sensitive scalar fields from this provider are accepted, including nested fields. Provider refresh responses can update these values. Not accepted on update."
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Set to `add` to create another connected account. Omit this field for permanent compatibility behavior."
      }
     },
     "required": [
@@ -5012,12 +5657,19 @@
     "query": [
      "organization_id"
     ],
-    "header": [],
+    "header": [
+     "idempotency-key"
+    ],
     "body": [
+     "account_display_name",
+     "account_identifier",
+     "config",
      "refresh_token",
      "expires_at",
      "scopes",
-     "state"
+     "state",
+     "metadata",
+     "connection_intent"
     ],
     "body_format": "json"
    }
@@ -5164,7 +5816,7 @@
   {
    "slug": "workos.data_integrations_user_management_controller_update_user_data_installation",
    "name": "Update a connected account",
-   "description": "Updates a user's [connected account](/reference/pipes/connected-account) tokens, scopes, or state for a specific provider.",
+   "description": "Updates a user's [connected account](/reference/pipes/connected-account) tokens, scopes, state, or provider configuration for a specific provider.",
    "input": {
     "type": "object",
     "properties": {
@@ -5182,11 +5834,33 @@
      },
      "supports_multiple_connections": {
       "type": "boolean",
-      "description": "Set to `true` to use the plural connection contract. When omitted or `false`, only the compatibility connection is considered."
+      "description": "Accepted for compatibility; does not change update targeting. Omit intent and selector to update the compatibility connection, or supply `connected_account_id` to update an exact connection."
      },
      "connected_account_id": {
       "type": "string",
       "description": "A [connected account](/reference/pipes/connected-account) identifier. Use this to select the connection to update."
+     },
+     "connection_intent": {
+      "type": "string",
+      "description": "Set to `reauthorize` with `connected_account_id` to update one exact connection. The intent may be omitted when supplying an ID. Omit both for permanent compatibility behavior."
+     },
+     "account_display_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A mutable, non-unique connection label; null clears it. Not an account identifier."
+     },
+     "account_identifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A developer-attested account identifier; null clears it."
+     },
+     "config": {
+      "type": "object",
+      "description": "Installation-scoped provider configuration for this connection, such as Salesforce salesforce_host. Imports apply supplied values over installation-scoped integration pins and inherit other config from the credential source. Credential-bearing imports must satisfy required configuration even when config is omitted or {}. On update, a supplied object replaces installation-scoped values; omitted con"
      },
      "refresh_token": {
       "type": "string",
@@ -5224,10 +5898,14 @@
     "query": [
      "organization_id",
      "supports_multiple_connections",
-     "connected_account_id"
+     "connected_account_id",
+     "connection_intent"
     ],
     "header": [],
     "body": [
+     "account_display_name",
+     "account_identifier",
+     "config",
      "refresh_token",
      "expires_at",
      "scopes",
@@ -5354,15 +6032,15 @@
    }
   },
   {
-   "slug": "workos.directory_groups_controller_find",
-   "name": "Get a directory group",
-   "description": "Get the details of an existing Directory Group.",
+   "slug": "workos.directories_controller_sync_directory",
+   "name": "Sync a directory",
+   "description": "Request an asynchronous sync from the directory provider. Currently supports Google Workspace directories in linked or validating state. Manual requests share a five-minute per-directory cooldown across the API, Dashboard, Admin Portal, and MCP. Acceptance means the request was queued, not that the sync has started or completed. A running sync prevents another request from being queued.",
    "input": {
     "type": "object",
     "properties": {
      "id": {
       "type": "string",
-      "description": "Unique identifier for the Directory Group."
+      "description": "Unique identifier for the Directory."
      }
     },
     "required": [
@@ -5370,8 +6048,8 @@
     ]
    },
    "request": {
-    "method": "GET",
-    "url": "https://api.workos.com/directory_groups/{id}",
+    "method": "POST",
+    "url": "https://api.workos.com/directories/{id}/sync",
     "path": [
      "id"
     ],
@@ -5382,12 +6060,50 @@
    }
   },
   {
-   "slug": "workos.directory_groups_controller_list",
-   "name": "List directory groups",
-   "description": "Get a list of all of existing directory groups matching the criteria specified.",
+   "slug": "workos.directories_groups_controller_find",
+   "name": "Get a group for a directory",
+   "description": "Get the details of a Directory Group in a Directory.",
    "input": {
     "type": "object",
     "properties": {
+     "directoryId": {
+      "type": "string",
+      "description": "Unique identifier of the Directory."
+     },
+     "groupId": {
+      "type": "string",
+      "description": "Unique identifier for the Directory Group."
+     }
+    },
+    "required": [
+     "directoryId",
+     "groupId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/directories/{directoryId}/groups/{groupId}",
+    "path": [
+     "directoryId",
+     "groupId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.directories_groups_controller_list",
+   "name": "List groups for a directory",
+   "description": "Get a list of the Directory Groups in a Directory, optionally filtered to the groups a Directory User belongs to.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "directoryId": {
+      "type": "string",
+      "description": "Unique identifier of the Directory."
+     },
      "before": {
       "type": "string",
       "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
@@ -5409,27 +6125,26 @@
        "asc"
       ]
      },
-     "directory": {
-      "type": "string",
-      "description": "Unique identifier of the WorkOS Directory. This value can be obtained from the WorkOS dashboard or from the WorkOS API."
-     },
      "user": {
       "type": "string",
-      "description": "Unique identifier of the WorkOS Directory User. This value can be obtained from the WorkOS API."
+      "description": "Filter Directory Groups to those this Directory User belongs to."
      }
     },
-    "required": []
+    "required": [
+     "directoryId"
+    ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.workos.com/directory_groups",
-    "path": [],
+    "url": "https://api.workos.com/directories/{directoryId}/groups",
+    "path": [
+     "directoryId"
+    ],
     "query": [
      "before",
      "after",
      "limit",
      "order",
-     "directory",
      "user"
     ],
     "header": [],
@@ -5438,26 +6153,32 @@
    }
   },
   {
-   "slug": "workos.directory_users_controller_find",
-   "name": "Get a directory user",
-   "description": "Get the details of an existing Directory User.",
+   "slug": "workos.directories_users_controller_find",
+   "name": "Get a user for a directory",
+   "description": "Get the details of a Directory User in a Directory.",
    "input": {
     "type": "object",
     "properties": {
-     "id": {
+     "directoryId": {
+      "type": "string",
+      "description": "Unique identifier of the Directory."
+     },
+     "userId": {
       "type": "string",
       "description": "Unique identifier for the Directory User."
      }
     },
     "required": [
-     "id"
+     "directoryId",
+     "userId"
     ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.workos.com/directory_users/{id}",
+    "url": "https://api.workos.com/directories/{directoryId}/users/{userId}",
     "path": [
-     "id"
+     "directoryId",
+     "userId"
     ],
     "query": [],
     "header": [],
@@ -5466,12 +6187,16 @@
    }
   },
   {
-   "slug": "workos.directory_users_controller_list",
-   "name": "List directory users",
-   "description": "Get a list of all of existing Directory Users matching the criteria specified.",
+   "slug": "workos.directories_users_controller_list",
+   "name": "List users for a directory",
+   "description": "Get a list of the Directory Users in a Directory, optionally filtered to the members of a Directory Group.",
    "input": {
     "type": "object",
     "properties": {
+     "directoryId": {
+      "type": "string",
+      "description": "Unique identifier of the Directory."
+     },
      "before": {
       "type": "string",
       "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
@@ -5493,35 +6218,34 @@
        "asc"
       ]
      },
-     "directory": {
-      "type": "string",
-      "description": "Unique identifier of the WorkOS Directory. This value can be obtained from the WorkOS dashboard or from the WorkOS API."
-     },
      "group": {
       "type": "string",
-      "description": "Unique identifier of the WorkOS Directory Group. This value can be obtained from the WorkOS API."
+      "description": "Filter Directory Users to the members of this Directory Group."
      },
      "idp_id": {
       "type": "string",
-      "description": "Filter Directory Users by the identity provider's unique identifier (`idp_id`). Requires the `directory` parameter to also be provided."
+      "description": "Filter Directory Users by the identity provider's unique identifier (`idp_id`)."
      },
      "email": {
       "type": "string",
-      "description": "Filter Directory Users by their primary email address. Requires the `directory` parameter to also be provided."
+      "description": "Filter Directory Users by their primary email address."
      }
     },
-    "required": []
+    "required": [
+     "directoryId"
+    ]
    },
    "request": {
     "method": "GET",
-    "url": "https://api.workos.com/directory_users",
-    "path": [],
+    "url": "https://api.workos.com/directories/{directoryId}/users",
+    "path": [
+     "directoryId"
+    ],
     "query": [
      "before",
      "after",
      "limit",
      "order",
-     "directory",
      "group",
      "idp_id",
      "email"
@@ -5534,14 +6258,10 @@
   {
    "slug": "workos.events_controller_list",
    "name": "List events",
-   "description": "List events for the current environment.",
+   "description": "List events for the current environment. Events are returned oldest first; use `after` to page forward.",
    "input": {
     "type": "object",
     "properties": {
-     "before": {
-      "type": "string",
-      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
-     },
      "after": {
       "type": "string",
       "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `after=\"obj_123\"` to fetch a new batch of objects after `\"obj_123\"`."
@@ -5550,26 +6270,17 @@
       "type": "integer",
       "description": "Upper limit on the number of objects to return, between `1` and `100`."
      },
-     "order": {
-      "type": "string",
-      "description": "Order the results by the creation time. Supported values are `\"asc\"` (ascending), `\"desc\"` (descending), and `\"normal\"` (descending with reversed cursor semantics where `before` fetches older records and `after` fetches newer records). Defaults to `normal`.",
-      "enum": [
-       "normal",
-       "desc",
-       "asc"
-      ]
-     },
      "events": {
       "type": "array",
       "description": "Filter events by one or more event types (e.g. `dsync.user.created`)."
      },
      "range_start": {
       "type": "string",
-      "description": "ISO-8601 date string to filter events created after this date."
+      "description": "ISO 8601 UTC timestamp with a `Z` suffix to filter events created after this date. Timezone offsets such as `+00:00` are not accepted."
      },
      "range_end": {
       "type": "string",
-      "description": "ISO-8601 date string to filter events created before this date."
+      "description": "ISO 8601 UTC timestamp with a `Z` suffix to filter events created before this date. Timezone offsets such as `+00:00` are not accepted."
      },
      "organization_id": {
       "type": "string",
@@ -5585,10 +6296,8 @@
     "url": "https://api.workos.com/events",
     "path": [],
     "query": [
-     "before",
      "after",
      "limit",
-     "order",
      "events",
      "range_start",
      "range_end",
@@ -5602,7 +6311,7 @@
   {
    "slug": "workos.external_auth_controller_complete_login",
    "name": "Complete external authentication",
-   "description": "Completes an external authentication flow and returns control to AuthKit. This endpoint is used with [Standalone Connect](/authkit/connect/standalone) to bridge your existing authentication system with the Connect OAuth API infrastructure. After successfully authenticating a user in your application, calling this endpoint will: - Create or update the user in AuthKit, using the given `id` as its `e",
+   "description": "Completes a [Standalone Connect](/authkit/connect/standalone) login by creating or updating the AuthKit user and returning a `redirect_uri` your application should redirect to so AuthKit can finish the flow. The user is matched by `id`, stored as its `external_id`, and updated if found. Otherwise: - If a user with the given `email` has no `external_id`, it is linked to `id`. - If a user with the g",
    "input": {
     "type": "object",
     "properties": {
@@ -5617,6 +6326,10 @@
      "user_consent_options": {
       "type": "array",
       "description": "Array of [User Consent Options](/reference/workos-connect/standalone/user-consent-options) to store with the session."
+     },
+     "organization_id": {
+      "type": "string",
+      "description": "The ID of the organization to bind the authorization to. The user must be an active member of it, and the organization picker is not shown."
      }
     },
     "required": [
@@ -5633,7 +6346,8 @@
     "body": [
      "external_auth_id",
      "user",
-     "user_consent_options"
+     "user_consent_options",
+     "organization_id"
     ],
     "body_format": "json"
    }
@@ -5978,6 +6692,51 @@
    }
   },
   {
+   "slug": "workos.group_memberships_controller_update_members",
+   "name": "Update group members",
+   "description": "Adds and removes organization memberships for a group in a single atomic operation. Organization memberships not listed in `add` or `remove` are left unchanged. Adding a member that is already in the group or removing a member that isn't in the group has no effect. A membership listed in both `add` and `remove` is rejected. `add` and `remove` must contain between 1 and 100 entries combined.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string",
+      "description": "Unique identifier of the Organization."
+     },
+     "groupId": {
+      "type": "string",
+      "description": "Unique identifier of the Group."
+     },
+     "add": {
+      "type": "array",
+      "description": "The IDs of the organization memberships to add to the group. Adding a membership that's already in the group has no effect."
+     },
+     "remove": {
+      "type": "array",
+      "description": "The IDs of the organization memberships to remove from the group. Removing a membership that isn't in the group has no effect."
+     }
+    },
+    "required": [
+     "groupId",
+     "organizationId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.workos.com/organizations/{organizationId}/groups/{groupId}/organization-memberships",
+    "path": [
+     "organizationId",
+     "groupId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "add",
+     "remove"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "workos.groups_controller_create",
    "name": "Create a group",
    "description": "Create a new group within an organization.",
@@ -6191,6 +6950,183 @@
     "body": [
      "name",
      "description"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.issuer_trusts_controller_create",
+   "name": "Create an issuer trust",
+   "description": "Trust an issuer for an organization. WorkOS checks the issuer's OpenID configuration and that the organization has a verified domain. The trust is created disabled; enable it to start accepting ID-JAGs from the issuer.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "description": "The ID of the organization."
+     },
+     "type": {
+      "type": "string",
+      "description": "The type of issuer, which identifies who operates it."
+     },
+     "issuer": {
+      "type": "string",
+      "description": "The issuer URL. WorkOS fetches the issuer's OpenID configuration to confirm it before creating the trust."
+     }
+    },
+    "required": [
+     "issuer",
+     "organization_id",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/organizations/{organization_id}/issuer_trusts",
+    "path": [
+     "organization_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "issuer"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.issuer_trusts_controller_delete",
+   "name": "Delete an issuer trust",
+   "description": "Stop trusting an issuer. ID-JAGs from the issuer are rejected from then on.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "description": "The ID of the organization."
+     },
+     "id": {
+      "type": "string",
+      "description": "The ID of the issuer trust."
+     }
+    },
+    "required": [
+     "id",
+     "organization_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/organizations/{organization_id}/issuer_trusts/{id}",
+    "path": [
+     "organization_id",
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.issuer_trusts_controller_get",
+   "name": "Get an issuer trust",
+   "description": "Get an issuer trust by its ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "description": "The ID of the organization."
+     },
+     "id": {
+      "type": "string",
+      "description": "The ID of the issuer trust."
+     }
+    },
+    "required": [
+     "id",
+     "organization_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/organizations/{organization_id}/issuer_trusts/{id}",
+    "path": [
+     "organization_id",
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.issuer_trusts_controller_list",
+   "name": "List issuer trusts",
+   "description": "Get the issuers an organization trusts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "description": "The ID of the organization."
+     }
+    },
+    "required": [
+     "organization_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/organizations/{organization_id}/issuer_trusts",
+    "path": [
+     "organization_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.issuer_trusts_controller_update",
+   "name": "Update an issuer trust",
+   "description": "Enable or disable an issuer trust. ID-JAGs from a disabled issuer are rejected. `enabled` is the only field that can be changed, and an omitted field is left unchanged.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "description": "The ID of the organization."
+     },
+     "id": {
+      "type": "string",
+      "description": "The ID of the issuer trust."
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether ID-JAGs from the issuer are accepted."
+     }
+    },
+    "required": [
+     "id",
+     "organization_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.workos.com/organizations/{organization_id}/issuer_trusts/{id}",
+    "path": [
+     "organization_id",
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "enabled"
     ],
     "body_format": "json"
    }
@@ -6654,7 +7590,7 @@
   {
    "slug": "workos.jump_wire_web_key_controller_create_data_key",
    "name": "Create a data key",
-   "description": "Generate an isolated encryption key for local encryption operations.",
+   "description": "Generate a data key for local encryption based on the provided key context. Store the encrypted data key in your application; you can't retrieve it after generation. If the data key is wrapped by a WorkOS-managed key, only an API key from the environment that created it can decrypt the returned `encrypted_keys` value. See [Working across environments](/vault/environments) for the customer-managed ",
    "input": {
     "type": "object",
     "properties": {
@@ -6682,7 +7618,7 @@
   {
    "slug": "workos.jump_wire_web_key_controller_decrypt",
    "name": "Decrypt a data key",
-   "description": "Decrypt a previously encrypted data key from WorkOS Vault.",
+   "description": "Decrypt a previously encrypted data key from WorkOS Vault. If the data key was wrapped by a WorkOS-managed key, use an API key from the environment that created it. If it was wrapped by a customer-managed key, the calling environment must have the same key configured. A `400` response has an `error` of `No valid key in metadata` or `Invalid request parameters`. See [decrypt errors and troubleshoot",
    "input": {
     "type": "object",
     "properties": {
@@ -6708,9 +7644,134 @@
    }
   },
   {
+   "slug": "workos.jump_wire_web_key_controller_delete",
+   "name": "Delete a key",
+   "description": "Schedule a key managed by WorkOS Vault for deletion. The key stops working as soon as the deletion is scheduled, so it can no longer create or decrypt data keys. Its key material is destroyed after a waiting period of at least 7 days, on the `scheduled_deletion` date in the response. The key counts toward the environment's unique key limit until it is destroyed. Deleting a key that is already sche",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the key."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/vault/v1/keys/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.jump_wire_web_key_controller_index",
+   "name": "List keys",
+   "description": "List the encryption keys in the environment with cursor-based pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Upper limit on the number of keys to return."
+     },
+     "before": {
+      "type": "string",
+      "description": "Cursor for the previous page of results."
+     },
+     "after": {
+      "type": "string",
+      "description": "Cursor for the next page of results."
+     },
+     "search": {
+      "type": "string",
+      "description": "JSON array of key context filters. Each filter has a `key` of `context_key`, `context_value` or `search` (either one) and a `value` to match, case-insensitively and in part. Values can contain only letters, numbers, `/`, `_` and `-`. Filters with different keys must all match; filters with the same key match if any of them does."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/vault/v1/keys",
+    "path": [],
+    "query": [
+     "limit",
+     "before",
+     "after",
+     "search"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.jump_wire_web_key_controller_info",
+   "name": "Get a key",
+   "description": "Fetch the metadata of an encryption key.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the key."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/vault/v1/keys/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.jump_wire_web_key_controller_metadata",
+   "name": "Get keys by context",
+   "description": "Look up the keys for a key context. Each key-value pair in `key_context` is looked up on its own and returns the key Vault uses for that pair. The response maps the ID of each key found to its metadata, in the same shape as getting a single key. Pairs with no key are left out, so the response is an empty object when none of them has a key. This request only reads keys; it never creates one.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "key_context": {
+      "type": "object",
+      "description": "The key context to look up, with at most 10 key-value pairs. Each pair is looked up on its own."
+     }
+    },
+    "required": [
+     "key_context"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.workos.com/vault/v1/keys/metadata",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "key_context"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "workos.jump_wire_web_key_controller_rekey",
-   "name": "Re encrypt a data key",
-   "description": "Decrypt an existing data key and re-encrypt it under a new key context.",
+   "name": "Rekey a data key",
+   "description": "Re-encrypt an existing data key under a new key context without re-encrypting the underlying data. Rekey operates within the calling WorkOS environment; it can't transfer a data key between environments. If the encrypted data key has multiple key entries, Vault uses the first entry it can decrypt. If none can be decrypted, Vault returns `400` with `{\"error\": \"No valid key in metadata\"}`.",
    "input": {
     "type": "object",
     "properties": {
@@ -6737,6 +7798,41 @@
     "body": [
      "context",
      "encrypted_keys"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.jump_wire_web_key_controller_update",
+   "name": "Update a key's rotation period",
+   "description": "Set how often a key is automatically rotated. Automatic rotation is enabled if it isn't already.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the key."
+     },
+     "rotation_period": {
+      "type": "integer",
+      "description": "Number of days between automatic rotations, from 90 to 2560."
+     }
+    },
+    "required": [
+     "id",
+     "rotation_period"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.workos.com/vault/v1/keys/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "rotation_period"
     ],
     "body_format": "json"
    }
@@ -6785,6 +7881,108 @@
     "body": [
      "content"
     ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.logout_uris_controller_create",
+   "name": "Create a logout uri",
+   "description": "Creates a new logout URI for the API key's application. The first logout URI of an application becomes its default.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "uri": {
+      "type": "string",
+      "description": "The logout URI to create."
+     }
+    },
+    "required": [
+     "uri"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/user_management/logout_uris",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "uri"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.logout_uris_controller_delete",
+   "name": "Delete a logout uri",
+   "description": "Deletes a logout URI from the API key's application. If it was the default, the application's oldest remaining logout URI becomes the default.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the logout URI to delete."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/user_management/logout_uris/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.logout_uris_controller_list",
+   "name": "List logout uris",
+   "description": "Lists the logout URIs of the API key's application.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "before": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
+     },
+     "after": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `after=\"obj_123\"` to fetch a new batch of objects after `\"obj_123\"`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Upper limit on the number of objects to return, between `1` and `100`."
+     },
+     "order": {
+      "type": "string",
+      "description": "Order the results by the creation time. Supported values are `\"asc\"` (ascending), `\"desc\"` (descending), and `\"normal\"` (descending with reversed cursor semantics where `before` fetches older records and `after` fetches newer records). Defaults to `normal`.",
+      "enum": [
+       "normal",
+       "desc",
+       "asc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/user_management/logout_uris",
+    "path": [],
+    "query": [
+     "before",
+     "after",
+     "limit",
+     "order"
+    ],
+    "header": [],
+    "body": [],
     "body_format": "json"
    }
   },
@@ -7483,6 +8681,10 @@
       "type": "string",
       "description": "An [Organization](/reference/organization) identifier."
      },
+     "external_user_id": {
+      "type": "string",
+      "description": "The ID of the user in your application the link is generated for. The link and any Admin Portal sessions started from it can later be revoked by this ID, for example when that user is deprovisioned from your application."
+     },
      "intent": {
       "type": "string",
       "description": "The intent of the Admin Portal. - `sso` - Launch Admin Portal for creating SSO connections - `dsync` - Launch Admin Portal for creating Directory Sync connections - `audit_logs` - Launch Admin Portal for viewing Audit Logs - `log_streams` - Launch Admin Portal for creating Log Streams - `domain_verification` - Launch Admin Portal for Domain Verification - `certificate_renewal` - Launch Admin Porta",
@@ -7515,8 +8717,581 @@
      "return_url",
      "success_url",
      "organization",
+     "external_user_id",
      "intent",
      "it_contact_emails"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.portal_sessions_controller_revoke_link",
+   "name": "Revoke a portal link",
+   "description": "Revokes every Portal Link generated for the given organization with the given `external_user_id`, and immediately ends any Admin Portal sessions that were started from those links. Use this when an admin is deprovisioned from your application: unopened links stop working, and their already-open portal sessions are ended. Only links that were generated with an `external_user_id` can be revoked, so ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "organization": {
+      "type": "string",
+      "description": "An [Organization](/reference/organization) identifier."
+     },
+     "external_user_id": {
+      "type": "string",
+      "description": "The `external_user_id` the Portal Links were generated with for this organization. Every matching link is revoked, along with any Admin Portal sessions started from those links."
+     }
+    },
+    "required": [
+     "external_user_id",
+     "organization"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/portal/revoke_link",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "organization",
+     "external_user_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_attach_resource_indicator",
+   "name": "Attach a resource indicator to a protected resource",
+   "description": "Attaches an MCP resource indicator or template to a Protected Resource. A template takes the indicators created from it along. Attaching one that is already attached to this Protected Resource changes nothing.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "indicator_id": {
+      "type": "string",
+      "description": "The ID of the MCP resource indicator or template, as listed by `/user_management/authkit_oauth_resources`."
+     }
+    },
+    "required": [
+     "id",
+     "indicator_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.workos.com/protected_resources/{id}/indicators/{indicator_id}",
+    "path": [
+     "id",
+     "indicator_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_create",
+   "name": "Create a protected resource",
+   "description": "Creates a Protected Resource in the environment. Its slug is derived from the name. Permissions listed in `permissions` are linked to it; if any cannot be, the Protected Resource is not created.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The name of the Protected Resource. Its slug is derived from the name, so it must contain at least one letter or digit, and no other Protected Resource in the environment may have the same slug."
+     },
+     "kind": {
+      "type": "string",
+      "description": "The kind of resource being protected: an MCP server or an API.",
+      "enum": [
+       "mcp",
+       "api"
+      ]
+     },
+     "permissions": {
+      "type": "array",
+      "description": "Permissions to link, by slug, at most 500. Each slug may be listed once. A Permission already linked with another kind has its kind changed."
+     }
+    },
+    "required": [
+     "kind",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/protected_resources",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "kind",
+     "permissions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_delete",
+   "name": "Delete a protected resource",
+   "description": "Deletes a Protected Resource. A Protected Resource that resource indicators or templates are still bound to cannot be deleted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/protected_resources/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_detach_resource_indicator",
+   "name": "Detach a resource indicator from a protected resource",
+   "description": "Detaches an MCP resource indicator or template from a Protected Resource. A template takes the indicators created from it along.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "indicator_id": {
+      "type": "string",
+      "description": "The ID of the MCP resource indicator or template, as listed by `/user_management/authkit_oauth_resources`."
+     }
+    },
+    "required": [
+     "id",
+     "indicator_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/protected_resources/{id}/indicators/{indicator_id}",
+    "path": [
+     "id",
+     "indicator_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_get",
+   "name": "Get a protected resource",
+   "description": "Gets a Protected Resource by its ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/protected_resources/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_link_agent_blueprint",
+   "name": "Link an agent blueprint to a protected resource",
+   "description": "Links an Agent Blueprint to a Protected Resource, offering it as a profile when a user authorizes a client for the resource. An Agent Blueprint links to one Protected Resource at most. Linking one already linked to this Protected Resource changes nothing.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "agent_blueprint_id": {
+      "type": "string",
+      "description": "The ID of an Agent Blueprint in the environment."
+     }
+    },
+    "required": [
+     "agent_blueprint_id",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.workos.com/protected_resources/{id}/agent_blueprints/{agent_blueprint_id}",
+    "path": [
+     "id",
+     "agent_blueprint_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_link_permission",
+   "name": "Link a permission to a protected resource",
+   "description": "Links a Permission to a Protected Resource, or changes its kind if it is already linked. Linking it again with the same kind changes nothing.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "permission_slug": {
+      "type": "string",
+      "description": "The slug of a Permission in the environment."
+     },
+     "kind": {
+      "type": "string",
+      "description": "How the Permission is granted: `static` grants it to every caller of the Protected Resource; `rbac` grants it only to callers whose roles include it.",
+      "enum": [
+       "static",
+       "rbac"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "permission_slug"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.workos.com/protected_resources/{id}/permissions/{permission_slug}",
+    "path": [
+     "id",
+     "permission_slug"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "kind"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_link_permissions",
+   "name": "Link permissions to a protected resource",
+   "description": "Links Permissions to a Protected Resource by slug, or changes the kind of ones already linked. Permissions that are not listed stay linked. Either every Permission is linked or none is.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "permissions": {
+      "type": "array",
+      "description": "Permissions to link, by slug, at most 500. Each slug may be listed once. A Permission already linked with another kind has its kind changed."
+     }
+    },
+    "required": [
+     "id",
+     "permissions"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.workos.com/protected_resources/{id}/permissions",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "permissions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_list",
+   "name": "List protected resources",
+   "description": "Lists the Protected Resources in the environment.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "before": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
+     },
+     "after": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `after=\"obj_123\"` to fetch a new batch of objects after `\"obj_123\"`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Upper limit on the number of objects to return, between `1` and `100`."
+     },
+     "order": {
+      "type": "string",
+      "description": "Order the results by the creation time. Supported values are `\"asc\"` (ascending), `\"desc\"` (descending), and `\"normal\"` (descending with reversed cursor semantics where `before` fetches older records and `after` fetches newer records). Defaults to `normal`.",
+      "enum": [
+       "normal",
+       "desc",
+       "asc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/protected_resources",
+    "path": [],
+    "query": [
+     "before",
+     "after",
+     "limit",
+     "order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_list_permissions",
+   "name": "List permissions of a protected resource",
+   "description": "Lists the Permissions linked to a Protected Resource, ordered by Permission ID. `before` and `after` take a Permission ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "before": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
+     },
+     "after": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `after=\"obj_123\"` to fetch a new batch of objects after `\"obj_123\"`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Upper limit on the number of objects to return, between `1` and `100`."
+     },
+     "order": {
+      "type": "string",
+      "description": "Order the results by the creation time. Supported values are `\"asc\"` (ascending), `\"desc\"` (descending), and `\"normal\"` (descending with reversed cursor semantics where `before` fetches older records and `after` fetches newer records). Defaults to `normal`.",
+      "enum": [
+       "normal",
+       "desc",
+       "asc"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/protected_resources/{id}/permissions",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "before",
+     "after",
+     "limit",
+     "order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_list_resource_indicators",
+   "name": "List resource indicators of a protected resource",
+   "description": "Lists the MCP resource indicators and templates attached to a Protected Resource. A template is listed as its wildcard registration, as `/user_management/authkit_oauth_resources` lists it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "before": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `before=\"obj_123\"` to fetch a new batch of objects before `\"obj_123\"`."
+     },
+     "after": {
+      "type": "string",
+      "description": "An object ID that defines your place in the list. When the ID is not present, you are at the end of the list. For example, if you make a list request and receive 100 objects, ending with `\"obj_123\"`, your subsequent call can include `after=\"obj_123\"` to fetch a new batch of objects after `\"obj_123\"`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Upper limit on the number of objects to return, between `1` and `100`."
+     },
+     "order": {
+      "type": "string",
+      "description": "Order the results by the creation time. Supported values are `\"asc\"` (ascending), `\"desc\"` (descending), and `\"normal\"` (descending with reversed cursor semantics where `before` fetches older records and `after` fetches newer records). Defaults to `normal`.",
+      "enum": [
+       "normal",
+       "desc",
+       "asc"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/protected_resources/{id}/indicators",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "before",
+     "after",
+     "limit",
+     "order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_unlink_agent_blueprint",
+   "name": "Unlink an agent blueprint from a protected resource",
+   "description": "Unlinks an Agent Blueprint from a Protected Resource and revokes the grants users gave its agents for the resource.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "agent_blueprint_id": {
+      "type": "string",
+      "description": "The ID of an Agent Blueprint in the environment."
+     }
+    },
+    "required": [
+     "agent_blueprint_id",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/protected_resources/{id}/agent_blueprints/{agent_blueprint_id}",
+    "path": [
+     "id",
+     "agent_blueprint_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_unlink_permission",
+   "name": "Unlink a permission from a protected resource",
+   "description": "Unlinks a Permission from a Protected Resource.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "permission_slug": {
+      "type": "string",
+      "description": "The slug of a Permission in the environment."
+     }
+    },
+    "required": [
+     "id",
+     "permission_slug"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.workos.com/protected_resources/{id}/permissions/{permission_slug}",
+    "path": [
+     "id",
+     "permission_slug"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.protected_resources_controller_update",
+   "name": "Update a protected resource",
+   "description": "Renames a Protected Resource. The slug and kind do not change.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Protected Resource."
+     },
+     "name": {
+      "type": "string",
+      "description": "The new name of the Protected Resource. Renaming does not change its slug."
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.workos.com/protected_resources/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
     ],
     "body_format": "json"
    }
@@ -7536,6 +9311,14 @@
       "type": "string",
       "description": "The slug identifier of the provider to configure (e.g., `github`, `slack`, `notion`)."
      },
+     "ownership": {
+      "type": "string",
+      "description": "Select the provider configuration for `user` connections or `organization` shared connections. Defaults to `user`; never falls back to the other ownership.",
+      "enum": [
+       "user",
+       "organization"
+      ]
+     },
      "enabled": {
       "type": "boolean",
       "description": "Whether the provider is enabled for the organization."
@@ -7546,11 +9329,11 @@
      },
      "client_id": {
       "type": "string",
-      "description": "The OAuth client ID of the organization's own application. Must be provided together with `client_secret`, and only for providers whose credentials are supplied by the organization."
+      "description": "The OAuth client ID of the organization's own application. Providing it replaces the stored credentials. Omit both fields to preserve them. Only accepted for providers whose credentials are supplied by the organization."
      },
      "client_secret": {
       "type": "string",
-      "description": "The OAuth client secret of the organization's own application. Must be provided together with `client_id`."
+      "description": "The OAuth client secret of the organization's own application. Requires `client_id`. Omit it for eligible public OAuth clients."
      },
      "config": {
       "type": "object",
@@ -7569,7 +9352,9 @@
      "organizationId",
      "slug"
     ],
-    "query": [],
+    "query": [
+     "ownership"
+    ],
     "header": [],
     "body": [
      "enabled",
@@ -7591,6 +9376,14 @@
      "organizationId": {
       "type": "string",
       "description": "An [Organization](/reference/organization) identifier to list provider configurations for."
+     },
+     "ownership": {
+      "type": "string",
+      "description": "Select the provider configuration for `user` connections or `organization` shared connections. Defaults to `user`; never falls back to the other ownership.",
+      "enum": [
+       "user",
+       "organization"
+      ]
      }
     },
     "required": [
@@ -7603,7 +9396,9 @@
     "path": [
      "organizationId"
     ],
-    "query": [],
+    "query": [
+     "ownership"
+    ],
     "header": [],
     "body": [],
     "body_format": "json"
@@ -7684,6 +9479,34 @@
      "ip_address",
      "user_agent"
     ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.radar_detections_controller_find",
+   "name": "Get a radar detection",
+   "description": "Get a Radar detection from the last 30 days, including the evidence for why Radar fired.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique ID of the Radar detection."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/radar/detections/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
     "body_format": "json"
    }
   },
@@ -7962,6 +9785,34 @@
    }
   },
   {
+   "slug": "workos.redirect_uris_controller_get",
+   "name": "Get a redirect uri",
+   "description": "Gets a redirect URI of an application.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the redirect URI."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/user_management/redirect_uris/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "workos.redirect_uris_controller_list",
    "name": "List redirect uris",
    "description": "Lists the redirect URIs for an environment.",
@@ -8004,6 +9855,40 @@
     ],
     "header": [],
     "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.redirect_uris_controller_update",
+   "name": "Update a redirect uri",
+   "description": "Updates a redirect URI. Setting `default` to `true` makes it the application's default redirect URI in place of the previous one. An application always has one default, so `default` cannot be set to `false` on the current default; set another redirect URI as the default instead.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the redirect URI to update."
+     },
+     "default": {
+      "type": "boolean",
+      "description": "Whether this is the application's default redirect URI. Setting it to `true` replaces the previous default."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.workos.com/user_management/redirect_uris/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "default"
+    ],
     "body_format": "json"
    }
   },
@@ -8421,7 +10306,7 @@
     "properties": {
      "clientId": {
       "type": "string",
-      "description": "Identifies the application making the request to the WorkOS server. You can obtain your client ID from the [API Keys](https://dashboard.workos.com/api-keys) page in the dashboard."
+      "description": "Identifies the application making the request to the WorkOS server. You can find your client ID on the [Applications](https://dashboard.workos.com/applications) page in the dashboard."
      }
     },
     "required": [
@@ -8514,6 +10399,10 @@
        "urn:ietf:params:oauth:grant-type:token-exchange"
       ]
      },
+     "code_verifier": {
+      "type": "string",
+      "description": "The PKCE code verifier matching the `code_challenge` sent with the authorization request. Required when the authorization request included a `code_challenge`. Must be sent in the request body."
+     },
      "subject_token": {
       "type": "string",
       "description": "The OIDC ID token to exchange. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`. Must be sent in the request body."
@@ -8549,6 +10438,7 @@
      "client_secret",
      "code",
      "grant_type",
+     "code_verifier",
      "subject_token",
      "subject_token_type",
      "organization_id"
@@ -8773,7 +10663,7 @@
      },
      "ip_address": {
       "type": "string",
-      "description": "The IP address of the user's request."
+      "description": "The IP address of the user's request. Required when Radar is in Decision mode."
      },
      "user_agent": {
       "type": "string",
@@ -8786,6 +10676,24 @@
      "signals_id": {
       "type": "string",
       "description": "An optional Radar signals ID to correlate client-side signals with this request."
+     },
+     "locale": {
+      "type": "string",
+      "description": "The locale to use when rendering the Magic Auth email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization).",
+      "enum": [
+       "af",
+       "am",
+       "ar",
+       "bg",
+       "bn",
+       "bs",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "de-DE",
+       "el"
+      ]
      }
     },
     "required": [
@@ -8804,7 +10712,8 @@
      "ip_address",
      "user_agent",
      "radar_auth_attempt_id",
-     "signals_id"
+     "signals_id",
+     "locale"
     ],
     "body_format": "json"
    }
@@ -9232,6 +11141,40 @@
    }
   },
   {
+   "slug": "workos.userland_user_identities_controller_get_by_identity",
+   "name": "Get a user by identity",
+   "description": "Get the user that holds an identity, by the identity's provider and its ID in that provider, as returned by [Get user identities](/reference/authkit/identity/list).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "provider": {
+      "type": "string",
+      "description": "The OAuth provider of the identity, the same value you pass as `provider` to [Get authorization URL](/reference/authkit/authentication/get-authorization-url) (case-insensitive)."
+     },
+     "idp_id": {
+      "type": "string",
+      "description": "The unique ID of the user in the external identity provider."
+     }
+    },
+    "required": [
+     "idp_id",
+     "provider"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.workos.com/user_management/users/identities/{provider}/{idp_id}",
+    "path": [
+     "provider",
+     "idp_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "workos.userland_user_invites_controller_accept",
    "name": "Accept an invitation",
    "description": "Accepts an invitation and, if linked to an organization, activates the user's membership in that organization.",
@@ -9288,7 +11231,7 @@
      },
      "locale": {
       "type": "string",
-      "description": "The locale to use when rendering the invitation email. See [supported locales](/authkit/hosted-ui/localization).",
+      "description": "The locale to use when rendering the invitation email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization).",
       "enum": [
        "af",
        "am",
@@ -9442,7 +11385,7 @@
      },
      "locale": {
       "type": "string",
-      "description": "The locale to use when rendering the invitation email. See [supported locales](/authkit/hosted-ui/localization).",
+      "description": "The locale to use when rendering the invitation email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization).",
       "enum": [
        "af",
        "am",
@@ -9887,7 +11830,7 @@
        "string",
        "null"
       ],
-      "description": "The IP address of the user's request."
+      "description": "The IP address of the user's request. Required when Radar is in Decision mode."
      },
      "user_agent": {
       "type": [
@@ -9936,6 +11879,24 @@
      "email": {
       "type": "string",
       "description": "The email address of the user requesting a password reset."
+     },
+     "locale": {
+      "type": "string",
+      "description": "The locale to use when rendering the password reset email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization).",
+      "enum": [
+       "af",
+       "am",
+       "ar",
+       "bg",
+       "bn",
+       "bs",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "de-DE",
+       "el"
+      ]
      }
     },
     "required": [
@@ -9949,7 +11910,8 @@
     "query": [],
     "header": [],
     "body": [
-     "email"
+     "email",
+     "locale"
     ],
     "body_format": "json"
    }
@@ -10232,6 +12194,24 @@
      "new_email": {
       "type": "string",
       "description": "The new email address to change to."
+     },
+     "locale": {
+      "type": "string",
+      "description": "The locale to use when rendering the email change email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization).",
+      "enum": [
+       "af",
+       "am",
+       "ar",
+       "bg",
+       "bn",
+       "bs",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "de-DE",
+       "el"
+      ]
      }
     },
     "required": [
@@ -10248,7 +12228,8 @@
     "query": [],
     "header": [],
     "body": [
-     "new_email"
+     "new_email",
+     "locale"
     ],
     "body_format": "json"
    }
@@ -10263,6 +12244,24 @@
      "id": {
       "type": "string",
       "description": "The ID of the user."
+     },
+     "locale": {
+      "type": "string",
+      "description": "The locale to use when rendering the verification email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization).",
+      "enum": [
+       "af",
+       "am",
+       "ar",
+       "bg",
+       "bn",
+       "bs",
+       "ca",
+       "cs",
+       "da",
+       "de",
+       "de-DE",
+       "el"
+      ]
      }
     },
     "required": [
@@ -10277,7 +12276,9 @@
     ],
     "query": [],
     "header": [],
-    "body": [],
+    "body": [
+     "locale"
+    ],
     "body_format": "json"
    }
   },
@@ -10656,6 +12657,34 @@
    },
    "request": {
     "method": "DELETE",
+    "url": "https://api.workos.com/webhook_endpoints/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "workos.webhook_endpoints_controller_get",
+   "name": "Get a webhook endpoint",
+   "description": "Get the details of an existing webhook endpoint.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the Webhook Endpoint."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
     "url": "https://api.workos.com/webhook_endpoints/{id}",
     "path": [
      "id"

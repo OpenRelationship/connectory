@@ -1,0 +1,2962 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "lettr",
+ "source": "https://docs.lettr.com/openapi.json",
+ "operations": [
+  {
+   "slug": "lettr.attach_audience_contact_to_list",
+   "name": "Attach contact to list",
+   "description": "Add a contact to a list. Returns `201` if the contact was newly attached, or `200` if the contact was already in the list. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     },
+     "listId": {
+      "type": "string",
+      "description": "List ID"
+     }
+    },
+    "required": [
+     "contactId",
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/contacts/{contactId}/lists/{listId}",
+    "path": [
+     "contactId",
+     "listId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.auth_check",
+   "name": "Validate api key",
+   "description": "Validate the provided API key and return associated team information. Use this endpoint to verify API key validity in client libraries.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/auth/check",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.bulk_attach_contacts_to_lists",
+   "name": "Bulk attach contacts to lists",
+   "description": "Attach every combination of `contact_ids \u00d7 list_ids` (up to 1000 contacts \u00d7 50 lists). Existing pairs are reported in `already_attached`. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contact_ids": {
+      "type": "array",
+      "description": ""
+     },
+     "list_ids": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_ids",
+     "list_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/contacts/lists/bulk",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "contact_ids",
+     "list_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.bulk_create_audience_contacts",
+   "name": "Bulk create contacts",
+   "description": "Create up to 1000 contacts in a single request. Send `contacts` to give each row its own properties, lists and topics, or the legacy `emails` array when the whole batch shares one property map. Emails are normalized and deduplicated; addresses that already exist are reported in `already_existed`, are always attached to the requested lists and topics and always have a row-level `opt_out` applied, a",
+   "input": {
+    "type": "object",
+    "properties": {
+     "emails": {
+      "type": "array",
+      "description": "Legacy shape: a flat list of addresses that all share `properties` and `list_id`."
+     },
+     "list_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Optional list to add all contacts to. Kept for backwards compatibility; folded into `list_ids`."
+     },
+     "properties": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Custom property values applied to every contact in the batch. Works with both shapes; with `contacts`, a key set on a row overrides the batch value for that key."
+     },
+     "contacts": {
+      "type": "array",
+      "description": "One row per contact. A row that fails validation is skipped and reported in the response `errors` array \u2014 the rest of the batch is still written."
+     },
+     "list_ids": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Lists every contact in the batch is added to."
+     },
+     "topics": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Topic subscriptions applied to every contact in the batch. A row-level `opt_out` wins over a batch-level `opt_in` for that contact."
+     },
+     "update_existing": {
+      "type": "boolean",
+      "description": "When true, contacts that already exist have their properties merged \u2014 submitted keys overwrite, others are preserved. When false their properties are left alone and they are counted in `already_existed`. This flag governs property merges only: lists, topic opt-ins and topic `opt_out` entries are always applied, so a row-level `opt_out` drops an existing subscription whether or not the flag is set."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/contacts/bulk",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "emails",
+     "list_id",
+     "properties",
+     "contacts",
+     "list_ids",
+     "topics",
+     "update_existing"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.bulk_destroy_audience_lists",
+   "name": "Bulk delete audience lists",
+   "description": "Delete up to 50 lists in a single request. All `list_ids` must belong to the authenticated team. If any list has segments restricted to it, nothing is deleted and the response is `409` `list_in_use`. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "list_ids": {
+      "type": "array",
+      "description": "1\u201350 list IDs (all must belong to the authenticated team)"
+     }
+    },
+    "required": [
+     "list_ids"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/lists/bulk",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "list_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.bulk_detach_contacts_from_lists",
+   "name": "Bulk detach contacts from lists",
+   "description": "Detach every combination of `contact_ids \u00d7 list_ids` (up to 1000 contacts \u00d7 50 lists). Pairs that were not attached are reported in `not_present`. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contact_ids": {
+      "type": "array",
+      "description": ""
+     },
+     "list_ids": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_ids",
+     "list_ids"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/contacts/lists/bulk",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "contact_ids",
+     "list_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.bulk_subscribe_contacts_to_topics",
+   "name": "Bulk subscribe contacts to topics",
+   "description": "Subscribe every combination of `contact_ids \u00d7 topic_ids` (up to 1000 contacts \u00d7 50 topics). Pairs that already exist are reported in `already_subscribed`. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contact_ids": {
+      "type": "array",
+      "description": ""
+     },
+     "topic_ids": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_ids",
+     "topic_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/contacts/topics/bulk",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "contact_ids",
+     "topic_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.bulk_unsubscribe_contacts_from_topics",
+   "name": "Bulk unsubscribe contacts from topics",
+   "description": "Remove every combination of `contact_ids \u00d7 topic_ids`. Pairs that did not exist are ignored. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contact_ids": {
+      "type": "array",
+      "description": ""
+     },
+     "topic_ids": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "contact_ids",
+     "topic_ids"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/contacts/topics/bulk",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "contact_ids",
+     "topic_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.cancel_scheduled_email",
+   "name": "Cancel scheduled email",
+   "description": "Cancel a scheduled email before it is injected into SparkPost, and return the cancelled email. **Breaking change.** Cancellation used to be delegated to SparkPost's per-transmission DELETE endpoint, which SparkPost retired \u2014 the call failed every time. Lettr now owns the schedule, so a cancellation either genuinely stops the send or says truthfully that it could not. Only an email in state `schedu",
+   "input": {
+    "type": "object",
+    "properties": {
+     "transmissionId": {
+      "type": "string",
+      "description": "The `request_id` returned when the email was scheduled (`sch_...`). A bare SparkPost transmission id is also accepted, for emails scheduled before Lettr owned the schedule."
+     }
+    },
+    "required": [
+     "transmissionId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/emails/scheduled/{transmissionId}",
+    "path": [
+     "transmissionId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_audience_contact",
+   "name": "Create a contact",
+   "description": "Create a single contact. If `double_opt_in` is provided the contact is created in `unverified` status and receives a confirmation email \u2014 they become `subscribed` only after clicking the confirmation link. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     },
+     "list_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Optional list to add the contact to. Must be a list of your team, otherwise the response is `422` with `errors.list_id`."
+     },
+     "properties": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Custom property values. Each key must match a property defined for the team."
+     },
+     "double_opt_in": {
+      "type": "object",
+      "description": "Double opt-in configuration. When provided, the contact receives a confirmation email and is created in `unverified` status until they click the confirmation link."
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/contacts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email",
+     "list_id",
+     "properties",
+     "double_opt_in"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_audience_list",
+   "name": "Create an audience list",
+   "description": "Create a new audience list. The name must be unique within the team. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "List name (must be unique within the team)"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/lists",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_audience_property",
+   "name": "Create a property",
+   "description": "Create a new property that contacts can store. The `name` and `type` fields are immutable after creation \u2014 to change them, delete the property and create a new one. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Property name. Must start with a lowercase letter and contain only lowercase letters, numbers, and underscores."
+     },
+     "type": {
+      "type": "string",
+      "description": "Data type of the property",
+      "enum": [
+       "string",
+       "number",
+       "boolean",
+       "date",
+       "json"
+      ]
+     },
+     "fallback_value": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "purpose": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Designate this property as the team's communication language. Assigning it takes the role away from whichever property held it before.",
+      "enum": [
+       "communication_language",
+       null
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/properties",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "type",
+     "fallback_value",
+     "purpose"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_audience_segment",
+   "name": "Create a segment",
+   "description": "Create a segment defined by condition groups (conditions within a group are joined by OR; groups are joined by AND). Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "list_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Restrict segment to a single list. Must belong to the authenticated team."
+     },
+     "conditions": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "conditions",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/segments",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "list_id",
+     "conditions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_audience_topic",
+   "name": "Create a topic",
+   "description": "Create a topic. The `default_subscription` field is set at creation and cannot be changed later. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "default_subscription": {
+      "type": "string",
+      "description": "Default subscription state for newly-created contacts. `opt_in` means the contact must subscribe themselves (not auto-attached). `opt_out` means the contact is subscribed by default and must opt out to leave (auto-attached on creation).",
+      "enum": [
+       "opt_in",
+       "opt_out"
+      ]
+     },
+     "visibility": {
+      "type": "string",
+      "description": "Whether the topic is visible to public subscription pages",
+      "enum": [
+       "private",
+       "public"
+      ]
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/topics",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "default_subscription",
+     "visibility"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_campaign",
+   "name": "Create a campaign",
+   "description": "Creates a draft campaign. Give the content as `html_content` (optionally with the editor's `json_content`) or as a `template_id`, whose HTML is copied onto the campaign. Every list, segment, topic and template must belong to your team. The sender domain is checked when the campaign is sent, not here; language override senders are checked here and must use a verified sending domain. Send or schedul",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique key for one logical campaign creation. Reuse it with the same payload when retrying. Keys are scoped to your team and retained for 24 hours."
+     },
+     "name": {
+      "type": "string",
+      "description": "Campaign name. Required unless `subject` is given, in which case the subject is used."
+     },
+     "subject": {
+      "type": "string",
+      "description": ""
+     },
+     "from_email": {
+      "type": "string",
+      "description": ""
+     },
+     "from_name": {
+      "type": "string",
+      "description": ""
+     },
+     "reply_to": {
+      "type": "string",
+      "description": ""
+     },
+     "html_content": {
+      "type": "string",
+      "description": "Email HTML. Merge tags such as `{{first_name}}` are filled from contact properties. Cannot be combined with `template_id`; required when `json_content` is given."
+     },
+     "json_content": {
+      "type": "object",
+      "description": "Editor JSON stored next to `html_content` so the campaign can be opened in the editor."
+     },
+     "template_id": {
+      "type": "integer",
+      "description": "Template from one of your projects. Its HTML is copied onto the campaign. Cannot be combined with `html_content`."
+     },
+     "audience_config": {
+      "type": "object",
+      "description": "Who receives the campaign. Lists and segments are combined (a contact in any of them receives it); `topic_id` further limits recipients to contacts subscribed to that topic. With no lists or segments, every subscribed contact receives it."
+     },
+     "language_overrides": {
+      "type": "object",
+      "description": "Per-language sender and subject overrides, keyed by language code."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/campaigns",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "name",
+     "subject",
+     "from_email",
+     "from_name",
+     "reply_to",
+     "html_content",
+     "json_content",
+     "template_id",
+     "audience_config",
+     "language_overrides"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_domain",
+   "name": "Create domain",
+   "description": "Register a new sending domain with your account. The domain will be created with SparkPost and stored as approved by default, unless global domain reputation marks it for review or blacklist. Adding a domain your team already has returns `409` and leaves its DNS records and verification status unchanged.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "The domain name to register (e.g., example.com)"
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/domains",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "domain"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.create_template",
+   "name": "Create template",
+   "description": "Create a new email template with HTML or Topol editor JSON content. Automatically creates and publishes a template version with extracted merge tags.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the template"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID to create the template in. If not provided, uses the team's default project."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Folder ID to create the template in. Must belong to the same module as `purpose`. If not provided, the first folder of that module is used, and one is created when the project has none."
+     },
+     "html": {
+      "type": "string",
+      "description": "HTML content for custom HTML templates. Required if `json` is not provided. Mutually exclusive with `json`."
+     },
+     "json": {
+      "type": "string",
+      "description": "JSON content for Topol visual editor templates. Required if `html` is not provided. Mutually exclusive with `html`."
+     },
+     "purpose": {
+      "type": "string",
+      "description": "Module the template belongs to. `transactional` templates are the ones you send single emails with; `campaign` templates are the ones the campaign builder can pick. Defaults to `transactional`.",
+      "enum": [
+       "transactional",
+       "campaign"
+      ]
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/templates",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "project_id",
+     "folder_id",
+     "html",
+     "json",
+     "purpose"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.delete_domain",
+   "name": "Delete domain",
+   "description": "Delete a sending domain. This removes the domain from both SparkPost and the Lettr system. The domain will no longer be available for sending emails.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "The domain name to delete"
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/domains/{domain}",
+    "path": [
+     "domain"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.delete_template",
+   "name": "Delete template",
+   "description": "Permanently delete an email template and all its versions. If `project_id` is not provided, the template will be looked up in the team's default project.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "The template slug (URL-friendly identifier)"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID to delete the template from. If not provided, uses the team's default project."
+     }
+    },
+    "required": [
+     "slug"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/templates/{slug}",
+    "path": [
+     "slug"
+    ],
+    "query": [
+     "project_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.delete_webhook",
+   "name": "Delete webhook",
+   "description": "Delete a webhook. This removes the webhook from SparkPost and it will no longer receive event notifications.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "webhookId": {
+      "type": "string",
+      "description": "The webhook ID to delete"
+     }
+    },
+    "required": [
+     "webhookId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/webhooks/{webhookId}",
+    "path": [
+     "webhookId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.destroy_audience_contact",
+   "name": "Delete a contact",
+   "description": "Permanently delete a contact. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     }
+    },
+    "required": [
+     "contactId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/contacts/{contactId}",
+    "path": [
+     "contactId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.destroy_audience_list",
+   "name": "Delete an audience list",
+   "description": "Permanently delete an audience list. A list that segments are restricted to cannot be deleted (`409` `list_in_use`): remove the restriction from those segments or delete them first. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "listId": {
+      "type": "string",
+      "description": "List ID"
+     }
+    },
+    "required": [
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/lists/{listId}",
+    "path": [
+     "listId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.destroy_audience_property",
+   "name": "Delete a property",
+   "description": "Permanently delete a property. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "propertyId": {
+      "type": "string",
+      "description": "Property ID"
+     }
+    },
+    "required": [
+     "propertyId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/properties/{propertyId}",
+    "path": [
+     "propertyId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.destroy_audience_segment",
+   "name": "Delete a segment",
+   "description": "Permanently delete a segment. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "segmentId": {
+      "type": "string",
+      "description": "Segment ID"
+     }
+    },
+    "required": [
+     "segmentId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/segments/{segmentId}",
+    "path": [
+     "segmentId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.destroy_audience_topic",
+   "name": "Delete a topic",
+   "description": "Permanently delete a topic. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "topicId": {
+      "type": "string",
+      "description": "Topic ID"
+     }
+    },
+    "required": [
+     "topicId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/topics/{topicId}",
+    "path": [
+     "topicId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.detach_audience_contact_from_list",
+   "name": "Detach contact from list",
+   "description": "Remove a contact from a list. Idempotent \u2014 returns `204` whether the pair existed or not. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     },
+     "listId": {
+      "type": "string",
+      "description": "List ID"
+     }
+    },
+    "required": [
+     "contactId",
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/contacts/{contactId}/lists/{listId}",
+    "path": [
+     "contactId",
+     "listId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.get_email_detail",
+   "name": "Get email detail",
+   "description": "Retrieve all events for a specific sent email by its request ID. Returns delivery, bounce, open, click, and other events in reverse chronological order. If no `from` date is provided, defaults to the last 10 days.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "description": "The request ID (transmission ID) of the sent email."
+     },
+     "from": {
+      "type": "string",
+      "description": "Start date for the event search range. Defaults to 10 days ago if not provided."
+     },
+     "to": {
+      "type": "string",
+      "description": "End date for the event search range. Defaults to now if not provided."
+     }
+    },
+    "required": [
+     "requestId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/emails/{requestId}",
+    "path": [
+     "requestId"
+    ],
+    "query": [
+     "from",
+     "to"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.get_template",
+   "name": "Get template",
+   "description": "Retrieve a single email template by its slug. If `project_id` is not provided, the template will be looked up in the team's default project.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "The template slug (URL-friendly identifier)"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID to retrieve the template from. If not provided, uses the team's default project."
+     }
+    },
+    "required": [
+     "slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/templates/{slug}",
+    "path": [
+     "slug"
+    ],
+    "query": [
+     "project_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.get_template_html",
+   "name": "Get template html",
+   "description": "Retrieve the HTML content and merge tags for a template's active version. Requires `project_id` and template `slug` as query parameters.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "The project ID the template belongs to."
+     },
+     "slug": {
+      "type": "string",
+      "description": "The template slug identifier."
+     }
+    },
+    "required": [
+     "project_id",
+     "slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/templates/html",
+    "path": [],
+    "query": [
+     "project_id",
+     "slug"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.get_template_merge_tags",
+   "name": "Get template merge tags",
+   "description": "Retrieve the merge tags (variables) for a template version. By default, returns merge tags for the active version. Use the `version` parameter to get merge tags for a specific version.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "The template slug (URL-friendly identifier)"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID to retrieve the template from. If not provided, uses the team's default project."
+     },
+     "version": {
+      "type": "integer",
+      "description": "Template version number. If not provided, uses the active version."
+     }
+    },
+    "required": [
+     "slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/templates/{slug}/merge-tags",
+    "path": [
+     "slug"
+    ],
+    "query": [
+     "project_id",
+     "version"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.health_check",
+   "name": "Health check",
+   "description": "Check the health status of the API. This endpoint does not require authentication.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/health",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_audience_contacts",
+   "name": "List audience contacts",
+   "description": "List contacts with pagination and filtering. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page (max 100)"
+     },
+     "search": {
+      "type": "string",
+      "description": "Search by email or contact name"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by contact status",
+      "enum": [
+       "subscribed",
+       "unsubscribed",
+       "bounced",
+       "complained",
+       "unverified"
+      ]
+     },
+     "list_id": {
+      "type": "string",
+      "description": "Filter to contacts in a specific list (must belong to the team)"
+     },
+     "segment_id": {
+      "type": "string",
+      "description": "Filter to contacts matching a specific segment (must belong to the team)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/contacts",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "search",
+     "status",
+     "list_id",
+     "segment_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_audience_lists",
+   "name": "List audience lists",
+   "description": "Returns all audience lists for the authenticated team. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page (max 100)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/lists",
+    "path": [],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_audience_properties",
+   "name": "List audience properties",
+   "description": "List the team's custom contact properties. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page (max 100)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/properties",
+    "path": [],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_audience_segments",
+   "name": "List audience segments",
+   "description": "List segments with pagination. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page (max 100)"
+     },
+     "list_id": {
+      "type": "string",
+      "description": "Filter to segments restricted to a specific list (must belong to the team)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/segments",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "list_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_audience_topics",
+   "name": "List audience topics",
+   "description": "List topics with pagination. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page (max 100)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/topics",
+    "path": [],
+    "query": [
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_campaign_events",
+   "name": "List campaign engagement events",
+   "description": "Returns engagement events (opens, clicks, bounces, etc.) for a campaign, with optional filtering by type, recipient email, and date range. Uses cursor-based pagination: keep requesting with the returned `next_cursor` until it is `null`. When a filter is applied, a page may come back with an empty `events` array **and** a non-null `next_cursor` \u2014 that means more pages remain, not that there are no ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": "Campaign ID"
+     },
+     "event_type": {
+      "type": "string",
+      "description": "Filter by event type",
+      "enum": [
+       "injection",
+       "delivery",
+       "bounce",
+       "spam_complaint",
+       "open",
+       "click",
+       "list_unsubscribe"
+      ]
+     },
+     "email": {
+      "type": "string",
+      "description": "Filter by recipient email"
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Only events at or after this time (ISO 8601). A date-only value (e.g. `2026-05-01`) is treated as the start of that day in UTC."
+     },
+     "end_date": {
+      "type": "string",
+      "description": "Only events at or before this time (ISO 8601), inclusive. A date-only value (e.g. `2026-05-01`) covers the whole of that day in UTC (through 23:59:59)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Max events per page (max 100)"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Pagination cursor from a previous response"
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/campaigns/{campaignId}/events",
+    "path": [
+     "campaignId"
+    ],
+    "query": [
+     "event_type",
+     "email",
+     "start_date",
+     "end_date",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_campaigns",
+   "name": "List campaigns",
+   "description": "Returns a paginated list of campaigns for the authenticated team, each with embedded engagement stats. Requires the `campaigns:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Items per page (max 100)"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by campaign status",
+      "enum": [
+       "draft",
+       "scheduled",
+       "preparing",
+       "in_review",
+       "sending",
+       "sent",
+       "failed"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/campaigns",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_domains",
+   "name": "List domains",
+   "description": "Retrieve all sending domains registered with your account. Returns domains with their current status, verification state, and timestamps.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/domains",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_email_events",
+   "name": "List email events",
+   "description": "Retrieve email events (deliveries, bounces, opens, clicks, etc.) for your account. Events are returned in reverse chronological order. If no `from` date is provided, defaults to the last 10 days.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "events": {
+      "type": "array",
+      "description": "Comma-separated list of event types to filter by. Valid types: `injection`, `delivery`, `bounce`, `delay`, `out_of_band`, `spam_complaint`, `policy_rejection`, `click`, `open`, `initial_open`, `amp_click`, `amp_open`, `amp_initial_open`, `generation_failure`, `generation_rejection`, `list_unsubscribe`, `link_unsubscribe`."
+     },
+     "recipients": {
+      "type": "array",
+      "description": "Comma-separated list of recipient email addresses to filter by."
+     },
+     "from": {
+      "type": "string",
+      "description": "Start of the event search range (ISO 8601, inclusive). Defaults to 10 days ago. Events are kept for about 10 days, so an earlier date is pulled forward; `from` in the response shows the window actually covered."
+     },
+     "to": {
+      "type": "string",
+      "description": "End of the event search range (ISO 8601, exclusive). Defaults to now. Must be after `from`, otherwise the request fails with a 422."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of events per page."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Pagination cursor: the `next_cursor` value from the previous response. Any other value fails with a 422."
+     },
+     "transmissions": {
+      "type": "string",
+      "description": "Filter events by transmission ID (request_id)."
+     },
+     "bounce_classes": {
+      "type": "string",
+      "description": "Comma-separated list of bounce classification codes to filter by."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/emails/events",
+    "path": [],
+    "query": [
+     "events",
+     "recipients",
+     "from",
+     "to",
+     "per_page",
+     "cursor",
+     "transmissions",
+     "bounce_classes"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_emails",
+   "name": "List sent emails",
+   "description": "Retrieve a paginated list of sent emails. Supports filtering by recipient email and date range. Uses cursor-based pagination.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page (1-100). Defaults to 25."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination. Use the `next_cursor` value from the previous response. Any other value fails with a 422."
+     },
+     "recipients": {
+      "type": "string",
+      "description": "Filter by recipient email address."
+     },
+     "from": {
+      "type": "string",
+      "description": "Only emails sent at or after this time (ISO 8601). Defaults to 10 days ago. Sent emails are kept for about 10 days, so an earlier date is pulled forward; `from` in the response shows the window actually covered."
+     },
+     "to": {
+      "type": "string",
+      "description": "Only emails sent before this time (ISO 8601, exclusive). Must be after `from`, otherwise the request fails with a 422."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/emails",
+    "path": [],
+    "query": [
+     "per_page",
+     "cursor",
+     "recipients",
+     "from",
+     "to"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_folders",
+   "name": "List folders",
+   "description": "Retrieve a paginated list of the folders in a project, so a template can be filed into the right one. Folder IDs are what `folder_id` on `POST /templates` expects. Folders belong to a module: a `transactional` folder holds the templates you send single emails with, a `campaign` folder holds the ones the campaign builder can pick. A template's folder must belong to the same module as its `purpose`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID to retrieve folders from. If not provided, uses the team's default project."
+     },
+     "purpose": {
+      "type": "string",
+      "description": "Return only the folders of one module. If not provided, folders of both modules are returned.",
+      "enum": [
+       "transactional",
+       "campaign"
+      ]
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page (1-100)"
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/folders",
+    "path": [],
+    "query": [
+     "project_id",
+     "purpose",
+     "per_page",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_projects",
+   "name": "List projects",
+   "description": "Retrieve a paginated list of projects for the authenticated team.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page (1-100). Defaults to 25."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number. Defaults to 1."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/projects",
+    "path": [],
+    "query": [
+     "per_page",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_scheduled_emails",
+   "name": "List scheduled emails",
+   "description": "List the scheduled emails of your team, newest first. Requires the `emails:read` scope. This endpoint is new: listing was previously impossible because SparkPost's transmission list endpoint returns 404. Lettr now holds scheduled emails in its own store, so they can be listed, read back and cancelled at any point before they are injected. A sandbox key only sees the emails it scheduled itself.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Filter by scheduled email state",
+      "enum": [
+       "scheduled",
+       "sending",
+       "sent",
+       "cancelled",
+       "failed"
+      ]
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page (1-100). Defaults to 25."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number. Defaults to 1."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/emails/scheduled",
+    "path": [],
+    "query": [
+     "status",
+     "per_page",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_templates",
+   "name": "List templates",
+   "description": "Retrieve a paginated list of email templates for a project. If `project_id` is not provided, templates from the team's default project will be returned.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID to retrieve templates from. If not provided, uses the team's default project."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Return only the templates in one folder of the resolved project. Discover folder ids with `GET /folders`. A folder that does not exist in that project answers 404 rather than an empty list, so a typo cannot be mistaken for \"nothing is there yet\"."
+     },
+     "purpose": {
+      "type": "string",
+      "description": "Return only the templates of one module. If not provided, templates of both modules are returned.",
+      "enum": [
+       "transactional",
+       "campaign"
+      ]
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of results per page (1-100)"
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/templates",
+    "path": [],
+    "query": [
+     "project_id",
+     "folder_id",
+     "purpose",
+     "per_page",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.list_webhooks",
+   "name": "List webhooks",
+   "description": "Retrieve all webhooks configured for your account. Returns webhooks with their current status, event types, and delivery information.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/webhooks",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.schedule_campaign",
+   "name": "Schedule a campaign",
+   "description": "Schedules a campaign for future delivery, or reschedules an already-scheduled campaign to a new time. The campaign transitions to (or stays) `scheduled` and is dispatched automatically at the given time. Requires the `campaigns:write` scope. Not available to sandbox keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": "Campaign ID"
+     },
+     "scheduled_at": {
+      "type": "string",
+      "description": "Future delivery time (ISO 8601). Include a timezone offset (e.g. `+02:00` or `Z`); a value without an offset is interpreted as UTC. Must be in the future."
+     }
+    },
+    "required": [
+     "campaignId",
+     "scheduled_at"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/campaigns/{campaignId}/schedule",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "scheduled_at"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.schedule_email",
+   "name": "Schedule email",
+   "description": "Schedule a transactional email for future delivery. Accepts the same payload as `POST /emails` with an additional required `scheduled_at` field. The email must be scheduled at least 5 minutes in the future and within 30 days. **Breaking change.** Scheduled emails are no longer parked inside SparkPost with `options.start_time` \u2014 SparkPost retired its per-transmission GET and DELETE endpoints, so Le",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Sender email address"
+     },
+     "from_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Sender display name"
+     },
+     "subject": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Email subject line. Required when not using a template. When using `template_slug`, defaults to the template's subject (or template name as fallback). If provided alongside a template, overrides the template subject."
+     },
+     "to": {
+      "type": "array",
+      "description": "Recipient email addresses"
+     },
+     "cc": {
+      "type": "array",
+      "description": "Carbon copy recipient email addresses"
+     },
+     "bcc": {
+      "type": "array",
+      "description": "Blind carbon copy recipient email addresses"
+     },
+     "reply_to": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Reply-To email address"
+     },
+     "reply_to_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Reply-To display name"
+     },
+     "html": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "HTML content of the email. At least one of `html` or `text` is required, but providing both is recommended for best compatibility across email clients."
+     },
+     "text": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Plain text content of the email. At least one of `html` or `text` is required, but providing both is recommended for best compatibility across email clients."
+     },
+     "amp_html": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "AMP HTML content for supported email clients"
+     },
+     "project_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Project ID containing the template. If not provided when using template_slug, the team's default project will be used."
+     },
+     "template_slug": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Template slug to use for email content. When provided, the template's HTML will be used instead of the html field."
+     },
+     "template_version": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Specific template version to use. If not provided, the active version will be used."
+     },
+     "enforce_required_merge_tags": {
+      "type": "boolean",
+      "description": "Only applies with template_slug. When true, the request is rejected with a 422 validation error if a merge tag the template marks as required is missing from substitution_data, null or a blank string (a key given in metadata counts as provided; fields used only inside {{each}} loops are not checked); each missing tag is listed under errors as substitution_data.. When false (the default), the email"
+     },
+     "tag": {
+      "type": "string",
+      "description": "Tag for tracking and analytics. Automatically set from template_slug if not provided."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Custom metadata attached to the email for tracking purposes"
+     },
+     "headers": {
+      "type": "object",
+      "description": "Custom email headers. Up to 10 headers allowed. Standard envelope headers (From, To, Subject, etc.), SparkPost internal headers (X-MSYS-API), and List-Unsubscribe and List-Unsubscribe-Post headers are managed by the system and cannot be set manually."
+     },
+     "substitution_data": {
+      "type": "object",
+      "description": "Variables for template substitution in email content"
+     },
+     "options": {
+      "type": "object",
+      "description": "Email delivery options"
+     },
+     "attachments": {
+      "type": "array",
+      "description": "File attachments. When provided, each attachment must include name, type, and data."
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/emails/scheduled",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "from",
+     "from_name",
+     "subject",
+     "to",
+     "cc",
+     "bcc",
+     "reply_to",
+     "reply_to_name",
+     "html",
+     "text",
+     "amp_html",
+     "project_id",
+     "template_slug",
+     "template_version",
+     "enforce_required_merge_tags",
+     "tag",
+     "metadata",
+     "headers",
+     "substitution_data",
+     "options",
+     "attachments"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.send_campaign",
+   "name": "Send a campaign now",
+   "description": "Immediately dispatches a draft campaign. The campaign must be a draft with a subject, sender email, and content. Sending is asynchronous; the campaign transitions to `preparing`. Requires the `campaigns:write` scope. Not available to sandbox keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": "Campaign ID"
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/campaigns/{campaignId}/send",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.send_email",
+   "name": "Send email",
+   "description": "Send a transactional email with optional attachments, tracking, and personalization. At least one of `html` or `text` content must be provided. Supply `Idempotency-Key` for safe retries using SparkPost native transmission idempotency. Keys are namespaced per Lettr API key and retained by SparkPost for 24 hours. Repeating the same transmission payload returns its original result without another del",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "A unique key for one logical send. Reuse it with the same payload and API key when retrying. SparkPost retains the key for 24 hours. If using a template, keep the resolved template content unchanged across retries."
+     },
+     "from": {
+      "type": "string",
+      "description": "Sender email address"
+     },
+     "from_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Sender display name"
+     },
+     "subject": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Email subject line. Required when not using a template. When using `template_slug`, defaults to the template's subject (or template name as fallback). If provided alongside a template, overrides the template subject."
+     },
+     "to": {
+      "type": "array",
+      "description": "Recipient email addresses"
+     },
+     "cc": {
+      "type": "array",
+      "description": "Carbon copy recipient email addresses"
+     },
+     "bcc": {
+      "type": "array",
+      "description": "Blind carbon copy recipient email addresses"
+     },
+     "reply_to": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Reply-To email address"
+     },
+     "reply_to_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Reply-To display name"
+     },
+     "html": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "HTML content of the email. At least one of `html` or `text` is required, but providing both is recommended for best compatibility across email clients."
+     },
+     "text": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Plain text content of the email. At least one of `html` or `text` is required, but providing both is recommended for best compatibility across email clients."
+     },
+     "amp_html": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "AMP HTML content for supported email clients"
+     },
+     "project_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Project ID containing the template. If not provided when using template_slug, the team's default project will be used."
+     },
+     "template_slug": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Template slug to use for email content. When provided, the template's HTML will be used instead of the html field."
+     },
+     "template_version": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Specific template version to use. If not provided, the active version will be used."
+     },
+     "enforce_required_merge_tags": {
+      "type": "boolean",
+      "description": "Only applies with template_slug. When true, the request is rejected with a 422 validation error if a merge tag the template marks as required is missing from substitution_data, null or a blank string (a key given in metadata counts as provided; fields used only inside {{each}} loops are not checked); each missing tag is listed under errors as substitution_data.. When false (the default), the email"
+     },
+     "tag": {
+      "type": "string",
+      "description": "Tag for tracking and analytics. Automatically set from template_slug if not provided."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Custom metadata attached to the email for tracking purposes"
+     },
+     "headers": {
+      "type": "object",
+      "description": "Custom email headers. Up to 10 headers allowed. Standard envelope headers (From, To, Subject, etc.), SparkPost internal headers (X-MSYS-API), and List-Unsubscribe and List-Unsubscribe-Post headers are managed by the system and cannot be set manually."
+     },
+     "substitution_data": {
+      "type": "object",
+      "description": "Variables for template substitution in email content"
+     },
+     "options": {
+      "type": "object",
+      "description": "Email delivery options"
+     },
+     "attachments": {
+      "type": "array",
+      "description": "File attachments. When provided, each attachment must include name, type, and data."
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/emails",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "from",
+     "from_name",
+     "subject",
+     "to",
+     "cc",
+     "bcc",
+     "reply_to",
+     "reply_to_name",
+     "html",
+     "text",
+     "amp_html",
+     "project_id",
+     "template_slug",
+     "template_version",
+     "enforce_required_merge_tags",
+     "tag",
+     "metadata",
+     "headers",
+     "substitution_data",
+     "options",
+     "attachments"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_audience_contact",
+   "name": "Show a contact",
+   "description": "Retrieve a single contact. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     }
+    },
+    "required": [
+     "contactId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/contacts/{contactId}",
+    "path": [
+     "contactId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_audience_list",
+   "name": "Show an audience list",
+   "description": "Retrieve a single audience list. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "listId": {
+      "type": "string",
+      "description": "List ID"
+     }
+    },
+    "required": [
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/lists/{listId}",
+    "path": [
+     "listId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_audience_property",
+   "name": "Show a property",
+   "description": "Retrieve a single property. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "propertyId": {
+      "type": "string",
+      "description": "Property ID"
+     }
+    },
+    "required": [
+     "propertyId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/properties/{propertyId}",
+    "path": [
+     "propertyId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_audience_segment",
+   "name": "Show a segment",
+   "description": "Retrieve a single segment. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "segmentId": {
+      "type": "string",
+      "description": "Segment ID"
+     }
+    },
+    "required": [
+     "segmentId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/segments/{segmentId}",
+    "path": [
+     "segmentId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_audience_topic",
+   "name": "Show a topic",
+   "description": "Retrieve a single topic. Requires the `audience:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "topicId": {
+      "type": "string",
+      "description": "Topic ID"
+     }
+    },
+    "required": [
+     "topicId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/audience/topics/{topicId}",
+    "path": [
+     "topicId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_campaign",
+   "name": "Show a campaign",
+   "description": "Retrieve a single campaign with embedded stats and rendered HTML content. Requires the `campaigns:read` scope.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": "Campaign ID"
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/campaigns/{campaignId}",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_domain",
+   "name": "Get domain",
+   "description": "Retrieve details of a single sending domain including DNS records and tracking domain configuration.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "The domain name to retrieve"
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/domains/{domain}",
+    "path": [
+     "domain"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_scheduled_email",
+   "name": "Get scheduled email",
+   "description": "Retrieve a scheduled email by the `request_id` returned when it was scheduled (`sch_...`). **Breaking change.** Scheduled emails are no longer parked inside SparkPost with `options.start_time`, because SparkPost retired its per-transmission GET endpoint. Lettr now answers from its own store, so the response is correct the instant the email is scheduled and a cancelled email can be told apart from ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "transmissionId": {
+      "type": "string",
+      "description": "The `request_id` returned when the email was scheduled (`sch_...`). A bare SparkPost transmission id is also accepted, for emails scheduled before Lettr owned the schedule; those return the legacy response shape."
+     }
+    },
+    "required": [
+     "transmissionId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/emails/scheduled/{transmissionId}",
+    "path": [
+     "transmissionId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.show_webhook",
+   "name": "Get webhook",
+   "description": "Retrieve details of a single webhook including its status, event types, and delivery information.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "webhookId": {
+      "type": "string",
+      "description": "The webhook ID to retrieve"
+     }
+    },
+    "required": [
+     "webhookId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.lettr.com/api/webhooks/{webhookId}",
+    "path": [
+     "webhookId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.store_webhook",
+   "name": "Create webhook",
+   "description": "Create a new webhook to receive event notifications at the specified URL.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the webhook"
+     },
+     "url": {
+      "type": "string",
+      "description": "URL where webhook events will be sent"
+     },
+     "auth_type": {
+      "type": "string",
+      "description": "Authentication type for the webhook",
+      "enum": [
+       "none",
+       "basic",
+       "oauth2"
+      ]
+     },
+     "auth_username": {
+      "type": "string",
+      "description": "Username for basic authentication (required when auth_type is 'basic')"
+     },
+     "auth_password": {
+      "type": "string",
+      "description": "Password for basic authentication (required when auth_type is 'basic')"
+     },
+     "oauth_client_id": {
+      "type": "string",
+      "description": "OAuth2 client ID (required when auth_type is 'oauth2')"
+     },
+     "oauth_client_secret": {
+      "type": "string",
+      "description": "OAuth2 client secret (required when auth_type is 'oauth2')"
+     },
+     "oauth_token_url": {
+      "type": "string",
+      "description": "OAuth2 token URL (required when auth_type is 'oauth2')"
+     },
+     "events_mode": {
+      "type": "string",
+      "description": "Whether to receive all events or only selected ones",
+      "enum": [
+       "all",
+       "selected"
+      ]
+     },
+     "events": {
+      "type": "array",
+      "description": "List of event types to receive (required when events_mode is 'selected'). Fully-prefixed names such as `message.delivery` are canonical; short names (`delivery`) and the legacy `engagament.*` prefix are accepted for backwards compatibility and are normalised to the fully-prefixed form."
+     }
+    },
+    "required": [
+     "auth_type",
+     "events_mode",
+     "name",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/webhooks",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "url",
+     "auth_type",
+     "auth_username",
+     "auth_password",
+     "oauth_client_id",
+     "oauth_client_secret",
+     "oauth_token_url",
+     "events_mode",
+     "events"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.subscribe_audience_contact_to_topic",
+   "name": "Subscribe contact to topic",
+   "description": "Subscribe a contact to a topic. Returns `201` if the subscription is new, or `200` if the contact was already subscribed. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     },
+     "topicId": {
+      "type": "string",
+      "description": "Topic ID"
+     }
+    },
+    "required": [
+     "contactId",
+     "topicId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/audience/contacts/{contactId}/topics/{topicId}",
+    "path": [
+     "contactId",
+     "topicId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.unschedule_campaign",
+   "name": "Unschedule a campaign",
+   "description": "Cancels a scheduled send, returning the campaign to `draft`. Also clears a delivery time staged on a `draft` in the web editor, so the draft can then be sent with the send endpoint. The campaign must be `scheduled`, or a `draft` with a staged delivery time. Requires the `campaigns:write` scope. Not available to sandbox keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": "Campaign ID"
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/campaigns/{campaignId}/unschedule",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.unsubscribe_audience_contact_from_topic",
+   "name": "Unsubscribe contact from topic",
+   "description": "Unsubscribe a contact from a topic. Idempotent \u2014 returns `204` whether the subscription existed or not. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     },
+     "topicId": {
+      "type": "string",
+      "description": "Topic ID"
+     }
+    },
+    "required": [
+     "contactId",
+     "topicId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://app.lettr.com/api/audience/contacts/{contactId}/topics/{topicId}",
+    "path": [
+     "contactId",
+     "topicId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.update_audience_contact",
+   "name": "Update a contact",
+   "description": "Partially update a contact. If no fields are provided the contact is returned unchanged. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     },
+     "email": {
+      "type": "string",
+      "description": "New email address (must remain unique within the team)"
+     },
+     "status": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "subscribed",
+       "unsubscribed"
+      ]
+     },
+     "properties": {
+      "type": "object",
+      "description": "Partial property update. A property set to null is removed."
+     }
+    },
+    "required": [
+     "contactId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://app.lettr.com/api/audience/contacts/{contactId}",
+    "path": [
+     "contactId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "email",
+     "status",
+     "properties"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.update_audience_list",
+   "name": "Update an audience list",
+   "description": "Partially update an audience list. If no fields are provided the existing list is returned unchanged. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "listId": {
+      "type": "string",
+      "description": "List ID"
+     },
+     "name": {
+      "type": "string",
+      "description": "New list name (must remain unique within the team)"
+     }
+    },
+    "required": [
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://app.lettr.com/api/audience/lists/{listId}",
+    "path": [
+     "listId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.update_audience_property",
+   "name": "Update a property",
+   "description": "Update the property's fallback value. The `name` and `type` fields cannot be changed (they would orphan data on existing contacts). If the request body contains no recognized fields, the property is returned unchanged with a `200` response. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "propertyId": {
+      "type": "string",
+      "description": "Property ID"
+     },
+     "fallback_value": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     }
+    },
+    "required": [
+     "propertyId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://app.lettr.com/api/audience/properties/{propertyId}",
+    "path": [
+     "propertyId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "fallback_value"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.update_audience_segment",
+   "name": "Update a segment",
+   "description": "Partially update a segment. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "segmentId": {
+      "type": "string",
+      "description": "Segment ID"
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "list_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "conditions": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "segmentId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://app.lettr.com/api/audience/segments/{segmentId}",
+    "path": [
+     "segmentId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "list_id",
+     "conditions"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.update_audience_topic",
+   "name": "Update a topic",
+   "description": "Partially update a topic. The `default_subscription` field is immutable. Requires the `audience:write` scope and is blocked for sandbox API keys.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "topicId": {
+      "type": "string",
+      "description": "Topic ID"
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "visibility": {
+      "type": "string",
+      "description": "Whether the topic is visible to public subscription pages",
+      "enum": [
+       "private",
+       "public"
+      ]
+     }
+    },
+    "required": [
+     "topicId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://app.lettr.com/api/audience/topics/{topicId}",
+    "path": [
+     "topicId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "visibility"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.update_template",
+   "name": "Update template",
+   "description": "Update an existing email template's name and/or content. If content (html or json) is provided, a new active version will be created with extracted merge tags. If `project_id` is not provided, the template will be looked up in the team's default project.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "The template slug (URL-friendly identifier)"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID to find the template in. If not provided, uses the team's default project."
+     },
+     "name": {
+      "type": "string",
+      "description": "New name for the template"
+     },
+     "html": {
+      "type": "string",
+      "description": "New HTML content for the template. Creates a new active version. Mutually exclusive with `json`."
+     },
+     "json": {
+      "type": "string",
+      "description": "New JSON content for Topol visual editor templates. Creates a new active version. Mutually exclusive with `html`."
+     }
+    },
+    "required": [
+     "slug"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://app.lettr.com/api/templates/{slug}",
+    "path": [
+     "slug"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "project_id",
+     "name",
+     "html",
+     "json"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.update_webhook",
+   "name": "Update webhook",
+   "description": "Update an existing webhook. Only the fields provided will be updated (partial update). You can change the name, target URL, authentication, events, or active status.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "webhookId": {
+      "type": "string",
+      "description": "The webhook ID to update"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the webhook"
+     },
+     "url": {
+      "type": "string",
+      "description": "URL where webhook events will be sent"
+     },
+     "target": {
+      "type": "string",
+      "description": "Deprecated alias for `url`. Accepted for backwards compatibility."
+     },
+     "auth_type": {
+      "type": "string",
+      "description": "Authentication type for the webhook",
+      "enum": [
+       "none",
+       "basic",
+       "oauth2"
+      ]
+     },
+     "auth_username": {
+      "type": "string",
+      "description": "Username for basic authentication"
+     },
+     "auth_password": {
+      "type": "string",
+      "description": "Password for basic authentication"
+     },
+     "oauth_token_url": {
+      "type": "string",
+      "description": "OAuth2 token URL"
+     },
+     "oauth_client_id": {
+      "type": "string",
+      "description": "OAuth2 client ID"
+     },
+     "oauth_client_secret": {
+      "type": "string",
+      "description": "OAuth2 client secret"
+     },
+     "events": {
+      "type": "array",
+      "description": "Event types that trigger the webhook. Fully-prefixed names such as `message.delivery` are canonical; short names (`delivery`) and the legacy `engagament.*` prefix are accepted for backwards compatibility and are normalised to the fully-prefixed form."
+     },
+     "active": {
+      "type": "boolean",
+      "description": "Whether the webhook is enabled"
+     }
+    },
+    "required": [
+     "webhookId"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://app.lettr.com/api/webhooks/{webhookId}",
+    "path": [
+     "webhookId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "url",
+     "target",
+     "auth_type",
+     "auth_username",
+     "auth_password",
+     "oauth_token_url",
+     "oauth_client_id",
+     "oauth_client_secret",
+     "events",
+     "active"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "lettr.verify_domain",
+   "name": "Verify domain",
+   "description": "Verify a domain's DNS records (DKIM and CNAME) with SparkPost. This triggers a verification check and returns the current status of DNS records.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "The domain name to verify"
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.lettr.com/api/domains/{domain}/verify",
+    "path": [
+     "domain"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

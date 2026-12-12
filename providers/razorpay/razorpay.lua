@@ -10,7 +10,7 @@ return {
   provider = "razorpay",
   name = "Razorpay",
   base = "https://api.razorpay.com",
-  docs = "https://nango.dev/docs/integrations/all/razorpay",
+  docs = "https://nango.dev/docs/api-integrations/razorpay",
   auth = {
     kind = "basic",
     header = "authorization",
