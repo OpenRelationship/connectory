@@ -1,0 +1,430 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "fashn",
+ "source": "https://api.fashn.ai/openapi.yaml",
+ "operations": [
+  {
+   "slug": "fashn.create_prediction",
+   "name": "Create a new prediction",
+   "description": "Submit a prediction request for AI-powered fashion processing. Supports multiple model types including: - Try-on max (tryon-max) - Virtual try-on v1.6 (tryon-v1.6) - Model creation (model-create) - Model swap (model-swap) - Product to model (product-to-model) - Face to model (face-to-model) - Background operations (background-remove, background-change) - Image reframing (reframe) - Image to video ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "webhook_url": {
+      "type": "string",
+      "description": "Optional webhook URL to receive completion notifications"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.fashn.ai/v1/run",
+    "path": [],
+    "query": [
+     "webhook_url"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "fashn.get_agent_run_status",
+   "name": "Get an agent run",
+   "description": "Returns an image or video run started with `/v1/agent/images/run` or `/v1/agent/videos/run`. The status is `processing` until the run ends, with no partial results, then `completed` or `failed` with every prediction it made and `credits_used`. A failed run also returns HTTP `200`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The run ID returned when the run started"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.fashn.ai/v1/agent/status/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "fashn.get_credits",
+   "name": "Get your credit balance",
+   "description": "Returns your organization's credit balance. Your credits work in both the FASHN app and the API, so the balance includes app plan credits and top-ups.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.fashn.ai/v1/credits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "fashn.get_prediction_status",
+   "name": "Get prediction status",
+   "description": "Poll for the status of a specific prediction using its ID. Use this endpoint to track prediction progress and retrieve results. **Status States:** - `starting` - Prediction is being initialized - `in_queue` - Prediction is waiting to be processed - `processing` - Model is actively generating your result - `completed` - Generation finished successfully, output available - `failed` - Generation fail",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique prediction ID returned from the /v1/run endpoint"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.fashn.ai/v1/status/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "fashn.run_agent_images",
+   "name": "Make images with the fashn agent",
+   "description": "Send a plain-language prompt and up to 6 images. The FASHN Agent plans the steps (try-on, product-to-model, model creation and swap, edits, background changes, packshots, upscaling and background removal), runs them, and returns every image it made. The request stays open until the run ends, which can take several minutes. For long runs, use `POST /v1/agent/images/run` and poll `GET /v1/agent/stat",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "What you want, in plain language. Refer to the images by their position (\"the first image\") or by what they show. The Agent never asks a question back; it makes the best guess that fits."
+     },
+     "images": {
+      "type": "array",
+      "description": "Up to 6 images, in the order the prompt refers to them. JPEG, PNG or WebP, at most 10 MB each as base64."
+     },
+     "mask": {
+      "type": "string",
+      "description": "Limits an edit to one area of the image. A black and white image of the same size as the image, white where the image may change and black where it should stay, as an HTTP or HTTPS URL with a public domain name or a base64 image data URI (at most 10 MB). Requires exactly one image in `images`. Pixels next to the area can change slightly so the edit blends in. The result keeps the image's proportio"
+     },
+     "aspect_ratio": {
+      "type": "string",
+      "description": "Aspect ratio of the generated images. An aspect ratio asked for in the prompt takes precedence. By default the Agent chooses; an edit keeps the edited image's frame.",
+      "enum": [
+       "1:1",
+       "2:3",
+       "3:2",
+       "3:4",
+       "4:3",
+       "4:5",
+       "5:4",
+       "9:16",
+       "16:9",
+       "21:9"
+      ]
+     },
+     "resolution": {
+      "type": "string",
+      "description": "Output resolution tier, about 1, 4, 9 or 16 megapixels. A size asked for in the prompt takes precedence. Some images are made and billed at `2k` when `3k` or `4k` is requested.",
+      "enum": [
+       "1k",
+       "2k",
+       "3k",
+       "4k"
+      ]
+     },
+     "output_format": {
+      "type": "string",
+      "description": "Format of every image the Agent makes, intermediate ones included. A JPEG cannot be transparent, so with `jpeg` the Agent does not remove backgrounds to transparency; it puts the subject on a plain white background instead.",
+      "enum": [
+       "png",
+       "jpeg"
+      ]
+     },
+     "return_base64": {
+      "type": "boolean",
+      "description": "Return every image in `results` as a base64 data URI instead of a CDN URL. The images are still stored on the CDN for three days."
+     },
+     "max_steps": {
+      "type": "integer",
+      "description": "The most steps the Agent can take. A step is one round in which the Agent decides what to do next: it can start several operations at once, inspect the images made so far, or finish. Fewer steps make a request faster; more leave the Agent room to check its images and redo one that came out wrong. With `1`, the generations the Agent starts in its only step run at the same time and the request ends "
+     }
+    },
+    "required": [
+     "prompt"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.fashn.ai/v1/agent/images",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt",
+     "images",
+     "mask",
+     "aspect_ratio",
+     "resolution",
+     "output_format",
+     "return_base64",
+     "max_steps"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "fashn.run_agent_videos",
+   "name": "Make videos with the fashn agent",
+   "description": "Send a plain-language prompt and up to 6 images, used as a start frame, start and end frames, or references. The FASHN Agent makes up to 8 videos and returns them as MP4 links. Videos take minutes, so most callers use `POST /v1/agent/videos/run` and poll `GET /v1/agent/status/{id}`. You pay only for the videos the Agent makes: per second of video, 1 credit at `480p`, 2 at `720p` and 4 at `1080p`, ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "What you want, in plain language. Describe the motion, the camera and the scene, and refer to the images by their position or by what they show."
+     },
+     "images": {
+      "type": "array",
+      "description": "Up to 6 images, in the order the prompt refers to them. JPEG, PNG or WebP, at most 10 MB each as base64."
+     },
+     "duration": {
+      "type": "integer",
+      "description": "Length of each video in seconds. A duration asked for in the prompt takes precedence."
+     },
+     "resolution": {
+      "type": "string",
+      "description": "Output resolution of each video. A resolution asked for in the prompt takes precedence.",
+      "enum": [
+       "480p",
+       "720p",
+       "1080p"
+      ]
+     },
+     "aspect_ratio": {
+      "type": "string",
+      "description": "Aspect ratio of a video made without a start image. A video that starts from an image keeps that image's frame. By default the Agent chooses.",
+      "enum": [
+       "16:9",
+       "9:16",
+       "4:3",
+       "3:4",
+       "1:1"
+      ]
+     },
+     "audio": {
+      "type": "boolean",
+      "description": "`true` adds sound to every video and `false` makes silent videos. By default the Agent adds sound only when the prompt asks for it."
+     },
+     "max_steps": {
+      "type": "integer",
+      "description": "The most steps the Agent can take. A step is one round in which the Agent decides what to do next: it can start several videos at once, or finish. Fewer steps make a request faster; more leave the Agent room to retry a video that failed. With `1`, the videos the Agent starts in its only step run at the same time and the request ends as soon as they finish: the Agent cannot retry a failed one or st"
+     }
+    },
+    "required": [
+     "prompt"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.fashn.ai/v1/agent/videos",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt",
+     "images",
+     "duration",
+     "resolution",
+     "aspect_ratio",
+     "audio",
+     "max_steps"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "fashn.start_agent_images_run",
+   "name": "Start an agent image run",
+   "description": "Starts the same run as `POST /v1/agent/images` and returns its ID right away. Poll `GET /v1/agent/status/{id}` until `status` is `completed` or `failed`, or pass `webhook_url` to receive the result.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "webhook_url": {
+      "type": "string",
+      "description": "Optional URL that receives the run's result when it ends, with the same body as `GET /v1/agent/status/{id}`. See https://docs.fashn.ai/api-overview/webhooks."
+     },
+     "prompt": {
+      "type": "string",
+      "description": "What you want, in plain language. Refer to the images by their position (\"the first image\") or by what they show. The Agent never asks a question back; it makes the best guess that fits."
+     },
+     "images": {
+      "type": "array",
+      "description": "Up to 6 images, in the order the prompt refers to them. JPEG, PNG or WebP, at most 10 MB each as base64."
+     },
+     "mask": {
+      "type": "string",
+      "description": "Limits an edit to one area of the image. A black and white image of the same size as the image, white where the image may change and black where it should stay, as an HTTP or HTTPS URL with a public domain name or a base64 image data URI (at most 10 MB). Requires exactly one image in `images`. Pixels next to the area can change slightly so the edit blends in. The result keeps the image's proportio"
+     },
+     "aspect_ratio": {
+      "type": "string",
+      "description": "Aspect ratio of the generated images. An aspect ratio asked for in the prompt takes precedence. By default the Agent chooses; an edit keeps the edited image's frame.",
+      "enum": [
+       "1:1",
+       "2:3",
+       "3:2",
+       "3:4",
+       "4:3",
+       "4:5",
+       "5:4",
+       "9:16",
+       "16:9",
+       "21:9"
+      ]
+     },
+     "resolution": {
+      "type": "string",
+      "description": "Output resolution tier, about 1, 4, 9 or 16 megapixels. A size asked for in the prompt takes precedence. Some images are made and billed at `2k` when `3k` or `4k` is requested.",
+      "enum": [
+       "1k",
+       "2k",
+       "3k",
+       "4k"
+      ]
+     },
+     "output_format": {
+      "type": "string",
+      "description": "Format of every image the Agent makes, intermediate ones included. A JPEG cannot be transparent, so with `jpeg` the Agent does not remove backgrounds to transparency; it puts the subject on a plain white background instead.",
+      "enum": [
+       "png",
+       "jpeg"
+      ]
+     },
+     "return_base64": {
+      "type": "boolean",
+      "description": "Return every image in `results` as a base64 data URI instead of a CDN URL. The images are still stored on the CDN for three days."
+     },
+     "max_steps": {
+      "type": "integer",
+      "description": "The most steps the Agent can take. A step is one round in which the Agent decides what to do next: it can start several operations at once, inspect the images made so far, or finish. Fewer steps make a request faster; more leave the Agent room to check its images and redo one that came out wrong. With `1`, the generations the Agent starts in its only step run at the same time and the request ends "
+     }
+    },
+    "required": [
+     "prompt"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.fashn.ai/v1/agent/images/run",
+    "path": [],
+    "query": [
+     "webhook_url"
+    ],
+    "header": [],
+    "body": [
+     "prompt",
+     "images",
+     "mask",
+     "aspect_ratio",
+     "resolution",
+     "output_format",
+     "return_base64",
+     "max_steps"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "fashn.start_agent_videos_run",
+   "name": "Start an agent video run",
+   "description": "Starts the same run as `POST /v1/agent/videos` and returns its ID right away. Poll `GET /v1/agent/status/{id}` until `status` is `completed` or `failed`, or pass `webhook_url` to receive the result.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "webhook_url": {
+      "type": "string",
+      "description": "Optional URL that receives the run's result when it ends, with the same body as `GET /v1/agent/status/{id}`. See https://docs.fashn.ai/api-overview/webhooks."
+     },
+     "prompt": {
+      "type": "string",
+      "description": "What you want, in plain language. Describe the motion, the camera and the scene, and refer to the images by their position or by what they show."
+     },
+     "images": {
+      "type": "array",
+      "description": "Up to 6 images, in the order the prompt refers to them. JPEG, PNG or WebP, at most 10 MB each as base64."
+     },
+     "duration": {
+      "type": "integer",
+      "description": "Length of each video in seconds. A duration asked for in the prompt takes precedence."
+     },
+     "resolution": {
+      "type": "string",
+      "description": "Output resolution of each video. A resolution asked for in the prompt takes precedence.",
+      "enum": [
+       "480p",
+       "720p",
+       "1080p"
+      ]
+     },
+     "aspect_ratio": {
+      "type": "string",
+      "description": "Aspect ratio of a video made without a start image. A video that starts from an image keeps that image's frame. By default the Agent chooses.",
+      "enum": [
+       "16:9",
+       "9:16",
+       "4:3",
+       "3:4",
+       "1:1"
+      ]
+     },
+     "audio": {
+      "type": "boolean",
+      "description": "`true` adds sound to every video and `false` makes silent videos. By default the Agent adds sound only when the prompt asks for it."
+     },
+     "max_steps": {
+      "type": "integer",
+      "description": "The most steps the Agent can take. A step is one round in which the Agent decides what to do next: it can start several videos at once, or finish. Fewer steps make a request faster; more leave the Agent room to retry a video that failed. With `1`, the videos the Agent starts in its only step run at the same time and the request ends as soon as they finish: the Agent cannot retry a failed one or st"
+     }
+    },
+    "required": [
+     "prompt"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.fashn.ai/v1/agent/videos/run",
+    "path": [],
+    "query": [
+     "webhook_url"
+    ],
+    "header": [],
+    "body": [
+     "prompt",
+     "images",
+     "duration",
+     "resolution",
+     "aspect_ratio",
+     "audio",
+     "max_steps"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

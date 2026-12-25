@@ -1,0 +1,67 @@
+-- Labs64 NetLicensing — every call this API accepts, as data.
+--
+-- GENERATED from https://api.apis.guru/v2/specs/netlicensing.io/2.x/openapi.json
+-- APIs.guru's mirror of netlicensing.io, matched on netlicensing.io. A mirror lags the vendor.
+-- 40 operations · do not edit
+--
+-- The credential is never in here. `auth.env` names an environment variable; the value
+-- stays in the environment, which is what makes this file safe to publish.
+return {
+  provider = "netlicensing",
+  name = "Labs64 NetLicensing",
+  base = "https://go.netlicensing.io",
+  docs = "https://nango.dev/docs/api-integrations/netlicensing",
+  auth = {
+    kind = "key",
+    header = "authorization",
+    format = "Basic {token})}",
+    env = "NETLICENSING_API_KEY",
+    user_env = nil,
+    pass_env = nil,
+    param = nil,
+  },
+  config = {},
+  headers = {},
+  operations = {
+    ["netlicensing.create_license"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/license", body = {"active", "currency", "hidden", "licenseTemplateNumber", "licenseeNumber", "name", "number", "parentfeature", "price", "quantity", "startDate", "timeVolume", "timeVolumePeriod", "usedQuantity"} },
+    ["netlicensing.create_license_template"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/licensetemplate", body = {"active", "automatic", "currency", "hidden", "hideLicenses", "licenseType", "maxSessions", "name", "number", "price", "productModuleNumber", "quantity", "quota", "timeVolume", "timeVolumePeriod"} },
+    ["netlicensing.create_licensee"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/licensee", body = {"active", "markedForTransfer", "name", "number", "productNumber"} },
+    ["netlicensing.create_product"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/product", body = {"active", "description", "licenseeAutoCreate", "licensingInfo", "name", "number", "vatMode", "version"} },
+    ["netlicensing.create_product_module"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/productmodule", body = {"active", "licenseTemplate", "licensingModel", "maxCheckoutValidity", "name", "nodeSecretMode", "number", "productNumber", "redThreshold", "yellowThreshold"} },
+    ["netlicensing.create_token"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/token", body = {"action", "apiKeyRole", "cancelURL", "cancelURLTitle", "licenseTemplateNumber", "licenseeNumber", "predefinedShoppingItem", "privateKey", "productNumber", "successURL", "successURLTitle", "tokenType", "type"} },
+    ["netlicensing.create_transaction"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/transaction", body = {"active", "dateClosed", "dateCreated", "licenseeNumber", "number", "paymentMethod", "source", "status"} },
+    ["netlicensing.delete_license"] = { method = "DELETE", url = "https://go.netlicensing.io/core/v2/rest/license/{licenseNumber}", path = {"licenseNumber"} },
+    ["netlicensing.delete_license_template"] = { method = "DELETE", url = "https://go.netlicensing.io/core/v2/rest/licensetemplate/{licenseTemplateNumber}", path = {"licenseTemplateNumber"}, query = {"forceCascade"} },
+    ["netlicensing.delete_licensee"] = { method = "DELETE", url = "https://go.netlicensing.io/core/v2/rest/licensee/{licenseeNumber}", path = {"licenseeNumber"}, query = {"forceCascade"} },
+    ["netlicensing.delete_product"] = { method = "DELETE", url = "https://go.netlicensing.io/core/v2/rest/product/{productNumber}", path = {"productNumber"}, query = {"forceCascade"} },
+    ["netlicensing.delete_product_module"] = { method = "DELETE", url = "https://go.netlicensing.io/core/v2/rest/productmodule/{productModuleNumber}", path = {"productModuleNumber"}, query = {"forceCascade"} },
+    ["netlicensing.delete_token"] = { method = "DELETE", url = "https://go.netlicensing.io/core/v2/rest/token/{tokenNumber}", path = {"tokenNumber"} },
+    ["netlicensing.get_license"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/license/{licenseNumber}", path = {"licenseNumber"} },
+    ["netlicensing.get_license_template"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/licensetemplate/{licenseTemplateNumber}", path = {"licenseTemplateNumber"} },
+    ["netlicensing.get_licensee"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/licensee/{licenseeNumber}", path = {"licenseeNumber"} },
+    ["netlicensing.get_payment_method"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/paymentmethod/{paymentMethodNumber}", path = {"paymentMethodNumber"} },
+    ["netlicensing.get_product_module"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/productmodule/{productModuleNumber}", path = {"productModuleNumber"} },
+    ["netlicensing.get_token"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/token/{tokenNumber}", path = {"tokenNumber"} },
+    ["netlicensing.get_transaction"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/transaction/{transactionNumber}", path = {"transactionNumber"} },
+    ["netlicensing.license_types"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/utility/licenseTypes" },
+    ["netlicensing.licensing_models"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/utility/licensingModels" },
+    ["netlicensing.list_license_templates"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/licensetemplate" },
+    ["netlicensing.list_licensees"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/licensee" },
+    ["netlicensing.list_licenses"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/license" },
+    ["netlicensing.list_payment_methods"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/paymentmethod" },
+    ["netlicensing.list_product_modules"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/productmodule" },
+    ["netlicensing.list_products"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/product" },
+    ["netlicensing.list_tokens"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/token" },
+    ["netlicensing.list_transactions"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/transaction" },
+    ["netlicensing.product_number"] = { method = "GET", url = "https://go.netlicensing.io/core/v2/rest/product/{productNumber}", path = {"productNumber"} },
+    ["netlicensing.transfer_licenses"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/licensee/{licenseeNumber}/transfer", path = {"licenseeNumber"}, body = {"sourceLicenseeNumber"} },
+    ["netlicensing.update_license"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/license/{licenseNumber}", path = {"licenseNumber"}, body = {"active", "currency", "hidden", "name", "number", "parentfeature", "price", "quantity", "startDate", "timeVolume", "timeVolumePeriod", "usedQuantity"} },
+    ["netlicensing.update_license_template"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/licensetemplate/{licenseTemplateNumber}", path = {"licenseTemplateNumber"}, body = {"active", "automatic", "currency", "hidden", "hideLicenses", "licenseType", "maxSessions", "name", "number", "price", "quantity", "quota", "timeVolume", "timeVolumePeriod"} },
+    ["netlicensing.update_licensee"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/licensee/{licenseeNumber}", path = {"licenseeNumber"}, body = {"active", "markedForTransfer", "name", "number"} },
+    ["netlicensing.update_payment_method"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/paymentmethod/{paymentMethodNumber}", path = {"paymentMethodNumber"}, body = {"active", "paypal.subject"} },
+    ["netlicensing.update_product"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/product/{productNumber}", path = {"productNumber"}, body = {"active", "description", "licenseeAutoCreate", "licensingInfo", "name", "number", "vatMode", "version"} },
+    ["netlicensing.update_product_module"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/productmodule/{productModuleNumber}", path = {"productModuleNumber"}, body = {"active", "licenseTemplate", "licensingModel", "maxCheckoutValidity", "name", "nodeSecretMode", "number", "redThreshold", "yellowThreshold"} },
+    ["netlicensing.update_transaction"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/transaction/{transactionNumber}", path = {"transactionNumber"}, body = {"active", "dateClosed", "dateCreated", "number", "paymentMethod", "source", "status"} },
+    ["netlicensing.validate_licensee"] = { method = "POST", url = "https://go.netlicensing.io/core/v2/rest/licensee/{licenseeNumber}/validate", path = {"licenseeNumber"}, body = {"action", "licenseeName", "nodeSecret", "productModuleNumber", "productNumber", "sessionId"} },
+  },
+}

@@ -1,0 +1,65 @@
+-- Mapulus — every call this API accepts, as data.
+--
+-- GENERATED from https://developer.mapulus.com/v1/openapi.json
+-- Published on the vendor's own documentation site (https://developer.mapulus.com).
+-- 38 operations · do not edit
+--
+-- The credential is never in here. `auth.env` names an environment variable; the value
+-- stays in the environment, which is what makes this file safe to publish.
+return {
+  provider = "mapulus",
+  name = "Mapulus",
+  base = "https://api.mapulus.com",
+  docs = "https://nango.dev/docs/api-integrations/mapulus",
+  auth = {
+    kind = "key",
+    header = "authorization",
+    format = "Bearer {token}",
+    env = "MAPULUS_API_KEY",
+    user_env = nil,
+    pass_env = nil,
+    param = nil,
+  },
+  config = {},
+  headers = {},
+  operations = {
+    ["mapulus.boundaries_geojson_batch_v1_data_boundaries_geojson_post"] = { method = "POST", url = "https://api.mapulus.com/v1/data/boundaries/geojson", body = {"boundary_ids", "simplify"} },
+    ["mapulus.boundaries_geojson_by_type_v1_data_boundaries_boundary_type_geojson_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/boundaries/{boundary_type}/geojson", path = {"boundary_type"}, query = {"simplify", "state", "contained_by", "intersects", "search", "code_prefix", "limit"} },
+    ["mapulus.boundaries_list_v1_data_boundaries_boundary_type_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/boundaries/{boundary_type}", path = {"boundary_type"}, query = {"contained_by", "search", "code_prefix", "limit", "offset"} },
+    ["mapulus.boundaries_lookup_v1_data_boundaries_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/boundaries", query = {"lat", "lng", "types"} },
+    ["mapulus.boundaries_search_v1_data_boundaries_search_post"] = { method = "POST", url = "https://api.mapulus.com/v1/data/boundaries/search", body = {"locations"} },
+    ["mapulus.boundaries_types_v1_data_boundaries_types_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/boundaries/types" },
+    ["mapulus.boundary_detail_v1_data_boundaries_boundary_type_code_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/boundaries/{boundary_type}/{code}", path = {"boundary_type", "code"} },
+    ["mapulus.boundary_geojson_single_v1_data_boundaries_boundary_type_code_geojson_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/boundaries/{boundary_type}/{code}/geojson", path = {"boundary_type", "code"}, query = {"simplify"} },
+    ["mapulus.create_targeting_job_v1_data_targeting_meta_jobs_post"] = { method = "POST", url = "https://api.mapulus.com/v1/data/targeting/meta/jobs", query = {"boundary_id", "radius_unit", "mode"} },
+    ["mapulus.delete_v1_studio_bookings_id"] = { method = "DELETE", url = "https://api.mapulus.com/v1/studio/bookings/{id}", path = {"id"} },
+    ["mapulus.delete_v1_studio_locations_id"] = { method = "DELETE", url = "https://api.mapulus.com/v1/studio/locations/{id}", path = {"id"} },
+    ["mapulus.demographics_derived_endpoint_v1_data_demographics_derived_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/demographics/derived" },
+    ["mapulus.demographics_field_detail_endpoint_v1_data_demographics_fields_api_path_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/demographics/fields/{api_path}", path = {"api_path"} },
+    ["mapulus.demographics_fields_endpoint_v1_data_demographics_fields_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/demographics/fields", query = {"topic", "search", "limit", "offset"} },
+    ["mapulus.demographics_topics_endpoint_v1_data_demographics_topics_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/demographics/topics" },
+    ["mapulus.demographics_unified_get_v1_data_demographics_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/demographics", query = {"lat", "lng", "boundary_id", "boundary_type", "topics", "fields", "census_year", "sex", "age_min", "age_max", "aggregate", "contained_by", "filter", "sort", "limit", "offset"} },
+    ["mapulus.demographics_unified_post_v1_data_demographics_post"] = { method = "POST", url = "https://api.mapulus.com/v1/data/demographics", body = {"geometry", "boundary_type", "fields", "topics", "census_year", "sex", "age_min", "age_max", "aggregate", "limit", "offset"} },
+    ["mapulus.enrich_endpoint_v1_data_enrich_post"] = { method = "POST", url = "https://api.mapulus.com/v1/data/enrich", body = {"locations", "resolve", "enrich", "output_boundary"} },
+    ["mapulus.get_tile_v1_tiles_layer_z_x_y_pbf_get"] = { method = "GET", url = "https://api.mapulus.com/v1/tiles/{layer}/{z}/{x}/{y}.pbf", path = {"layer", "z", "x", "y"} },
+    ["mapulus.get_v1_studio_bookings"] = { method = "GET", url = "https://api.mapulus.com/v1/studio/bookings", query = {"map_id", "status", "external_id", "location_id", "starts_after", "starts_before", "ends_after", "ends_before", "page", "per_page"} },
+    ["mapulus.get_v1_studio_bookings_id"] = { method = "GET", url = "https://api.mapulus.com/v1/studio/bookings/{id}", path = {"id"} },
+    ["mapulus.get_v1_studio_locations"] = { method = "GET", url = "https://api.mapulus.com/v1/studio/locations", query = {"map_id", "layer_id", "external_id", "nearest[lat]", "nearest[lon]", "nearest[address]", "nearest[sort_by]", "nearest[profile]", "nearest[live_traffic]", "nearest[limit]"} },
+    ["mapulus.get_v1_studio_locations_id"] = { method = "GET", url = "https://api.mapulus.com/v1/studio/locations/{id}", path = {"id"} },
+    ["mapulus.get_v1_studio_maps"] = { method = "GET", url = "https://api.mapulus.com/v1/studio/maps", query = {"expand[]"} },
+    ["mapulus.get_v1_studio_maps_id"] = { method = "GET", url = "https://api.mapulus.com/v1/studio/maps/{id}", path = {"id"}, query = {"expand[]"} },
+    ["mapulus.health_v1_data_health_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/health" },
+    ["mapulus.incidents_detail_endpoint_v1_data_incidents_incident_id_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/incidents/{incident_id}", path = {"incident_id"} },
+    ["mapulus.incidents_list_endpoint_v1_data_incidents_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/incidents", query = {"type", "event_type", "event_subtype", "status", "state", "severity", "source", "boundary_id", "lat", "lng", "radius_km", "since", "until", "ends_after", "ends_before", "detail", "sort", "limit", "offset"} },
+    ["mapulus.incidents_search_endpoint_v1_data_incidents_search_post"] = { method = "POST", url = "https://api.mapulus.com/v1/data/incidents/search", body = {"geometry", "type", "event_type", "event_subtype", "status", "severity", "source", "state", "since", "until", "ends_after", "ends_before", "detail", "sort", "limit", "offset"} },
+    ["mapulus.incidents_sources_endpoint_v1_data_incidents_sources_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/incidents/sources" },
+    ["mapulus.incidents_summary_endpoint_v1_data_incidents_summary_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/incidents/summary", query = {"type", "event_type", "event_subtype", "status", "state", "severity", "source", "boundary_id", "lat", "lng", "radius_km", "since", "until", "ends_after", "ends_before"} },
+    ["mapulus.meta_targeting_endpoint_v1_data_targeting_meta_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/targeting/meta", query = {"boundary_id", "radius_unit", "mode", "format", "nocache"} },
+    ["mapulus.post_v1_studio_bookings_batch"] = { method = "POST", url = "https://api.mapulus.com/v1/studio/bookings/batch", body = {"map_id", "dry_run", "group_ids", "group_names", "managed_by_group_id", "bookings"} },
+    ["mapulus.post_v1_studio_locations"] = { method = "POST", url = "https://api.mapulus.com/v1/studio/locations", body = {"object", "lat", "lon", "label", "title", "address", "external_id", "travel_contour", "contour_mode", "contour_metric", "contour_style", "contour_minutes", "layer_id", "create_or_update_custom_attributes", "custom_attributes"} },
+    ["mapulus.put_v1_studio_bookings_id"] = { method = "PUT", url = "https://api.mapulus.com/v1/studio/bookings/{id}", path = {"id"}, body = {"status", "starts_at", "ends_at", "time_zone", "all_day"} },
+    ["mapulus.put_v1_studio_locations_id"] = { method = "PUT", url = "https://api.mapulus.com/v1/studio/locations/{id}", path = {"id"}, body = {"object", "lat", "lon", "label", "title", "address", "external_id", "travel_contour", "contour_mode", "contour_metric", "contour_style", "contour_minutes", "layer_id", "create_or_update_custom_attributes", "custom_attributes"} },
+    ["mapulus.sync_health_v1_data_health_sync_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/health/sync", query = {"source"} },
+    ["mapulus.targeting_job_status_v1_data_targeting_meta_jobs_job_id_get"] = { method = "GET", url = "https://api.mapulus.com/v1/data/targeting/meta/jobs/{job_id}", path = {"job_id"} },
+  },
+}

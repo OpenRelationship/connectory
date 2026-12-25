@@ -1,0 +1,602 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "pinheat",
+ "source": "https://pinheat.com/openapi.json",
+ "operations": [
+  {
+   "slug": "pinheat.check_ai_answers",
+   "name": "Ask chat gpt, gemini and google ai mode a customer's question",
+   "description": "Costs 30 points, 10 per assistant; one that fails is refunded. The scan must be yours. Answers take 15 to 40 seconds: read them with `getAiAnswers`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Scan id."
+     },
+     "question": {
+      "type": "string",
+      "description": "Default: best in ."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://pinheat.com/api/v1/scans/{id}/ai",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "question"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.check_review_pace",
+   "name": "Fetch review pace",
+   "description": "Reads the newest 50 Google reviews of the business and up to 3 map leaders, plus each profile's description, services, attributes, review topics and latest post. Costs 10 points per business fetched; one read in the last 7 days is free. The scan must be yours and finished. Rows fill in within about 2 minutes: read them with `getReviewPace`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Scan id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://pinheat.com/api/v1/scans/{id}/reviews",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.create_schedule",
+   "name": "Repeat one of your scans every week or month",
+   "description": "Each run costs the scan's points when it starts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "scan_id": {
+      "type": "string",
+      "description": "One of your own scans."
+     },
+     "every": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "week",
+       "month"
+      ]
+     }
+    },
+    "required": [
+     "every",
+     "scan_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://pinheat.com/api/v1/schedules",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "scan_id",
+     "every"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.delete_schedule",
+   "name": "Delete a schedule",
+   "description": "Delete a schedule",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Schedule id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://pinheat.com/api/v1/schedules/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.find_business",
+   "name": "Find a business on google maps",
+   "description": "Free, up to 300 lookups a day per account. Pass one of the returned objects, unchanged, as `place` when you start a scan.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Business name and city."
+     },
+     "country": {
+      "type": "string",
+      "description": "Two-letter country code.",
+      "enum": [
+       "US",
+       "GB",
+       "CA",
+       "AU",
+       "NZ",
+       "IE",
+       "IN",
+       "SG",
+       "PH",
+       "MY",
+       "ID",
+       "AE"
+      ]
+     }
+    },
+    "required": [
+     "country",
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://pinheat.com/api/v1/places",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "query",
+     "country"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.find_prospects",
+   "name": "List up to 100 businesses for a trade in an area",
+   "description": "Costs 10 points. Saved to your account: read it with `getProspects`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "keyword": {
+      "type": "string",
+      "description": "A kind of business."
+     },
+     "area": {
+      "type": "string",
+      "description": "A city or area."
+     },
+     "country": {
+      "type": "string",
+      "description": "Two-letter country code.",
+      "enum": [
+       "US",
+       "GB",
+       "CA",
+       "AU",
+       "NZ",
+       "IE",
+       "IN",
+       "SG",
+       "PH",
+       "MY",
+       "ID",
+       "AE"
+      ]
+     }
+    },
+    "required": [
+     "area",
+     "country",
+     "keyword"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://pinheat.com/api/v1/prospects",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "keyword",
+     "area",
+     "country"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.get_account",
+   "name": "Your email and points balance",
+   "description": "Your email and points balance",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/account",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.get_ai_answers",
+   "name": "Read the newest ai answer check",
+   "description": "Read the newest AI answer check",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Scan id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/scans/{id}/ai",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.get_prospects",
+   "name": "Read a prospect list",
+   "description": "Read a prospect list",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Prospect list id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/prospects/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.get_review_pace",
+   "name": "Read review pace",
+   "description": "Read review pace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Scan id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/scans/{id}/reviews",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.get_scan",
+   "name": "Read a scan: rank at every grid point",
+   "description": "Read a scan: rank at every grid point",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Scan id."
+     },
+     "top": {
+      "type": "integer",
+      "description": "How many businesses to list at each point. 20 works for scans started since 2026-12-24; older ones kept the top 3.",
+      "enum": [
+       3,
+       20
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/scans/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "top"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.get_scan_csv",
+   "name": "A scan as csv, one row per grid point",
+   "description": "A scan as CSV, one row per grid point",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Scan id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/scans/{id}/csv",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.list_scans",
+   "name": "Your 50 newest scans",
+   "description": "Your 50 newest scans",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/scans",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.list_schedules",
+   "name": "Your repeating scans",
+   "description": "Your repeating scans",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://pinheat.com/api/v1/schedules",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.start_scan",
+   "name": "Start a geo grid scan",
+   "description": "Costs grid \u00d7 grid points, less the ones in `skip`, taken when the scan starts. Finishes in 1 to 5 minutes: read it with `getScan`, or send `wait` and repeat the request until it answers 200. Send either `place` or `business` with `country`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "place": {
+      "type": "object",
+      "description": "A business on Google Maps. May carry more profile fields (photos, website, categories); send it back unchanged."
+     },
+     "business": {
+      "type": "string",
+      "description": "Instead of `place`: a name with its address, a Google Maps link, a Place ID or a CID. 404 when nothing matches, 409 when several do; neither is charged."
+     },
+     "country": {
+      "type": "string",
+      "description": "Two-letter country code.",
+      "enum": [
+       "US",
+       "GB",
+       "CA",
+       "AU",
+       "NZ",
+       "IE",
+       "IN",
+       "SG",
+       "PH",
+       "MY",
+       "ID",
+       "AE"
+      ]
+     },
+     "keyword": {
+      "type": "string",
+      "description": "The Google Maps search to check."
+     },
+     "grid": {
+      "type": "integer",
+      "description": "Points per side. A scan costs grid \u00d7 grid points.",
+      "enum": [
+       3,
+       5,
+       7,
+       9,
+       11,
+       13,
+       15
+      ]
+     },
+     "spacing_km": {
+      "type": "number",
+      "description": "Distance between grid points, in km.",
+      "enum": [
+       0.5,
+       1,
+       2,
+       3,
+       5
+      ]
+     },
+     "center": {
+      "type": "object",
+      "description": "Centre of the grid when it is not the business's pin, within 300 km of it."
+     },
+     "skip": {
+      "type": "array",
+      "description": "Grid points to leave out, by position: 0 is the north-west corner, row by row, as in a scan's `points`. Not searched, not charged. Not the centre, and at least 5 points stay."
+     },
+     "wait": {
+      "type": "integer",
+      "description": "Seconds to wait for the result: 200 with `summary` when it is done in time, else 503."
+     },
+     "reuse_days": {
+      "type": "integer",
+      "description": "Answer with your own scan of the same business, keyword, grid, spacing, centre and skipped points from the last so many days, at no cost, instead of a new one. At least 1 with `wait`."
+     }
+    },
+    "required": [
+     "grid",
+     "keyword",
+     "spacing_km"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://pinheat.com/api/v1/scans",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "place",
+     "business",
+     "country",
+     "keyword",
+     "grid",
+     "spacing_km",
+     "center",
+     "skip",
+     "wait",
+     "reuse_days"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pinheat.update_schedule",
+   "name": "Pause, resume, change how often it runs or which runs are emailed to you",
+   "description": "Pause, resume, change how often it runs or which runs are emailed to you",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Schedule id."
+     },
+     "active": {
+      "type": "boolean",
+      "description": "false pauses it."
+     },
+     "every": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "week",
+       "month"
+      ]
+     },
+     "mail": {
+      "type": "string",
+      "description": "Which runs are emailed to you: every one, those where ranks dropped, the listing changed or points run short, or none.",
+      "enum": [
+       "every",
+       "drop",
+       "off"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://pinheat.com/api/v1/schedules/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "active",
+     "every",
+     "mail"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

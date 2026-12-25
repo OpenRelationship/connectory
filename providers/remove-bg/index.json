@@ -1,0 +1,195 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "remove-bg",
+ "source": "https://api.apis.guru/v2/specs/remove.bg/1.0.0/openapi.json",
+ "operations": [
+  {
+   "slug": "remove-bg.get_account",
+   "name": "Fetch credit balance and free api calls",
+   "description": "Get the current credit balance and number of free API calls. Notes: * Balance changes may be delayed by several seconds. To locally keep track of your credit balance, you should therefore only call this endpoint initially (or e.g. when the user manually triggers a refresh), then use the `X-Credits-Charged` response header returned with each image processing response to adjust the local balance. * ",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.remove.bg/v1.0/account",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "remove-bg.post_improve",
+   "name": "Remove bg post improve",
+   "description": "Submit an image to the remove.bg Improvement program * Contribute an image that remove.bg is currently not able to remove the background from properly * Help us make remove.bg better * Get better results for similiar images in the future Notes: * By submitting images through the API you agree to the Improvement Program Conditions * File size: up to 12MB * up to 100 files per day. Higher Rate Limit",
+   "input": {
+    "type": "object",
+    "properties": {
+     "image_file_b64": {
+      "type": "string",
+      "description": "Source image file (base64-encoded string). (If this parameter is present, the other image source parameters must be empty.)"
+     },
+     "image_filename": {
+      "type": "string",
+      "description": "Filename of the image, if not provided it will be autodetected form the submitted data."
+     },
+     "image_url": {
+      "type": "string",
+      "description": "Source image URL. (If this parameter is present, the other image source parameters must be empty.)"
+     },
+     "tag": {
+      "type": "string",
+      "description": "Images with the same tag are grouped together."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.remove.bg/v1.0/improve",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "image_file_b64",
+     "image_filename",
+     "image_url",
+     "tag"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "remove-bg.post_removebg",
+   "name": "Remove the background of an image",
+   "description": "Removes the background of a JPG/PNG image. * File size: up to 12 MB * Image source: File upload (binary or as base64 encoded string) or download from URL * Image Content: Any photo with a foreground [(e.g. people, products, animals, cars, etc.)](/supported-images) * Output resolutions available: Preview (up to 0.25 megapixels), Full (up to 25 megapixels) Requires either an API Key to be provided i",
+   "input": {
+    "type": "object",
+    "properties": {
+     "add_shadow": {
+      "type": "boolean",
+      "description": "Whether to add an artificial shadow to the result (default: false). NOTE: Adding shadows is currently only supported for car photos. Other subjects are returned without shadow, even if set to true (this might change in the future)."
+     },
+     "bg_color": {
+      "type": "string",
+      "description": "Adds a solid color background. Can be a hex color code (e.g. 81d4fa, fff) or a color name (e.g. green). For semi-transparency, 4-/8-digit hex codes are also supported (e.g. 81d4fa77). (If this parameter is present, the other bg_ parameters must be empty.)"
+     },
+     "bg_image_url": {
+      "type": "string",
+      "description": "Adds a background image from a URL. The image is centered and resized to fill the canvas while preserving the aspect ratio, unless it already has the exact same dimensions as the foreground image. (If this parameter is present, the other bg_ parameters must be empty.)"
+     },
+     "channels": {
+      "type": "string",
+      "description": "Request either the finalized image (\"rgba\", default) or an alpha mask (\"alpha\"). Note: Since remove.bg also applies RGB color corrections on edges, using only the alpha mask often leads to a lower final image quality. Therefore \"rgba\" is recommended.",
+      "enum": [
+       "rgba",
+       "alpha"
+      ]
+     },
+     "crop": {
+      "type": "boolean",
+      "description": "Whether to crop off all empty regions (default: false). Note that cropping has no effect on the amount of charged credits."
+     },
+     "crop_margin": {
+      "type": "string",
+      "description": "Adds a margin around the cropped subject (default: 0). Can be an absolute value (e.g. \"30px\") or relative to the subject size (e.g. \"10%\"). Can be a single value (all sides), two values (top/bottom and left/right) or four values (top, right, bottom, left). This parameter only has an effect when \"crop=true\". The maximum margin that can be added on each side is 50% of the subject dimensions or 500 p"
+     },
+     "format": {
+      "type": "string",
+      "description": "Result image format: \"auto\" = Use PNG format if transparent regions exist, otherwise use JPG format (default), \"png\" = PNG format with alpha transparency, \"jpg\" = JPG format, no transparency, \"zip\" = ZIP format, contains color image and alpha matte image, supports transparency (recommended).",
+      "enum": [
+       "auto",
+       "png",
+       "jpg",
+       "zip"
+      ]
+     },
+     "image_file_b64": {
+      "type": "string",
+      "description": "Source image file (base64-encoded string). (If this parameter is present, the other image source parameters must be empty.)"
+     },
+     "image_url": {
+      "type": "string",
+      "description": "Source image URL. (If this parameter is present, the other image source parameters must be empty.)"
+     },
+     "position": {
+      "type": "string",
+      "description": "Positions the subject within the image canvas. Can be \"original\" (default unless \"scale\" is given), \"center\" (default when \"scale\" is given) or a value from \"0%\" to \"100%\" (both horizontal and vertical) or two values (horizontal, vertical)."
+     },
+     "roi": {
+      "type": "string",
+      "description": "Region of interest: Only contents of this rectangular region can be detected as foreground. Everything outside is considered background and will be removed. The rectangle is defined as two x/y coordinates in the format \"x1 y1 x2 y2\". The coordinates can be in absolute pixels (suffix 'px') or relative to the width/height of the image (suffix '%'). By default, the whole image is the region of intere"
+     },
+     "scale": {
+      "type": "string",
+      "description": "Scales the subject relative to the total image size. Can be any value from \"10%\" to \"100%\", or \"original\" (default). Scaling the subject implies \"position=center\" (unless specified otherwise)."
+     },
+     "semitransparency": {
+      "type": "boolean",
+      "description": "Whether to have semi-transparent regions in the result (default: true). NOTE: Semitransparency is currently only supported for car windows (this might change in the future). Other objects are returned without semitransparency, even if set to true."
+     },
+     "size": {
+      "type": "string",
+      "description": "Maximum output image resolution: \"preview\" (default) = Resize image to 0.25 megapixels (e.g. 625\u00d7400 pixels) \u2013 0.25 credits per image, \"full\" = Use original image resolution, up to 25 megapixels (e.g. 6250x4000) with formats ZIP or JPG, or up to 10 megapixels (e.g. 4000x2500) with PNG \u2013 1 credit per image), \"auto\" = Use highest available resolution (based on image size and available credits). For ",
+      "enum": [
+       "preview",
+       "full",
+       "auto"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "description": "Foreground type: \"auto\" = Automatically detect kind of foreground, \"person\" = Use person(s) as foreground, \"product\" = Use product(s) as foreground. \"car\" = Use car as foreground,",
+      "enum": [
+       "auto",
+       "person",
+       "product",
+       "car"
+      ]
+     },
+     "type_level": {
+      "type": "string",
+      "description": "Classification level of the detected foreground type: \"none\" = No classification (X-Type Header won't bet set on the response) \"1\" = Use coarse classification classes: [person, product, animal, car, other] \"2\" = Use more specific classification classes: [person, product, animal, car, car_interior, car_part, transportation, graphics, other] \"latest\" = Always use the latest classification classes av",
+      "enum": [
+       "none",
+       1,
+       2,
+       "latest"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.remove.bg/v1.0/removebg",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "add_shadow",
+     "bg_color",
+     "bg_image_url",
+     "channels",
+     "crop",
+     "crop_margin",
+     "format",
+     "image_file_b64",
+     "image_url",
+     "position",
+     "roi",
+     "scale",
+     "semitransparency",
+     "size",
+     "type",
+     "type_level"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

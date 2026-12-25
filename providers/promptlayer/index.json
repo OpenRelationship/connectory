@@ -1,0 +1,6887 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "promptlayer",
+ "source": "https://docs.promptlayer.com/openapi.json",
+ "operations": [
+  {
+   "slug": "promptlayer.add_report_column",
+   "name": "Add column to evaluation pipeline",
+   "description": "Add Column to Evaluation Pipeline",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": "The ID of the evaluation pipeline to add this column to."
+     },
+     "column_type": {
+      "type": "string",
+      "description": "The type of evaluation or transformation this column performs. Must be one of the supported column types.",
+      "enum": [
+       "ABSOLUTE_NUMERIC_DISTANCE",
+       "AI_DATA_EXTRACTION",
+       "ASSERT_VALID",
+       "CONVERSATION_SIMULATOR",
+       "COALESCE",
+       "CODE_EXECUTION",
+       "COMBINE_COLUMNS",
+       "COMPARE",
+       "CONTAINS",
+       "COSINE_SIMILARITY",
+       "COUNT",
+       "ENDPOINT"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name for this column. Must be unique within the pipeline. This name is used to reference the column in subsequent steps."
+     },
+     "configuration": {
+      "type": "object",
+      "description": "Column-specific configuration. The schema varies based on column_type. See documentation for each type's requirements."
+     },
+     "position": {
+      "type": "integer",
+      "description": "Optional position for the column. If not specified, the column is added at the end. Cannot overwrite dataset columns."
+     }
+    },
+    "required": [
+     "column_type",
+     "configuration",
+     "name",
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/report-columns",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "report_id",
+     "column_type",
+     "name",
+     "configuration",
+     "position"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.add_request_log_to_dataset_version",
+   "name": "Add request log to draft dataset",
+   "description": "Add Request Log to Draft Dataset",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "ID of the dataset group containing the draft."
+     },
+     "request_log_id": {
+      "type": "integer",
+      "description": "ID of the request log to add as a dataset row."
+     }
+    },
+    "required": [
+     "dataset_group_id",
+     "request_log_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-versions/add-request-log",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_group_id",
+     "request_log_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.add_table_sheet_rows",
+   "name": "Add rows",
+   "description": "Append one or more rows to a sheet. Text column values can be set immediately; non-text column cells are created with `stale` status and must be triggered via a recalculation. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "count": {
+      "type": "integer",
+      "description": "Number of rows to append (1\u2013100)."
+     },
+     "values": {
+      "type": "array",
+      "description": "Per-row initial values for text columns. Each element is a map of column_id \u2192 value."
+     }
+    },
+    "required": [
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/rows",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "count",
+     "values"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.add_trace_to_dataset_version",
+   "name": "Add trace to draft dataset",
+   "description": "Add Trace to Draft Dataset",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "ID of the dataset group to add the trace row to."
+     },
+     "trace_id": {
+      "type": "string",
+      "description": "ID of the trace to add as a dataset row."
+     },
+     "span_id": {
+      "type": "string",
+      "description": "Optional span ID. When provided, the row is built from this span and its direct children become the dataset columns. When omitted, the full trace is added as the row."
+     }
+    },
+    "required": [
+     "dataset_group_id",
+     "trace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-versions/add-trace",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_group_id",
+     "trace_id",
+     "span_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.attach_dataset_group_id_external_id",
+   "name": "Attach dataset group external id",
+   "description": "Attach Dataset Group External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "The external system or namespace that owns the ID."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "The identifier for this entity in the external system."
+     }
+    },
+    "required": [
+     "dataset_group_id",
+     "external_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-groups/{dataset_group_id}/external-ids",
+    "path": [
+     "dataset_group_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "source",
+     "external_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.attach_folder_id_external_id",
+   "name": "Attach folder external id",
+   "description": "Attach Folder External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folder_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "The external system or namespace that owns the ID."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "The identifier for this entity in the external system."
+     }
+    },
+    "required": [
+     "external_id",
+     "folder_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/{folder_id}/external-ids",
+    "path": [
+     "folder_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "source",
+     "external_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.attach_prompt_template_id_external_id",
+   "name": "Attach prompt template external id",
+   "description": "Attach Prompt Template External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_template_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "The external system or namespace that owns the ID."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "The identifier for this entity in the external system."
+     }
+    },
+    "required": [
+     "external_id",
+     "prompt_template_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/prompt-templates/{prompt_template_id}/external-ids",
+    "path": [
+     "prompt_template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "source",
+     "external_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.attach_report_id_external_id",
+   "name": "Attach report external id",
+   "description": "Attach Report External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "The external system or namespace that owns the ID."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "The identifier for this entity in the external system."
+     }
+    },
+    "required": [
+     "external_id",
+     "report_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/reports/{report_id}/external-ids",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "source",
+     "external_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.attach_skill_collection_id_external_id",
+   "name": "Attach skill collection external id",
+   "description": "Attach Skill Collection External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "skill_collection_id": {
+      "type": "string",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "The external system or namespace that owns the ID."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "The identifier for this entity in the external system."
+     }
+    },
+    "required": [
+     "external_id",
+     "skill_collection_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections/{skill_collection_id}/external-ids",
+    "path": [
+     "skill_collection_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "source",
+     "external_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.attach_tool_id_external_id",
+   "name": "Attach tool registry external id",
+   "description": "Attach Tool Registry External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tool_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "The external system or namespace that owns the ID."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "The identifier for this entity in the external system."
+     }
+    },
+    "required": [
+     "external_id",
+     "source",
+     "tool_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{tool_id}/external-ids",
+    "path": [
+     "tool_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "source",
+     "external_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.attach_workflow_id_external_id",
+   "name": "Attach workflow external id",
+   "description": "Attach Workflow External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "The external system or namespace that owns the ID."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "The identifier for this entity in the external system."
+     }
+    },
+    "required": [
+     "external_id",
+     "source",
+     "workflow_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/workflows/{workflow_id}/external-ids",
+    "path": [
+     "workflow_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "source",
+     "external_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.cancel_table_sheet_operation",
+   "name": "Cancel table sheet operation",
+   "description": "Cancel an active Table sheet recalculation operation. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "operation_id": {
+      "type": "string",
+      "description": "Operation ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "operation_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/operations/{operation_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "operation_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.cancel_table_sheet_scorecard",
+   "name": "Cancel table sheet scorecard",
+   "description": "Cancel active queued or running scorecard work for a table sheet.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "row_indices": {
+      "type": "array",
+      "description": ""
+     },
+     "step_ids": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard/cancel",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "row_indices",
+     "step_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.close_trace",
+   "name": "Close trace",
+   "description": "Marks a trace as closed, preventing any further span ingestion for that trace. Once closed, subsequent calls to `/spans-bulk` or `/v1/traces` that include spans for this trace will have those spans rejected.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "trace_id": {
+      "type": "string",
+      "description": "The trace ID to close."
+     }
+    },
+    "required": [
+     "trace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/traces/{trace_id}/close",
+    "path": [
+     "trace_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.configure_table_sheet_score",
+   "name": "Configure table sheet score",
+   "description": "Configure scoring for a Table sheet. This endpoint updates the configuration and returns whether recalculation is required; it does not queue score calculation. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "score_type": {
+      "type": "string",
+      "description": "Scoring mode. Required when score_config is provided.",
+      "enum": [
+       "auto",
+       "boolean",
+       "numeric",
+       "custom"
+      ]
+     },
+     "score_config": {
+      "type": "object",
+      "description": "Explicit score configuration."
+     },
+     "column_ids": {
+      "type": "array",
+      "description": "Column IDs to score."
+     },
+     "column_names": {
+      "type": "array",
+      "description": "Column titles to score. Titles must be unique in the sheet."
+     },
+     "code": {
+      "type": "string",
+      "description": "Custom scoring code."
+     },
+     "code_language": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "PYTHON",
+       "JAVASCRIPT"
+      ]
+     },
+     "true_values": {
+      "type": "array",
+      "description": "Values treated as true for boolean scoring."
+     },
+     "false_values": {
+      "type": "array",
+      "description": "Values treated as false for boolean scoring."
+     },
+     "assertion_aggregation": {
+      "type": "string",
+      "description": "Aggregation mode for assertion-style boolean scoring.",
+      "enum": [
+       "all",
+       "any",
+       "mean"
+      ]
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/score",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "score_type",
+     "score_config",
+     "column_ids",
+     "column_names",
+     "code",
+     "code_language",
+     "true_values",
+     "false_values",
+     "assertion_aggregation"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.configure_table_sheet_scorecard",
+   "name": "Configure table sheet scorecard",
+   "description": "Create or update the active scorecard for a table sheet.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "evaluated_column_ids": {
+      "type": "array",
+      "description": ""
+     },
+     "steps": {
+      "type": "array",
+      "description": ""
+     },
+     "aggregation": {
+      "type": "object",
+      "description": ""
+     },
+     "display_config": {
+      "type": "object",
+      "description": ""
+     },
+     "baseline_config": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "aggregation",
+     "name",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "name",
+     "evaluated_column_ids",
+     "steps",
+     "aggregation",
+     "display_config",
+     "baseline_config"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_dataset_group",
+   "name": "Create dataset group",
+   "description": "Create Dataset Group",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name for the dataset group. Must be unique within the workspace."
+     },
+     "workspace_id": {
+      "type": "integer",
+      "description": "Workspace ID. Defaults to the workspace associated with the API key."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Folder ID to create the dataset group in. Omit to create at the workspace root."
+     },
+     "external_ids": {
+      "type": "array",
+      "description": "External ID mappings to attach to the dataset group."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-groups",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "workspace_id",
+     "folder_id",
+     "external_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_dataset_version_from_file",
+   "name": "Create dataset version from file",
+   "description": "Create Dataset Version from File",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "ID of the dataset group where the new version will be created."
+     },
+     "file_name": {
+      "type": "string",
+      "description": "Name of the CSV or JSON file. Must end with .csv or .json."
+     },
+     "file_content_base64": {
+      "type": "string",
+      "description": "Base64-encoded file content. Maximum decoded file size is 100MB."
+     }
+    },
+    "required": [
+     "dataset_group_id",
+     "file_content_base64",
+     "file_name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-versions/from-file",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_group_id",
+     "file_name",
+     "file_content_base64"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_dataset_version_from_filter_params",
+   "name": "Create dataset version from filter params",
+   "description": "Create Dataset Version from Filter Params",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "Dataset group that will receive the generated dataset version."
+     },
+     "request_log_ids": {
+      "type": "array",
+      "description": "Explicit request log IDs to snapshot. When provided, this mode takes precedence over filter_group."
+     },
+     "filter_group": {
+      "type": "string",
+      "description": "Structured request-log filters used to populate the dataset asynchronously."
+     },
+     "q": {
+      "type": "string",
+      "description": "Free-text request-log search query applied with filter_group."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "request_start_time",
+       "input_tokens",
+       "output_tokens",
+       "cost",
+       "latency_ms",
+       "status"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "variables_to_parse": {
+      "type": "array",
+      "description": "Request fields or variables to parse into dataset columns."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of request logs to include. When set, only the first N matching rows (in the current sort order) are added to the dataset version."
+     }
+    },
+    "required": [
+     "dataset_group_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-versions/from-filter-params",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_group_id",
+     "request_log_ids",
+     "filter_group",
+     "q",
+     "sort_by",
+     "sort_order",
+     "variables_to_parse",
+     "limit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_draft_dataset_version",
+   "name": "Create draft dataset version",
+   "description": "Create Draft Dataset Version",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "ID of the dataset group to create a draft version for."
+     },
+     "source_dataset_id": {
+      "type": "integer",
+      "description": "Optional existing dataset version to copy rows from. Must belong to the same dataset group."
+     }
+    },
+    "required": [
+     "dataset_group_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-versions/create-draft",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_group_id",
+     "source_dataset_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_evaluation_pipeline",
+   "name": "Create evaluation pipeline",
+   "description": "Create Evaluation Pipeline",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "ID of the dataset group to use."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name for the pipeline. Auto-generated if omitted."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Folder ID for organization."
+     },
+     "dataset_version_number": {
+      "type": "integer",
+      "description": "Specific dataset version. Uses latest published version if omitted."
+     },
+     "columns": {
+      "type": "array",
+      "description": "Evaluation columns to add to the pipeline."
+     },
+     "score_configuration": {
+      "type": "string",
+      "description": "Optional custom scoring logic."
+     },
+     "external_ids": {
+      "type": "array",
+      "description": "External ID mappings to attach to the pipeline."
+     }
+    },
+    "required": [
+     "dataset_group_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/reports",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_group_id",
+     "name",
+     "folder_id",
+     "dataset_version_number",
+     "columns",
+     "score_configuration",
+     "external_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_folder_api_public_v2_folders_post",
+   "name": "Create folder",
+   "description": "Create Folder",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The name of the folder. Must be unique within its parent folder."
+     },
+     "parent_id": {
+      "type": "integer",
+      "description": "The ID of the parent folder. If null or not provided, the folder will be created at the root level of the workspace."
+     },
+     "workspace_id": {
+      "type": "integer",
+      "description": "Optional workspace ID. If not provided, uses the workspace associated with your API key."
+     },
+     "external_ids": {
+      "type": "array",
+      "description": "Identifiers from other systems."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/folders",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "parent_id",
+     "workspace_id",
+     "external_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_prompt_label",
+   "name": "Create a new label for a prompt",
+   "description": "Create a new label for a prompt",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "prompt_version_number": {
+      "type": "integer",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "name",
+     "prompt_id",
+     "prompt_version_number"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/prompts/{prompt_id}/label",
+    "path": [
+     "prompt_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt_version_number",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_skill_collection_public",
+   "name": "Create skill collection",
+   "description": "Create Skill Collection",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "provider": {
+      "type": "string",
+      "description": ""
+     },
+     "files": {
+      "type": "array",
+      "description": ""
+     },
+     "commit_message": {
+      "type": "string",
+      "description": ""
+     },
+     "external_ids": {
+      "type": "array",
+      "description": "Identifiers from other systems."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "folder_id",
+     "provider",
+     "files",
+     "commit_message",
+     "external_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_spans_bulk",
+   "name": "Create spans bulk",
+   "description": "Create Spans Bulk",
+   "input": {
+    "type": "object",
+    "properties": {
+     "spans": {
+      "type": "array",
+      "description": ""
+     },
+     "close_after": {
+      "type": "boolean",
+      "description": "When true, all trace IDs in this batch are marked as closed after the spans are persisted. Subsequent span writes for those traces will be rejected with a trace_closed rejection reason. Defaults to false."
+     }
+    },
+    "required": [
+     "spans"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/spans-bulk",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "spans",
+     "close_after"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table",
+   "name": "Create table",
+   "description": "Create a new Table. By default, an empty Sheet 1 with a Column A text column and one empty row is created. Pass create_default_sheet: false to create a table without a default sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": "Table title. Defaults to a unique 'Untitled Table' name if omitted."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Folder to place the table in."
+     },
+     "create_default_sheet": {
+      "type": "boolean",
+      "description": "When true (default), creates Sheet 1 with a Column A text column and one empty row. When false, creates an empty table with no sheets."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "folder_id",
+     "create_default_sheet"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet",
+   "name": "Create sheet",
+   "description": "Create a new sheet in a table. Omit source to create a blank sheet with a default Column A scaffold (returns 201), or import data from a file (CSV or JSON, base64-encoded) or from request log history (returns 202). Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": "Sheet title. Defaults to 'Sheet N' when source is omitted, or to the source file name / 'Request Logs' for imports."
+     },
+     "index": {
+      "type": "integer",
+      "description": "Display position within the table (0-based). Defaults to appending at the end."
+     },
+     "operation_id": {
+      "type": "string",
+      "description": "Optional idempotency key for import operations. Not allowed when source is omitted."
+     },
+     "source": {
+      "type": "string",
+      "description": "Optional data source for the sheet. Omit to create a blank sheet with a default Column A scaffold."
+     }
+    },
+    "required": [
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets",
+    "path": [
+     "table_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "index",
+     "operation_id",
+     "source"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet_cell_recalculation",
+   "name": "Recalculate cell",
+   "description": "Trigger recalculation for a single cell. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "cell_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "cell_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/cells/{cell_id}/recalculations",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "cell_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet_cell_recalculations_batch",
+   "name": "Recalculate cells (batch)",
+   "description": "Trigger recalculation for a batch of cells identified by ID. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "cell_ids": {
+      "type": "array",
+      "description": "List of cell IDs to recalculate."
+     }
+    },
+    "required": [
+     "cell_ids",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/cells/recalculations",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "cell_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet_column",
+   "name": "Create column",
+   "description": "Add a new column to a sheet. Non-text columns will generate cells for all existing rows. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "type": {
+      "type": "string",
+      "description": "Smart Table column type. Use uppercase backend enum values. Input: TEXT. Reference (Tables only, not in legacy evaluation/workflow enums): COMPOSITION. Computed: all other listed values. Create requests also accept lowercase aliases (text, prompt_template, llm, code, score, comparison, composition), which are normalized to uppercase. Legacy DATASET columns are not creatable.",
+      "enum": [
+       "TEXT",
+       "ABSOLUTE_NUMERIC_DISTANCE",
+       "AI_DATA_EXTRACTION",
+       "APPLY_DIFF",
+       "ASSERT_VALID",
+       "COALESCE",
+       "CONDITION",
+       "CODE_EXECUTION",
+       "COMBINE_COLUMNS",
+       "COMPARE",
+       "COMPOSITION",
+       "CONTAINS"
+      ]
+     },
+     "config": {
+      "type": "object",
+      "description": "Type-specific column configuration."
+     },
+     "dependencies": {
+      "type": "array",
+      "description": "Column dependency edges for non-text columns."
+     }
+    },
+    "required": [
+     "sheet_id",
+     "table_id",
+     "title",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/columns",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "type",
+     "config",
+     "dependencies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet_file_import",
+   "name": "Import file into table sheet",
+   "description": "Start an asynchronous CSV import into an existing Table sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "operation_id": {
+      "type": "string",
+      "description": "Optional client-provided operation ID. A UUID is generated when omitted."
+     },
+     "file_name": {
+      "type": "string",
+      "description": "CSV file name. Must end with .csv."
+     },
+     "file_content_base64": {
+      "type": "string",
+      "description": "Base64-encoded CSV file content."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "file_content_base64",
+     "file_name",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/imports/file",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "operation_id",
+     "file_name",
+     "file_content_base64"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet_operation",
+   "name": "Create table sheet operation",
+   "description": "Queue a recalculation operation for selected columns, rows, and cell statuses. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "operation": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "recalculate"
+      ]
+     },
+     "column_ids": {
+      "type": "array",
+      "description": "Columns to recalculate. Text columns cannot be recalculated."
+     },
+     "row_ids": {
+      "type": "array",
+      "description": "Zero-based row indices to recalculate. If omitted, matching cells across all rows are considered."
+     },
+     "statuses": {
+      "type": "array",
+      "description": "Cell statuses to include. Defaults to stale cells. Pass an empty array to include all statuses."
+     },
+     "confirmation_token": {
+      "type": "string",
+      "description": "Confirmation token returned when the operation exceeds the confirmation threshold."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/operations",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "operation",
+     "column_ids",
+     "row_ids",
+     "statuses",
+     "confirmation_token"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet_request_log_import",
+   "name": "Import request logs into table sheet",
+   "description": "Start an asynchronous request-history import into an existing Table sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "filter_group": {
+      "type": "object",
+      "description": "A group of filters combined with AND or OR logic. Can be nested recursively."
+     },
+     "q": {
+      "type": "string",
+      "description": "Free-text request-log search query applied with filter_group."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Field to sort matching request logs before import.",
+      "enum": [
+       "request_start_time",
+       "input_tokens",
+       "output_tokens",
+       "cost",
+       "latency_ms",
+       "status"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction. Must be provided together with sort_by.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "metadata_cost_breakdown_key": {
+      "type": "string",
+      "description": "Request-log query metadata key used by shared request-log query payloads."
+     },
+     "operation_id": {
+      "type": "string",
+      "description": "Optional client-provided operation ID. A UUID is generated when omitted."
+     },
+     "request_log_ids": {
+      "type": "array",
+      "description": "Specific request log IDs to import."
+     },
+     "variables_to_parse": {
+      "type": "array",
+      "description": "Input variable names to parse from matching request logs."
+     },
+     "include_fields": {
+      "type": "array",
+      "description": "Additional request log fields to include as columns."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of matching request logs to import."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/imports/request-logs",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "filter_group",
+     "q",
+     "sort_by",
+     "sort_order",
+     "metadata_cost_breakdown_key",
+     "operation_id",
+     "request_log_ids",
+     "variables_to_parse",
+     "include_fields",
+     "limit"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_table_sheet_version",
+   "name": "Create table sheet version",
+   "description": "Create a named Table sheet version, or restore from an existing version while creating a new version. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "name": {
+      "type": "string",
+      "description": "Version name. Required when source_version_id is omitted."
+     },
+     "source_version_id": {
+      "type": "string",
+      "description": "Existing version to restore from while creating a new version."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/versions",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "name",
+     "source_version_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_tool_env_var",
+   "name": "Create tool env var",
+   "description": "Create Tool Env Var",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Tool ID (numeric) or name"
+     },
+     "value": {
+      "type": "string",
+      "description": "Value to store. May be empty to create a placeholder that the user will fill in later."
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{identifier}/env-vars",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "value"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_tool_registry",
+   "name": "Create tool registry",
+   "description": "Create Tool Registry",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Tool name (unique per workspace)"
+     },
+     "tool_definition": {
+      "type": "object",
+      "description": "Tool definition in OpenAI function-calling format"
+     },
+     "description": {
+      "type": "string",
+      "description": "Optional human-readable description of the tool"
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "Folder ID to place tool in"
+     },
+     "commit_message": {
+      "type": "string",
+      "description": "Commit message for the initial version"
+     },
+     "external_ids": {
+      "type": "array",
+      "description": "Identifiers from other systems."
+     },
+     "execution": {
+      "type": "object",
+      "description": "Optional sandbox-executable body for the tool. When set, PromptLayer auto-runs the body between LLM turns. See the Auto Tool Execution feature page."
+     }
+    },
+    "required": [
+     "name",
+     "tool_definition"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "tool_definition",
+     "description",
+     "folder_id",
+     "commit_message",
+     "external_ids",
+     "execution"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_tool_version",
+   "name": "Create tool version",
+   "description": "Create Tool Version",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": ""
+     },
+     "identifier": {
+      "type": "string",
+      "description": "Tool ID (numeric) or name"
+     },
+     "tool_definition": {
+      "type": "object",
+      "description": "Tool definition in OpenAI function-calling format"
+     },
+     "execution": {
+      "type": "object",
+      "description": "Optional sandbox-executable body. When set, PromptLayer auto-runs the body between LLM turns whenever a prompt uses this version. See Auto Tool Execution."
+     },
+     "commit_message": {
+      "type": "string",
+      "description": "Commit message for the new version"
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "identifier",
+     "tool_definition"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{identifier}/versions",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "tool_definition",
+     "execution",
+     "commit_message"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_workflow",
+   "name": "Create workflow",
+   "description": "Create Workflow",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The name for a new workflow. If not provided, a name will be auto-generated."
+     },
+     "workflow_id": {
+      "type": "integer",
+      "description": "The ID of an existing workflow to create a new version for."
+     },
+     "workflow_name": {
+      "type": "string",
+      "description": "The name of an existing workflow to create a new version for."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "The folder ID to place the workflow in."
+     },
+     "commit_message": {
+      "type": "string",
+      "description": "A message describing the changes in this version."
+     },
+     "nodes": {
+      "type": "array",
+      "description": "Complete list of workflow nodes. At least one node must be marked is_output_node=true."
+     },
+     "required_input_variables": {
+      "type": "object",
+      "description": "A mapping of variable names to their types."
+     },
+     "edges": {
+      "type": "array",
+      "description": "Conditional edges between nodes."
+     },
+     "release_labels": {
+      "type": "array",
+      "description": "Labels to attach to this version."
+     },
+     "external_ids": {
+      "type": "array",
+      "description": "Identifiers from other systems."
+     }
+    },
+    "required": [
+     "nodes"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/rest/workflows",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "workflow_id",
+     "workflow_name",
+     "folder_id",
+     "commit_message",
+     "nodes",
+     "required_input_variables",
+     "edges",
+     "release_labels",
+     "external_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.create_workspace_env_var",
+   "name": "Create workspace env var",
+   "description": "Create Workspace Env Var",
+   "input": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string",
+      "description": "Value to store. May be empty to create a placeholder that the user will fill in later."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/env-vars",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "value"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_dataset_group_id_external_id",
+   "name": "Delete dataset group external id",
+   "description": "Delete Dataset Group External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     }
+    },
+    "required": [
+     "dataset_group_id",
+     "external_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-groups/{dataset_group_id}/external-ids/{source}/{external_id}",
+    "path": [
+     "dataset_group_id",
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_folder_entities_api_public_v2_folders_entities_delete",
+   "name": "Delete folder entities",
+   "description": "Delete Folder Entities",
+   "input": {
+    "type": "object",
+    "properties": {
+     "entities": {
+      "type": "array",
+      "description": "List of entities to delete."
+     },
+     "cascade": {
+      "type": "boolean",
+      "description": "When true, recursively deletes all contents of any folders in the entities list. When false, attempting to delete a non-empty folder returns an error."
+     },
+     "workspace_id": {
+      "type": "integer",
+      "description": "The ID of the workspace."
+     }
+    },
+    "required": [
+     "entities"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/entities",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "entities",
+     "cascade",
+     "workspace_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_folder_id_external_id",
+   "name": "Delete folder external id",
+   "description": "Delete Folder External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folder_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     }
+    },
+    "required": [
+     "external_id",
+     "folder_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/{folder_id}/external-ids/{source}/{external_id}",
+    "path": [
+     "folder_id",
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_prompt_template_id_external_id",
+   "name": "Delete prompt template external id",
+   "description": "Delete Prompt Template External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_template_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     }
+    },
+    "required": [
+     "external_id",
+     "prompt_template_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/prompt-templates/{prompt_template_id}/external-ids/{source}/{external_id}",
+    "path": [
+     "prompt_template_id",
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_prompt_templates_labels_prompt_label_id",
+   "name": "Delete prompt template label",
+   "description": "Delete Prompt Template Label",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_label_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "prompt_label_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/prompt-labels/{prompt_label_id}",
+    "path": [
+     "prompt_label_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_report",
+   "name": "Delete evaluation pipeline",
+   "description": "Delete Evaluation Pipeline",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": "ID of the evaluation pipeline to archive."
+     }
+    },
+    "required": [
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/reports/{report_id}",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_report_column",
+   "name": "Delete evaluation pipeline column",
+   "description": "Delete Evaluation Pipeline Column",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_column_id": {
+      "type": "integer",
+      "description": "ID of the report column to delete."
+     }
+    },
+    "required": [
+     "report_column_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/report-columns/{report_column_id}",
+    "path": [
+     "report_column_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_report_id_external_id",
+   "name": "Delete report external id",
+   "description": "Delete Report External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     }
+    },
+    "required": [
+     "external_id",
+     "report_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/reports/{report_id}/external-ids/{source}/{external_id}",
+    "path": [
+     "report_id",
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_reports_by_name",
+   "name": "Delete reports by name",
+   "description": "Delete Reports by Name",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_name": {
+      "type": "string",
+      "description": "Name of the report to archive."
+     }
+    },
+    "required": [
+     "report_name"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/reports/name/{report_name}",
+    "path": [
+     "report_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_skill_collection_id_external_id",
+   "name": "Delete skill collection external id",
+   "description": "Delete Skill Collection External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "skill_collection_id": {
+      "type": "string",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     }
+    },
+    "required": [
+     "external_id",
+     "skill_collection_id",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections/{skill_collection_id}/external-ids/{source}/{external_id}",
+    "path": [
+     "skill_collection_id",
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_table",
+   "name": "Delete table",
+   "description": "Delete a Table. This soft deletes the table and removes it from active list responses. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}",
+    "path": [
+     "table_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_table_sheet",
+   "name": "Delete sheet",
+   "description": "Delete a sheet. This soft deletes the sheet and removes it from active sheet list responses. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_table_sheet_column",
+   "name": "Delete column",
+   "description": "Delete a column and its cells. The operation creates a new sheet version and may mark downstream dependent cells as stale. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "column_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "column_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/columns/{column_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "column_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_table_sheet_scorecard",
+   "name": "Delete table sheet scorecard",
+   "description": "Soft-delete the active scorecard for a table sheet.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_tool_env_var",
+   "name": "Delete tool env var",
+   "description": "Delete Tool Env Var",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Tool ID (numeric) or name"
+     },
+     "var_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "identifier",
+     "var_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{identifier}/env-vars/{var_id}",
+    "path": [
+     "identifier",
+     "var_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_tool_id_external_id",
+   "name": "Delete tool registry external id",
+   "description": "Delete Tool Registry External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tool_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     }
+    },
+    "required": [
+     "external_id",
+     "source",
+     "tool_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{tool_id}/external-ids/{source}/{external_id}",
+    "path": [
+     "tool_id",
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_workflow_id_external_id",
+   "name": "Delete workflow external id",
+   "description": "Delete Workflow External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     }
+    },
+    "required": [
+     "external_id",
+     "source",
+     "workflow_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/workflows/{workflow_id}/external-ids/{source}/{external_id}",
+    "path": [
+     "workflow_id",
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.delete_workspace_env_var",
+   "name": "Delete workspace env var",
+   "description": "Delete Workspace Env Var",
+   "input": {
+    "type": "object",
+    "properties": {
+     "var_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "var_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.promptlayer.com/api/public/v2/env-vars/{var_id}",
+    "path": [
+     "var_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.edit_report_column",
+   "name": "Edit evaluation pipeline column",
+   "description": "Edit Evaluation Pipeline Column",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_column_id": {
+      "type": "integer",
+      "description": "ID of the report column to edit."
+     },
+     "report_id": {
+      "type": "integer",
+      "description": "Parent evaluation pipeline ID. Must match the column parent."
+     },
+     "column_type": {
+      "type": "string",
+      "description": "Replacement column type. DATASET columns cannot be edited.",
+      "enum": [
+       "PROMPT_TEMPLATE",
+       "CODE_EXECUTION",
+       "ENDPOINT",
+       "WORKFLOW",
+       "MCP",
+       "HUMAN",
+       "CONVERSATION_SIMULATOR",
+       "LLM_ASSERTION",
+       "AI_DATA_EXTRACTION",
+       "COMPARE",
+       "CONTAINS",
+       "REGEX"
+      ]
+     },
+     "configuration": {
+      "type": "object",
+      "description": "Replacement column configuration. Schema depends on column_type."
+     },
+     "name": {
+      "type": "string",
+      "description": "New column name. Must be unique within the pipeline."
+     },
+     "position": {
+      "type": "integer",
+      "description": "New 1-based position. Cannot overwrite dataset columns."
+     }
+    },
+    "required": [
+     "column_type",
+     "report_column_id",
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/report-columns/{report_column_id}",
+    "path": [
+     "report_column_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "report_id",
+     "column_type",
+     "configuration",
+     "name",
+     "position"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_all_prompt_templates_get",
+   "name": "Get all",
+   "description": "Get All",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "per_page": {
+      "type": "integer",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": "Filter prompt templates by release label (e.g., 'prod', 'dev', 'staging')"
+     },
+     "name": {
+      "type": "string",
+      "description": "Filter prompt templates by name (case-insensitive partial match)"
+     },
+     "tags": {
+      "type": "string",
+      "description": "Filter prompt templates by tags. Can be a single tag or a list of tags. Only templates whose tags contain all specified values are returned."
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter prompt templates by status: 'active' (default) returns only active templates, 'deleted' returns only deleted/archived templates, 'all' returns both",
+      "enum": [
+       "active",
+       "deleted",
+       "all"
+      ]
+     },
+     "external_source": {
+      "type": "string",
+      "description": "External ID source to filter by. Must be provided with external_id."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value to filter by. Must be provided with external_source."
+     },
+     "created_by_email": {
+      "type": "string",
+      "description": "Filter by the creator's email address."
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter resources created at or after this timestamp."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter resources created at or before this timestamp."
+     },
+     "updated_after": {
+      "type": "string",
+      "description": "Filter resources updated at or after this timestamp."
+     },
+     "updated_before": {
+      "type": "string",
+      "description": "Filter resources updated at or before this timestamp."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort field.",
+      "enum": [
+       "created_at",
+       "updated_at",
+       "name",
+       "id"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "is_snippet": {
+      "type": "boolean",
+      "description": "When true, return snippets only. When false, exclude snippets. When omitted, return both prompts and snippets."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/prompt-templates",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "label",
+     "name",
+     "tags",
+     "status",
+     "external_source",
+     "external_id",
+     "created_by_email",
+     "created_after",
+     "created_before",
+     "updated_after",
+     "updated_before",
+     "sort_by",
+     "sort_order",
+     "is_snippet"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_dataset_rows",
+   "name": "Get dataset rows",
+   "description": "Get Dataset Rows",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_id": {
+      "type": "integer",
+      "description": "The ID of the dataset to retrieve rows from"
+     },
+     "workspace_id": {
+      "type": "integer",
+      "description": "Filter by specific workspace ID. Defaults to current user's workspace."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number for pagination"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of rows per page (max 100)"
+     },
+     "q": {
+      "type": "string",
+      "description": "Search query for filtering rows"
+     }
+    },
+    "required": [
+     "dataset_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/datasets/{dataset_id}/rows",
+    "path": [
+     "dataset_id"
+    ],
+    "query": [
+     "workspace_id",
+     "page",
+     "per_page",
+     "q"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_evaluation_rows",
+   "name": "Get evaluation rows",
+   "description": "Get Evaluation Rows",
+   "input": {
+    "type": "object",
+    "properties": {
+     "evaluation_id": {
+      "type": "integer",
+      "description": "The ID of the evaluation to retrieve rows from"
+     },
+     "workspace_id": {
+      "type": "integer",
+      "description": "Filter by specific workspace ID. Defaults to current user's workspace."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number for pagination"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of rows per page (max 100)"
+     }
+    },
+    "required": [
+     "evaluation_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/evaluations/{evaluation_id}/rows",
+    "path": [
+     "evaluation_id"
+    ],
+    "query": [
+     "workspace_id",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_prompt_template_raw",
+   "name": "Get prompt template raw data",
+   "description": "Get Prompt Template Raw Data",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "The identifier can be either the prompt name or the prompt id."
+     },
+     "version": {
+      "type": "integer",
+      "description": "Specific version number to retrieve. Mutually exclusive with `label`."
+     },
+     "label": {
+      "type": "string",
+      "description": "Release label name to retrieve (e.g. 'prod', 'staging'). Mutually exclusive with `version`."
+     },
+     "resolve_snippets": {
+      "type": "boolean",
+      "description": "When true (default), snippets are expanded in the returned prompt_template. When false, raw @@@snippet@@@ references are preserved."
+     },
+     "include_llm_kwargs": {
+      "type": "boolean",
+      "description": "When true, includes provider-specific llm_kwargs in the response. Requires model metadata to be set on the template."
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/prompt-templates/{identifier}",
+    "path": [
+     "identifier"
+    ],
+    "query": [
+     "version",
+     "label",
+     "resolve_snippets",
+     "include_llm_kwargs"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_prompt_templates_labels_prompt_identifier_post",
+   "name": "Get prompt template labels",
+   "description": "Get Prompt Template Labels",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "The identifier can be either the prompt name or the prompt id."
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/prompt-templates/{identifier}/labels",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_prompt_templates_prompt_identifier_post",
+   "name": "Get prompt template by id",
+   "description": "Get Prompt Template by ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "The identifier can be either the prompt name or the prompt id."
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/prompt-templates/{identifier}",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_report",
+   "name": "Get evaluation",
+   "description": "Get Evaluation",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": "ID of the report to retrieve."
+     }
+    },
+    "required": [
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/reports/{report_id}",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_report_score",
+   "name": "Get evaluation score",
+   "description": "Get Evaluation Score",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": "ID of the report to get the score for."
+     }
+    },
+    "required": [
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/reports/{report_id}/score",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_request",
+   "name": "Get request",
+   "description": "Get Request",
+   "input": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "integer",
+      "description": "The ID of the request to retrieve."
+     }
+    },
+    "required": [
+     "request_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/requests/{request_id}",
+    "path": [
+     "request_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_request_analytics",
+   "name": "Request analytics",
+   "description": "Request Analytics",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filter_group": {
+      "type": "object",
+      "description": "A group of filters combined with AND or OR logic. Can be nested recursively."
+     },
+     "q": {
+      "type": "string",
+      "description": "Free-text search query. Searches across the prompt input and LLM output text using fuzzy prefix matching."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Field to sort results by. Does not affect aggregated output for `/requests/analytics`.",
+      "enum": [
+       "request_start_time",
+       "input_tokens",
+       "output_tokens",
+       "cost",
+       "latency_ms",
+       "status"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction. Must be provided together with sort_by.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "metadata_cost_breakdown_key": {
+      "type": "string",
+      "description": "When provided, the analytics response includes a `metadataValueBreakdown` array with cost and request counts for each value of this metadata key. Omit or pass null to get an aggregate breakdown across the top metadata keys."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/requests/analytics",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filter_group",
+     "q",
+     "sort_by",
+     "sort_order",
+     "metadata_cost_breakdown_key"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_request_analytics_custom_analytics",
+   "name": "Request analytics custom analytics",
+   "description": "Request Analytics Custom Analytics",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filter_group": {
+      "type": "object",
+      "description": "A group of filters combined with AND or OR logic. Can be nested recursively."
+     },
+     "q": {
+      "type": "string",
+      "description": "Free-text search query."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Accepted for compatibility; does not affect aggregated output.",
+      "enum": [
+       "request_start_time",
+       "input_tokens",
+       "output_tokens",
+       "cost",
+       "latency_ms",
+       "status"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "customCharts": {
+      "type": "array",
+      "description": "One or more chart definitions to compute. Chart ids must be unique."
+     }
+    },
+    "required": [
+     "customCharts"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/requests/analytics/custom-analytics",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filter_group",
+     "q",
+     "sort_by",
+     "sort_order",
+     "customCharts"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_request_search_suggestions",
+   "name": "Search request suggestions",
+   "description": "Search Request Suggestions",
+   "input": {
+    "type": "object",
+    "properties": {
+     "field": {
+      "type": "string",
+      "description": "Request log field to get suggestions for.",
+      "enum": [
+       "engine",
+       "provider_type",
+       "prompt_id",
+       "prompt",
+       "tags",
+       "metadata_keys",
+       "status",
+       "tool_names",
+       "output_keys",
+       "input_variable_keys",
+       "metadata_values",
+       "output_values"
+      ]
+     },
+     "prefix": {
+      "type": "string",
+      "description": "Case-insensitive prefix to filter suggestions."
+     },
+     "metadata_key": {
+      "type": "string",
+      "description": "Required when field is metadata_values, output_values, or input_variable_values. Specifies which key to get values for."
+     },
+     "prompt_id": {
+      "type": "integer",
+      "description": "Filter suggestions to a specific prompt template (only used when field is prompt)."
+     },
+     "filter_group": {
+      "type": "string",
+      "description": "JSON-encoded filter group to scope suggestions to matching requests."
+     }
+    },
+    "required": [
+     "field"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/requests/suggestions",
+    "path": [],
+    "query": [
+     "field",
+     "prefix",
+     "metadata_key",
+     "prompt_id",
+     "filter_group"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_skill_collection_public",
+   "name": "Get skill collection",
+   "description": "Get Skill Collection",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Skill collection UUID, name, or root_path."
+     },
+     "format": {
+      "type": "string",
+      "description": "Omit this parameter for JSON, or use `zip` for an archive download.",
+      "enum": [
+       "zip"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "description": "Fetch a version pinned by release label. Mutually exclusive with `version`."
+     },
+     "version": {
+      "type": "integer",
+      "description": "Fetch a specific version number. Mutually exclusive with `label`."
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections/{identifier}",
+    "path": [
+     "identifier"
+    ],
+    "query": [
+     "format",
+     "label",
+     "version"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_snippet_usage",
+   "name": "Get snippet usage",
+   "description": "Get Snippet Usage",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "The identifier can be either the prompt name or the prompt id."
+     },
+     "prompt_version_number": {
+      "type": "integer",
+      "description": "Optional specific version number to check usage for"
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/prompt-templates/{identifier}/snippet-usage",
+    "path": [
+     "identifier"
+    ],
+    "query": [
+     "prompt_version_number"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table",
+   "name": "Get table",
+   "description": "Get Table. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}",
+    "path": [
+     "table_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet",
+   "name": "Get sheet",
+   "description": "Get Sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_cell",
+   "name": "Get cell",
+   "description": "Retrieve a single cell by ID. For prompt-template column cells, the response includes a `request_metrics` object with price, latency, and token usage when available. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "cell_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "cell_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/cells/{cell_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "cell_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_operation",
+   "name": "Get sheet import operation",
+   "description": "Poll the status of an asynchronous sheet import operation. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "operation_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "operation_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/operations/{operation_id}",
+    "path": [
+     "table_id",
+     "operation_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_operation_status",
+   "name": "Get table sheet operation",
+   "description": "Poll a Table sheet recalculation operation by operation ID. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "operation_id": {
+      "type": "string",
+      "description": "Operation ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "operation_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/operations/{operation_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "operation_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_score",
+   "name": "Get table sheet score",
+   "description": "Retrieve the current score payload for a Table sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/score",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_scorecard",
+   "name": "Get table sheet scorecard",
+   "description": "Get the active scorecard for a table sheet, including latest and display calculation metadata.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_scorecard_calculation",
+   "name": "Get table sheet scorecard calculation",
+   "description": "Get details for a single scorecard calculation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "calculation_id": {
+      "type": "string",
+      "description": "Scorecard calculation ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "calculation_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard/calculations/{calculation_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "calculation_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_scorecard_row",
+   "name": "Get table sheet scorecard row",
+   "description": "Get row-level scorecard breakdown for a single row index.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "row_index": {
+      "type": "integer",
+      "description": "Zero-based row index."
+     },
+     "calculation_id": {
+      "type": "string",
+      "description": "Calculation ID. Defaults to latest scorecard calculation."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "row_index",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard/rows/{row_index}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "row_index"
+    ],
+    "query": [
+     "calculation_id"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_version",
+   "name": "Get table sheet version",
+   "description": "Retrieve one Table sheet version, including its snapshot. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "version_id": {
+      "type": "string",
+      "description": "Table sheet version ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id",
+     "version_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/versions/{version_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "version_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_table_sheet_version_score_history",
+   "name": "Get table sheet score history",
+   "description": "Retrieve score-history points across Table sheet versions. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "max_points": {
+      "type": "integer",
+      "description": "Maximum points to return."
+     },
+     "range": {
+      "type": "string",
+      "description": "History range.",
+      "enum": [
+       "all",
+       "last_25",
+       "last_50",
+       "last_100",
+       "last_250"
+      ]
+     },
+     "resolution": {
+      "type": "string",
+      "description": "Point resolution.",
+      "enum": [
+       "auto",
+       "raw",
+       "min_max_bucket"
+      ]
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/versions/score-history",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [
+     "max_points",
+     "range",
+     "resolution"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_tool_registry",
+   "name": "Get tool registry",
+   "description": "Get Tool Registry",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Tool ID (numeric) or name"
+     },
+     "label": {
+      "type": "string",
+      "description": "Resolve version by label name (e.g. production)"
+     },
+     "version": {
+      "type": "string",
+      "description": "Resolve by specific version number"
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{identifier}",
+    "path": [
+     "identifier"
+    ],
+    "query": [
+     "label",
+     "version"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_trace",
+   "name": "Get trace",
+   "description": "Get Trace",
+   "input": {
+    "type": "object",
+    "properties": {
+     "trace_id": {
+      "type": "string",
+      "description": "The trace ID to retrieve spans for."
+     }
+    },
+    "required": [
+     "trace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/traces/{trace_id}",
+    "path": [
+     "trace_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_trace_analytics_custom_analytics",
+   "name": "Trace analytics custom queries",
+   "description": "Trace Analytics Custom Queries",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filter_group": {
+      "type": "object",
+      "description": "Nested filter tree. AND/OR are cross-span; SPAN_AND/SPAN_OR require one and the same span to satisfy every/any branch (span-level fields only)."
+     },
+     "customCharts": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "customCharts"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/traces/analytics/custom-analytics",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filter_group",
+     "customCharts"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_workflow",
+   "name": "Get agent",
+   "description": "Get Agent",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_id_or_name": {
+      "type": "string",
+      "description": "The agent ID or name."
+     },
+     "version": {
+      "type": "integer",
+      "description": "Specific version number to retrieve. Mutually exclusive with `label`."
+     },
+     "label": {
+      "type": "string",
+      "description": "Release label name to retrieve (e.g. 'prod', 'staging'). Mutually exclusive with `version`."
+     }
+    },
+    "required": [
+     "workflow_id_or_name"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/workflows/{workflow_id_or_name}",
+    "path": [
+     "workflow_id_or_name"
+    ],
+    "query": [
+     "version",
+     "label"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_workflow_labels",
+   "name": "Get agent labels",
+   "description": "Get Agent Labels",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_id_or_name": {
+      "type": "string",
+      "description": "The agent ID or name."
+     }
+    },
+    "required": [
+     "workflow_id_or_name"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/workflows/{workflow_id_or_name}/labels",
+    "path": [
+     "workflow_id_or_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.get_workflow_version_execution_results",
+   "name": "Get workflow version execution results",
+   "description": "Get Workflow Version Execution Results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_version_execution_id": {
+      "type": "integer",
+      "description": "The unique identifier of the workflow version execution whose results you want to retrieve."
+     },
+     "return_all_outputs": {
+      "type": "boolean",
+      "description": "When set to true, the response includes all output nodes' results. If omitted or set to false, only the main output is returned."
+     }
+    },
+    "required": [
+     "workflow_version_execution_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/workflow-version-execution-results",
+    "path": [],
+    "query": [
+     "workflow_version_execution_id",
+     "return_all_outputs"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.ingest_otlp_traces",
+   "name": "Ingest traces (otlp)",
+   "description": "Ingest Traces (OTLP)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Content-Type": {
+      "type": "string",
+      "description": "The encoding of the request body. Use `application/x-protobuf` for binary protobuf or `application/json` for JSON.",
+      "enum": [
+       "application/x-protobuf",
+       "application/json"
+      ]
+     },
+     "Content-Encoding": {
+      "type": "string",
+      "description": "Set to `gzip` if the request body is gzip-compressed.",
+      "enum": [
+       "gzip"
+      ]
+     },
+     "close_after": {
+      "type": "boolean",
+      "description": "When true, all trace IDs in the request are marked as closed after ingestion. Subsequent span writes for those traces will be rejected with HTTP 409. Defaults to false."
+     },
+     "resourceSpans": {
+      "type": "array",
+      "description": "An array of ResourceSpans. Each element describes spans from a single instrumented resource."
+     }
+    },
+    "required": [
+     "Content-Type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/v1/traces",
+    "path": [],
+    "query": [
+     "close_after"
+    ],
+    "header": [
+     "Content-Type",
+     "Content-Encoding"
+    ],
+    "body": [
+     "resourceSpans"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_dataset_group_id_external_ids",
+   "name": "List dataset group external ids",
+   "description": "List Dataset Group External IDs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "dataset_group_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-groups/{dataset_group_id}/external-ids",
+    "path": [
+     "dataset_group_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_datasets",
+   "name": "List datasets",
+   "description": "List Datasets",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "Filter by specific dataset group ID"
+     },
+     "prompt_id": {
+      "type": "integer",
+      "description": "Filter by specific prompt ID"
+     },
+     "prompt_version_id": {
+      "type": "integer",
+      "description": "Filter by specific prompt version ID"
+     },
+     "prompt_label_id": {
+      "type": "integer",
+      "description": "Filter by specific prompt label ID"
+     },
+     "workspace_id": {
+      "type": "integer",
+      "description": "Filter by specific workspace ID. If not provided, uses the current user's workspace"
+     },
+     "report_id": {
+      "type": "integer",
+      "description": "Filter by specific report ID (includes parent report ID)"
+     },
+     "name": {
+      "type": "string",
+      "description": "Filter datasets by name (case-insensitive partial match on dataset group name)"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter datasets by status: 'active' (default) returns only active datasets, 'deleted' returns only deleted/archived datasets, 'all' returns both",
+      "enum": [
+       "active",
+       "deleted",
+       "all"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number for pagination"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of items per page"
+     },
+     "created_by_email": {
+      "type": "string",
+      "description": "Filter by the creator's email address."
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter resources created at or after this timestamp."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter resources created at or before this timestamp."
+     },
+     "updated_after": {
+      "type": "string",
+      "description": "Filter resources updated at or after this timestamp."
+     },
+     "updated_before": {
+      "type": "string",
+      "description": "Filter resources updated at or before this timestamp."
+     },
+     "external_source": {
+      "type": "string",
+      "description": "External ID source to filter by. Must be provided with external_id."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value to filter by. Must be provided with external_source."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort field.",
+      "enum": [
+       "created_at",
+       "updated_at",
+       "name",
+       "id"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/datasets",
+    "path": [],
+    "query": [
+     "dataset_group_id",
+     "prompt_id",
+     "prompt_version_id",
+     "prompt_label_id",
+     "workspace_id",
+     "report_id",
+     "name",
+     "status",
+     "page",
+     "per_page",
+     "created_by_email",
+     "created_after",
+     "created_before",
+     "updated_after",
+     "updated_before",
+     "external_source",
+     "external_id",
+     "sort_by",
+     "sort_order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_evaluations",
+   "name": "List evaluations",
+   "description": "List Evaluations",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "integer",
+      "description": "Filter by specific workspace ID. If not provided, uses the current user's workspace"
+     },
+     "name": {
+      "type": "string",
+      "description": "Filter evaluations by name (case-insensitive partial match)"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter evaluations by status: 'active' (default) returns only active evaluations, 'deleted' returns only deleted/archived evaluations, 'all' returns both",
+      "enum": [
+       "active",
+       "deleted",
+       "all"
+      ]
+     },
+     "include_runs": {
+      "type": "boolean",
+      "description": "If true, include batch runs nested under each evaluation. Each run includes its full report data, status (RUNNING or COMPLETED), and cell status counts."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number for pagination"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of items per page"
+     },
+     "created_by_email": {
+      "type": "string",
+      "description": "Filter by the creator's email address."
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter resources created at or after this timestamp."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter resources created at or before this timestamp."
+     },
+     "updated_after": {
+      "type": "string",
+      "description": "Filter resources updated at or after this timestamp."
+     },
+     "updated_before": {
+      "type": "string",
+      "description": "Filter resources updated at or before this timestamp."
+     },
+     "external_source": {
+      "type": "string",
+      "description": "External ID source to filter by. Must be provided with external_id."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value to filter by. Must be provided with external_source."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort field.",
+      "enum": [
+       "created_at",
+       "updated_at",
+       "name",
+       "id"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/evaluations",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "name",
+     "status",
+     "include_runs",
+     "page",
+     "per_page",
+     "created_by_email",
+     "created_after",
+     "created_before",
+     "updated_after",
+     "updated_before",
+     "external_source",
+     "external_id",
+     "sort_by",
+     "sort_order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_folder_entities_api_public_v2_folders_entities_get",
+   "name": "List folder entities",
+   "description": "List Folder Entities",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "integer",
+      "description": "The ID of the workspace to list entities from."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "The ID of the folder to list entities from. If not provided, lists entities at the workspace root level."
+     },
+     "filter_type": {
+      "type": "string",
+      "description": "Filter entities by type. Can be a single type or a list of types. If not provided, all entity types are returned."
+     },
+     "search_query": {
+      "type": "string",
+      "description": "Search entities by name (case-insensitive partial match)."
+     },
+     "flatten": {
+      "type": "boolean",
+      "description": "When true, returns all entities recursively within the folder hierarchy instead of only direct children."
+     },
+     "include_metadata": {
+      "type": "boolean",
+      "description": "When true, includes type-specific metadata for each entity (e.g., prompt type, latest version number)."
+     },
+     "created_by_email": {
+      "type": "string",
+      "description": "Filter by the creator's email address."
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter resources created at or after this timestamp."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter resources created at or before this timestamp."
+     },
+     "updated_after": {
+      "type": "string",
+      "description": "Filter resources updated at or after this timestamp."
+     },
+     "updated_before": {
+      "type": "string",
+      "description": "Filter resources updated at or before this timestamp."
+     },
+     "external_source": {
+      "type": "string",
+      "description": "External ID source to filter by. Must be provided with external_id."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value to filter by. Must be provided with external_source."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort field.",
+      "enum": [
+       "created_at",
+       "updated_at",
+       "name",
+       "id"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "tags": {
+      "type": "string",
+      "description": "Filter entities by tags. Applies to entity types that support tags."
+     },
+     "semantic_search": {
+      "type": "boolean",
+      "description": "Use semantic search instead of text matching. Requires search_query."
+     },
+     "semantic_search_top_k": {
+      "type": "integer",
+      "description": "Maximum number of semantic search results to consider."
+     },
+     "semantic_search_threshold": {
+      "type": "number",
+      "description": "Maximum semantic search distance threshold."
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/entities",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "folder_id",
+     "filter_type",
+     "search_query",
+     "flatten",
+     "include_metadata",
+     "created_by_email",
+     "created_after",
+     "created_before",
+     "updated_after",
+     "updated_before",
+     "external_source",
+     "external_id",
+     "sort_by",
+     "sort_order",
+     "tags",
+     "semantic_search",
+     "semantic_search_top_k",
+     "semantic_search_threshold"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_folder_id_external_ids",
+   "name": "List folder external ids",
+   "description": "List Folder External IDs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folder_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "folder_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/{folder_id}/external-ids",
+    "path": [
+     "folder_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_prompt_template_id_external_ids",
+   "name": "List prompt template external ids",
+   "description": "List Prompt Template External IDs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_template_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "prompt_template_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/prompt-templates/{prompt_template_id}/external-ids",
+    "path": [
+     "prompt_template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_report_id_external_ids",
+   "name": "List report external ids",
+   "description": "List Report External IDs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/reports/{report_id}/external-ids",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_skill_collection_id_external_ids",
+   "name": "List skill collection external ids",
+   "description": "List Skill Collection External IDs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "skill_collection_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "skill_collection_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections/{skill_collection_id}/external-ids",
+    "path": [
+     "skill_collection_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_skill_collections_public",
+   "name": "List skill collections",
+   "description": "List Skill Collections",
+   "input": {
+    "type": "object",
+    "properties": {
+     "created_by_email": {
+      "type": "string",
+      "description": "Filter by the creator's email address."
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter resources created at or after this timestamp."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter resources created at or before this timestamp."
+     },
+     "updated_after": {
+      "type": "string",
+      "description": "Filter resources updated at or after this timestamp."
+     },
+     "updated_before": {
+      "type": "string",
+      "description": "Filter resources updated at or before this timestamp."
+     },
+     "external_source": {
+      "type": "string",
+      "description": "External ID source to filter by. Must be provided with external_id."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value to filter by. Must be provided with external_source."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort field.",
+      "enum": [
+       "created_at",
+       "updated_at",
+       "name",
+       "id"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections",
+    "path": [],
+    "query": [
+     "created_by_email",
+     "created_after",
+     "created_before",
+     "updated_after",
+     "updated_before",
+     "external_source",
+     "external_id",
+     "sort_by",
+     "sort_order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_table_sheet_columns",
+   "name": "List columns",
+   "description": "List columns in a sheet, ordered by position rank. By default, system-managed metadata columns such as price and latency columns are excluded; pass `include_system_columns=true` to include them. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "include_system_columns": {
+      "type": "boolean",
+      "description": "When true, include system-managed metadata columns such as price and latency columns for prompt-template outputs."
+     },
+     "cursor": {
+      "type": "string",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/columns",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [
+     "include_system_columns",
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_table_sheet_operations",
+   "name": "List table sheet operations",
+   "description": "List active recalculation operations and cell status counts for a Table sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/operations",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_table_sheet_rows",
+   "name": "List rows",
+   "description": "List rows in a sheet, each containing a map of column_id to cell. For prompt-template column cells, each cell can include a `request_metrics` object with price, latency, and token usage when available. Pass `include_columns=true` on the first page to receive column metadata alongside rows. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "include_system_columns": {
+      "type": "boolean",
+      "description": "When true, include system-managed metadata columns such as price and latency columns for prompt-template outputs."
+     },
+     "include_execution_metadata_aggregates": {
+      "type": "boolean",
+      "description": "When true, include sheet-level and per-column aggregates for execution metrics such as price and latency."
+     },
+     "cursor": {
+      "type": "string",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     },
+     "order": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "include_columns": {
+      "type": "boolean",
+      "description": "Include column metadata in the response. Defaults to true on the first page."
+     },
+     "include_row_count": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/rows",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [
+     "include_system_columns",
+     "include_execution_metadata_aggregates",
+     "cursor",
+     "limit",
+     "order",
+     "include_columns",
+     "include_row_count"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_table_sheet_scorecard_rows",
+   "name": "List table sheet scorecard rows",
+   "description": "List row-level scorecard summaries for a calculation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "calculation_id": {
+      "type": "string",
+      "description": "Calculation ID. Defaults to latest scorecard calculation."
+     },
+     "verdict": {
+      "type": "string",
+      "description": "Filter rows by aggregate verdict.",
+      "enum": [
+       "pass",
+       "warn",
+       "fail",
+       "error",
+       "skipped"
+      ]
+     },
+     "cursor": {
+      "type": "integer",
+      "description": "Row-index cursor. Returns rows where row_index is greater than this value."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Number of rows to return."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard/rows",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [
+     "calculation_id",
+     "verdict",
+     "cursor",
+     "limit"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_table_sheet_versions",
+   "name": "List table sheet versions",
+   "description": "List saved versions for a Table sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor returned from the previous page. Public table cursors encode the current sort, order, cursor value, and a hash of the active filters; reuse the cursor with the same sort, order, and filter parameters from the previous request."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Number of versions to return."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort field. Currently supports version_number.",
+      "enum": [
+       "version_number"
+      ]
+     },
+     "order": {
+      "type": "string",
+      "description": "Sort order.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/versions",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [
+     "cursor",
+     "limit",
+     "sort",
+     "order"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_table_sheets",
+   "name": "List sheets",
+   "description": "List all sheets in a table, ordered by their index. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "cursor": {
+      "type": "string",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     },
+     "order": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "prompt_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "prompt_version_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "prompt_label_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets",
+    "path": [
+     "table_id"
+    ],
+    "query": [
+     "cursor",
+     "limit",
+     "order",
+     "prompt_id",
+     "prompt_version_id",
+     "prompt_label_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_tables",
+   "name": "List tables",
+   "description": "List Tables in the workspace. Supports cursor-based pagination and optional filtering by folder or prompt column. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folder_id": {
+      "type": "integer",
+      "description": "Filter by folder ID."
+     },
+     "name": {
+      "type": "string",
+      "description": "Filter by title (case-insensitive contains match)."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Pagination cursor from a previous response."
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     },
+     "order": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "prompt_id": {
+      "type": "integer",
+      "description": "Filter to tables containing a column referencing this prompt."
+     },
+     "prompt_version_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "prompt_label_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tables",
+    "path": [],
+    "query": [
+     "folder_id",
+     "name",
+     "cursor",
+     "limit",
+     "order",
+     "prompt_id",
+     "prompt_version_id",
+     "prompt_label_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_tool_env_vars",
+   "name": "List tool env vars",
+   "description": "List Tool Env Vars",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Tool ID (numeric) or name"
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{identifier}/env-vars",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_tool_id_external_ids",
+   "name": "List tool registry external ids",
+   "description": "List Tool Registry External IDs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tool_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "tool_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{tool_id}/external-ids",
+    "path": [
+     "tool_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_tool_registries",
+   "name": "List tool registries",
+   "description": "List Tool Registries",
+   "input": {
+    "type": "object",
+    "properties": {
+     "created_by_email": {
+      "type": "string",
+      "description": "Filter by the creator's email address."
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter resources created at or after this timestamp."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter resources created at or before this timestamp."
+     },
+     "updated_after": {
+      "type": "string",
+      "description": "Filter resources updated at or after this timestamp."
+     },
+     "updated_before": {
+      "type": "string",
+      "description": "Filter resources updated at or before this timestamp."
+     },
+     "external_source": {
+      "type": "string",
+      "description": "External ID source to filter by. Must be provided with external_id."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value to filter by. Must be provided with external_source."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort field.",
+      "enum": [
+       "created_at",
+       "updated_at",
+       "name",
+       "id"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry",
+    "path": [],
+    "query": [
+     "created_by_email",
+     "created_after",
+     "created_before",
+     "updated_after",
+     "updated_before",
+     "external_source",
+     "external_id",
+     "sort_by",
+     "sort_order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_workflow_id_external_ids",
+   "name": "List workflow external ids",
+   "description": "List Workflow External IDs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "workflow_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/workflows/{workflow_id}/external-ids",
+    "path": [
+     "workflow_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_workflows",
+   "name": "List workflows",
+   "description": "List Workflows",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number for pagination."
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of items per page."
+     },
+     "created_by_email": {
+      "type": "string",
+      "description": "Filter by the creator's email address."
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter resources created at or after this timestamp."
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter resources created at or before this timestamp."
+     },
+     "updated_after": {
+      "type": "string",
+      "description": "Filter resources updated at or after this timestamp."
+     },
+     "updated_before": {
+      "type": "string",
+      "description": "Filter resources updated at or before this timestamp."
+     },
+     "external_source": {
+      "type": "string",
+      "description": "External ID source to filter by. Must be provided with external_id."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value to filter by. Must be provided with external_source."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Sort field.",
+      "enum": [
+       "created_at",
+       "updated_at",
+       "name",
+       "id"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/workflows",
+    "path": [],
+    "query": [
+     "page",
+     "per_page",
+     "created_by_email",
+     "created_after",
+     "created_before",
+     "updated_after",
+     "updated_before",
+     "external_source",
+     "external_id",
+     "sort_by",
+     "sort_order"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.list_workspace_env_vars",
+   "name": "List workspace env vars",
+   "description": "List Workspace Env Vars",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/env-vars",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.log_request",
+   "name": "Log request",
+   "description": "Log Request",
+   "input": {
+    "type": "object",
+    "properties": {
+     "provider": {
+      "type": "string",
+      "description": ""
+     },
+     "model": {
+      "type": "string",
+      "description": ""
+     },
+     "input": {
+      "type": "string",
+      "description": ""
+     },
+     "output": {
+      "type": "string",
+      "description": ""
+     },
+     "request_start_time": {
+      "type": "string",
+      "description": ""
+     },
+     "request_end_time": {
+      "type": "string",
+      "description": ""
+     },
+     "parameters": {
+      "type": "object",
+      "description": "Model parameters including temperature, max_tokens, etc. Can also include structured output configuration via response_format.json_schema. See documentation for structured output examples."
+     },
+     "tags": {
+      "type": "array",
+      "description": ""
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Custom key-value pairs for tracking additional request information. Keys are limited to 1024 characters."
+     },
+     "prompt_name": {
+      "type": "string",
+      "description": ""
+     },
+     "prompt_id": {
+      "type": "string",
+      "description": "The ID of the prompt template used for this request. This is useful for tracking which prompt was used in the request."
+     },
+     "prompt_version_number": {
+      "type": "string",
+      "description": ""
+     },
+     "prompt_input_variables": {
+      "type": "object",
+      "description": ""
+     },
+     "input_tokens": {
+      "type": "integer",
+      "description": ""
+     },
+     "output_tokens": {
+      "type": "integer",
+      "description": ""
+     },
+     "price": {
+      "type": "number",
+      "description": ""
+     },
+     "function_name": {
+      "type": "string",
+      "description": ""
+     },
+     "score": {
+      "type": "integer",
+      "description": ""
+     },
+     "api_type": {
+      "type": "string",
+      "description": ""
+     },
+     "status": {
+      "type": "string",
+      "description": "Request status. | Value | Description | |-------|-------------| | `SUCCESS` | Request completed successfully (default) | | `WARNING` | Request succeeded but had issues (e.g., retries, degraded response) | | `ERROR` | Request failed |",
+      "enum": [
+       "SUCCESS",
+       "WARNING",
+       "ERROR"
+      ]
+     },
+     "error_type": {
+      "type": "string",
+      "description": "Categorized error type. | Value | Description | Allowed Statuses | |-------|-------------|------------------| | `PROVIDER_RATE_LIMIT` | Rate limit hit on provider API | WARNING, ERROR | | `PROVIDER_QUOTA_LIMIT` | Account quota or spending limit exceeded | WARNING, ERROR | | `PROVIDER_PARTIAL_RESPONSE` | Provider returned a successful response, but the saved output may be incomplete, filtered, bloc"
+     },
+     "error_message": {
+      "type": "string",
+      "description": "Detailed error message describing what went wrong. Maximum 1024 characters."
+     }
+    },
+    "required": [
+     "input",
+     "model",
+     "output",
+     "provider",
+     "request_end_time",
+     "request_start_time"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/log-request",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "provider",
+     "model",
+     "input",
+     "output",
+     "request_start_time",
+     "request_end_time",
+     "parameters",
+     "tags",
+     "metadata",
+     "prompt_name",
+     "prompt_id",
+     "prompt_version_number",
+     "prompt_input_variables",
+     "input_tokens",
+     "output_tokens",
+     "price",
+     "function_name",
+     "score",
+     "api_type",
+     "status",
+     "error_type",
+     "error_message"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.migrate_legacy_table_sheet_score_to_scorecard",
+   "name": "Migrate legacy score to scorecard",
+   "description": "Convert legacy sheet score configuration into scorecard criteria.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "delete_legacy_score": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard/migrate-legacy-score",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "delete_legacy_score"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.move_folder_entities_api_public_v2_folders_entities_post",
+   "name": "Move folder entities",
+   "description": "Move Folder Entities",
+   "input": {
+    "type": "object",
+    "properties": {
+     "entities": {
+      "type": "array",
+      "description": "List of entities to move."
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": "The ID of the destination folder. If null or not provided, entities are moved to the workspace root."
+     },
+     "workspace_id": {
+      "type": "integer",
+      "description": "The ID of the workspace."
+     }
+    },
+    "required": [
+     "entities"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/entities",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "entities",
+     "folder_id",
+     "workspace_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.patch_prompt_template_version",
+   "name": "Patch prompt template version",
+   "description": "Patch Prompt Template Version",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "The prompt template name or ID."
+     },
+     "version": {
+      "type": "string",
+      "description": "The base version number to patch from. Mutually exclusive with `label`. If neither is provided, the latest version is used."
+     },
+     "label": {
+      "type": "string",
+      "description": "The release label identifying the base version to patch from (e.g. 'prod', 'staging'). Mutually exclusive with `version`."
+     },
+     "messages": {
+      "type": "string",
+      "description": "Patch for chat template messages. Object keys are message indexes for index-based patching; arrays replace all messages."
+     },
+     "tools": {
+      "type": "string",
+      "description": "Patch for tools. Object for index-based patching, array for full replacement, null to remove. Chat templates only."
+     },
+     "functions": {
+      "type": "string",
+      "description": "Patch for functions. Object for index-based patching, array for full replacement, null to remove. Chat templates only."
+     },
+     "function_call": {
+      "type": "string",
+      "description": "Replace the function_call setting. Set to null to remove. Chat templates only."
+     },
+     "tool_choice": {
+      "type": "string",
+      "description": "Replace the tool_choice setting. Set to null to remove. Chat templates only."
+     },
+     "content": {
+      "type": "string",
+      "description": "Patch for completion template content. Object for index-based patching, array for full replacement. Completion templates only."
+     },
+     "model_parameters": {
+      "type": "string",
+      "description": "Parameters to shallow-merge into existing model parameters. Existing keys not provided are preserved."
+     },
+     "response_format": {
+      "type": "string",
+      "description": "Convenience field to set response_format in model parameters. Cannot be used simultaneously with response_format inside model_parameters. Set to null to remove."
+     },
+     "commit_message": {
+      "type": "string",
+      "description": "A message describing the changes in this version."
+     },
+     "release_labels": {
+      "type": "string",
+      "description": "Release labels to create or move to the newly created version."
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/rest/prompt-templates/{identifier}",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "version",
+     "label",
+     "messages",
+     "tools",
+     "functions",
+     "function_call",
+     "tool_choice",
+     "content",
+     "model_parameters",
+     "response_format",
+     "commit_message",
+     "release_labels"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.patch_workflow",
+   "name": "Patch workflow",
+   "description": "Patch Workflow",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_id_or_name": {
+      "type": "string",
+      "description": "The ID or name of the workflow to update."
+     },
+     "base_version": {
+      "type": "integer",
+      "description": "The version number to base changes on. Defaults to the latest version."
+     },
+     "commit_message": {
+      "type": "string",
+      "description": "A message describing the changes."
+     },
+     "nodes": {
+      "type": "object",
+      "description": "Node updates keyed by node name. Provide an object to add/update a node, or null to remove a node. Node configuration is deep-merged; dependencies are replaced."
+     },
+     "required_input_variables": {
+      "type": "object",
+      "description": "If provided, replaces the input variables entirely."
+     },
+     "edges": {
+      "type": "array",
+      "description": "If provided, replaces edges entirely. If omitted, existing edges are copied except edges that reference removed nodes."
+     },
+     "release_labels": {
+      "type": "array",
+      "description": "Labels to move or attach to the newly created workflow version."
+     }
+    },
+    "required": [
+     "workflow_id_or_name"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/rest/workflows/{workflow_id_or_name}",
+    "path": [
+     "workflow_id_or_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "base_version",
+     "commit_message",
+     "nodes",
+     "required_input_variables",
+     "edges",
+     "release_labels"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.prompt_templates_labels_prompt_label_id_patch",
+   "name": "Move prompt template labels",
+   "description": "Move Prompt Template Labels",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_label_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "prompt_version_number": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "prompt_label_id",
+     "prompt_version_number"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/prompt-labels/{prompt_label_id}",
+    "path": [
+     "prompt_label_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt_version_number"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.publish_prompt_template_rest_prompt_templates_post",
+   "name": "Publish prompt template",
+   "description": "Publish Prompt Template",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_template": {
+      "type": "object",
+      "description": ""
+     },
+     "prompt_version": {
+      "type": "object",
+      "description": ""
+     },
+     "release_labels": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Release labels to create or move to the newly created version."
+     },
+     "external_ids": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Identifiers from other systems."
+     }
+    },
+    "required": [
+     "prompt_template",
+     "prompt_version"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/rest/prompt-templates",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt_template",
+     "prompt_version",
+     "release_labels",
+     "external_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.recalculate_table_sheet_score",
+   "name": "Recalculate table sheet score",
+   "description": "Queue recalculation for an existing Table sheet score configuration. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/score",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.recalculate_table_sheet_scorecard",
+   "name": "Recalculate table sheet scorecard",
+   "description": "Queue scorecard recalculation for a table sheet.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "Your PromptLayer API key. The key's workspace scopes table resources for this request."
+     },
+     "table_id": {
+      "type": "string",
+      "description": "Table ID."
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": "Table sheet ID."
+     },
+     "row_indices": {
+      "type": "array",
+      "description": ""
+     },
+     "step_ids": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/scorecard/recalculate",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "row_indices",
+     "step_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.rename_report",
+   "name": "Rename evaluation pipeline",
+   "description": "Rename Evaluation Pipeline",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": "ID of the evaluation pipeline to rename."
+     },
+     "name": {
+      "type": "string",
+      "description": "New pipeline name."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Replacement tags. Pass an empty array to clear all tags."
+     }
+    },
+    "required": [
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/reports/{report_id}/rename",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.resolve_folder_id_api_public_v2_folders_resolve_id_get",
+   "name": "Resolve folder id by path",
+   "description": "Resolve Folder ID by Path",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "integer",
+      "description": "The ID of the workspace containing the folder."
+     },
+     "path": {
+      "type": "string",
+      "description": "Dot-separated folder path to resolve (e.g., \"My Folder.Subfolder\")."
+     }
+    },
+    "required": [
+     "path",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/resolve-id",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "path"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.run_report",
+   "name": "Run full evaluation",
+   "description": "Run Full Evaluation",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": "ID of the evaluation pipeline report to run."
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the final report to be created. Must be between 1 and 255 characters in length."
+     },
+     "dataset_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The ID of the dataset to use for the report. If not provided, uses the evaluation pipeline's default dataset."
+     },
+     "refresh_dataset": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether to refresh the dataset before running the report. Only applicable for dynamic datasets."
+     }
+    },
+    "required": [
+     "name",
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/reports/{report_id}/run",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "dataset_id",
+     "refresh_dataset"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.run_workflow",
+   "name": "Run workflow",
+   "description": "Run Workflow",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workflow_name": {
+      "type": "string",
+      "description": "The name of the workflow to execute."
+     },
+     "workflow_label_name": {
+      "type": "string",
+      "description": "Specify a workflow label name to run a specific labeled version."
+     },
+     "workflow_version_number": {
+      "type": "integer",
+      "description": "Specify a workflow version number to run a specific version."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "A dictionary of metadata key-value pairs."
+     },
+     "input_variables": {
+      "type": "object",
+      "description": "A dictionary of input variables required by the workflow."
+     },
+     "return_all_outputs": {
+      "type": "boolean",
+      "description": "If set to `true`, all outputs from the workflow execution will be returned."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "HTTP URL where execution results are posted asynchronously. When provided, the API returns 202 Accepted immediately."
+     }
+    },
+    "required": [
+     "workflow_name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/workflows/{workflow_name}/run",
+    "path": [
+     "workflow_name"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "workflow_label_name",
+     "workflow_version_number",
+     "metadata",
+     "input_variables",
+     "return_all_outputs",
+     "callback_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.save_draft_dataset_version",
+   "name": "Save draft dataset version",
+   "description": "Save Draft Dataset Version",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dataset_group_id": {
+      "type": "integer",
+      "description": "ID of the dataset group containing the draft to save."
+     }
+    },
+    "required": [
+     "dataset_group_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/dataset-versions/save-draft",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "dataset_group_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.save_skill_collection_version_public",
+   "name": "Save skill collection version",
+   "description": "Save Skill Collection Version",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Skill collection UUID, name, or root_path."
+     },
+     "file_updates": {
+      "type": "array",
+      "description": ""
+     },
+     "moves": {
+      "type": "array",
+      "description": ""
+     },
+     "deletes": {
+      "type": "array",
+      "description": ""
+     },
+     "commit_message": {
+      "type": "string",
+      "description": ""
+     },
+     "release_label": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections/{identifier}/versions",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "file_updates",
+     "moves",
+     "deletes",
+     "commit_message",
+     "release_label"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.search_request_logs",
+   "name": "Search request logs",
+   "description": "Search Request Logs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "filter_group": {
+      "type": "object",
+      "description": "A group of filters combined with AND or OR logic. Can be nested recursively."
+     },
+     "q": {
+      "type": "string",
+      "description": "Free-text search query. Searches across the prompt input and LLM output text using fuzzy prefix matching."
+     },
+     "sort_by": {
+      "type": "string",
+      "description": "Field to sort results by. Does not affect aggregated output for `/requests/analytics`.",
+      "enum": [
+       "request_start_time",
+       "input_tokens",
+       "output_tokens",
+       "cost",
+       "latency_ms",
+       "status"
+      ]
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction. Must be provided together with sort_by.",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "metadata_cost_breakdown_key": {
+      "type": "string",
+      "description": "When provided, the analytics response includes a `metadataValueBreakdown` array with cost and request counts for each value of this metadata key. Omit or pass null to get an aggregate breakdown across the top metadata keys."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/requests/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "filter_group",
+     "q",
+     "sort_by",
+     "sort_order",
+     "metadata_cost_breakdown_key"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.test_execute_tool",
+   "name": "Test execute tool",
+   "description": "Test Execute Tool",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": ""
+     },
+     "identifier": {
+      "type": "string",
+      "description": "Tool ID (numeric) or name"
+     },
+     "label": {
+      "type": "string",
+      "description": "Resolve version by label name (e.g. production). Falls back to latest if neither label nor version supplied."
+     },
+     "version": {
+      "type": "string",
+      "description": "Resolve by specific version number"
+     },
+     "inputs": {
+      "type": "object",
+      "description": "Arguments passed to the tool body. Same shape the LLM would emit \u2014 keys match the tool's parameter names."
+     },
+     "execution": {
+      "type": "object",
+      "description": "In-flight override of the stored execution config. Lets you test unsaved code."
+     },
+     "tool_definition": {
+      "type": "object",
+      "description": "In-flight override of the stored tool definition. Used to test against a different function name without saving."
+     }
+    },
+    "required": [
+     "X-API-KEY",
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{identifier}/test-execute",
+    "path": [
+     "identifier"
+    ],
+    "query": [
+     "label",
+     "version"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "inputs",
+     "execution",
+     "tool_definition"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.track_group",
+   "name": "Track group",
+   "description": "Track Group",
+   "input": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "integer",
+      "description": "The unique identifier for the request."
+     },
+     "group_id": {
+      "type": "integer",
+      "description": "The unique identifier for the group to be associated with the request."
+     }
+    },
+    "required": [
+     "group_id",
+     "request_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/rest/track-group",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "request_id",
+     "group_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.track_metadata",
+   "name": "Track metadata",
+   "description": "Track Metadata",
+   "input": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "description": "PromptLayer request ID to update."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Metadata dictionary to associate with the request."
+     }
+    },
+    "required": [
+     "metadata",
+     "request_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/rest/track-metadata",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "request_id",
+     "metadata"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.track_prompt",
+   "name": "Track prompt",
+   "description": "Track Prompt",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt_name": {
+      "type": "string",
+      "description": "Prompt template name to associate with the request."
+     },
+     "prompt_input_variables": {
+      "type": "object",
+      "description": "Variables used to render the prompt."
+     },
+     "request_id": {
+      "type": "string",
+      "description": "PromptLayer request ID to update."
+     },
+     "version": {
+      "type": "string",
+      "description": "Prompt template version to associate."
+     },
+     "label": {
+      "type": "string",
+      "description": "Release label to resolve to a prompt template version."
+     }
+    },
+    "required": [
+     "prompt_name",
+     "request_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/rest/track-prompt",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt_name",
+     "prompt_input_variables",
+     "request_id",
+     "version",
+     "label"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.track_score",
+   "name": "Track score",
+   "description": "Track Score",
+   "input": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "integer",
+      "description": "The `request_id` from tracking a request."
+     },
+     "score": {
+      "type": "integer",
+      "description": "The score you would like to give to this request (0 - 100)."
+     },
+     "name": {
+      "type": "string",
+      "description": "A name for this request score. If not provided, the score will be tracked as `default`."
+     }
+    },
+    "required": [
+     "request_id",
+     "score"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.promptlayer.com/rest/track-score",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "request_id",
+     "score",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_folder_api_public_v2_folders_patch",
+   "name": "Update folder",
+   "description": "Update Folder",
+   "input": {
+    "type": "object",
+    "properties": {
+     "folder_id": {
+      "type": "integer",
+      "description": "The ID of the folder to update."
+     },
+     "name": {
+      "type": "string",
+      "description": "The new name for the folder. Must be unique within its parent folder."
+     }
+    },
+    "required": [
+     "folder_id",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/folders/{folder_id}",
+    "path": [
+     "folder_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_report_score_card",
+   "name": "Configure custom scoring",
+   "description": "Configure Custom Scoring",
+   "input": {
+    "type": "object",
+    "properties": {
+     "report_id": {
+      "type": "integer",
+      "description": "ID of the evaluation pipeline to update."
+     },
+     "column_names": {
+      "type": "array",
+      "description": "Column names to include in the score calculation."
+     },
+     "code": {
+      "type": "string",
+      "description": "Optional custom Python or JavaScript scoring code. The code receives data and must return an object with a score key."
+     },
+     "code_language": {
+      "type": "string",
+      "description": "Language used by the custom scoring code.",
+      "enum": [
+       "PYTHON",
+       "JAVASCRIPT"
+      ]
+     }
+    },
+    "required": [
+     "column_names",
+     "report_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/reports/{report_id}/score-card",
+    "path": [
+     "report_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "column_names",
+     "code",
+     "code_language"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_skill_collection_public",
+   "name": "Update skill collection",
+   "description": "Update Skill Collection",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Skill collection UUID, name, or root_path."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "identifier"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/skill-collections/{identifier}",
+    "path": [
+     "identifier"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_table",
+   "name": "Update table",
+   "description": "Update Table. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "folder_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}",
+    "path": [
+     "table_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "folder_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_table_sheet",
+   "name": "Update sheet",
+   "description": "Update Sheet. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "index": {
+      "type": "integer",
+      "description": "New display position within the table (0-based)."
+     }
+    },
+    "required": [
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}",
+    "path": [
+     "table_id",
+     "sheet_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "index"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_table_sheet_cell",
+   "name": "Update cell",
+   "description": "Edit the value of a text column cell. Only cells in `text` type columns can be edited directly; computed cells are recalculated automatically. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "cell_id": {
+      "type": "string",
+      "description": ""
+     },
+     "display_value": {
+      "type": "string",
+      "description": "Human-readable display value."
+     },
+     "value": {
+      "type": "string",
+      "description": "Structured value to store."
+     }
+    },
+    "required": [
+     "cell_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/cells/{cell_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "cell_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "display_value",
+     "value"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_table_sheet_column",
+   "name": "Update column",
+   "description": "Update a column's title, config, or dependencies. Returns `requires_recalculation: true` when the change invalidates existing cell values. Requests are scoped to the workspace associated with the API key; table, sheet, column, cell, operation, and version IDs must belong to that workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "table_id": {
+      "type": "string",
+      "description": ""
+     },
+     "sheet_id": {
+      "type": "string",
+      "description": ""
+     },
+     "column_id": {
+      "type": "string",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "config": {
+      "type": "object",
+      "description": ""
+     },
+     "dependencies": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "column_id",
+     "sheet_id",
+     "table_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/tables/{table_id}/sheets/{sheet_id}/columns/{column_id}",
+    "path": [
+     "table_id",
+     "sheet_id",
+     "column_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "title",
+     "config",
+     "dependencies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_tool_env_var",
+   "name": "Update tool env var",
+   "description": "Update Tool Env Var",
+   "input": {
+    "type": "object",
+    "properties": {
+     "identifier": {
+      "type": "string",
+      "description": "Tool ID (numeric) or name"
+     },
+     "var_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "value": {
+      "type": "string",
+      "description": "New value for the environment variable. Must be non-empty."
+     }
+    },
+    "required": [
+     "identifier",
+     "value",
+     "var_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/tool-registry/{identifier}/env-vars/{var_id}",
+    "path": [
+     "identifier",
+     "var_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "value"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.update_workspace_env_var",
+   "name": "Update workspace env var",
+   "description": "Update Workspace Env Var",
+   "input": {
+    "type": "object",
+    "properties": {
+     "var_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "value": {
+      "type": "string",
+      "description": "New value for the environment variable. Must be non-empty."
+     }
+    },
+    "required": [
+     "value",
+     "var_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.promptlayer.com/api/public/v2/env-vars/{var_id}",
+    "path": [
+     "var_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "value"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "promptlayer.upsert_prompt_template_by_external_id",
+   "name": "Upsert prompt template by external id",
+   "description": "Upsert Prompt Template by External ID",
+   "input": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "description": "External ID source."
+     },
+     "external_id": {
+      "type": "string",
+      "description": "External ID value. URL-encode any reserved path characters."
+     },
+     "prompt_template": {
+      "type": "object",
+      "description": ""
+     },
+     "prompt_version": {
+      "type": "object",
+      "description": ""
+     },
+     "release_labels": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Release labels to create or move to the newly created version."
+     },
+     "external_ids": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Identifiers from other systems."
+     }
+    },
+    "required": [
+     "external_id",
+     "prompt_template",
+     "prompt_version",
+     "source"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.promptlayer.com/prompt-templates/by-external-id/{source}/{external_id}",
+    "path": [
+     "source",
+     "external_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt_template",
+     "prompt_version",
+     "release_labels",
+     "external_ids"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

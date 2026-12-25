@@ -1,0 +1,1960 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "mapulus",
+ "source": "https://developer.mapulus.com/v1/openapi.json",
+ "operations": [
+  {
+   "slug": "mapulus.boundaries_geojson_batch_v1_data_boundaries_geojson_post",
+   "name": "Batch export boundaries as geo json",
+   "description": "Export specific boundaries by ID as a GeoJSON FeatureCollection. Accepts up to 500 boundary IDs. Returns a streamed GeoJSON FeatureCollection with geometry, bbox, centroid, and properties for each boundary.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boundary_ids": {
+      "type": "array",
+      "description": "Boundary IDs to export (max 500)."
+     },
+     "simplify": {
+      "type": "string",
+      "description": "Simplification level: full, medium, or low."
+     }
+    },
+    "required": [
+     "boundary_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/data/boundaries/geojson",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "boundary_ids",
+     "simplify"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.boundaries_geojson_by_type_v1_data_boundaries_boundary_type_geojson_get",
+   "name": "Export all boundaries of a type as geo json",
+   "description": "Download all boundaries of a type as a streamed GeoJSON FeatureCollection. Uses server-side streaming to handle large result sets (e.g. ~62K SA1 boundaries) without loading all features into memory. **Simplification levels:** - `full` \u2014 no simplification (analysis, data export) - `medium` \u2014 ~100m tolerance (choropleth maps) \u2014 **default** - `low` \u2014 ~500m tolerance (thumbnails, overview maps)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boundary_type": {
+      "type": "string",
+      "description": "Boundary type (e.g. `sa2`, `lga`).",
+      "enum": [
+       "sa1",
+       "sa2",
+       "sa3",
+       "sa4",
+       "lga",
+       "poa",
+       "sal",
+       "ced",
+       "sed",
+       "gccsa",
+       "ste",
+       "sua"
+      ]
+     },
+     "simplify": {
+      "type": "string",
+      "description": "Geometry simplification: full (none), medium (~100m), low (~500m)."
+     },
+     "state": {
+      "type": "string",
+      "description": "Filter by state code (e.g. `NSW`, `QLD`)."
+     },
+     "contained_by": {
+      "type": "string",
+      "description": "Spatial filter: parent boundary_id (centroid within parent)."
+     },
+     "intersects": {
+      "type": "string",
+      "description": "Spatial filter: parent boundary_id (geometry intersects parent)."
+     },
+     "search": {
+      "type": "string",
+      "description": "Search boundary names (case-insensitive substring match)."
+     },
+     "code_prefix": {
+      "type": "string",
+      "description": "Filter by code prefix."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Max features to return."
+     }
+    },
+    "required": [
+     "boundary_type"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/boundaries/{boundary_type}/geojson",
+    "path": [
+     "boundary_type"
+    ],
+    "query": [
+     "simplify",
+     "state",
+     "contained_by",
+     "intersects",
+     "search",
+     "code_prefix",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.boundaries_list_v1_data_boundaries_boundary_type_get",
+   "name": "List boundaries of a type",
+   "description": "List all boundaries of a given type. Use `contained_by` to answer spatial questions like \"what SA1s are in postcode 2000?\" **Examples:** - `GET /v1/data/boundaries/sa2` \u2014 list all SA2s - `GET /v1/data/boundaries/sa1?contained_by=poa:2000` \u2014 SA1s in postcode 2000 - `GET /v1/data/boundaries/sa2?contained_by=lga:17200` \u2014 SA2s in Sydney LGA - `GET /v1/data/boundaries/lga?search=melbourne` \u2014 LGAs match",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boundary_type": {
+      "type": "string",
+      "description": "Boundary type (e.g. `sa2`, `lga`, `poa`).",
+      "enum": [
+       "sa1",
+       "sa2",
+       "sa3",
+       "sa4",
+       "lga",
+       "poa",
+       "sal",
+       "ced",
+       "sed",
+       "gccsa",
+       "ste",
+       "sua"
+      ]
+     },
+     "contained_by": {
+      "type": "string",
+      "description": "Spatial filter: parent boundary_id (e.g. `poa:2000`). Returns child boundaries whose centroid falls within."
+     },
+     "search": {
+      "type": "string",
+      "description": "Search boundary names (case-insensitive substring match)."
+     },
+     "code_prefix": {
+      "type": "string",
+      "description": "Filter by code prefix (e.g. '40' for postcodes 4000-4099)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size."
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Pagination offset."
+     }
+    },
+    "required": [
+     "boundary_type"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/boundaries/{boundary_type}",
+    "path": [
+     "boundary_type"
+    ],
+    "query": [
+     "contained_by",
+     "search",
+     "code_prefix",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.boundaries_lookup_v1_data_boundaries_get",
+   "name": "Lookup boundaries by coordinates",
+   "description": "Resolve a latitude/longitude point to its containing statistical boundaries. Returns all boundary types (SA1-SA4, LGA, postcode, suburb, etc.) that contain the given point, along with H3 hexagonal grid indices at resolutions 3-9 and any matching planning regions. Uses an H3 crosswalk table for fast lookups with a spatial query fallback.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lat": {
+      "type": "number",
+      "description": "Latitude in decimal degrees."
+     },
+     "lng": {
+      "type": "number",
+      "description": "Longitude in decimal degrees."
+     },
+     "types": {
+      "type": "string",
+      "description": "Comma-separated boundary types to return (e.g. `sa2,lga`). Returns all types if omitted."
+     }
+    },
+    "required": [
+     "lat",
+     "lng"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/boundaries",
+    "path": [],
+    "query": [
+     "lat",
+     "lng",
+     "types"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.boundaries_search_v1_data_boundaries_search_post",
+   "name": "Batch lookup boundaries",
+   "description": "Resolve multiple locations to their containing boundaries in a single request. Accepts up to 100 locations. Each location is resolved independently.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "locations": {
+      "type": "array",
+      "description": "Locations to resolve (max 100)."
+     }
+    },
+    "required": [
+     "locations"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/data/boundaries/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "locations"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.boundaries_types_v1_data_boundaries_types_get",
+   "name": "List available boundary types",
+   "description": "List all available boundary types grouped by country. Returns type codes, human-readable labels, and country codes for all supported boundary geographies (20 Australian + 20 US types).",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/boundaries/types",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.boundary_detail_v1_data_boundaries_boundary_type_code_get",
+   "name": "Get a single boundary",
+   "description": "Get metadata for a single boundary by type and code.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boundary_type": {
+      "type": "string",
+      "description": "Boundary type (e.g. `sa2`, `lga`).",
+      "enum": [
+       "sa1",
+       "sa2",
+       "sa3",
+       "sa4",
+       "lga",
+       "poa",
+       "sal",
+       "ced",
+       "sed",
+       "gccsa",
+       "ste",
+       "sua"
+      ]
+     },
+     "code": {
+      "type": "string",
+      "description": "Boundary code (e.g. `117011325`)."
+     }
+    },
+    "required": [
+     "boundary_type",
+     "code"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/boundaries/{boundary_type}/{code}",
+    "path": [
+     "boundary_type",
+     "code"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.boundary_geojson_single_v1_data_boundaries_boundary_type_code_geojson_get",
+   "name": "Export a single boundary as geo json",
+   "description": "Download a single boundary as a GeoJSON Feature with full geometry. Default simplification is `full` (no simplification) for single boundaries.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boundary_type": {
+      "type": "string",
+      "description": "Boundary type (e.g. `sa2`, `lga`).",
+      "enum": [
+       "sa1",
+       "sa2",
+       "sa3",
+       "sa4",
+       "lga",
+       "poa",
+       "sal",
+       "ced",
+       "sed",
+       "gccsa",
+       "ste",
+       "sua"
+      ]
+     },
+     "code": {
+      "type": "string",
+      "description": "Boundary code (e.g. `117011325`)."
+     },
+     "simplify": {
+      "type": "string",
+      "description": "Geometry simplification: full (none), medium (~100m), low (~500m)."
+     }
+    },
+    "required": [
+     "boundary_type",
+     "code"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/boundaries/{boundary_type}/{code}/geojson",
+    "path": [
+     "boundary_type",
+     "code"
+    ],
+    "query": [
+     "simplify"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.create_targeting_job_v1_data_targeting_meta_jobs_post",
+   "name": "Create async targeting job",
+   "description": "Create an async targeting job (explicit async path). Always creates a background job regardless of boundary size. If the result is already cached, returns 200 with the completed result.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boundary_id": {
+      "type": "string",
+      "description": "Comma-separated boundary IDs to target (e.g. 'sa2:117011325,lga:17200'). Max 20."
+     },
+     "radius_unit": {
+      "type": "string",
+      "description": "Unit for output radius values.",
+      "enum": [
+       "kilometer",
+       "mile"
+      ]
+     },
+     "mode": {
+      "type": "string",
+      "description": "Targeting mode: 'circles' (default) or 'postal' (ZIP/postcode inclusion + exclusion circles).",
+      "enum": [
+       "circles",
+       "postal"
+      ]
+     }
+    },
+    "required": [
+     "boundary_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/data/targeting/meta/jobs",
+    "path": [],
+    "query": [
+     "boundary_id",
+     "radius_unit",
+     "mode"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.delete_v1_studio_bookings_id",
+   "name": "Delete a booking",
+   "description": "Deletes (archives) a booking. Sending its `external_id` again through the batch endpoint restores it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Booking ID (Required)"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.mapulus.com/v1/studio/bookings/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.delete_v1_studio_locations_id",
+   "name": "Delete a location",
+   "description": "This endpoint delete a single location. Example request: ``` curl --location --request DELETE 'https://api.mapulus.com/v1/studio/locations/' \\ --header 'Content-Type: application/json' \\ --header 'Authorization: Bearer ' \\",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Location ID (Required)"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.mapulus.com/v1/studio/locations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.demographics_derived_endpoint_v1_data_demographics_derived_get",
+   "name": "List derived percentage fields",
+   "description": "List all available derived percentage fields. Derived fields are computed at query time from raw census data. Use them with `?fields=derived.pct_indigenous` on the demographics endpoint. **63 static fields**, always available, no extra params needed. Covers: - **Population** (G01): indigenous, born overseas/australia, english/other language, citizen, children, working age, seniors, education atten",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/demographics/derived",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.demographics_field_detail_endpoint_v1_data_demographics_fields_api_path_get",
+   "name": "Get field metadata",
+   "description": "Get detailed metadata for a single field, including related fields. **Field types:** - **Count fields** (`unit: \"count\"`) \u2014 raw census counts (e.g. `summary.population.persons`). Use directly with `?fields=` on the demographics endpoint. - **Median fields** (`unit: \"years\"`, `\"dollars_weekly\"`, etc.) \u2014 pre-computed medians from the ABS (e.g. `medians.age`, `medians.personal_income_weekly`). - **De",
+   "input": {
+    "type": "object",
+    "properties": {
+     "api_path": {
+      "type": "string",
+      "description": "Full API path (e.g. `summary.population.persons`)"
+     }
+    },
+    "required": [
+     "api_path"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/demographics/fields/{api_path}",
+    "path": [
+     "api_path"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.demographics_fields_endpoint_v1_data_demographics_fields_get",
+   "name": "Search demographic fields",
+   "description": "Browse and search the demographic field catalog. Use `topic` to filter by category, `search` for free-text matching. The catalog contains 13,498 fields across 25 topics. **Common workflows:** 1. **Discover what's available:** `GET /v1/data/demographics/fields?topic=income` 2. **Search by keyword:** `GET /v1/data/demographics/fields?search=median` 3. **Get field detail:** `GET /v1/data/demographics",
+   "input": {
+    "type": "object",
+    "properties": {
+     "topic": {
+      "type": "string",
+      "description": "Filter by topic (e.g. `income`, `age`)."
+     },
+     "search": {
+      "type": "string",
+      "description": "Search fields by name or label (e.g. `median`, `population`)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum results to return."
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Pagination offset."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/demographics/fields",
+    "path": [],
+    "query": [
+     "topic",
+     "search",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.demographics_topics_endpoint_v1_data_demographics_topics_get",
+   "name": "List demographic topics",
+   "description": "List all available demographic topics. Topics group related census fields into categories like `age`, `income`, `housing`, etc. Use topic IDs with the `?topics=` parameter on the demographics data endpoint to request all fields in a topic at once. **16 standard topics** (available at all geographies): `summary`, `age`, `income`, `housing`, `education`, `employment`, `transport`, `family`, `languag",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/demographics/topics",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.demographics_unified_get_v1_data_demographics_get",
+   "name": "Query demographics",
+   "description": "Unified demographics endpoint. Combine parameters to express what you want. **Point lookup:** `?lat=-33.87&lng=151.21` (defaults to SA1, use `boundary_type` to change) **Single boundary:** `?boundary_id=sa2:117011325` **Multiple boundaries:** `?boundary_id=sa1:123,sa1:456` (add `&aggregate=true` to aggregate) **Browse by type:** `?boundary_type=sa2` (paginated, supports filter/sort/contained_by) *",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lat": {
+      "type": "string",
+      "description": "Latitude of the point."
+     },
+     "lng": {
+      "type": "string",
+      "description": "Longitude of the point."
+     },
+     "boundary_id": {
+      "type": "string",
+      "description": "Boundary ID(s), comma-separated (e.g. `sa2:117011325` or `sa1:123,sa1:456`). Max 100."
+     },
+     "boundary_type": {
+      "type": "string",
+      "description": "Boundary type for point resolution or browse mode (e.g. `sa2`, `lga`)."
+     },
+     "topics": {
+      "type": "string",
+      "description": "Comma-separated topic IDs (e.g. `age,income`). Use `all` for everything. Default: `summary`."
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated API field paths (e.g. `summary.population.persons,medians.age`). Overrides `topics`."
+     },
+     "census_year": {
+      "type": "integer",
+      "description": "Census year."
+     },
+     "sex": {
+      "type": "string",
+      "description": "Sex filter: `male`, `female`, or `persons`.",
+      "enum": [
+       "male",
+       "female",
+       "persons"
+      ]
+     },
+     "age_min": {
+      "type": "string",
+      "description": "Minimum age (inclusive)."
+     },
+     "age_max": {
+      "type": "string",
+      "description": "Maximum age (inclusive)."
+     },
+     "aggregate": {
+      "type": "boolean",
+      "description": "Aggregate results across multiple boundaries."
+     },
+     "contained_by": {
+      "type": "string",
+      "description": "Spatial filter: parent boundary_id (e.g. `lga:17200`)."
+     },
+     "filter": {
+      "type": "string",
+      "description": "Filter expression: `field.op.value` (semicolon-separated)."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort: `field.direction` (e.g. `summary.population.persons.desc`)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (browse mode)."
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Pagination offset."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/demographics",
+    "path": [],
+    "query": [
+     "lat",
+     "lng",
+     "boundary_id",
+     "boundary_type",
+     "topics",
+     "fields",
+     "census_year",
+     "sex",
+     "age_min",
+     "age_max",
+     "aggregate",
+     "contained_by",
+     "filter",
+     "sort",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.demographics_unified_post_v1_data_demographics_post",
+   "name": "Query demographics for a polygon",
+   "description": "Query demographic data for boundaries intersecting a GeoJSON polygon. Draw a polygon on a map and get demographics for the area. Returns either individual boundary results (with `overlap_fraction`) or area-weighted aggregated statistics (`aggregate: true`). Accepts the same field/topic/output-control parameters as the GET endpoint for schema parity. Segment filters (`sex`, `age_min`, `age_max`) ar",
+   "input": {
+    "type": "object",
+    "properties": {
+     "geometry": {
+      "type": "object",
+      "description": "A GeoJSON geometry (Polygon or MultiPolygon)."
+     },
+     "boundary_type": {
+      "type": "string",
+      "description": "Statistical and administrative boundary types (AU + US).",
+      "enum": [
+       "sa1",
+       "sa2",
+       "sa3",
+       "sa4",
+       "lga",
+       "poa",
+       "sal",
+       "ced",
+       "sed",
+       "gccsa",
+       "ste",
+       "sua"
+      ]
+     },
+     "fields": {
+      "type": "string",
+      "description": "API field paths to return."
+     },
+     "topics": {
+      "type": "string",
+      "description": "Comma-separated topic IDs (e.g. `age,income`)."
+     },
+     "census_year": {
+      "type": "integer",
+      "description": "Census year."
+     },
+     "sex": {
+      "type": "string",
+      "description": "Sex filter: `male`, `female`, or `persons`.",
+      "enum": [
+       "male",
+       "female",
+       "persons"
+      ]
+     },
+     "age_min": {
+      "type": "string",
+      "description": "Minimum age (inclusive)."
+     },
+     "age_max": {
+      "type": "string",
+      "description": "Maximum age (inclusive)."
+     },
+     "aggregate": {
+      "type": "boolean",
+      "description": "If true, return area-weighted aggregated stats."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Max boundaries to return (non-aggregate)."
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Pagination offset for boundary results."
+     }
+    },
+    "required": [
+     "geometry"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/data/demographics",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "geometry",
+     "boundary_type",
+     "fields",
+     "topics",
+     "census_year",
+     "sex",
+     "age_min",
+     "age_max",
+     "aggregate",
+     "limit",
+     "offset"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.enrich_endpoint_v1_data_enrich_post",
+   "name": "Enrich locations with boundary and datapack data",
+   "description": "Batch-enrich locations with boundary resolution and datapack data. For each location, resolves the containing boundaries and attaches enrichment data from the requested datapacks. **Datapacks available**: `demographics`, `fundraising`. **Limits**: Up to 100 locations per request. **Example request body**: ```json { \"locations\": [ {\"id\": \"loc1\", \"location\": {\"lng\": 151.2093, \"lat\": -33.8688}} ], \"r",
+   "input": {
+    "type": "object",
+    "properties": {
+     "locations": {
+      "type": "array",
+      "description": "Locations to enrich (max 100)."
+     },
+     "resolve": {
+      "type": "array",
+      "description": "Boundary types to resolve for each location."
+     },
+     "enrich": {
+      "type": "array",
+      "description": "Datapacks to attach to each location."
+     },
+     "output_boundary": {
+      "type": "string",
+      "description": "Statistical and administrative boundary types (AU + US).",
+      "enum": [
+       "sa1",
+       "sa2",
+       "sa3",
+       "sa4",
+       "lga",
+       "poa",
+       "sal",
+       "ced",
+       "sed",
+       "gccsa",
+       "ste",
+       "sua"
+      ]
+     }
+    },
+    "required": [
+     "locations"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/data/enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "locations",
+     "resolve",
+     "enrich",
+     "output_boundary"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.get_tile_v1_tiles_layer_z_x_y_pbf_get",
+   "name": "Vector tile for a boundary layer",
+   "description": "Serve MVT vector tiles for any boundary type. **URL template:** `/v1/tiles/{layer}/{z}/{x}/{y}.pbf?apikey=YOUR_KEY` Returns a protobuf-encoded Mapbox Vector Tile containing boundary polygons that intersect the requested tile. Each feature includes properties: `boundary_id`, `name`, `state`, and (for flood layers) `flood_risk` and `flood_type`. Responses are cached for 1 hour and gzip-compressed wh",
+   "input": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "string",
+      "description": "Boundary type to serve as tile layer. AU: `sa1`\u2013`sa4`, `lga`, `poa`, `sal`, `ced`, `sed`, `gccsa`, `ste`, `sua`, `ucl`, `ra`, `sos`, `sosr`, `iloc`, `iare`, `ireg`, `flood`. US: `us_state`, `us_county`, `us_tract`, `us_bg`, `us_place`, `us_cousub`, `us_cd`, `us_sldu`, `us_sldl`, `us_cbsa`, `us_csa`, `us_unsd`, `us_elsd`, `us_scsd`, `us_aiannh`, `us_region`, `us_division`, `us_zcta`, `us_ua`, `us_p"
+     },
+     "z": {
+      "type": "integer",
+      "description": "Zoom level"
+     },
+     "x": {
+      "type": "integer",
+      "description": "Tile column"
+     },
+     "y": {
+      "type": "integer",
+      "description": "Tile row"
+     }
+    },
+    "required": [
+     "layer",
+     "x",
+     "y",
+     "z"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/tiles/{layer}/{z}/{x}/{y}.pbf",
+    "path": [
+     "layer",
+     "z",
+     "x",
+     "y"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.get_v1_studio_bookings",
+   "name": "List bookings",
+   "description": "Returns the bookings in the account, earliest first. Deleted bookings are never returned. Results paginated (25 per page, 100 at most). To find scheduled bookings whose time has passed, filter with `status=scheduled` and `ends_before=`. Example request: ``` curl --location --request GET 'https://api.mapulus.com/v1/studio/bookings?status=scheduled&ends_before=2026-12-01T00:00:00Z' \\ --header 'Autho",
+   "input": {
+    "type": "object",
+    "properties": {
+     "map_id": {
+      "type": "string",
+      "description": "Filter: Map ID"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter: status: * `scheduled` * `in_progress` * `completed` * `cancelled` * `no_show`"
+     },
+     "external_id": {
+      "type": "string",
+      "description": "Filter: your booking ID"
+     },
+     "location_id": {
+      "type": "string",
+      "description": "Filter: Location ID"
+     },
+     "starts_after": {
+      "type": "string",
+      "description": "Filter: starts at or after this time (ISO 8601)"
+     },
+     "starts_before": {
+      "type": "string",
+      "description": "Filter: starts at or before this time (ISO 8601)"
+     },
+     "ends_after": {
+      "type": "string",
+      "description": "Filter: ends at or after this time (ISO 8601)"
+     },
+     "ends_before": {
+      "type": "string",
+      "description": "Filter: ends at or before this time (ISO 8601)"
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Results per page (max 100)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/studio/bookings",
+    "path": [],
+    "query": [
+     "map_id",
+     "status",
+     "external_id",
+     "location_id",
+     "starts_after",
+     "starts_before",
+     "ends_after",
+     "ends_before",
+     "page",
+     "per_page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.get_v1_studio_bookings_id",
+   "name": "Retrieve a booking",
+   "description": "Returns a single booking.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Booking ID (Required)"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/studio/bookings/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.get_v1_studio_locations",
+   "name": "List locations",
+   "description": "This endpoint returns all locations in the account. The results can be filtered by: Map ID Layer ID External ID Nearest: Returns up to the 24 closest locations from a provided latitude and longitude or address and travel profile (\"driving\", \"cycling\", \"walking\"). This can be sorted by time or distance. Note: If the source location is on water or inaccessible, the server will respond with the neare",
+   "input": {
+    "type": "object",
+    "properties": {
+     "map_id": {
+      "type": "string",
+      "description": "Filter: Map ID"
+     },
+     "layer_id": {
+      "type": "string",
+      "description": "Filter: Layer ID"
+     },
+     "external_id": {
+      "type": "string",
+      "description": "Filter: External ID"
+     },
+     "nearest[lat]": {
+      "type": "number",
+      "description": "Latitude for nearest filter"
+     },
+     "nearest[lon]": {
+      "type": "number",
+      "description": "Longitude for nearest filter"
+     },
+     "nearest[address]": {
+      "type": "number",
+      "description": "Address for nearest filter (must have either a lat/lon or an address)"
+     },
+     "nearest[sort_by]": {
+      "type": "string",
+      "description": "Sort by \"distance\" or \"time\" for nearest filter"
+     },
+     "nearest[profile]": {
+      "type": "string",
+      "description": "Profile for routing (\"driving\", \"cycling\", \"walking\") for nearest filter"
+     },
+     "nearest[live_traffic]": {
+      "type": "string",
+      "description": "Include live traffic (\"true\" or \"false\") for nearest filter"
+     },
+     "nearest[limit]": {
+      "type": "integer",
+      "description": "Limit the number of locations returned for nearest filter. Max 24."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/studio/locations",
+    "path": [],
+    "query": [
+     "map_id",
+     "layer_id",
+     "external_id",
+     "nearest[lat]",
+     "nearest[lon]",
+     "nearest[address]",
+     "nearest[sort_by]",
+     "nearest[profile]",
+     "nearest[live_traffic]",
+     "nearest[limit]"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.get_v1_studio_locations_id",
+   "name": "Retrieve a location",
+   "description": "This endpoint returns a single location on a map when provided a valid location id. Example Request: ``` curl --location 'https://api.mapulus.com/v1/studio/locations/' \\ --header 'Authorization: Bearer ' \\",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Location ID (Required)"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/studio/locations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.get_v1_studio_maps",
+   "name": "List maps",
+   "description": "This endpoint returns all maps in the account. You can expand the results to include layer details with `expand[\"layer\"]`. Results paginated. Example request: ``` curl --location --request GET 'https://api.mapulus.com/v1/studio/maps?expand[]=layer' \\ --header 'Authorization: Bearer ' ```",
+   "input": {
+    "type": "object",
+    "properties": {
+     "expand[]": {
+      "type": "string",
+      "description": "expand layers (Optional): * `layer`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/studio/maps",
+    "path": [],
+    "query": [
+     "expand[]"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.get_v1_studio_maps_id",
+   "name": "Retrieve a map",
+   "description": "This endpoint returns a single locations on a map when provided a valid map id. You can expand the results to include layer details with `expand[\"layer\"]`. Example request: ``` curl --location --request GET 'https://api.mapulus.com/v1/studio/maps/?expand[]=layer' \\ --header 'Authorization: Bearer ' ```",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Map ID (Required)"
+     },
+     "expand[]": {
+      "type": "string",
+      "description": "expand layers (Optional): * `layer`"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/studio/maps/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "expand[]"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.health_v1_data_health_get",
+   "name": "Service health check",
+   "description": "Returns the current health status and version of the API. This endpoint does not require authentication. When the sync daemon is enabled, includes per-source sync health in the response. When the request arrives via a known API domain (or a Studio health URL is configured), proxies Studio's health status.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/health",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.incidents_detail_endpoint_v1_data_incidents_incident_id_get",
+   "name": "Get incident detail",
+   "description": "Get full detail for a single incident. Includes geometry, raw source data, structured location fields (`locality`, `road_name`, `location_detail`), and full description with impact details.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "incident_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "incident_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/incidents/{incident_id}",
+    "path": [
+     "incident_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.incidents_list_endpoint_v1_data_incidents_get",
+   "name": "List incidents",
+   "description": "List and filter real-time incidents. Supports hierarchical filtering: `type` (incident category), `event_type` (specific event category), `event_subtype` (granular subtype), plus status, state, severity, source, boundary intersection, radius search, and time range. Both `type` and `status` accept comma-separated values for multi-value filtering (e.g. `?status=active,upcoming` or `?type=traffic,fir",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Filter by incident type (traffic, fire, power, weather). Comma-separated for multiple."
+     },
+     "event_type": {
+      "type": "string",
+      "description": "Filter by event type (e.g. roadworks, crash, flood, fire_vegetation)."
+     },
+     "event_subtype": {
+      "type": "string",
+      "description": "Filter by event subtype (e.g. flash_flood, planned_roadworks, multi_vehicle)."
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by status (active, upcoming, resolved, expired). Comma-separated for multiple."
+     },
+     "state": {
+      "type": "string",
+      "description": "Filter by state (QLD, NSW, etc.)."
+     },
+     "severity": {
+      "type": "string",
+      "description": "Filter by severity (minor, moderate, major, extreme)."
+     },
+     "source": {
+      "type": "string",
+      "description": "Filter by source_id."
+     },
+     "boundary_id": {
+      "type": "string",
+      "description": "Incidents intersecting this boundary (e.g. `lga:17200`)."
+     },
+     "lat": {
+      "type": "string",
+      "description": "Latitude for radius search."
+     },
+     "lng": {
+      "type": "string",
+      "description": "Longitude for radius search."
+     },
+     "radius_km": {
+      "type": "string",
+      "description": "Search radius in km (requires lat, lng)."
+     },
+     "since": {
+      "type": "string",
+      "description": "Incidents started after this ISO datetime."
+     },
+     "until": {
+      "type": "string",
+      "description": "Incidents started before this ISO datetime."
+     },
+     "ends_after": {
+      "type": "string",
+      "description": "Incidents with expected_end_at after this ISO datetime."
+     },
+     "ends_before": {
+      "type": "string",
+      "description": "Incidents with expected_end_at before this ISO datetime."
+     },
+     "detail": {
+      "type": "boolean",
+      "description": "Include full detail per incident (geometry, description, source data)."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort order: 'distance' (closest first) or 'newest' (most recent first). Default: 'distance' for radius queries, 'newest' otherwise."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size."
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Pagination offset."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/incidents",
+    "path": [],
+    "query": [
+     "type",
+     "event_type",
+     "event_subtype",
+     "status",
+     "state",
+     "severity",
+     "source",
+     "boundary_id",
+     "lat",
+     "lng",
+     "radius_km",
+     "since",
+     "until",
+     "ends_after",
+     "ends_before",
+     "detail",
+     "sort",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.incidents_search_endpoint_v1_data_incidents_search_post",
+   "name": "Search incidents by polygon",
+   "description": "Search for incidents intersecting a GeoJSON geometry. Send a GeoJSON Polygon or MultiPolygon in the request body. Optionally filter by incident type, status, and severity. Both `type` and `status` accept comma-separated values (e.g. `\"status\": \"active,upcoming\"`). Results include structured location fields (`locality`, `road_name`, `location_detail`). **Ordering**: Defaults to closest-first (`sort",
+   "input": {
+    "type": "object",
+    "properties": {
+     "geometry": {
+      "type": "object",
+      "description": "GeoJSON geometry for search request body."
+     },
+     "type": {
+      "type": "string",
+      "description": "Filter by incident types."
+     },
+     "event_type": {
+      "type": "string",
+      "description": "Filter by event type (e.g. roadworks, crash, flood)."
+     },
+     "event_subtype": {
+      "type": "string",
+      "description": "Filter by event subtype (e.g. flash_flood, planned_roadworks)."
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by status (active, upcoming, resolved, expired). Comma-separated for multiple."
+     },
+     "severity": {
+      "type": "string",
+      "description": "Filter by severity."
+     },
+     "source": {
+      "type": "string",
+      "description": "Filter by source_id."
+     },
+     "state": {
+      "type": "string",
+      "description": "Filter by state (QLD, NSW, etc.)."
+     },
+     "since": {
+      "type": "string",
+      "description": "Incidents started after this ISO datetime."
+     },
+     "until": {
+      "type": "string",
+      "description": "Incidents started before this ISO datetime."
+     },
+     "ends_after": {
+      "type": "string",
+      "description": "Incidents with expected_end_at after this ISO datetime."
+     },
+     "ends_before": {
+      "type": "string",
+      "description": "Incidents with expected_end_at before this ISO datetime."
+     },
+     "detail": {
+      "type": "boolean",
+      "description": "Include full detail (geometry, description, source data)."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort order: 'distance' or 'newest'. Default: 'distance'."
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     },
+     "offset": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "geometry"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/data/incidents/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "geometry",
+     "type",
+     "event_type",
+     "event_subtype",
+     "status",
+     "severity",
+     "source",
+     "state",
+     "since",
+     "until",
+     "ends_after",
+     "ends_before",
+     "detail",
+     "sort",
+     "limit",
+     "offset"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.incidents_sources_endpoint_v1_data_incidents_sources_get",
+   "name": "List incident sources",
+   "description": "List all available incident data sources. Each source represents a government or utility data feed (e.g. QLD Traffic, QFD Fire, Energex/Ergon Outages, BOM Weather). Includes sync status information.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/incidents/sources",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.incidents_summary_endpoint_v1_data_incidents_summary_get",
+   "name": "Incident summary counts",
+   "description": "Get aggregated incident counts by type hierarchy. Returns counts grouped by `incident_type` \u2192 `event_type` \u2192 `event_subtype`. Supports the same filters as the list endpoint (type, status, severity, spatial, time range) but without pagination \u2014 the response is a single summary object. Both `type` and `status` accept comma-separated values (e.g. `?status=active,upcoming`). The response includes two ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Filter by incident type (traffic, fire, power, weather). Comma-separated for multiple."
+     },
+     "event_type": {
+      "type": "string",
+      "description": "Filter by event type (e.g. roadworks, crash, flood, fire_vegetation)."
+     },
+     "event_subtype": {
+      "type": "string",
+      "description": "Filter by event subtype (e.g. flash_flood, planned_roadworks, multi_vehicle)."
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by status (active, upcoming, resolved, expired). Comma-separated for multiple."
+     },
+     "state": {
+      "type": "string",
+      "description": "Filter by state (QLD, NSW, etc.)."
+     },
+     "severity": {
+      "type": "string",
+      "description": "Filter by severity (minor, moderate, major, extreme)."
+     },
+     "source": {
+      "type": "string",
+      "description": "Filter by source_id."
+     },
+     "boundary_id": {
+      "type": "string",
+      "description": "Incidents intersecting this boundary (e.g. `lga:17200`)."
+     },
+     "lat": {
+      "type": "string",
+      "description": "Latitude for radius search."
+     },
+     "lng": {
+      "type": "string",
+      "description": "Longitude for radius search."
+     },
+     "radius_km": {
+      "type": "string",
+      "description": "Search radius in km (requires lat, lng)."
+     },
+     "since": {
+      "type": "string",
+      "description": "Incidents started after this ISO datetime."
+     },
+     "until": {
+      "type": "string",
+      "description": "Incidents started before this ISO datetime."
+     },
+     "ends_after": {
+      "type": "string",
+      "description": "Incidents with expected_end_at after this ISO datetime."
+     },
+     "ends_before": {
+      "type": "string",
+      "description": "Incidents with expected_end_at before this ISO datetime."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/incidents/summary",
+    "path": [],
+    "query": [
+     "type",
+     "event_type",
+     "event_subtype",
+     "status",
+     "state",
+     "severity",
+     "source",
+     "boundary_id",
+     "lat",
+     "lng",
+     "radius_km",
+     "since",
+     "until",
+     "ends_after",
+     "ends_before"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.meta_targeting_endpoint_v1_data_targeting_meta_get",
+   "name": "Generate meta ads targeting circles",
+   "description": "Generate Meta Ads targeting circles from boundary polygons. Decomposes one or more statistical boundaries into a set of inclusion (positive) and exclusion (negative) circles that approximate the boundary shape for use with Meta Ads Manager custom location targeting. **Caching:** Results are cached by boundary hash. Repeat requests return instantly from cache regardless of boundary size. Pass `noca",
+   "input": {
+    "type": "object",
+    "properties": {
+     "boundary_id": {
+      "type": "string",
+      "description": "Comma-separated boundary IDs to target (e.g. 'sa2:117011325,lga:17200'). Max 20."
+     },
+     "radius_unit": {
+      "type": "string",
+      "description": "Unit for output radius values.",
+      "enum": [
+       "kilometer",
+       "mile"
+      ]
+     },
+     "mode": {
+      "type": "string",
+      "description": "Targeting mode: 'circles' (default) or 'postal' (ZIP/postcode inclusion + exclusion circles).",
+      "enum": [
+       "circles",
+       "postal"
+      ]
+     },
+     "format": {
+      "type": "string",
+      "description": "Output format: json or csv.",
+      "enum": [
+       "json",
+       "csv"
+      ]
+     },
+     "nocache": {
+      "type": "boolean",
+      "description": "Skip cache and recompute (dev/debug only)."
+     }
+    },
+    "required": [
+     "boundary_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/targeting/meta",
+    "path": [],
+    "query": [
+     "boundary_id",
+     "radius_unit",
+     "mode",
+     "format",
+     "nocache"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.post_v1_studio_bookings_batch",
+   "name": "Create, update or delete bookings in bulk",
+   "description": "Creates, updates, restores and deletes up to 100 bookings on one map in a single request. **Check before writing.** Send `\"dry_run\": true` to check every row and get a per-row report without writing anything. A dry run always returns 200; read `valid`. **All or nothing.** A real run writes nothing unless every row passes. If any row has an error the response is 422 with the same per-row report. **",
+   "input": {
+    "type": "object",
+    "properties": {
+     "map_id": {
+      "type": "string",
+      "description": "The map the bookings belong to (Required)"
+     },
+     "dry_run": {
+      "type": "boolean",
+      "description": "true checks every row and writes nothing."
+     },
+     "group_ids": {
+      "type": "array",
+      "description": "Groups applied to every row. Must be assigned to the map."
+     },
+     "group_names": {
+      "type": "array",
+      "description": ""
+     },
+     "managed_by_group_id": {
+      "type": "string",
+      "description": ""
+     },
+     "bookings": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "bookings",
+     "map_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/studio/bookings/batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "map_id",
+     "dry_run",
+     "group_ids",
+     "group_names",
+     "managed_by_group_id",
+     "bookings"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.post_v1_studio_locations",
+   "name": "Create a location",
+   "description": "This endpoint creates a single location when provided a valid layer_id in the JSON body. Locations must also have either a valid address or latitude and longitude. When adding `custom_attributes`, if the custom_attribute does not already exist on the layer (based on name), you can set the `create_or_update_custom_attributes` in the main body of the JSON or `create_or_update_custom_attribute` in th",
+   "input": {
+    "type": "object",
+    "properties": {
+     "object": {
+      "type": "string",
+      "description": ""
+     },
+     "lat": {
+      "type": "number",
+      "description": ""
+     },
+     "lon": {
+      "type": "number",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "address": {
+      "type": "string",
+      "description": ""
+     },
+     "external_id": {
+      "type": "string",
+      "description": ""
+     },
+     "travel_contour": {
+      "type": "boolean",
+      "description": ""
+     },
+     "contour_mode": {
+      "type": "string",
+      "description": ""
+     },
+     "contour_metric": {
+      "type": "string",
+      "description": ""
+     },
+     "contour_style": {
+      "type": "string",
+      "description": ""
+     },
+     "contour_minutes": {
+      "type": "string",
+      "description": ""
+     },
+     "layer_id": {
+      "type": "string",
+      "description": ""
+     },
+     "create_or_update_custom_attributes": {
+      "type": "boolen",
+      "description": ""
+     },
+     "custom_attributes": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "layer_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.mapulus.com/v1/studio/locations",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "object",
+     "lat",
+     "lon",
+     "label",
+     "title",
+     "address",
+     "external_id",
+     "travel_contour",
+     "contour_mode",
+     "contour_metric",
+     "contour_style",
+     "contour_minutes",
+     "layer_id",
+     "create_or_update_custom_attributes",
+     "custom_attributes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.put_v1_studio_bookings_id",
+   "name": "Update a booking",
+   "description": "Changes the status or times of one booking. Setting `in_progress` records the check-in time and `completed` records the check-out time. To change what the booking is attached to, its staff, groups or custom attributes, use the batch endpoint. Example request: ``` curl --location --request PUT 'https://api.mapulus.com/v1/studio/bookings/' \\ --header 'Content-Type: application/json' \\ --header 'Auth",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Booking ID (Required)"
+     },
+     "status": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "scheduled",
+       "in_progress",
+       "completed",
+       "cancelled",
+       "no_show"
+      ]
+     },
+     "starts_at": {
+      "type": "string",
+      "description": "A time without an offset is read in the booking's time zone."
+     },
+     "ends_at": {
+      "type": "string",
+      "description": ""
+     },
+     "time_zone": {
+      "type": "string",
+      "description": ""
+     },
+     "all_day": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.mapulus.com/v1/studio/bookings/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "status",
+     "starts_at",
+     "ends_at",
+     "time_zone",
+     "all_day"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.put_v1_studio_locations_id",
+   "name": "Update a location",
+   "description": "This endpoint updates a location. Locations must also have either a valid `address` or `lat` and `lon`. When adding `custom_attributes`, if the custom_attribute does not already exist on the layer (based on name), you can set the `create_or_update_custom_attributes` in the main body of the JSON or `create_or_update_custom_attribute` in the nested attribute object to create or ignore it. Without th",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Location ID (Required)"
+     },
+     "object": {
+      "type": "string",
+      "description": ""
+     },
+     "lat": {
+      "type": "number",
+      "description": ""
+     },
+     "lon": {
+      "type": "number",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": ""
+     },
+     "title": {
+      "type": "string",
+      "description": ""
+     },
+     "address": {
+      "type": "string",
+      "description": ""
+     },
+     "external_id": {
+      "type": "string",
+      "description": ""
+     },
+     "travel_contour": {
+      "type": "boolean",
+      "description": ""
+     },
+     "contour_mode": {
+      "type": "string",
+      "description": ""
+     },
+     "contour_metric": {
+      "type": "string",
+      "description": ""
+     },
+     "contour_style": {
+      "type": "string",
+      "description": ""
+     },
+     "contour_minutes": {
+      "type": "string",
+      "description": ""
+     },
+     "layer_id": {
+      "type": "string",
+      "description": ""
+     },
+     "create_or_update_custom_attributes": {
+      "type": "boolen",
+      "description": ""
+     },
+     "custom_attributes": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "layer_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.mapulus.com/v1/studio/locations/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "object",
+     "lat",
+     "lon",
+     "label",
+     "title",
+     "address",
+     "external_id",
+     "travel_contour",
+     "contour_mode",
+     "contour_metric",
+     "contour_style",
+     "contour_minutes",
+     "layer_id",
+     "create_or_update_custom_attributes",
+     "custom_attributes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.sync_health_v1_data_health_sync_get",
+   "name": "Sync source health",
+   "description": "Returns sync daemon health, optionally filtered to a single source. Use ``?source=qld_traffic`` to get a single source's status \u2014 ideal for keyword monitoring (match ``\"status\":\"ok\"``). Omit the parameter to get all sources with a top-level aggregate status. Returns 503 when the sync daemon is not enabled, 404 for unknown sources.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/health/sync",
+    "path": [],
+    "query": [
+     "source"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "mapulus.targeting_job_status_v1_data_targeting_meta_jobs_job_id_get",
+   "name": "Poll targeting job status",
+   "description": "Poll the status of a targeting job. Returns the job status, and the result when completed. Jobs are account-scoped \u2014 you can only access jobs created by your account.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.mapulus.com/v1/data/targeting/meta/jobs/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

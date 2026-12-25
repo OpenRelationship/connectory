@@ -1,0 +1,435 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "agentsverify",
+ "source": "https://docs.agentsverify.dev/openapi.json",
+ "operations": [
+  {
+   "slug": "agentsverify.bulk_delete_v1_verifications_bulk_id_delete",
+   "name": "Delete a bulk verification",
+   "description": "Delete a finished job's inputs, assessments, exports and job-owned evidence, and remove it from history. An unfinished bulk job returns 409: cancel it first and wait for settlement. 204 confirms cleanup; 202 makes the data inaccessible while cleanup continues. Repeat DELETE after Retry-After until 204. Deletion is irreversible. Completed deletion removes the job's uploaded files, submitted data an",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Saved UUID from this workflow in the authenticated workspace. A bulk ID is not a single ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.agentsverify.dev/v1/verifications/bulk/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.bulk_get_v1_verifications_bulk_id_get",
+   "name": "Read bulk progress and credit settlement",
+   "description": "Read the saved job's status, progress, original input counts, credits and optional actionable issue. progress counts unique normalized email identities; input counts original occurrences. total and input are null until whole-input validation completes. Poll unfinished jobs using Retry-After. Inspect issue.code for funding, preparation or cancellation guidance. Individual assessments are available ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Saved UUID from this workflow in the authenticated workspace. A bulk ID is not a single ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.agentsverify.dev/v1/verifications/bulk/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.bulk_v1_verifications_bulk_post",
+   "name": "Submit bulk emails or a csv",
+   "description": "Choose application/json with an emails array, or multipart/form-data with file, required has_header and optional zero-based email_column_index. The entire body is limited to 32 MiB; JSON accepts 1\u2013100,000 strings of at most 65,536 characters each. Use the resumable operation for larger CSV files. Save the returned ID and poll it: ingestion and verification are asynchronous, and accepted JSON can s",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Generate and save one UUID per intentional creation. Reuse it with identical input/options after an uncertain response; a new key can create new paid work. Scope is shared across single and bulk in this workspace."
+     },
+     "emails": {
+      "type": "array",
+      "description": "Original occurrences, including duplicates and malformed email strings. One submitted entry still uses the bulk workflow."
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "emails"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.agentsverify.dev/v1/verifications/bulk",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "emails"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.bulks_v1_verifications_bulk_get",
+   "name": "List bulk verifications and file limits",
+   "description": "Read this workspace's bulk history, newest first, excluding deleted jobs, plus effective max_file_bytes and max_rows. Single-email jobs are listed separately. Use next_cursor to continue; null means the end. Alternatively request a numbered page to include pagination totals; do not combine page and cursor. Out-of-range pages return the last available page. This read does not reserve or spend credi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Maximum history items in this page. Results pagination has separate limits."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque next_cursor from the preceding page of this workflow's history."
+     },
+     "page": {
+      "type": "string",
+      "description": "One-based history page number. Includes pagination with page, page_size, total and total_pages. An empty history has page 1 of 1. Pages beyond the end return the last page. Cannot be combined with cursor."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.agentsverify.dev/v1/verifications/bulk",
+    "path": [],
+    "query": [
+     "limit",
+     "cursor",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.cancel_v1_verifications_bulk_id_cancel_post",
+   "name": "Cancel remaining bulk work",
+   "description": "Send no request body. Stop remaining bulk work while preserving completed assessments and their applicable charges. 202 means cancellation is settling: status remains processing. Poll the bulk job using Retry-After; its issue explains cancellation_pending. 200 returns the settled state, which may already be completed if work finished first. Unchecked cancelled addresses have no assessment or charg",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Saved UUID from this workflow in the authenticated workspace. A bulk ID is not a single ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.agentsverify.dev/v1/verifications/bulk/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.clay_verify_v1_integrations_clay_verify_post",
+   "name": "Verify one email per clay table row",
+   "description": "For Clay's HTTP API column. Send one email as JSON with X-API-Key; this route takes no Idempotency-Key. The server waits up to 90 seconds and returns the standard single verification with its final assessment. While the check is still running the response is 408: Clay sends the row again and the request reads the same check. The same email from the same workspace within 24 hours returns its saved ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "One original input string, at most 65,536 characters. Ordinary malformed email syntax is retained as a free invalid_syntax assessment; NUL and invalid Unicode are rejected."
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.agentsverify.dev/v1/integrations/clay/verify",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.credits_v1_credits_get",
+   "name": "Read available credits",
+   "description": "Read a snapshot of the available workspace balance. Credits are reserved when work is admitted. Job responses separately report reserved, charged and released credits; source duplicates are charged once per unique billable identity. See the [complete workflow](https://docs.agentsverify.dev/guides/verification-workflow) for result meanings, credits, limits and recovery.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.agentsverify.dev/v1/credits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.results_v1_verifications_bulk_id_results_get",
+   "name": "Read bulk results as json or csv",
+   "description": "Default JSON is available once validated input reaches a terminal job state; otherwise 409 results_not_ready. Entries contain zero-based input_index and a nested assessment, not arbitrary source columns. Unchecked cancelled occurrences have assessment: null. Pages default to 1,000, maximum 10,000, and can be shorter to fit 4 MiB. Always follow next_cursor until null. Use format=csv for a finite sn",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Saved UUID from this workflow in the authenticated workspace. A bulk ID is not a single ID."
+     },
+     "format": {
+      "type": "string",
+      "description": "json (default): terminal-job paginated occurrences. csv: finite source-preserving snapshot after full validation, including during processing; cursor is not accepted.",
+      "enum": [
+       "json",
+       "csv"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum original occurrences in this JSON results page; the 4 MiB budget may shorten it. Follow next_cursor even after a short page."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque next_cursor from this job's preceding JSON page."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.agentsverify.dev/v1/verifications/bulk/{id}/results",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "format",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.resumable_v1_verifications_bulk_resumable_post",
+   "name": "Start or recover a resumable csv upload",
+   "description": "Send JSON metadata. Obtain the exact size_bytes from file metadata; do not estimate or count characters. has_header is required; email_column_index is zero-based and defaults to 0. 201 creates the saved bulk job; 200 recovers the same Idempotency-Key and options. While a transfer is outstanding, upload contains a private PUT URL. Send raw CSV bytes there using Content-Type: text/csv and Content-Ra",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Generate and save one UUID per intentional creation. Reuse it with identical input/options after an uncertain response; a new key can create new paid work. Scope is shared across single and bulk in this workspace."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Optional cosmetic filename; a safe basename shortened to 120 characters is retained. It does not select the parser or email column."
+     },
+     "size_bytes": {
+      "type": "integer",
+      "description": "Exact CSV byte length from File.size, stat or equivalent metadata. Required for upload admission/protocol; received length/checksum are independently validated."
+     },
+     "has_header": {
+      "type": "boolean",
+      "description": "true if the first CSV record contains column names; false if it is data. Explicitly required; the server does not guess."
+     },
+     "email_column_index": {
+      "type": "integer",
+      "description": "Zero-based selected email-column position, default 0. For name,email,company use 1. All other columns remain in the CSV export."
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "has_header",
+     "size_bytes"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.agentsverify.dev/v1/verifications/bulk/resumable",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "filename",
+     "size_bytes",
+     "has_header",
+     "email_column_index"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.single_delete_v1_verifications_single_id_delete",
+   "name": "Delete a single email verification",
+   "description": "Delete a finished job's inputs, assessment, outputs and job-owned evidence. An unfinished single returns 409; wait for it to finish. 204 confirms cleanup; 202 means the data is inaccessible while cleanup continues. Repeat DELETE after Retry-After until 204. Deletion is irreversible. Completed deletion removes the job's submitted data and results from active systems. Existing backups expire under t",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Saved UUID from this workflow in the authenticated workspace. A bulk ID is not a single ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.agentsverify.dev/v1/verifications/single/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.single_get_v1_verifications_single_id_get",
+   "name": "Read a single email verification",
+   "description": "Read the saved job, credit settlement and shared assessment. assessment is null until an outcome exists; an assessed unknown is an actual inconclusive outcome. Poll while unfinished using Retry-After. This read never starts another check or refreshes assessment evidence. See the [complete workflow](https://docs.agentsverify.dev/guides/verification-workflow) for result meanings, credits, limits and",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Saved UUID from this workflow in the authenticated workspace. A bulk ID is not a single ID."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.agentsverify.dev/v1/verifications/single/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.single_v1_verifications_single_post",
+   "name": "Verify a single email",
+   "description": "Send one email as JSON and save its own verification ID. The input string is at most 65,536 characters and the complete request body at most 2 MiB. The server waits up to five seconds; an unfinished assessment is null. Poll the saved single ID, respecting Retry-After. 201 creates a job; 200 recovers the same Idempotency-Key and identical input. Insufficient funding returns 402 without creating a j",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Generate and save one UUID per intentional creation. Reuse it with identical input/options after an uncertain response; a new key can create new paid work. Scope is shared across single and bulk in this workspace."
+     },
+     "email": {
+      "type": "string",
+      "description": "One original input string, at most 65,536 characters. Ordinary malformed email syntax is retained as a free invalid_syntax assessment; NUL and invalid Unicode are rejected."
+     }
+    },
+    "required": [
+     "Idempotency-Key",
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.agentsverify.dev/v1/verifications/single",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "agentsverify.singles_v1_verifications_single_get",
+   "name": "List single email verifications",
+   "description": "Read this workspace's single-email history, newest first, excluding deleted jobs. Bulk jobs are listed separately. Use next_cursor to continue; null means the end. Alternatively request page=1 or another numbered page to include pagination totals. Do not combine page and cursor. Out-of-range pages return the last available page. Reading history does not recheck addresses or spend credits. See the ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Maximum history items in this page. Results pagination has separate limits."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque next_cursor from the preceding page of this workflow's history."
+     },
+     "page": {
+      "type": "string",
+      "description": "One-based history page number. Includes pagination with page, page_size, total and total_pages. An empty history has page 1 of 1. Pages beyond the end return the last page. Cannot be combined with cursor."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.agentsverify.dev/v1/verifications/single",
+    "path": [],
+    "query": [
+     "limit",
+     "cursor",
+     "page"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

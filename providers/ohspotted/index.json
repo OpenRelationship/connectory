@@ -1,0 +1,945 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "ohspotted",
+ "source": "https://ohspotted.com/openapi.json",
+ "operations": [
+  {
+   "slug": "ohspotted.add_channel",
+   "name": "Add a chat channel",
+   "description": "Adds a Discord or Slack incoming webhook, or a Telegram bot and chat, at most 5 per account. Only these services' own addresses are accepted. Anyone with the address or token can post in that chat: it is stored encrypted, and adding one through the API is logged. Send a test next. A webhook's address or a bot's token is never sent back: only its last characters (ending_in). Needs a plan or a credi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "service": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "discord",
+       "slack",
+       "telegram"
+      ]
+     },
+     "url": {
+      "type": "string",
+      "description": "Discord or Slack: the incoming webhook's address"
+     },
+     "chat_id": {
+      "type": "string",
+      "description": "Telegram: the chat's id (a number, -100\u2026 for a group) or @channel"
+     },
+     "receives": {
+      "type": "object",
+      "description": "What the channel receives. Every alert when a field is left out; account notices only when asked for."
+     }
+    },
+    "required": [
+     "service"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/channels",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "service",
+     "url",
+     "chat_id",
+     "receives"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.add_radar",
+   "name": "Start a radar",
+   "description": "Starts looking for words in the new posts of all of LinkedIn. Its first read comes with the next pass, within 3 hours, and takes the day's 15 credits; a list already following the same words and filters gets radar_exists. Needs paid access (feature_locked).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "The words every post must contain, and \"expressions in quotes\" as written (accents and case don't matter): 5 at most, e.g. freelance \"motion design\""
+     },
+     "excluded": {
+      "type": "string",
+      "description": "Words or \"expressions\" a post must not contain, separated by spaces or commas"
+     },
+     "author_keywords": {
+      "type": "string",
+      "description": "Only posts by people whose profile mentions these words, e.g. founder"
+     },
+     "authors_company": {
+      "type": "string",
+      "description": "Only posts by people working at this company: its LinkedIn address or id"
+     },
+     "name": {
+      "type": "string",
+      "description": "What the app and the emails call it; its query when left out"
+     },
+     "ai_brief": {
+      "type": "string",
+      "description": "Signals plan: what you look for, in one sentence (300 characters at most), e.g. small business owners looking for a part-time CFO. Each new post is then sorted by it: only the relevant ones are shown and alerted. An empty string stops the sorting."
+     },
+     "ai_exclude": {
+      "type": "string",
+      "description": "Signals plan: what you don't want to see, in your own words (300 characters at most), e.g. no internship offers, no recruiters' posts. The AI sets such posts aside, with or without ai_brief. An empty string clears it."
+     },
+     "ai_locale": {
+      "type": "string",
+      "description": "The language of each verdict's one-line reason; English when left out",
+      "enum": [
+       "en",
+       "fr",
+       "es",
+       "de",
+       "it",
+       "pt",
+       "nl",
+       "pl",
+       "ja",
+       "zh"
+      ]
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/radars",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "query",
+     "excluded",
+     "author_keywords",
+     "authors_company",
+     "name",
+     "ai_brief",
+     "ai_exclude",
+     "ai_locale"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.add_target",
+   "name": "Follow a page",
+   "description": "Adds a LinkedIn profile, company page or job to the list. The first read happens shortly after, usually within minutes, and only takes the starting picture: signals are what changes after it, once a day. Needs the credits of one read (2 for a profile, 3 for a company page, 1 for a job).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "The page's LinkedIn address, as copied from a browser (with or without https and www)"
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/targets",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.export_signals",
+   "name": "Export your signals as a csv file",
+   "description": "Everything the list found over a period, oldest first, one row each: its pages' news, the posts its radars found (those the AI sorting set aside too, with its verdict), the new decision makers at its companies and who reacted to or commented on the posts analysed for it, with their work emails once found. At most 20,000 rows: past them, ask for a shorter period. The same text posted by several peo",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "First day, YYYY-MM-DD (UTC), included; 30 days before to when left out"
+     },
+     "to": {
+      "type": "string",
+      "description": "Last day, YYYY-MM-DD (UTC), included; today when left out. At most 366 days after from"
+     },
+     "type": {
+      "type": "string",
+      "description": "Only one type of row; every type when left out",
+      "enum": [
+       "page",
+       "radar",
+       "leaders",
+       "engagement"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "description": "With type=engagement or alone: only the people of one kind of post. own: your own posts (the profile and company page marked as yours); radar, competitor or expert: the others",
+      "enum": [
+       "radar",
+       "competitor",
+       "expert",
+       "own"
+      ]
+     },
+     "post": {
+      "type": "string",
+      "description": "Only this radar post (its id in GET /radars/posts), whenever it was found: from, to and type are then left aside"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/signals/export",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "type",
+     "source",
+     "post"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.get_radar",
+   "name": "Get a radar",
+   "description": "One radar of the list, with its words, its state and its unread posts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the radar was started"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/radars/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.get_radar_post_comments",
+   "name": "Read the comments you already have",
+   "description": "The comments of one radar post as your list read them, for free, with what a look costs; read is false while the list hasn't read them (POST reads them). A radar post's comments, with who wrote them (name, headline, profile address), what and when, are read on request: up to 150, newest first. A look costs 3 credits, taken only when the read succeeds and finds at least one comment, from the list's",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A radar post's id, as GET /radars/posts gives it"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/radars/posts/{id}/comments",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.get_target",
+   "name": "Get a page you follow",
+   "description": "One target, with its latest signal.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the page was added"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/targets/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.get_usage",
+   "name": "Get your plan and credits",
+   "description": "The plan, the credits left, how many pages are followed and how many the plan allows, the credits the active pages use in 30 days, and the API and MCP requests made this month out of the plan's. Not counted as a request. Everything here uses the account's own list and credits, like the app: each page followed is read once a day and costs 2 credits a day for a profile, 3 for a company page and 1 fo",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/usage",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.list_all_radar_posts",
+   "name": "Read what all your radars found",
+   "description": "The posts every radar of the list found, newest first: the same as the Radar view of the app.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Posts returned, newest first"
+     },
+     "unread": {
+      "type": "integer",
+      "description": "1 (or true) for the posts not seen yet only; 0 (the default) for all of them",
+      "enum": [
+       0,
+       1
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/radars/posts",
+    "path": [],
+    "query": [
+     "limit",
+     "unread"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.list_channels",
+   "name": "List your chat channels",
+   "description": "Where your alerts go besides email: Discord or Slack webhooks and Telegram chats, with what each receives and whether it was stopped. A webhook's address or a bot's token is never sent back: only its last characters (ending_in). Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/channels",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.list_radar_posts",
+   "name": "Read what a radar found",
+   "description": "The posts one radar found since it was started, newest first, up to 50 a day: past them, posts_over_limit_today counts the others. Posts are kept 30 days.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the radar was started"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Posts returned, newest first"
+     },
+     "unread": {
+      "type": "integer",
+      "description": "1 (or true) for the posts not seen yet only; 0 (the default) for all of them",
+      "enum": [
+       0,
+       1
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/radars/{id}/posts",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "limit",
+     "unread"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.list_radars",
+   "name": "List your post radars",
+   "description": "The list's radars, oldest first, each with its words, its state and its unread posts, with the room left and what a radar costs. A radar looks for words in the posts of all of LinkedIn, not only in the pages followed: it is read every 3 hours, and its new posts arrive with each read, up to 50 a day, kept 30 days. It needs paid access (Spotter, Signals or credits from a bought pack) and costs 15 cr",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/radars",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.list_signals",
+   "name": "Read what changed on all your pages",
+   "description": "The signals found on every page of the list since each was added, newest first: the same as The Tea in the app, your own news (keywords, quiet pages) and the new decision makers included. For a period, with the post radars' posts and who engaged too, use GET /signals/export.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Signals returned, newest first"
+     },
+     "unread": {
+      "type": "integer",
+      "description": "1 (or true) for the signals not seen yet only; 0 (the default) for all of them",
+      "enum": [
+       0,
+       1
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/signals",
+    "path": [],
+    "query": [
+     "limit",
+     "unread"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.list_target_signals",
+   "name": "Read what changed on a page",
+   "description": "The signals found on one page since the account added it, newest first. A signal is a change between two daily reads: nothing is found between them, and a change made and undone between two reads is never seen.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the page was added"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Signals returned, newest first"
+     },
+     "unread": {
+      "type": "integer",
+      "description": "1 (or true) for the signals not seen yet only; 0 (the default) for all of them",
+      "enum": [
+       0,
+       1
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/targets/{id}/signals",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "limit",
+     "unread"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.list_targets",
+   "name": "List the pages you follow",
+   "description": "The account's list, newest first, with each page's state and its latest signal. A target is a LinkedIn profile, company page or job followed by the account. Send url to find out whether one LinkedIn page is on the list.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Only the target that follows this LinkedIn address (with or without https, www or tracking parameters): one item, or none when the page isn't on the list"
+     },
+     "kind": {
+      "type": "string",
+      "description": "Only this kind of page",
+      "enum": [
+       "profile",
+       "company",
+       "job"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Targets per page"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.ohspotted.com/api/v1/targets",
+    "path": [],
+    "query": [
+     "url",
+     "kind",
+     "page",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.mark_radar_post_seen",
+   "name": "Mark one radar post as seen",
+   "description": "Marks one post the radars found as seen, whatever the rest of its radar: the app's triage, one post at a time. seen: false undoes it, for a post marked seen this way only: a post found before its radar was marked seen stays seen (seen true, changed false).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A radar post's id, as GET /radars/posts gives it"
+     },
+     "seen": {
+      "type": "boolean",
+      "description": "false to mark it as not seen again"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/radars/posts/{id}/seen",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "seen"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.mark_radar_posts_seen",
+   "name": "Mark every radar post as seen",
+   "description": "Marks every post the radars found so far as seen. No body is needed. For one radar, send seen: true to PATCH /radars/{id}.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/radars/seen",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.mark_signals_seen",
+   "name": "Mark everything as seen",
+   "description": "Marks every signal found so far as seen, on every page of the list. No body is needed. For one page, send seen: true to PATCH /targets/{id}.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/signals/seen",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.read_radar_post_comments",
+   "name": "Read a post's comments",
+   "description": "Reads one radar post's comments for your list: costs 3 credits once the read finds some. While the list's look is fresh, answers it again without charging. No body is needed. 60 looks an hour per member at most. A viewer's key (read-only role) can't read them: 403. A radar post's comments, with who wrote them (name, headline, profile address), what and when, are read on request: up to 150, newest ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A radar post's id, as GET /radars/posts gives it"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/radars/posts/{id}/comments",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.remove_channel",
+   "name": "Remove a chat channel",
+   "description": "Deletes the channel, its address or token and its history.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.ohspotted.com/api/v1/channels/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.remove_radar",
+   "name": "Stop a radar",
+   "description": "Takes the radar off the list, with the posts it found for it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the radar was started"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.ohspotted.com/api/v1/radars/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.remove_target",
+   "name": "Stop following a page",
+   "description": "Takes the page off the list. Its signals are no longer shown to the account; nothing else changes for the people who follow it too.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the page was added"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.ohspotted.com/api/v1/targets/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.test_channel",
+   "name": "Send a test message",
+   "description": "Posts a short test message to the channel, at most once every 20 seconds (rate_limited otherwise). A failed test doesn't count against the channel. Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.ohspotted.com/api/v1/channels/{id}/test",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.update_channel",
+   "name": "Turn a channel on or off, or choose what it receives",
+   "description": "enabled: false stops it; true starts it again, its failures counted from zero. receives replaces what it receives. Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": ""
+     },
+     "receives": {
+      "type": "object",
+      "description": "What the channel receives. Every alert when a field is left out; account notices only when asked for."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.ohspotted.com/api/v1/channels/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "enabled",
+     "receives"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.update_radar",
+   "name": "Rename, pause, resume or change a radar",
+   "description": "Send name, paused, seen, ai_brief, ai_exclude, or new words and filters: those left out stay as they are. A paused radar isn't read and costs nothing; resuming it needs paid access, and its next read takes the day's credits. New words make it another search, read from the next pass. seen: true marks every post it found so far as seen. ai_brief and ai_exclude (Signals) sort its next posts by what y",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the radar was started"
+     },
+     "name": {
+      "type": "string",
+      "description": "Its new name"
+     },
+     "paused": {
+      "type": "boolean",
+      "description": "true to pause, false to resume"
+     },
+     "seen": {
+      "type": "boolean",
+      "description": "true to mark its posts as seen; false is refused"
+     },
+     "query": {
+      "type": "string",
+      "description": "The words every post must contain, and \"expressions in quotes\" as written (accents and case don't matter): 5 at most, e.g. freelance \"motion design\""
+     },
+     "excluded": {
+      "type": "string",
+      "description": "Words or \"expressions\" a post must not contain, separated by spaces or commas"
+     },
+     "author_keywords": {
+      "type": "string",
+      "description": "Only posts by people whose profile mentions these words, e.g. founder"
+     },
+     "authors_company": {
+      "type": "string",
+      "description": "Only posts by people working at this company: its LinkedIn address or id"
+     },
+     "ai_brief": {
+      "type": "string",
+      "description": "Signals plan: what you look for, in one sentence (300 characters at most), e.g. small business owners looking for a part-time CFO. Each new post is then sorted by it: only the relevant ones are shown and alerted. An empty string stops the sorting."
+     },
+     "ai_exclude": {
+      "type": "string",
+      "description": "Signals plan: what you don't want to see, in your own words (300 characters at most), e.g. no internship offers, no recruiters' posts. The AI sets such posts aside, with or without ai_brief. An empty string clears it."
+     },
+     "ai_locale": {
+      "type": "string",
+      "description": "The language of each verdict's one-line reason; English when left out",
+      "enum": [
+       "en",
+       "fr",
+       "es",
+       "de",
+       "it",
+       "pt",
+       "nl",
+       "pl",
+       "ja",
+       "zh"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.ohspotted.com/api/v1/radars/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "paused",
+     "seen",
+     "query",
+     "excluded",
+     "author_keywords",
+     "authors_company",
+     "ai_brief",
+     "ai_exclude",
+     "ai_locale"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "ohspotted.update_target",
+   "name": "Pause, resume, mute or mark a page as seen",
+   "description": "Send paused, muted and/or seen. A paused page isn't read and costs nothing; a muted page is still read and its signals are kept, but it isn't in the daily email. seen: true marks every signal found on the page so far as seen. A page paused because it is beyond the plan can't be resumed (target_limit), nor one our team paused (paused_by_team), and resuming needs the credits of one read (no_credits)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "id returned when the page was added"
+     },
+     "paused": {
+      "type": "boolean",
+      "description": "true to pause, false to resume"
+     },
+     "muted": {
+      "type": "boolean",
+      "description": "true to leave it out of the email"
+     },
+     "seen": {
+      "type": "boolean",
+      "description": "true to mark its signals as seen; false is refused"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.ohspotted.com/api/v1/targets/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "paused",
+     "muted",
+     "seen"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

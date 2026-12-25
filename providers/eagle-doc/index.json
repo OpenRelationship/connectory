@@ -1,0 +1,1550 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "eagle-doc",
+ "source": "https://eagle-doc.com/openapi.json",
+ "operations": [
+  {
+   "slug": "eagle-doc.anydoc_classify",
+   "name": "Any document classification api version 1 (v1)",
+   "description": "This endpoint only determines what kind of document you uploaded, without extracting any content from it. Use it when you receive a mixed stream of documents and want to route each of them to the right process before you extract it. If you want the document type and the content in one call, use Any Document OCR (version 1 or 2) instead, which classifies the document automatically when neither docT",
+   "input": {
+    "type": "object",
+    "properties": {
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate whether the uploaded file is stored on the server to further enhance the algorithm or not. 'true' means the file is not stored, 'false' means the file is stored. The default value is true, so by default nothing is kept. To change, you can set it: &privacy=false"
+     },
+     "file": {
+      "type": "string",
+      "description": "The document to classify. To be sent in the body as form-data with the key 'file'. Supported formats: PNG, JPG/JPEG, TIF/TIFF and PDF. If the document has multiple pages, you can attach them all as separate image files, as a multi-page TIFF or as a PDF. The limit is 200 MB per file and 200 MB per request."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/anydoc/v1/classify",
+    "path": [],
+    "query": [
+     "privacy"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.anydoc_v1",
+   "name": "Any document ocr api version 1 (v1)",
+   "description": "This endpoint converts images or files of any document into structured information in JSON format, with plain values. With the parameter configId, the key information is extracted as defined in the configuration with that id. With the parameter docType, the key information of that document type is extracted. If neither configId nor docType is given, the document is first classified into one docTyp",
+   "input": {
+    "type": "object",
+    "properties": {
+     "docType": {
+      "type": "string",
+      "description": "If you know the type of the document, set docType to get stable results. It can be one of the values below or the name of one of your own document types. The value is case-sensitive and has to be spelled exactly as listed. If neither docType nor configId is given, the document is classified first and then extracted.",
+      "enum": [
+       "BankStatement",
+       "TravelTicket",
+       "Passport",
+       "BusinessCard",
+       "EmployeeIdCard",
+       "StudentIdCard",
+       "DrivingLicense",
+       "BirthCertificate",
+       "DeliverySheet",
+       "Resume"
+      ]
+     },
+     "configId": {
+      "type": "string",
+      "description": "The configuration you want to use to extract the document. If configId is set, the extraction is customised to your specific need. If you also send docType, it must be the document type of this configuration; otherwise the request answers 400 (messageCode 7017). The configuration must have a document type; a configuration without one answers 400 (messageCode 7012) until you set its type in the das"
+     },
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate whether the uploaded file is stored on the server to further enhance the algorithm or not. 'true' means the file is not stored, 'false' means the file is stored. The default value is true, so by default nothing is kept. To change, you can set it: &privacy=false. Note that saveResult=true stores the file as well, independently of this parameter."
+     },
+     "saveResult": {
+      "type": "boolean",
+      "description": "Boolean (true, false). If set to 'true', the extraction result is persisted as a record in your Eagle Doc account and the uploaded file is stored, so that you can retrieve, review and correct it later. The default value is false."
+     },
+     "file": {
+      "type": "string",
+      "description": "The document to process. To be sent in the body as form-data with the key 'file'. Supported formats: PNG, JPG/JPEG, TIF/TIFF and PDF. If the document has multiple pages, you can attach them all as separate image files, as a multi-page TIFF or as a PDF. The limit is 200 MB per file and 200 MB per request."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/anydoc/v1/processing",
+    "path": [],
+    "query": [
+     "docType",
+     "configId",
+     "privacy",
+     "saveResult"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.anydoc_v2",
+   "name": "Any document ocr api version 2 (v2)",
+   "description": "This endpoint extracts the content of any document and returns every extracted field as a grounded value: next to the value itself you also receive how confident the extraction is, how confident the text recognition was, on which page the value was found and the polygon of the position on that page. This lets you highlight the source of every field in your own viewer and route only the uncertain f",
+   "input": {
+    "type": "object",
+    "properties": {
+     "docType": {
+      "type": "string",
+      "description": "If you know the type of the document, set docType to get stable results. It can be one of the values below or the name of one of your own document types. The value is case-sensitive and has to be spelled exactly as listed. If neither docType nor configId is given, the document is classified first and then extracted.",
+      "enum": [
+       "BankStatement",
+       "TravelTicket",
+       "Passport",
+       "BusinessCard",
+       "EmployeeIdCard",
+       "StudentIdCard",
+       "DrivingLicense",
+       "BirthCertificate",
+       "DeliverySheet",
+       "Resume"
+      ]
+     },
+     "configId": {
+      "type": "string",
+      "description": "The configuration you want to use to extract the document. If configId is set, the extraction is customised to your specific need. If you also send docType, it must be the document type of this configuration; otherwise the request answers 400 (messageCode 7017). The configuration must have a document type; a configuration without one answers 400 (messageCode 7012) until you set its type in the das"
+     },
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate whether the uploaded file is stored on the server to further enhance the algorithm or not. 'true' means the file is not stored, 'false' means the file is stored. The default value is true, so by default nothing is kept. To change, you can set it: &privacy=false. Note that saveResult=true stores the file as well, independently of this parameter."
+     },
+     "saveResult": {
+      "type": "boolean",
+      "description": "Boolean (true, false). If set to 'true', the extraction result is persisted as a record in your Eagle Doc account and the uploaded file is stored, so that you can retrieve, review and correct it later. The default value is false."
+     },
+     "rag": {
+      "type": "boolean",
+      "description": "true (default) applies your RAG instructions; false skips them for this request: no extraction examples, no RAG settings and no RAG model pin."
+     },
+     "preferredLlm": {
+      "type": "string",
+      "description": "Model label as shown in the dashboard, for example Model 8 (case and spaces do not matter); the older model values are still accepted. Used when no RAG instruction pins a model, or when rag=false. Models that cannot read images read the line items of documents with 3 or more pages from OCR text, which is usually less accurate; the response then carries llmSelection.notes = [LISTS_READ_AS_TEXT]. Pr"
+     },
+     "file": {
+      "type": "string",
+      "description": "The document to process. To be sent in the body as form-data with the key 'file'. Supported formats: PNG, JPG/JPEG, TIF/TIFF and PDF. If the document has multiple pages, you can attach them all as separate image files, as a multi-page TIFF or as a PDF. The limit is 200 MB per file and 200 MB per request."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/anydoc/v2/processing",
+    "path": [],
+    "query": [
+     "docType",
+     "configId",
+     "privacy",
+     "saveResult",
+     "rag",
+     "preferredLlm"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.batch_anydoc_v1",
+   "name": "Any document batch",
+   "description": "Use this endpoint to batch-process every document type other than invoices and receipts: bank statements, delivery sheets, resumes, passports, documents with your own extraction configuration and so on. It applies your doc configs and RAG rules. For invoices and receipts use the Finance batch. File types: PNG, JPEG, TIFF, PDF. Billing: Nothing is charged when the task is created. Each file is char",
+   "input": {
+    "type": "object",
+    "properties": {
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if the uploaded files are stored on the server to further enhance the algorithm or not. The default value is true: each file is only kept while the task is processed and is deleted once it has finished or failed. The extraction result stays in the task until you delete the task, or until the task is deleted automatically one month after it was created. With false,"
+     },
+     "docType": {
+      "type": "string",
+      "description": "If you know the type of the documents, set docType to get stable results. It can be one of the values below or the name of one of your own document types. The value is case-sensitive and has to be spelled exactly as listed. If neither docType nor configId is given, each file is classified first and then extracted; a file no type fits fails and is not charged.",
+      "enum": [
+       "BankStatement",
+       "TravelTicket",
+       "Passport",
+       "BusinessCard",
+       "EmployeeIdCard",
+       "StudentIdCard",
+       "DrivingLicense",
+       "BirthCertificate",
+       "DeliverySheet",
+       "Resume"
+      ]
+     },
+     "configId": {
+      "type": "string",
+      "description": "The configuration you want to use to extract the documents. If configId is set, the extraction is customised to your specific need. If you also send docType, it must be the document type of this configuration; otherwise the request answers 400 (messageCode 7017). The configuration must have a document type; a configuration without one answers 400 (messageCode 7012) until you set its type in the da"
+     },
+     "fullText": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive the full text of each document: an array of strings per page. The default value is false. To change, you can set it: &fullText=true"
+     },
+     "fromDashboardSaveResult": {
+      "type": "boolean",
+      "description": "Boolean (true, false). With true, each result is also saved as a document in your dashboard, and the files are kept whatever privacy says. The default value is false."
+     },
+     "file": {
+      "type": "string",
+      "description": "The files of the documents, one or more: repeat the key file for every file. Each file is one document with its own result; send a document with several pages as one PDF or one multi-page TIFF. Formats: PNG, JPEG, TIFF and PDF, up to 200 MB."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/anydoc/extract/batch/task/v1",
+    "path": [],
+    "query": [
+     "privacy",
+     "docType",
+     "configId",
+     "fullText",
+     "fromDashboardSaveResult"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.batch_finance_v1",
+   "name": "Finance batch",
+   "description": "Use this endpoint to batch-process invoices and receipts. Each file goes through the same processing as the synchronous POST /api/finance/v1/processing, with your doc configs and RAG rules. For every other document type use the Any Document batch. Unlike Finance OCR v1, this endpoint has no rag and no preferredLlm: your RAG rules always apply, and the model is chosen as for a request without prefe",
+   "input": {
+    "type": "object",
+    "properties": {
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if the uploaded files are stored on the server to further enhance the algorithm or not. The default value is true: each file is only kept while the task is processed and is deleted once it has finished or failed. The extraction result stays in the task until you delete the task, or until the task is deleted automatically one month after it was created. With false,"
+     },
+     "docType": {
+      "type": "string",
+      "description": "If you know the document type of the documents, set docType to get expected results: Invoice or Receipt, in any case. Leave it empty to let Eagle Doc detect invoice or receipt for each file.",
+      "enum": [
+       "Invoice",
+       "Receipt"
+      ]
+     },
+     "polygon": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive coordinate information of the extracted data. The data provides you with the ability to draw polygons around the extracted text on the input file. The default value is false. To change, you can set it: &polygon=true"
+     },
+     "polygonFormat": {
+      "type": "string",
+      "description": "Coordinate space of the returned polygons, read only when polygon=true. Two values are accepted: \u2022 pixel (default) \u2014 coordinates in pixels of the page as it was read, the same space as the \"pages\" array of the response (pages[0].width / pages[0].height for page 1). \u2022 normalized \u2014 coordinates as a fraction of the page, between 0 and 1. Multiply by the width and height of your own image to draw the ",
+      "enum": [
+       "pixel",
+       "normalized"
+      ]
+     },
+     "fullText": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive the full text of each document: an array of strings per page. The default value is false. To change, you can set it: &fullText=true"
+     },
+     "signature": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to extract signatures from the documents. The default value is false. To change, set signature=true. Note: this feature costs additionally the price of one page per document page."
+     },
+     "file": {
+      "type": "string",
+      "description": "The files of the documents, one or more: repeat the key file for every file. Each file is one document with its own result; send a document with several pages as one PDF or one multi-page TIFF. Formats: PNG, JPEG, TIFF and PDF, up to 200 MB."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/finance/extract/batch/task/v1",
+    "path": [],
+    "query": [
+     "privacy",
+     "docType",
+     "polygon",
+     "polygonFormat",
+     "fullText",
+     "signature"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_client_create",
+   "name": "Create a client",
+   "description": "Create a client by hand, for example to link your CRM number before the first request. Requires the role ADMIN or OWNER. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the client. A missing or empty name is refused with 8007."
+     },
+     "description": {
+      "type": "string",
+      "description": "A free text about the client. Default: empty."
+     },
+     "externalClientRef": {
+      "type": "string",
+      "description": "Your own client number, unique among the live clients of the business (8010 when taken). Send the same value in x-sub-business-ref to reach this client. Default: empty."
+     }
+    },
+    "required": [
+     "businessId",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/sub-businesses",
+    "path": [
+     "businessId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "externalClientRef"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_client_delete",
+   "name": "Delete a client",
+   "description": "Delete a client (a soft delete). Requires the role ADMIN or OWNER. Its usage history keeps the client id, its externalClientRef becomes free again, and an x-sub-business-id with its id now fails with 403 / 3009. Deleting it again answers 404 / 8001. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     },
+     "subBusinessId": {
+      "type": "string",
+      "description": "The id of the client, from the client list."
+     }
+    },
+    "required": [
+     "businessId",
+     "subBusinessId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/sub-businesses/{subBusinessId}",
+    "path": [
+     "businessId",
+     "subBusinessId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_client_list",
+   "name": "List the clients",
+   "description": "List the live (not deleted) clients of the business. Any member may call it; a member limited to some clients gets only those. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     }
+    },
+    "required": [
+     "businessId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/sub-businesses",
+    "path": [
+     "businessId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_client_update",
+   "name": "Change a client",
+   "description": "Change a client\u2019s name, description or reference. Requires the role ADMIN or OWNER. Only the fields you send change. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     },
+     "subBusinessId": {
+      "type": "string",
+      "description": "The id of the client, from the client list."
+     },
+     "name": {
+      "type": "string",
+      "description": "The new name. A missing or empty name changes nothing."
+     },
+     "description": {
+      "type": "string",
+      "description": "The new description. An empty text clears it."
+     },
+     "externalClientRef": {
+      "type": "string",
+      "description": "The new reference. An empty text clears it; a reference another live client uses is refused with 8010."
+     }
+    },
+    "required": [
+     "businessId",
+     "subBusinessId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/sub-businesses/{subBusinessId}",
+    "path": [
+     "businessId",
+     "subBusinessId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "externalClientRef"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_key_create",
+   "name": "Create a business api key",
+   "description": "Create a new business API key. Requires the role ADMIN or OWNER. The answer contains the full secret in apiKey. Store the secret securely. The full secret is in every answer of the key calls: create, list, rename and revoke. Treat it like a password and store it in your secrets manager \u2014 if it leaks, revoke it and create a new one. Billing: This call is free: it does not count against your page qu",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     },
+     "name": {
+      "type": "string",
+      "description": "A label for the key. Missing or empty: default."
+     }
+    },
+    "required": [
+     "businessId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/apikeys",
+    "path": [
+     "businessId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_key_list",
+   "name": "List the api keys",
+   "description": "List every API key of a business, including revoked ones. Requires the role ADMIN or OWNER. A key with revokedAt set is inactive. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     }
+    },
+    "required": [
+     "businessId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/apikeys",
+    "path": [
+     "businessId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_key_rename",
+   "name": "Rename an api key",
+   "description": "Rename an existing key. Requires the role ADMIN or OWNER. Only the label changes \u2014 the secret stays the same. A missing or empty name changes nothing. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     },
+     "keyId": {
+      "type": "string",
+      "description": "The id of the key, from the list of API keys."
+     },
+     "name": {
+      "type": "string",
+      "description": "The new label. A missing or empty name changes nothing."
+     }
+    },
+    "required": [
+     "businessId",
+     "keyId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/apikeys/{keyId}",
+    "path": [
+     "businessId",
+     "keyId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_key_revoke",
+   "name": "Revoke an api key",
+   "description": "Revoke a key. Requires the role ADMIN or OWNER. Revocation is immediate and permanent: calls with the key fail at once with 403 / 3009. The key is kept for audit with revokedAt set; keys cannot be deleted. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     },
+     "keyId": {
+      "type": "string",
+      "description": "The id of the key, from the list of API keys."
+     }
+    },
+    "required": [
+     "businessId",
+     "keyId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/apikeys/{keyId}",
+    "path": [
+     "businessId",
+     "keyId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_list",
+   "name": "List your businesses",
+   "description": "List the businesses your account belongs to. Each item carries the id you need as {businessId} below, plus your role on that business in myRole. Any member may call it; it needs no role. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/business",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.business_usage_breakdown",
+   "name": "Per client breakdown",
+   "description": "To split usage by client, call the business management API. It returns one row per client (sub-business), so you can bill, report or reconcile per client while everything still rolls up to the one subscription. Requires a real-user token. This call lives under /api/business/** and needs a real-user token \u2014 a personal API-\u2026 key or a signed-in dashboard session \u2014 of a member of the business; any rol",
+   "input": {
+    "type": "object",
+    "properties": {
+     "businessId": {
+      "type": "string",
+      "description": "The id of the business, from GET /api/business."
+     },
+     "period": {
+      "type": "string",
+      "description": "current (any case) for the running billing period, or a past month as YYYY-MM. Anything else is refused with 8007. A month without usage gives an empty array."
+     }
+    },
+    "required": [
+     "businessId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/business/{businessId}/usage/breakdown",
+    "path": [
+     "businessId"
+    ],
+    "query": [
+     "period"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.crop_v1",
+   "name": "Crop api version 1 (v1)",
+   "description": "This endpoint cuts the separate documents out of one page \u2014 for example several receipts photographed side by side, an ID card's front and back on one scan, or two small invoices on one sheet. Each document comes back with its position on the page, a cropped image turned to read upright, and (by default) its document type. Typical flow: call POST /api/doc/v1/split-classify; for every document mark",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The 1-based page of the file to crop. Only this page is read and charged."
+     },
+     "classify": {
+      "type": "boolean",
+      "description": "Default true: every cut document is classified from its own text. Send false to get only the boxes and images (no docType, no classification pages)."
+     },
+     "docTypes": {
+      "type": "string",
+      "description": "Your own list of document types, in the same format as for split & classify; it replaces the default list. Ignored when classify is false."
+     },
+     "groupingModel": {
+      "type": "string",
+      "description": "The AI model that decides which text blocks of the page belong to the same document. Give a model label as shown in the dashboard, for example Model 3; the model has to be available in your processing regions, otherwise the request fails with 400 before anything is charged. The labels available to your account are returned by GET /api/doc/v1/crop/options (header api-key, not charged): {\"groupingMo"
+     },
+     "privacy": {
+      "type": "boolean",
+      "description": "Default true: the uploaded file is not stored. Any other value allows storing it."
+     },
+     "file": {
+      "type": "string",
+      "description": "Exactly one file, sent with the key 'file': a PDF, a (multi-page) TIFF or an image (PNG, JPEG, TIFF)."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/doc/v1/crop",
+    "path": [],
+    "query": [
+     "page",
+     "classify",
+     "docTypes",
+     "groupingModel",
+     "privacy"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.finance_v1",
+   "name": "Finance api version 1 (v1)",
+   "description": "This endpoint converts receipt or invoice images into structured information in JSON format. File types: PNG, JPEG, TIFF, PDF. Billing: By default, each document page counts as 1 page of your page quota, or 2 pages with signature extraction (signature=true or your settings). Premium models cost extra. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if the uploaded file is stored on the server to further enhance the algorithm or not. 'true' means that the file is not stored, 'false' means that the file is stored. The default value is true. To change, you can set it: &privacy=false"
+     },
+     "polygon": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive coordinate information of the extracted data. The data provides you with the ability to draw polygons around the extracted text on the input file. The default value is false. To change, you can set it: &polygon=true"
+     },
+     "polygonFormat": {
+      "type": "string",
+      "description": "Coordinate space of the returned polygons, read only when polygon=true. Two values are accepted: \u2022 pixel (default) \u2014 coordinates in pixels of the page as it was read, the same space as the \"pages\" array of the response (pages[0].width / pages[0].height for page 1). \u2022 normalized \u2014 coordinates as a fraction of the page, between 0 and 1. Multiply by the width and height of your own image to draw the ",
+      "enum": [
+       "pixel",
+       "normalized"
+      ]
+     },
+     "fullText": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive the full text of the extracted data. The data will be an array of strings per page (in case of multiple pages of the receipt/invoice). The data can be used for example to make receipts/invoices searchable in your database. The default value is false. To change, you can set it: &fullText=true"
+     },
+     "signature": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to extract signatures from the documents. The default value is false. To change, set signature=true. Note: this feature costs additionally the price of one page per document page."
+     },
+     "rag": {
+      "type": "boolean",
+      "description": "true (default) applies your RAG instructions; false skips them for this request: no extraction examples, no RAG settings and no RAG model pin."
+     },
+     "preferredLlm": {
+      "type": "string",
+      "description": "Model label as shown in the dashboard, for example Model 8 (case and spaces do not matter); the older model values are still accepted. Used when no RAG instruction pins a model, or when rag=false. Models that cannot read images read the line items of documents with 3 or more pages from OCR text, which is usually less accurate; the response then carries llmSelection.notes = [LISTS_READ_AS_TEXT]. Pr"
+     },
+     "file": {
+      "type": "string",
+      "description": "File of the receipts or invoices. To be sent in the body as form-data with the key 'file'. If the document has multiple pages, you can attach them all as separate image files (supported image formats include: png, jpg, tif) or as a PDF. Important: The API does not support batch processing of multiple finance documents in one API call. Please call for each finance document the endpoint separately. "
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/finance/v1/processing",
+    "path": [],
+    "query": [
+     "privacy",
+     "polygon",
+     "polygonFormat",
+     "fullText",
+     "signature",
+     "rag",
+     "preferredLlm"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.human_feedback",
+   "name": "Corrected extraction",
+   "description": "Send a document, the result Eagle Doc extracted from it and your corrected result: Eagle Doc compares the two and learns rules from your changes, so that future extractions get better. It works for every document type, invoices and receipts included. The learned rules go into a RAG whose matching words come from the identification fields of the document type; that RAG applies to all languages. How",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "The document, one or more files, sent as form-data with the key file. A document with several pages can be one PDF, one multi-page TIFF or several image files. Formats: PNG, JPEG, TIFF and PDF."
+     },
+     "original": {
+      "type": "string",
+      "description": "The original JSON of the extraction, as a JSON file. With Eagle Doc OCR APIs you get your extractions in JSON; send this original JSON as the file part original. It is compared with the corrected JSON, so that the wrong extractions are found automatically."
+     },
+     "corrected": {
+      "type": "string",
+      "description": "The corrected JSON of the extraction, as a JSON file in the part corrected. Change only the values of the fields that are wrong and keep everything else intact. A Receipt OCR (v3) result has no docType field: send it as it is, and it is learned as a receipt."
+     }
+    },
+    "required": [
+     "corrected",
+     "file",
+     "original"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/docu/learning",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "original",
+     "corrected"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.invoice_v1",
+   "name": "Invoice api version 1 (v1)",
+   "description": "Upload an invoice as an image or PDF and receive its data as JSON: general fields, line items, taxes, payments and bank details. File types: PNG, JPEG, TIFF, PDF. Billing: By default, each document page counts as 1 page of your page quota, or 2 pages with signature extraction (signature=true or your settings). Premium models cost extra. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if the uploaded file is stored on the server to further enhance the algorithm or not. 'true' means that the file is not stored, 'false' means that the file is stored. The default value is true. To change, you can set it: &privacy=false"
+     },
+     "polygon": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive coordinate information of the extracted data. The data provides you with the ability to draw polygons around the extracted text on the input file. The default value is false. To change, you can set it: &polygon=true"
+     },
+     "polygonFormat": {
+      "type": "string",
+      "description": "Coordinate space of the returned polygons, read only when polygon=true. Two values are accepted: \u2022 pixel (default) \u2014 coordinates in pixels of the page as it was read, the same space as the \"pages\" array of the response (pages[0].width / pages[0].height for page 1). \u2022 normalized \u2014 coordinates as a fraction of the page, between 0 and 1. Multiply by the width and height of your own image to draw the ",
+      "enum": [
+       "pixel",
+       "normalized"
+      ]
+     },
+     "fullText": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive the full text of the extracted data. The data will be an array of strings per page (in case of multiple pages of the invoice). The data can be used for example to make invoices searchable in your database. The default value is false. To change, you can set it: &fullText=true"
+     },
+     "signature": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to extract signatures from the documents. The default value is false. To change, set signature=true. Note: this feature costs additionally the price of one page per document page."
+     },
+     "rag": {
+      "type": "boolean",
+      "description": "true (default) applies your RAG instructions; false skips them for this request: no extraction examples, no RAG settings and no RAG model pin."
+     },
+     "preferredLlm": {
+      "type": "string",
+      "description": "Model label as shown in the dashboard, for example Model 8 (case and spaces do not matter); the older model values are still accepted. Used when no RAG instruction pins a model, or when rag=false. Models that cannot read images read the line items of documents with 3 or more pages from OCR text, which is usually less accurate; the response then carries llmSelection.notes = [LISTS_READ_AS_TEXT]. Pr"
+     },
+     "file": {
+      "type": "string",
+      "description": "File of the invoice. To be sent in the body as form-data with the key 'file'. If the invoice has multiple pages, you can attach them all as separate image files or as a PDF. Important: The API does not support batch processing of multiple invoices in one API call. Please call for each invoice the endpoint separately."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/invoice/v1/processing",
+    "path": [],
+    "query": [
+     "privacy",
+     "polygon",
+     "polygonFormat",
+     "fullText",
+     "signature",
+     "rag",
+     "preferredLlm"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.invoice_v1_base64",
+   "name": "Invoice api supporting base64 as input   version 1 (v1)",
+   "description": "The same extraction as the upload endpoint, for clients that send the file as a base64 string in the request body. File types: PNG, JPEG, TIFF, PDF. Billing: By default, each document page counts as 1 page of your page quota, or 2 pages with signature extraction (signature=true or your settings). Premium models cost extra. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if the uploaded file is stored on the server to further enhance the algorithm or not. 'true' means that the file is not stored, 'false' means that the file is stored. The default value is true. To change, you can set it: &privacy=false"
+     },
+     "polygon": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive coordinate information of the extracted data. The data provides you with the ability to draw polygons around the extracted text on the input file. The default value is false. To change, you can set it: &polygon=true"
+     },
+     "polygonFormat": {
+      "type": "string",
+      "description": "Coordinate space of the returned polygons, read only when polygon=true. Two values are accepted: \u2022 pixel (default) \u2014 coordinates in pixels of the page as it was read, the same space as the \"pages\" array of the response (pages[0].width / pages[0].height for page 1). \u2022 normalized \u2014 coordinates as a fraction of the page, between 0 and 1. Multiply by the width and height of your own image to draw the ",
+      "enum": [
+       "pixel",
+       "normalized"
+      ]
+     },
+     "fullText": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive the full text of the extracted data. The data will be an array of strings per page (in case of multiple pages of the invoice). The data can be used for example to make invoices searchable in your database. The default value is false. To change, you can set it: &fullText=true"
+     },
+     "signature": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to extract signatures from the documents. The default value is false. To change, set signature=true. Note: this feature costs additionally the price of one page per document page."
+     },
+     "rag": {
+      "type": "boolean",
+      "description": "true (default) applies your RAG instructions; false skips them for this request: no extraction examples, no RAG settings and no RAG model pin."
+     },
+     "preferredLlm": {
+      "type": "string",
+      "description": "Model label as shown in the dashboard, for example Model 8 (case and spaces do not matter); the older model values are still accepted. Used when no RAG instruction pins a model, or when rag=false. Models that cannot read images read the line items of documents with 3 or more pages from OCR text, which is usually less accurate; the response then carries llmSelection.notes = [LISTS_READ_AS_TEXT]. Pr"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/invoice/v1/base64/processing",
+    "path": [],
+    "query": [
+     "privacy",
+     "polygon",
+     "polygonFormat",
+     "fullText",
+     "signature",
+     "rag",
+     "preferredLlm"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.rag_create",
+   "name": "Create a rag",
+   "description": "Create a RAG with one JSON call, then list, change, switch off or delete it with its id. These are the same RAGs you see in the dashboard. A RAG has matching words and rules: it is used for a document only when all of its matching words appear in the document text, and its rules then tell the extraction how to read the fields. If one of your RAGs already has the same matching words and document ty",
+   "input": {
+    "type": "object",
+    "properties": {
+     "docType": {
+      "type": "string",
+      "description": "Required unless you send docId. The document type the RAG is for, as you extract it, for example Invoice or Receipt. The value is case-sensitive. Invoice RAGs are also used for receipts and for the finance subtypes (CreditMemo, DebitMemo, FinalInvoice, Offer, PartialInvoice, PastdueInvoice, ProformaInvoice). CreditMemo is saved as Invoice, because credit notes are read with the Invoice RAGs."
+     },
+     "matchingWords": {
+      "type": "array",
+      "description": "The matching words. The RAG is used only when all of them appear in the document text; case, accents, punctuation and spaces are ignored. Leave the list empty to use the RAG for every document of this type. Blank words are left out."
+     },
+     "rules": {
+      "type": "array",
+      "description": "The rules, one per entry. Start each rule with the field name, for example ShopName: always ACME Energy, never the name on the payment stub. A RAG can be created without rules and get them later."
+     },
+     "language": {
+      "type": "string",
+      "description": "Optional. Only for documents in this language (two-letter code in lower case, for example en or de). Leave it out for all languages. The language counts only for a RAG with matching words; a RAG without matching words is used for every language."
+     },
+     "llm": {
+      "type": "string",
+      "description": "Optional. The model this RAG always uses, by its label in the dashboard, for example Model 8; case and spaces do not matter. For the documents this RAG matches, it wins over preferredLlm. A model above price level 1 counts extra pages, see Billing. Leave it out to let the usual model choice decide. A model that is unknown or not available to you answers 400 (messageCode 3017)."
+     },
+     "docId": {
+      "type": "string",
+      "description": "Optional. The id of one of your saved documents. What you leave out is read from it: the document type and the matching words, taken from the identification fields of the document type. With docId, docType is not required."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/docu/learning/instructions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "docType",
+     "matchingWords",
+     "rules",
+     "language",
+     "llm",
+     "docId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.rag_delete",
+   "name": "Delete a rag",
+   "description": "Delete a RAG for good; this cannot be undone. To stop using a RAG for a while, switch it off instead. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The id of the RAG: in the answer of the create call, in the list and in the dashboard."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://de.eagle-doc.com/api/docu/learning/instructions/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.rag_enabled",
+   "name": "Switch a rag on or off",
+   "description": "Switch a RAG off or back on. A switched-off RAG is never used; in the list it has \"disabled\": true. Answers with the RAG. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The id of the RAG: in the answer of the create call, in the list and in the dashboard."
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "false switches the RAG off, true switches it back on, for example {\"enabled\": false}."
+     }
+    },
+    "required": [
+     "enabled",
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://de.eagle-doc.com/api/docu/learning/instructions/{id}/enabled",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "enabled"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.rag_list",
+   "name": "List rags",
+   "description": "List your RAGs, newest first, page by page. These are the same RAGs you see in the dashboard. Filters combine: a RAG must match all the filters you send. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page to return, starting at 0. The default value is 0."
+     },
+     "size": {
+      "type": "integer",
+      "description": "The number of RAGs per page. The default value is 20."
+     },
+     "docType": {
+      "type": "string",
+      "description": "Only RAGs of this document type, spelled exactly. (none) lists the RAGs without a type."
+     },
+     "search": {
+      "type": "string",
+      "description": "Text to look for, in any case, for example in the rules, the matching words, the document type or the language. A RAG id finds that RAG."
+     },
+     "llm": {
+      "type": "string",
+      "description": "Only RAGs that use this model, by its label in the dashboard, for example Model 8. (none) lists the RAGs without a model."
+     },
+     "addedFrom": {
+      "type": "string",
+      "description": "Only RAGs added at or after this time (ISO 8601, UTC), for example 2026-12-01T00:00:00.000Z."
+     },
+     "addedBefore": {
+      "type": "string",
+      "description": "Only RAGs added before this time (ISO 8601, UTC)."
+     },
+     "usedFrom": {
+      "type": "string",
+      "description": "Only RAGs last used at or after this time (ISO 8601, UTC)."
+     },
+     "usedBefore": {
+      "type": "string",
+      "description": "Only RAGs last used before this time (ISO 8601, UTC)."
+     },
+     "neverUsed": {
+      "type": "boolean",
+      "description": "true: only RAGs that no extraction has used yet."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/docu/learning/instructions",
+    "path": [],
+    "query": [
+     "page",
+     "size",
+     "docType",
+     "search",
+     "llm",
+     "addedFrom",
+     "addedBefore",
+     "usedFrom",
+     "usedBefore",
+     "neverUsed"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.rag_update",
+   "name": "Change a rag",
+   "description": "Change a RAG. Every field is optional here: send only what you want to change, and fields you leave out stay as they are. Answers with the changed RAG. To add one rule without sending the others again, use Create a RAG with the RAG's matching words, docType and language. The new rule is added to that RAG. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The id of the RAG: in the answer of the create call, in the list and in the dashboard."
+     },
+     "docType": {
+      "type": "string",
+      "description": "The new document type. An empty value keeps the stored one. CreditMemo is saved as Invoice."
+     },
+     "matchingWords": {
+      "type": "array",
+      "description": "The new matching words; they replace the stored ones. Leave the field out to keep them. An empty list (or one of only blank words) removes them: the RAG is then used for every document of its type."
+     },
+     "rules": {
+      "type": "array",
+      "description": "The new rules; they replace all stored rules, so send the complete list. An empty list removes all rules."
+     },
+     "language": {
+      "type": "string",
+      "description": "The new language. \"language\": \"\" makes the RAG apply to all languages."
+     },
+     "llm": {
+      "type": "string",
+      "description": "The model this RAG always uses, by its label in the dashboard, for example Model 8, as for Create a RAG. An empty value removes the model."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://de.eagle-doc.com/api/docu/learning/instructions/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "docType",
+     "matchingWords",
+     "rules",
+     "language",
+     "llm"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.receipt_v3",
+   "name": "Receipt api version 3 (v3)",
+   "description": "Upload a receipt as an image or PDF and receive its data as JSON: general fields, line items, taxes and payments. In Version 3, we've restructured our framework, introducing a distinct endpoint dedicated to management functionalities. Notably, the quota information is now integrated within the management endpoint for enhanced organizational clarity and efficiency. File types: PNG, JPEG, TIFF, PDF.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "privacy": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if the uploaded file is stored on the server to further enhance the algorithm or not. 'true' means that the file is not stored, 'false' means that the file is stored. The default value is true. To change, you can set it: &privacy=false"
+     },
+     "polygon": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive coordinate information of the extracted data. The data provides you with the ability to draw polygons around the extracted text on the input file. The default value is false. To change, you can set it: &polygon=true"
+     },
+     "fullText": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you want to receive the full text of the extracted data. The data will be an array of strings per page (in case of multiple pages of the receipt). The data can be used for example to make receipts searchable in your database. The default value is false. To change, you can set it: &fullText=true"
+     },
+     "speed": {
+      "type": "boolean",
+      "description": "Boolean (true, false) to indicate if you prefer the speed to the accuracy. The default value is false. To change, you can set it: &speed=true. If speed is set to false, Eagle Doc fine tuned LLM will be used to enhance the results with low confidences. But if the extracted results are already confident enough, LLM will not be used and the speed can still be fast."
+     },
+     "file": {
+      "type": "string",
+      "description": "File of the receipt. To be sent in the body as form-data with the key 'file'. If the receipt has multiple pages, you can attach them all as separate image files or as a PDF. Important: The API does not support batch processing of multiple receipts in one API call. Please call for each receipt the endpoint separately."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/receipt/v3/processing",
+    "path": [],
+    "query": [
+     "privacy",
+     "polygon",
+     "fullText",
+     "speed"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.signature_v1",
+   "name": "Signature extraction api endpoint",
+   "description": "Send a document and receive the signatures found in it as JSON, each with its page, bounding box, image and confidence. File types: PNG, JPEG, TIFF, PDF. Billing: Each document page counts as 1 page of your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Document file from which to extract signatures. To be sent in the body as form-data with the key 'file'. Supported formats are PNG, JPEG, TIFF and PDF. For multi-page documents, all pages will be analyzed."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/signature/v1/extract",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.split_classify_v1",
+   "name": "Split & classify api version 1 (v1)",
+   "description": "This endpoint splits a stack of pages into separate documents and classifies each document, using a single text recognition pass for both steps. Use it instead of calling the split and the classify endpoints one after the other. A page that may hold several separate documents (for example three receipts on one scan or photo) is not cut here: its document is marked with multipleDocuments. Check the",
+   "input": {
+    "type": "object",
+    "properties": {
+     "docTypes": {
+      "type": "string",
+      "description": "Your own list of document types, as a JSON array of objects with a name and an optional description (1\u201350 entries; name up to 60 characters, description up to 500), for example [{\"name\": \"Invoice\", \"description\": \"Bill from a supplier requesting payment\"}, {\"name\": \"Contract\"}]. It replaces the default list. The name is returned as the document's docType; the description tells the AI what the type"
+     },
+     "privacy": {
+      "type": "boolean",
+      "description": "Default true: the uploaded files are not stored. Any other value allows storing them. Send it in the query or as a form field."
+     },
+     "file": {
+      "type": "string",
+      "description": "The pages to split and classify, sent in the body as form-data with the key 'file'. Attach one PDF or multi-page TIFF, or several image files (PNG, JPEG, TIFF). The limit is 200 MB per file and 200 MB per request."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/doc/v1/split-classify",
+    "path": [],
+    "query": [
+     "docTypes",
+     "privacy"
+    ],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.split_v1",
+   "name": "Split api version 1 (v1)",
+   "description": "This endpoint splits a stack of pages into separate documents so that each document only contains the pages that belong to it. When the AI cannot decide where to split, the whole upload comes back as one document. File types: PNG, JPEG, TIFF, PDF. Billing: By default, each document page counts as 1 page of your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "The pages to split, sent in the body as form-data with the key 'file'. Supported formats: PNG, JPEG, TIFF (also multi-page) and PDF. Attach one PDF or multi-page TIFF, or several files, which may be mixed. The limit is 200 MB per file and 200 MB per request."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://de.eagle-doc.com/api/doc/v1/split",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.task_check_v1",
+   "name": "Check task",
+   "description": "The submitted tasks are queued and processed when the resources allow. This endpoint returns the status of a task you submitted, without the results. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "string",
+      "description": "Id of the task you got when you submitted documents for batch processing."
+     }
+    },
+    "required": [
+     "taskId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/doc/task/v1",
+    "path": [],
+    "query": [
+     "taskId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.task_delete_v1",
+   "name": "Delete task",
+   "description": "This endpoint deletes a task you submitted. Deleting removes the task, its results and any files stored for it right away; documents you saved in the dashboard from the task stay. Without this call, a task is deleted automatically one month after it was created. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "string",
+      "description": "Id of the task you got when you submitted documents for batch processing."
+     }
+    },
+    "required": [
+     "taskId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://de.eagle-doc.com/api/doc/task/v1",
+    "path": [],
+    "query": [
+     "taskId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.task_list_v1",
+   "name": "Task list",
+   "description": "To fetch the results of all your tasks, newest first, use the paged list. Each entry of content has the format of Task results. Billing: This call is free: it does not count against your page quota. How billing works",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page to return, starting at 0. The default value is 0; a value below 0 counts as 0."
+     },
+     "size": {
+      "type": "integer",
+      "description": "The number of tasks per page. The default value is 20; a value below 1 counts as 20."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/doc/tasks-with-items/v1",
+    "path": [],
+    "query": [
+     "page",
+     "size"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.task_results_v1",
+   "name": "Task results",
+   "description": "Use this endpoint to fetch the extraction results of a task. A task has one item per submitted file, and each item carries the result of its file in the field result. Check task.status first: an item's result stays null until that file is finished, and if that file failed. A task has the status Finished when all its files are finished, and Error when no file is still in progress and at least one f",
+   "input": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "string",
+      "description": "Id of the task you got when you submitted documents for batch processing."
+     }
+    },
+    "required": [
+     "taskId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/doc/tasks-with-items/v1/{taskId}",
+    "path": [
+     "taskId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.usage_current",
+   "name": "Current month usage api version 1 (v1)",
+   "description": "The current usage endpoint returns the live consumption counters for the ongoing billing month. It lets you display how many pages have been processed so customers and operations teams can react before hitting the contract limits. Use it to power dashboards, alerts, or automated throttling logic that compares the current month against the pages of your plan and any hard limit. How pages are counte",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/usage/v1/current",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.usage_logs",
+   "name": "Request logs api version 1 (v1)",
+   "description": "This log endpoint lists the completed, charged API requests of your account, newest first and page by page. It is useful for troubleshooting, auditing consumption spikes, or feeding monitoring pipelines. Call it to analyse per-request metadata such as the processed page count, the pages charged and timestamps so you can correlate backend workload with user actions or detect abnormal traffic patter",
+   "input": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "string",
+      "description": "Only requests that arrived at or after this time, as a UTC timestamp in exactly this format: 2026-12-01T00:00:00.000Z. Applied only when start and end are both set. The times are compared as text, so use this exact format."
+     },
+     "end": {
+      "type": "string",
+      "description": "Only requests that arrived at or before this time, in the same format as start."
+     },
+     "page": {
+      "type": "integer",
+      "description": "The page of results, starting at 0."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Entries per page, at most 500."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/usage/v1/logs",
+    "path": [],
+    "query": [
+     "start",
+     "end",
+     "page",
+     "size"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.usage_monthly",
+   "name": "Monthly usage history api version 1 (v1)",
+   "description": "The monthly usage endpoint aggregates processed pages per month together with pricing context. It helps finance and operations teams review historical consumption, reconcile invoices, and forecast future demand. Integrate it into reporting pipelines to surface usage trends, additional pages and plan limits over time without compiling the totals yourself. Billing: This call is free: it does not cou",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page of results, starting at 0."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Entries per page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/usage/v1/monthly",
+    "path": [],
+    "query": [
+     "page",
+     "size"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "eagle-doc.usage_quota",
+   "name": "Management api version 1 (v1)",
+   "description": "The management quota endpoint returns the contractual allowance and current usage counters for all workloads tied to your API key. It is ideal for dashboards or billing workflows that need an at-a-glance view of remaining capacity. Poll it to automate notifications when customers approach their quota, enforce soft limits, or reconcile the agreement terms against live consumption. Billing: This cal",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://de.eagle-doc.com/api/management/v1/quota",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

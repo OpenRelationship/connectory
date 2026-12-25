@@ -1,0 +1,851 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "seamless-ai",
+ "source": "https://docs.seamless.ai/openapi.json",
+ "operations": [
+  {
+   "slug": "seamless-ai.get_access_token",
+   "name": "Get an access token",
+   "description": "Get an access token",
+   "input": {
+    "type": "object",
+    "properties": {
+     "client_id": {
+      "type": "string",
+      "description": ""
+     },
+     "client_secret": {
+      "type": "string",
+      "description": ""
+     },
+     "redirect_uri": {
+      "type": "string",
+      "description": ""
+     },
+     "grant_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "authorization_code",
+       "refresh_token"
+      ]
+     },
+     "code": {
+      "type": "string",
+      "description": "Required if grant_type is authorization_code"
+     },
+     "refresh_token": {
+      "type": "string",
+      "description": "Required if grant_type is refresh_token"
+     }
+    },
+    "required": [
+     "client_id",
+     "client_secret",
+     "grant_type",
+     "redirect_uri"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.seamless.ai/api/client/v1/oauth/accessToken",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "client_id",
+     "client_secret",
+     "redirect_uri",
+     "grant_type",
+     "code",
+     "refresh_token"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.get_companies",
+   "name": "Get org companies",
+   "description": "Get a list of companies from your orgs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page number to retrieve."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "The number of results per page."
+     },
+     "startDate": {
+      "type": "string",
+      "description": "An ISO8601 date time string that defines the start date of the lookback period to return results from."
+     },
+     "endDate": {
+      "type": "string",
+      "description": "An ISO8601 date time string that defines the end date of the lookback period to return results from."
+     }
+    },
+    "required": [
+     "endDate",
+     "startDate"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.seamless.ai/api/client/v1/companies",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "startDate",
+     "endDate"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.get_contacts",
+   "name": "Get org contacts",
+   "description": "Get a list of contacts from your orgs",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "The page number to retrieve."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "The number of results per page."
+     },
+     "startDate": {
+      "type": "string",
+      "description": "An ISO8601 date time string that defines the start date of the lookback period to return results from."
+     },
+     "endDate": {
+      "type": "string",
+      "description": "An ISO8601 date time string that defines the end date of the lookback period to return results from."
+     }
+    },
+    "required": [
+     "endDate",
+     "startDate"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.seamless.ai/api/client/v1/contacts",
+    "path": [],
+    "query": [
+     "page",
+     "limit",
+     "startDate",
+     "endDate"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.get_oauth_me",
+   "name": "Get the authenticated user",
+   "description": "Returns basic profile information for the user associated with the current access token.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.seamless.ai/api/client/v1/oauth/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.lookup_locations",
+   "name": "Look up location filter values",
+   "description": "Search the location vocabulary for the exact values a location filter will match. Location filters are matched against a fixed vocabulary of place names, spelled the way the underlying data spells them. A value outside that vocabulary matches no contacts, and because search returns `200` with an empty `data` array either way, a misspelling is indistinguishable from a genuinely empty market. This e",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "A partial place name, matched at the start of any word \u2014 `york` finds `New York`. Search one place name at a time rather than a whole comma-separated tag."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum results to return, 1-100."
+     },
+     "types": {
+      "type": "array",
+      "description": "Restrict results to these tiers of the vocabulary. Repeat the parameter or pass a comma-separated list. Omit for all tiers. Use `state-country` or `country` to find a value for `contactState` / `companyState` or `contactCountry` / `companyCountry`, `city-state-country` for a free-form `locations` tag, and `postcode` for `contactZipCode` / `companyZipCode`."
+     }
+    },
+    "required": [
+     "q"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.seamless.ai/api/client/v1/search/locations",
+    "path": [],
+    "query": [
+     "q",
+     "limit",
+     "types"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.poll_company_research_results",
+   "name": "Poll company research",
+   "description": "Get the results/status of a company research request. Polling guidance: - Pass every pending `requestId` in one call (up to 500) instead of polling each separately. - Only poll with request IDs you received. If `/companies/research` failed and returned none, retry the research instead of polling. - Poll every 5 seconds or more, backing off while results stay `researching`. - After a `429` (wait un",
+   "input": {
+    "type": "object",
+    "properties": {
+     "requestIds": {
+      "type": "array",
+      "description": "One or more research request IDs returned from `/companies/research`."
+     }
+    },
+    "required": [
+     "requestIds"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.seamless.ai/api/client/v1/companies/research/poll",
+    "path": [],
+    "query": [
+     "requestIds"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.poll_contacts_research_results",
+   "name": "Poll contact research",
+   "description": "Get the results/status of a contact research request. Polling guidance: - Pass every pending `requestId` in one call (up to 500) instead of polling each separately. - Only poll with request IDs you received. If `/contacts/research` failed and returned none, retry the research instead of polling. - Poll every 5 seconds or more, backing off while results stay `queued` or `researching`. - After a `42",
+   "input": {
+    "type": "object",
+    "properties": {
+     "requestIds": {
+      "type": "array",
+      "description": "Comma-separated list of request IDs returned from the /contacts/research endpoint."
+     }
+    },
+    "required": [
+     "requestIds"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.seamless.ai/api/client/v1/contacts/research/poll",
+    "path": [],
+    "query": [
+     "requestIds"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.research_companies",
+   "name": "Research companies",
+   "description": "Research companies by search result IDs from `/search/companies` and/or direct company identifiers (`domain`, `companyName`).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "searchResultIds": {
+      "type": "array",
+      "description": "Company search result IDs returned from `/search/companies` that you want to enrich."
+     },
+     "companies": {
+      "type": "array",
+      "description": "Companies to enrich directly without running search first. Each item must include at least one identifier: - `domain` - `companyName` When only `domain` is supplied, the company name is resolved from Seamless data; if no company is known for that domain the request finishes with status `error` when polled."
+     },
+     "skipDeduplicationCheck": {
+      "type": "boolean",
+      "description": "When true, research will not check for duplicate records that you already researched recently, and perform a research (which can result in credit usage)"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.seamless.ai/api/client/v1/companies/research",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "searchResultIds",
+     "companies",
+     "skipDeduplicationCheck"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.research_contacts",
+   "name": "Research contacts",
+   "description": "Research contacts by searchResultId from contact search results or Contact enrich. **Credits:** each contact is charged for the components it researches, at the prices in [Credits](https://docs.seamless.ai/core-concepts/credits#contact-research-costs). `researchTypes` defaults to email and phone, or to your Contact Data setting if it's set to emails or phones only. Credits for data that isn't foun",
+   "input": {
+    "type": "object",
+    "properties": {
+     "searchResultIds": {
+      "type": "array",
+      "description": "Array of search result IDs obtained from a prior /search/contacts call. Each ID triggers a contact research request, charged for the components it researches (see researchTypes and [Credits](https://docs.seamless.ai/core-concepts/credits#contact-research-costs)). Intended as an alternative to the contacts property; if both are sent, their combined length must not exceed 500."
+     },
+     "isJobChange": {
+      "type": "boolean",
+      "description": "When set to true, triggers a job change research for the provided contacts. Must be used together with the contacts array; cannot be used with searchResultIds."
+     },
+     "contacts": {
+      "type": "array",
+      "description": "Contact enrich request. Provide an array of contacts to research by identity. Each item must include one of the following combinations: - contactName and companyName (optionally include title when using isJobChange) - contactName and domain - email - liProfileUrl - liSalesNavUrl - liRecruiterUrl Intended as an alternative to searchResultIds; if both are sent, their combined length must not exceed "
+     },
+     "listIds": {
+      "type": "array",
+      "description": "IDs of the contact lists to add each newly saved contact to. Contacts that were already researched are not saved again, so they are not added to the lists. The lists must already belong to the authenticated user; an unknown ID fails the research request items, which report the error when you poll for them."
+     },
+     "skipDeduplicationCheck": {
+      "type": "boolean",
+      "description": "When true, research skips both duplicate checks and researches the record again, which charges credits again. By default a request is reported as `duplicate` when the same record was researched in the last few minutes, and as `contact-already-researched` when the contact is already saved in your My Contacts. Within those few minutes, a request for contact data the earlier research didn't get (for "
+     },
+     "researchTypes": {
+      "type": "array",
+      "description": "Optional. Defaults to `[\"email\", \"phone\"]`, or to the user's Contact Data setting if it's set to emails or phones only. Applies to every contact in the request, including contact details and job changes. Send `[\"email\"]`, `[\"phone\"]`, or `[\"email\", \"phone\"]` (Full Contact). Order doesn't matter, duplicates are removed, and `null` is the same as leaving it out. Each component is charged at its pric"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.seamless.ai/api/client/v1/contacts/research",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "searchResultIds",
+     "isJobChange",
+     "contacts",
+     "listIds",
+     "skipDeduplicationCheck",
+     "researchTypes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.research_single_contact",
+   "name": "Research a single contact",
+   "description": "Research one contact by searchResultId from contact search results or Contact enrich. **Credits:** the contact is charged for the components it researches, at the prices in [Credits](https://docs.seamless.ai/core-concepts/credits#contact-research-costs). `researchTypes` defaults to email and phone, or to your Contact Data setting if it's set to emails or phones only. Credits for data that isn't fo",
+   "input": {
+    "type": "object",
+    "properties": {
+     "searchResultId": {
+      "type": "string",
+      "description": "A search result ID obtained from a prior /search/contacts call. Provide either searchResultId or contact, not both. The contact is charged for the components it researches (see researchTypes and [Credits](https://docs.seamless.ai/core-concepts/credits#contact-research-costs))."
+     },
+     "contact": {
+      "type": "object",
+      "description": "Contact enrich request. Provide either searchResultId or contact, not both. Must include one of the following combinations: - contactName and companyName (optionally include title when using isJobChange) - contactName and domain - email - liProfileUrl - liSalesNavUrl - liRecruiterUrl"
+     },
+     "isJobChange": {
+      "type": "boolean",
+      "description": "When set to true, triggers a job change research for the provided contact. Must be used together with contact; cannot be used with searchResultId."
+     },
+     "listIds": {
+      "type": "array",
+      "description": "IDs of the contact lists to add the newly saved contact to. A contact that was already researched is not saved again, so it is not added to the lists. The lists must already belong to the authenticated user; an unknown ID fails the research request, which reports the error when you poll for it."
+     },
+     "skipDeduplicationCheck": {
+      "type": "boolean",
+      "description": "When true, research skips both duplicate checks and researches the record again, which charges credits again. By default a request is reported as `duplicate` when the same record was researched in the last few minutes, and as `contact-already-researched` when the contact is already saved in your My Contacts. Within those few minutes, a request for contact data the earlier research didn't get (for "
+     },
+     "researchTypes": {
+      "type": "array",
+      "description": "Optional. Defaults to `[\"email\", \"phone\"]`, or to the user's Contact Data setting if it's set to emails or phones only. Applies to every contact in the request, including contact details and job changes. Send `[\"email\"]`, `[\"phone\"]`, or `[\"email\", \"phone\"]` (Full Contact). Order doesn't matter, duplicates are removed, and `null` is the same as leaving it out. Each component is charged at its pric"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.seamless.ai/api/client/v1/contacts/research/single",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "searchResultId",
+     "contact",
+     "isJobChange",
+     "listIds",
+     "skipDeduplicationCheck",
+     "researchTypes"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.search_companies",
+   "name": "Search companies",
+   "description": "Search companies",
+   "input": {
+    "type": "object",
+    "properties": {
+     "nextToken": {
+      "type": "string",
+      "description": "Opaque cursor token from a previous `/search/companies` response. Use this to fetch the next page of results."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Number of companies to return per page before credit-based trimming is applied. A larger value is reduced to 500 rather than rejected."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number for offset-based pagination, starting at 1. `nextToken` is the preferred way to page through results and takes precedence when both are sent."
+     },
+     "savedSearchId": {
+      "type": "integer",
+      "description": "Run the filters held by a saved search instead of sending them. Get the id from `GET /saved-searches`. The saved search must be a company search. Cannot be combined with any other filter; doing so returns a validation error. `limit`, `page` and `nextToken` are still accepted."
+     },
+     "companyName": {
+      "type": "array",
+      "description": "Company names to match. Use this when you know full company names or key name fragments."
+     },
+     "companyNameSearchType": {
+      "type": "string",
+      "description": "Matching strategy for `companyName` (`default` = standard matching, `related` = include aliases/related names, `exact` = exact company name only).",
+      "enum": [
+       "default",
+       "related",
+       "exact"
+      ]
+     },
+     "companyDomain": {
+      "type": "array",
+      "description": "Company website domains to match (for example root domains without protocol)."
+     },
+     "companyState": {
+      "type": "array",
+      "description": "Company location state filters. Accepts a US state name or abbreviation and non-US subdivisions alike (`\"CA\"`, `\"California\"`, `\"Ontario\"`). A company matches if it is in any of these states, narrowed by `companyCountry` when that is supplied too. Prefix a value with `-` to exclude it; an excluded state stands alone, since exclusions narrow on their own. Values match a fixed vocabulary of place na"
+     },
+     "companyCountry": {
+      "type": "array",
+      "description": "Company location country filters. Narrows `companyState` rather than widening it, so `companyState: [\"Virginia\"]` with `companyCountry: [\"United States\"]` returns Virginia companies only. A state and country that do not belong together narrow to nothing: `companyState: [\"Texas\"]` with `companyCountry: [\"Germany\"]` matches no companies, since no company is in both \u2014 that pair comes back under `warn"
+     },
+     "companyZipCode": {
+      "type": "array",
+      "description": "Company postal/zip code filters. Widens the other location filters rather than narrowing them: a company matches if it is in any of these zip codes, or in anything `locations` / `companyState` ask for. Send it as the only location filter to match zip codes alone. Prefix a value with `-` to exclude it."
+     },
+     "locations": {
+      "type": "array",
+      "description": "Free-form location filter \u2014 city, state/region, or country \u2014 and the only filter that reaches city-level matching. Values may be a single place (`\"Austin\"`) or comma-separated to disambiguate (`\"Austin, Texas\"`, `\"Ontario, Canada\"`). Prefix a value with `-` to exclude it. A company matches if it is in any of these places, or in any `companyState`. Cities are the largest part of the vocabulary and "
+     },
+     "locationRadius": {
+      "type": "string",
+      "description": "Widen the company location filters to everything within a radius of each value. Applies to `locations`, `companyState`, and `companyZipCode` alike \u2014 there is a single radius for every company location filter. The value is the radius in miles, sent as a string or a number. Only geocodable values get a radius \u2014 a city or zip code resolves to coordinates, a country does not. This is the form `GET /sa",
+      "enum": [
+       "25",
+       "50",
+       "100",
+       "250"
+      ]
+     },
+     "industry": {
+      "type": "array",
+      "description": "Industry categories to include in results. Valid values are the fixed industry list below."
+     },
+     "industrySicCodes": {
+      "type": "array",
+      "description": "Filter by SIC code. Applied independently of `industry`, so the two can be combined or used on their own. Prefix a value with `-` to exclude it."
+     },
+     "industryNaicsCodes": {
+      "type": "array",
+      "description": "Filter by NAICS code. Applied independently of `industry`, so the two can be combined or used on their own. Prefix a value with `-` to exclude it. On API v2, unrecognized codes are rejected with a validation error. Matching is against the company's own `naicsCode`. A company that has no `naicsCode` of its own also matches when its SIC code maps to a requested code."
+     },
+     "companyKeyword": {
+      "type": "array",
+      "description": "Free-text keywords used to match company profile text (name, description, and related indexed company data). Prefix a value with `-` to exclude it. Excluded keywords always narrow the results (AND logic) regardless of `keywordsIsOr`, so `[\"fintech\", \"payments\", \"-agency\"]` with `keywordsIsOr: true` means (fintech OR payments) AND NOT agency."
+     },
+     "keywordsIsOr": {
+      "type": "boolean",
+      "description": "Controls how multiple positive `companyKeyword` values are combined. When `false` (default), a company must match all of the keywords (AND logic). When `true`, matching any one of them is enough (OR logic). Keywords prefixed with `-` are always excluded, whichever mode is used."
+     },
+     "companySize": {
+      "type": "array",
+      "description": "Employee size bands to match against company headcount ranges."
+     },
+     "companyRevenue": {
+      "type": "array",
+      "description": "Revenue range bands to match estimated company revenue."
+     },
+     "technologies": {
+      "type": "array",
+      "description": "Technologies used by the company. Accepts any technology name, such as `Salesforce`, `HubSpot`, or `Marketo`."
+     },
+     "technologiesIsOr": {
+      "type": "boolean",
+      "description": "If true, matches companies using any of the specified technologies (OR). If false, matches only companies using all specified technologies (AND)."
+     },
+     "companyType": {
+      "type": "string",
+      "description": "Filter by company type. `Public` = companies with a known stock ticker/exchange, `Private` = all others.",
+      "enum": [
+       "Public",
+       "Private"
+      ]
+     },
+     "foundedOn": {
+      "type": "array",
+      "description": "Company age buckets based on founding date."
+     },
+     "newsTypes": {
+      "type": "array",
+      "description": "Filter companies by news/event classification type."
+     },
+     "newsTypeDates": {
+      "type": "array",
+      "description": "Limit news/event results to a rolling day window (60, 90, 180, or 365 days). Sending more than one value returns a validation error."
+     },
+     "latestFundingDates": {
+      "type": "array",
+      "description": "Filter companies based on the date of their latest funding round (90, 180, 365 days or 3 years)."
+     },
+     "latestFundingClassifications": {
+      "type": "array",
+      "description": "Filter companies based on the classifications of their latest funding round."
+     },
+     "latestFundingTotals": {
+      "type": "array",
+      "description": "Filter companies based on the total funding amount they have raised."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.seamless.ai/api/client/v1/search/companies",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "nextToken",
+     "limit",
+     "page",
+     "savedSearchId",
+     "companyName",
+     "companyNameSearchType",
+     "companyDomain",
+     "companyState",
+     "companyCountry",
+     "companyZipCode",
+     "locations",
+     "locationRadius",
+     "industry",
+     "industrySicCodes",
+     "industryNaicsCodes",
+     "companyKeyword",
+     "keywordsIsOr",
+     "companySize",
+     "companyRevenue",
+     "technologies",
+     "technologiesIsOr",
+     "companyType",
+     "foundedOn",
+     "newsTypes",
+     "newsTypeDates",
+     "latestFundingDates",
+     "latestFundingClassifications",
+     "latestFundingTotals"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "seamless-ai.search_contacts",
+   "name": "Search contacts",
+   "description": "Search contacts",
+   "input": {
+    "type": "object",
+    "properties": {
+     "nextToken": {
+      "type": "string",
+      "description": "An opaque cursor token for retrieving the next page of results. Returned as `supplementalData.nextToken` in the previous response."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "The maximum number of contacts to return per page. Must be a positive integer. A larger value is reduced to 500 rather than rejected."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number for offset-based pagination, starting at 1. `nextToken` is the preferred way to page through results and takes precedence when both are sent."
+     },
+     "savedSearchId": {
+      "type": "integer",
+      "description": "Run the filters held by a saved search instead of sending them. Get the id from `GET /saved-searches`. The saved search must be a contact search. Cannot be combined with any other filter; doing so returns a validation error. `limit`, `page` and `nextToken` are still accepted."
+     },
+     "companyName": {
+      "type": "array",
+      "description": "Filter contacts by their company name."
+     },
+     "companyNameSearchType": {
+      "type": "string",
+      "description": "Controls how `companyName` values are matched. `default` matches the provided name using standard relevance matching. `related` broadens the search to include known subsidiaries, parent companies, and brand aliases. `exact` restricts results to only companies whose name is an exact match.",
+      "enum": [
+       "default",
+       "related",
+       "exact"
+      ]
+     },
+     "companyDomain": {
+      "type": "array",
+      "description": "Filter contacts by their company's website domain."
+     },
+     "contactState": {
+      "type": "array",
+      "description": "Filter by the contact's or company's state or region. Accepts a US state name or abbreviation and non-US subdivisions alike (`\"CA\"`, `\"California\"`, `\"Ontario\"`). A US state matches under either spelling whichever one you send. Prefix a value with `-` to exclude it. Behavior depends on the `locationType` parameter. Values match a fixed vocabulary of place names spelled the way our data spells them"
+     },
+     "contactCountry": {
+      "type": "array",
+      "description": "Filter by the contact's or company's country. Prefix a value with `-` to exclude it. Behavior depends on the `locationType` parameter, and values are combined with `locations` rather than replacing it. `\"US\"`, `\"USA\"` and `\"United States of America\"` all resolve to the United States. Use `GET /search/locations?types=country` to find any other country's spelling; a value the vocabulary does not hol"
+     },
+     "contactZipCode": {
+      "type": "array",
+      "description": "Filter by the contact's or company's zip/postal code. Prefix a value with `-` to exclude it. Behavior depends on the `locationType` parameter. Any zip/postal code is accepted; the values below are only examples."
+     },
+     "locations": {
+      "type": "array",
+      "description": "Free-form location filter \u2014 city, state/region, or country \u2014 and the only filter that reaches city-level matching. Values may be a single place (`\"Austin\"`) or comma-separated to disambiguate (`\"Austin, Texas\"`, `\"Ontario, Canada\"`). Prefix a value with `-` to exclude it. Behavior depends on the `locationType` parameter, and values are combined with `contactCountry` rather than replacing it. Citie"
+     },
+     "locationRadius": {
+      "type": "string",
+      "description": "Widen `locations` (and `contactCountry`) to everything within a radius of each value. The value is the radius in miles, sent as a string or a number. Only geocodable values get a radius \u2014 a city or zip code resolves to coordinates, a country does not. Use `zipCodesRadius` for `contactZipCode`. This is the form `GET /saved-searches` reads a radius back in, so those values can be sent straight throu",
+      "enum": [
+       "25",
+       "50",
+       "100",
+       "250"
+      ]
+     },
+     "zipCodesRadius": {
+      "type": "string",
+      "description": "Widen `contactZipCode` to everything within a radius of each zip code. The value is the radius in miles, sent as a string or a number. The spelled-out label (`25 miles`) is accepted too, as are the options `1`, `2`, `3`, and `4` this filter originally took, which mean 25, 50, 100, and 250 miles respectively.",
+      "enum": [
+       "25",
+       "50",
+       "100",
+       "250"
+      ]
+     },
+     "locationType": {
+      "type": "string",
+      "description": "Determines how location filters (`locations`, `contactState`, `contactCountry`, `contactZipCode`) are applied. `contact` matches the contact's personal location only. `company` matches the company's headquarters location only. `bothOR` matches if either the contact or the company location matches (default). `bothAND` matches only when both the contact and the company location match.",
+      "enum": [
+       "bothOR",
+       "bothAND",
+       "company",
+       "contact"
+      ]
+     },
+     "timezones": {
+      "type": "array",
+      "description": "Filter by timezone. Behavior depends on the `timezoneType` parameter."
+     },
+     "timezoneType": {
+      "type": "string",
+      "description": "Determines how the `timezones` filter is applied, using the same semantics as `locationType`. Ignored unless `timezones` is provided.",
+      "enum": [
+       "bothOR",
+       "bothAND",
+       "company",
+       "contact"
+      ]
+     },
+     "department": {
+      "type": "array",
+      "description": "Filter contacts by organizational department."
+     },
+     "industry": {
+      "type": "array",
+      "description": "Filter contacts by their company's industry classification. Values are organized into parent categories (e.g., \"Software & Information Technology\") and specific sub-industries (e.g., \"Computer Software\")."
+     },
+     "industrySicCodes": {
+      "type": "array",
+      "description": "Filter contacts by their company's SIC code. Applied independently of `industry`, so the two can be combined or used on their own. Prefix a value with `-` to exclude it."
+     },
+     "industryNaicsCodes": {
+      "type": "array",
+      "description": "Filter contacts by their company's NAICS code. Applied independently of `industry`, so the two can be combined or used on their own. Prefix a value with `-` to exclude it. On API v2, unrecognized codes are rejected with a validation error."
+     },
+     "fullName": {
+      "type": "array",
+      "description": "Filter contacts by full name. Useful for finding specific individuals."
+     },
+     "contactKeyword": {
+      "type": "array",
+      "description": "Filter contacts by keyword matches against their profile (e.g., skills, bio, specialties)."
+     },
+     "keywordsIsOr": {
+      "type": "boolean",
+      "description": "Controls how multiple `contactKeyword` values are combined. When `false` (default), a contact must match all of the keywords (AND logic). When `true`, matching any one of them is enough (OR logic)."
+     },
+     "jobTitle": {
+      "type": "array",
+      "description": "Filter contacts by job title. Matches are based on relevance to the provided title strings."
+     },
+     "titlesExactMatch": {
+      "type": "boolean",
+      "description": "Controls how `jobTitle` values are matched. When `false` (default), titles match on relevance, so `\"VP of Sales\"` also matches `\"Vice President, Sales\"`. When `true`, only exact title matches are returned."
+     },
+     "seniority": {
+      "type": "array",
+      "description": "Filter contacts by seniority level within their organization."
+     },
+     "companyFoundedOn": {
+      "type": "array",
+      "description": "Filter contacts by how recently their company was founded."
+     },
+     "companySize": {
+      "type": "array",
+      "description": "Filter contacts by their company's employee count range."
+     },
+     "companyRevenue": {
+      "type": "array",
+      "description": "Filter contacts by their company's estimated annual revenue range."
+     },
+     "technologies": {
+      "type": "array",
+      "description": "Filter contacts by technologies used at their company. Accepts any technology name, such as `Salesforce`, `HubSpot`, or `Marketo`."
+     },
+     "technologiesIsOr": {
+      "type": "boolean",
+      "description": "Controls how multiple `technologies` values are combined. When `true` (default), returns contacts whose company uses any of the specified technologies (OR logic). When `false`, returns only contacts whose company uses all of the specified technologies (AND logic)."
+     },
+     "jobChanges": {
+      "type": "object",
+      "description": "Filter contacts by job change activity."
+     },
+     "pastCompany": {
+      "type": "object",
+      "description": "Filter contacts by past employer. When provided, `names` must be non-empty. `names` always match on relevance, so aliases and name fragments also match. Contacts who currently work at one of the named companies are excluded, including those who held an earlier role there."
+     },
+     "companyType": {
+      "type": "string",
+      "description": "Filter by company type. `Public` = companies with a known stock ticker/exchange, `Private` = all others.",
+      "enum": [
+       "Public",
+       "Private"
+      ]
+     },
+     "lastModifiedAfter": {
+      "type": "string",
+      "description": "Return only contacts whose core data (name, title, company, phone, or email) was last updated on or after this date. Use ISO 8601 format."
+     },
+     "lastModifiedBefore": {
+      "type": "string",
+      "description": "Return only contacts whose core data (name, title, company, phone, or email) was last updated on or before this date. Use ISO 8601 format. Combine with `lastModifiedAfter` to define a date range."
+     },
+     "newsTypes": {
+      "type": "array",
+      "description": "Filter contacts by recent news or events at their company. Returns contacts whose company has been associated with the specified event types."
+     },
+     "newsTypeDates": {
+      "type": "array",
+      "description": "Restrict `newsTypes` results to a rolling window of recent days. Accepts a single value representing the number of days to look back; sending more than one returns a validation error."
+     },
+     "companyLatestFundingDates": {
+      "type": "array",
+      "description": "Filter companies based on the date of their latest funding round (90, 180, 365 days or 3 years)."
+     },
+     "companyLatestFundingClassifications": {
+      "type": "array",
+      "description": "Filter companies based on the classifications of their latest funding round."
+     },
+     "companyLatestFundingTotals": {
+      "type": "array",
+      "description": "Filter companies based on the total funding amount they have raised."
+     },
+     "emailAddress": {
+      "type": "array",
+      "description": "**Requires API v2.** Filter contacts by email address. Finds contacts matching these email addresses. Accepts a single email string or an array of emails."
+     },
+     "phoneNumber": {
+      "type": "array",
+      "description": "**Requires API v2.** Filter contacts by phone number. Accepts any format (e.g. \"+1 (555) 123-4567\"); non-digit characters are stripped automatically. Accepts a single phone number string or an array of phone numbers."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.seamless.ai/api/client/v1/search/contacts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "nextToken",
+     "limit",
+     "page",
+     "savedSearchId",
+     "companyName",
+     "companyNameSearchType",
+     "companyDomain",
+     "contactState",
+     "contactCountry",
+     "contactZipCode",
+     "locations",
+     "locationRadius",
+     "zipCodesRadius",
+     "locationType",
+     "timezones",
+     "timezoneType",
+     "department",
+     "industry",
+     "industrySicCodes",
+     "industryNaicsCodes",
+     "fullName",
+     "contactKeyword",
+     "keywordsIsOr",
+     "jobTitle",
+     "titlesExactMatch",
+     "seniority",
+     "companyFoundedOn",
+     "companySize",
+     "companyRevenue",
+     "technologies",
+     "technologiesIsOr",
+     "jobChanges",
+     "pastCompany",
+     "companyType",
+     "lastModifiedAfter",
+     "lastModifiedBefore",
+     "newsTypes",
+     "newsTypeDates",
+     "companyLatestFundingDates",
+     "companyLatestFundingClassifications",
+     "companyLatestFundingTotals",
+     "emailAddress",
+     "phoneNumber"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

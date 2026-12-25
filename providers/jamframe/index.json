@@ -1,0 +1,1930 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "jamframe",
+ "source": "https://api.jamframe.com/openapi.yaml",
+ "operations": [
+  {
+   "slug": "jamframe.cancel_render_job",
+   "name": "Cancel a render job",
+   "description": "Cancels a render job that is still `queued`: it becomes `canceled`, nothing is rendered and no credits are charged. The request's `webhookUrl` gets `{ \"event\": \"render.canceled\", \"job\": \u2026 }`; webhook subscriptions get no event. A job that already started or ended can't be canceled (`409`).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The `jobId` from the `202` answer of `POST /render`."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/render-jobs/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.cancel_social_post",
+   "name": "Cancel a social post",
+   "description": "Cancels a draft, a scheduled or queued post, or the accounts of a publishing post that haven't started. Accounts that already posted keep their post. A render already running finishes (and is charged).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A social post id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/social/posts/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.cancel_workflow_run",
+   "name": "Cancel a run",
+   "description": "Cancels a queued or running run. Rows not started yet are skipped; the row in progress finishes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     },
+     "runId": {
+      "type": "string",
+      "description": "The run's id."
+     }
+    },
+    "required": [
+     "id",
+     "runId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/workflows/{id}/runs/{runId}/cancel",
+    "path": [
+     "id",
+     "runId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.create_signed_url",
+   "name": "Create a signed url",
+   "description": "Signs a render request into a public URL. Nothing is rendered or charged now: opening the URL renders the template (1 credit per image, or per PDF page) and answers with the file itself, so it works as an ``, in emails and as an `og:image`. Later requests for the same URL are served from the render cache for `cacheSeconds` (default 30 days) at no cost, as long as the template hasn't been saved sin",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": "A template of the workspace, or a template-library template."
+     },
+     "modifications": {
+      "type": "object",
+      "description": "As in `POST /render`. Values up to 2000 characters."
+     },
+     "response": {
+      "type": "object",
+      "description": ""
+     },
+     "expiresIn": {
+      "type": "integer",
+      "description": "Seconds until the URL stops working (default 7 days, at most 1 year)."
+     },
+     "cacheSeconds": {
+      "type": "integer",
+      "description": "How long a render of this URL is reused (default and most 30 days, since its file is deleted after 31; 0 renders every request). URLs signed with a longer time before reuse it for 30 days. When the organization's Data retention setting keeps files for less time, a render is reused only while its file is kept, so the URL renders again sooner (and costs credits again)."
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/signed-urls",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "templateId",
+     "modifications",
+     "response",
+     "expiresIn",
+     "cacheSeconds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.create_social_post",
+   "name": "Create a social post (render and post)",
+   "description": "Post to one or more connected accounts, now, at `scheduledAt`, or as a draft. The media is one of: - `templateId` + `modifications` + `response`: the template is rendered (as `POST /render` would) when the post goes out, and the render is charged as usual. Several pages become a carousel where the platform has one; a `pdf` posts as a LinkedIn document. - `renderId`: the stored files of an earlier ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": "Render this template and post the result."
+     },
+     "modifications": {
+      "type": "object",
+      "description": "The template's parameters, as for `POST /render`."
+     },
+     "response": {
+      "type": "object",
+      "description": "Render options. Default format: `jpeg` when an Instagram or TikTok account is in the post, `mp4` when every account is YouTube, else `png`."
+     },
+     "renderId": {
+      "type": "string",
+      "description": "Post the stored files of this render."
+     },
+     "mediaUrls": {
+      "type": "array",
+      "description": "Image, video or PDF URLs (up to 100 MB each), downloaded and stored when the post is created."
+     },
+     "accounts": {
+      "type": "array",
+      "description": "Account ids, or objects overriding the caption or options for one account."
+     },
+     "caption": {
+      "type": "string",
+      "description": ""
+     },
+     "captions": {
+      "type": "object",
+      "description": "Per-platform captions over `caption` (a LinkedIn page falls back to `linkedin`)."
+     },
+     "options": {
+      "type": "object",
+      "description": "Per-platform options."
+     },
+     "scheduledAt": {
+      "type": "string",
+      "description": "ISO 8601. With `Z` or an offset it is absolute; without one it is read in `timezone`. Up to a year ahead; omit to post now."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA time zone, e.g. Europe/Paris (default UTC)."
+     },
+     "draft": {
+      "type": "boolean",
+      "description": "Save without posting."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/social/posts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "templateId",
+     "modifications",
+     "response",
+     "renderId",
+     "mediaUrls",
+     "accounts",
+     "caption",
+     "captions",
+     "options",
+     "scheduledAt",
+     "timezone",
+     "draft"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.create_webhook_subscription",
+   "name": "Subscribe to events",
+   "description": "Register a URL to receive POSTs when the specified events happen in this workspace. The response includes a one-time `signingSecret`: store it immediately, it can't be recovered later. URL constraints: - Must be `https://` in production. - Must not resolve to a loopback, link-local, or private address (re-checked after DNS on every delivery to defeat rebinding). - At most 20 subscriptions per work",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Endpoint that receives webhook POSTs. Must be `https://` in production and must not resolve to a private or loopback address."
+     },
+     "events": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "events",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/webhooks/subscriptions",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "events"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.create_workflow",
+   "name": "Create a workflow",
+   "description": "Creates a draft from a `definition`, from an Explore `starter`, or a blank 4-step draft when neither is sent. The definition's shape is checked; what it still needs before it can run is listed in `problems`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "definition": {
+      "type": "object",
+      "description": "The steps, as JSON with a version. Step objects may carry an `id` (1\u201332 letters, digits, `_` or `-`); one is assigned otherwise. `{{Column}}` placeholders in `action.mapping`, social captions and Slack messages are filled from each row (`{{render.url}}` too in deliveries). Secret fields (`source.token`, a Slack step's `webhookUrl`) are write-only: responses show `{ set: true, tail }`; send that ba"
+     },
+     "starter": {
+      "type": "string",
+      "description": "An Explore starter's id, e.g. `csv-quotes-webhook`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/workflows",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "definition",
+     "starter"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.delete_render_files",
+   "name": "Delete a render's files",
+   "description": "Deletes the render's stored files now, instead of waiting for `filesExpireAt`. The render stays in the log with its status and credits; `outputs` becomes empty and `filesDeleted` true. No new links are made to the files (a link handed out before may still open the CDN's cached copy until it expires), and a signed or dynamic URL renders again on its next request. Deleting files that are already gon",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The render id (`renderId` in a render response)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.jamframe.com/v1/renders/{id}/files",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.delete_webhook_subscription",
+   "name": "Unsubscribe",
+   "description": "Deletes the subscription. Used by Zapier and Make as the REST Hooks \"unsubscribe\" call; calling it directly has the same effect. Returns `204 No Content` on success.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook subscription id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.jamframe.com/v1/webhooks/subscriptions/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.delete_workflow",
+   "name": "Delete a workflow",
+   "description": "Deletes the workflow and its run history. Renders and posts it made stay.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.jamframe.com/v1/workflows/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.generate_design",
+   "name": "Generate a design with ai",
+   "description": "The design agent designs a new template from a description and saves it in the API key's workspace: layout, sample copy, the workspace's brand kit (colours, fonts, logo from the brand library, unless `brand` says otherwise) and parameter keys on the layers a render will change (`title`, `photo`, `cta`\u2026). Render it like any other design with `POST /render`. Costs its real AI cost plus half, **15 to",
+   "input": {
+    "type": "object",
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "What to design (purpose, content, audience, style). Also the design's name unless `name` is given."
+     },
+     "size": {
+      "type": "string",
+      "description": "A size preset id (`instagram-post`, `instagram-portrait`, `instagram-story`, `linkedin-post`, `linkedin-carousel`, `youtube-thumbnail`, `og-image`, `a4-portrait`\u2026), a short alias (`square`, `portrait`, `story`, `landscape`) or `WIDTHxHEIGHT`. Default 1080x1350. Or send `width` and `height`."
+     },
+     "width": {
+      "type": "integer",
+      "description": ""
+     },
+     "height": {
+      "type": "integer",
+      "description": ""
+     },
+     "pages": {
+      "type": "integer",
+      "description": "Pages to design (a carousel). Default 1."
+     },
+     "video": {
+      "type": "boolean",
+      "description": "Make an animated video template (page durations, transitions, enter animations); render it as `mp4`."
+     },
+     "brand": {
+      "type": "string",
+      "description": "`true` (default): the workspace's brand library (colours, fonts, logo); `false`: no brand; or explicit values. Fonts must be brand-library fonts or Google fonts the editor offers."
+     },
+     "referenceImageUrl": {
+      "type": "string",
+      "description": "A public https PNG, JPEG, GIF or WebP to recreate or take inspiration from (a screenshot, a mood board)."
+     },
+     "name": {
+      "type": "string",
+      "description": "The design's name."
+     },
+     "async": {
+      "type": "boolean",
+      "description": "Answer `202` with the job at once instead of waiting."
+     },
+     "webhookUrl": {
+      "type": "string",
+      "description": "With `\"async\": true`: POSTed `{ event, job }` when the job ends (see the `designGenerateCallback` webhook). Public http(s) URLs only (`WEBHOOK_URL_INVALID` otherwise)."
+     }
+    },
+    "required": [
+     "prompt"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/designs/generate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "prompt",
+     "size",
+     "width",
+     "height",
+     "pages",
+     "video",
+     "brand",
+     "referenceImageUrl",
+     "name",
+     "async",
+     "webhookUrl"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_ai_status",
+   "name": "Ai availability, price list and ai credits",
+   "description": "Whether AI features can run (`status`), the model each AI task uses, the AI credit price list, and the API key's organization's AI credits for the current billing period. Free to call.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/ai/status",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_design",
+   "name": "Get a design and its parameters",
+   "description": "Returns one template from the API key's workspace, or from the template library, with its page count and every parameter a render can set: layers with a parameter key, and `{{placeholders}}` used in text. Each parameter lists the pages it appears on and its current value in the template as an `example`. Returns `404 NOT_FOUND` when the template doesn't exist or belongs to another workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The design (template) id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/designs/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_design_generate_job",
+   "name": "Get a design generation job",
+   "description": "A generation started by `POST /designs/generate`: `running`, `succeeded` (with the saved design) or `failed` (with the error envelope; failed generations are refunded). Poll every few seconds. Jobs of other workspaces answer `404`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "jobId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/designs/generate/{jobId}",
+    "path": [
+     "jobId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_figma_import_info",
+   "name": "Check a key for the figma plugin",
+   "description": "The API key's workspace and organization, and the limits an import must respect. The Figma plugin calls it when connecting.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/designs/import/figma",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_public_form",
+   "name": "Get a public form",
+   "description": "The form's visible fields, output and branding, and the template data its live preview draws: the output's pages at the output size, without editor-only layer fields (names, locks, animations), the placeholder values those pages use and the fonts. Nothing else of the template or its owner. A form at its credit cap still answers (`status: cap_reached`) so the page can say so.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "publicId": {
+      "type": "string",
+      "description": "The form's public id (the last part of its `/f/` link)."
+     }
+    },
+    "required": [
+     "publicId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/api/public/forms/{publicId}",
+    "path": [
+     "publicId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_public_form_file",
+   "name": "Get a public form's result file",
+   "description": "A file of a render made through this form, by the handle in its `url` / `downloadUrl` (render response). Shown inline; with `download=1`, as an attachment named after the form. Handles are opaque, made afresh for each response and only valid on this form. Files are kept as the form owner's organization says (its form results setting, 7 days by default); after that the handle answers `410 FILE_EXPI",
+   "input": {
+    "type": "object",
+    "properties": {
+     "publicId": {
+      "type": "string",
+      "description": "The form's public id (the last part of its `/f/` link)."
+     },
+     "handle": {
+      "type": "string",
+      "description": ""
+     },
+     "download": {
+      "type": "string",
+      "description": "`1`: `Content-Disposition: attachment`.",
+      "enum": [
+       "1"
+      ]
+     }
+    },
+    "required": [
+     "handle",
+     "publicId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/api/public/forms/{publicId}/files/{handle}",
+    "path": [
+     "publicId",
+     "handle"
+    ],
+    "query": [
+     "download"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_render",
+   "name": "Get a render",
+   "description": "One render of the API key's workspace, the same item `GET /renders` lists: its status, credits, and stored files in `outputs` (fresh links that work for 5 minutes). Use it to look up a `renderId` from a render response, a render job's `result`, or a `render.completed` webhook, and to get a fresh link to a file while it is kept. Once the files are deleted, `outputs` is empty and `filesDeleted` is `",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The render id (`renderId` in a render response)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/renders/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_render_job",
+   "name": "Get a render job",
+   "description": "A render job of the API key's workspace: an MP4 render, or a render sent with `\"async\": true`. Poll it (once a second is plenty) until `status` is `succeeded`, then read the files from `result`, the same object a synchronous render returns as `data`. A `failed` job carries the error a synchronous render would have answered, in `error`, and costs nothing. Every read answers fresh file links that wo",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The `jobId` from the `202` answer of `POST /render`."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/render-jobs/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_social_analytics_daily",
+   "name": "Social analytics per day",
+   "description": "One row per day of the range: what the workspace's posts gained that day (whenever they were published), and how many posts went out. A post's first numbers count on the day it was published.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "First day of the range (YYYY-MM-DD, in the organization's analytics time zone). Default 27 days before `to`."
+     },
+     "to": {
+      "type": "string",
+      "description": "Last day of the range, included. Default today. A range is at most 366 days."
+     },
+     "platform": {
+      "type": "string",
+      "description": "Only these platforms, comma-separated (or the parameter repeated)."
+     },
+     "accountId": {
+      "type": "string",
+      "description": "Only these accounts (ids from `GET /social/accounts`), comma-separated (or repeated)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/social/analytics/daily",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "platform",
+     "accountId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_social_analytics_insights",
+   "name": "Social analytics insights",
+   "description": "From the posts published in the range and their numbers so far: the 5 top posts (by engagement, then impressions), the best weekday and hour to post (average engagement per post, from this workspace's own posts; a time needs 2 posts and the range 5 before one is called best), and a per-platform comparison.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "First day of the range (YYYY-MM-DD, in the organization's analytics time zone). Default 27 days before `to`."
+     },
+     "to": {
+      "type": "string",
+      "description": "Last day of the range, included. Default today. A range is at most 366 days."
+     },
+     "platform": {
+      "type": "string",
+      "description": "Only these platforms, comma-separated (or the parameter repeated)."
+     },
+     "accountId": {
+      "type": "string",
+      "description": "Only these accounts (ids from `GET /social/accounts`), comma-separated (or repeated)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/social/analytics/insights",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "platform",
+     "accountId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_social_analytics_overview",
+   "name": "Social analytics totals",
+   "description": "What the workspace's posts gained in the range (impressions or views, reach, likes, comments, shares, saves, clicks and engagement), the same for the period of equal length just before, and the change in percent. Covers posts made through the API or the app and the accounts' recent posts imported when they connected. A metric is `null` when the platforms in scope don't report it, never a stand-in ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "First day of the range (YYYY-MM-DD, in the organization's analytics time zone). Default 27 days before `to`."
+     },
+     "to": {
+      "type": "string",
+      "description": "Last day of the range, included. Default today. A range is at most 366 days."
+     },
+     "platform": {
+      "type": "string",
+      "description": "Only these platforms, comma-separated (or the parameter repeated)."
+     },
+     "accountId": {
+      "type": "string",
+      "description": "Only these accounts (ids from `GET /social/accounts`), comma-separated (or repeated)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/social/analytics/overview",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "platform",
+     "accountId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_social_post",
+   "name": "Get a social post",
+   "description": "Get a social post",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A social post id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/social/posts/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_storage_connection",
+   "name": "Get a storage connection",
+   "description": "Get a storage connection",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/storage-connections/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_webhook_subscription",
+   "name": "Get a webhook subscription",
+   "description": "Get a webhook subscription",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook subscription id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/webhooks/subscriptions/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_workflow",
+   "name": "Get a workflow",
+   "description": "Get a workflow",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/workflows/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.get_workflow_run",
+   "name": "Get a run with each row's result",
+   "description": "Get a run with each row's result",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     },
+     "runId": {
+      "type": "string",
+      "description": "The run's id."
+     }
+    },
+    "required": [
+     "id",
+     "runId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/workflows/{id}/runs/{runId}",
+    "path": [
+     "id",
+     "runId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.import_figma",
+   "name": "Import figma frames as templates",
+   "description": "Turns the Figma plugin's export (frames, layers bottom to top, and their image/SVG files) into a template of the key's workspace: one page per frame (`mode: pages`, default) or one template per frame (`mode: separate`). Layers named `{{key}}` or `#key` in Figma carry a `param` and become the template's parameters. Send `multipart/form-data` with a `document` field (the document as JSON) and one fi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "figma-import"
+      ]
+     },
+     "version": {
+      "type": "integer",
+      "description": "",
+      "enum": [
+       1
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Template name (`pages` mode; default the first frame's name)."
+     },
+     "mode": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "pages",
+       "separate"
+      ]
+     },
+     "source": {
+      "type": "object",
+      "description": ""
+     },
+     "options": {
+      "type": "object",
+      "description": ""
+     },
+     "frames": {
+      "type": "array",
+      "description": ""
+     },
+     "assets": {
+      "type": "array",
+      "description": ""
+     },
+     "warnings": {
+      "type": "array",
+      "description": "Notes from the plugin, passed through to the result."
+     }
+    },
+    "required": [
+     "assets",
+     "format",
+     "frames",
+     "version"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/designs/import/figma",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "format",
+     "version",
+     "name",
+     "mode",
+     "source",
+     "options",
+     "frames",
+     "assets",
+     "warnings"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_designs",
+   "name": "List designs",
+   "description": "Returns the templates in the API key's workspace, newest first. Read-only: templates are authored in the web app. Use this to populate a template picker, then `GET /designs/{id}` for the parameters of the chosen one. With `source=library` it lists the template-library presets instead, which any workspace can render by id. `q` narrows the list to names containing the text, ignoring case, for a pick",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor returned in the previous response's `pagination.nextCursor`. Omit to start from the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (clamped to 100)."
+     },
+     "source": {
+      "type": "string",
+      "description": "`workspace` (default): the key's own designs. `library`: the template-library presets.",
+      "enum": [
+       "workspace",
+       "library"
+      ]
+     },
+     "q": {
+      "type": "string",
+      "description": "Only designs whose name contains this text, ignoring case (`coffee` matches \"Coffee tips carousel\"). Leading and trailing spaces are ignored; empty means no filter. Longer than 100 characters is a `400 VALIDATION_ERROR`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/designs",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit",
+     "source",
+     "q"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_render_jobs",
+   "name": "List render jobs",
+   "description": "The workspace's render jobs (videos, and renders sent with `\"async\": true`), newest first, each the same object as `GET /render-jobs/{id}` with fresh file links.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor returned in the previous response's `pagination.nextCursor`. Omit to start from the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (clamped to 100)."
+     },
+     "status": {
+      "type": "string",
+      "description": "Only jobs with this status. Any other value is a `400 VALIDATION_ERROR`.",
+      "enum": [
+       "queued",
+       "running",
+       "succeeded",
+       "failed",
+       "canceled"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/render-jobs",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_renders",
+   "name": "List renders",
+   "description": "Returns the workspace's renders, newest first: those made through this API, the web app's test render, and integrations such as Zapier and Make. Failed renders are listed too, with the reason; they cost no credits. Each item lists its stored files in `outputs`, as fresh links that work for 5 minutes (`expiresAt`). Files are kept as the organization's Data retention setting says (90 days by default",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor returned in the previous response's `pagination.nextCursor`. Omit to start from the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (clamped to 100)."
+     },
+     "status": {
+      "type": "string",
+      "description": "Only renders with this status. Any other value is a `400 VALIDATION_ERROR`.",
+      "enum": [
+       "succeeded",
+       "failed"
+      ]
+     },
+     "designId": {
+      "type": "string",
+      "description": "Only renders of this design (template)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/renders",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit",
+     "status",
+     "designId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_social_accounts",
+   "name": "List connected social accounts",
+   "description": "The social accounts connected to the API key's workspace. Accounts are connected in the app (each platform's OAuth needs a browser). An account with `status: needs_reconnect` can't post until it is reconnected there; `sandbox` accounts (development servers without platform keys) simulate posting.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/social/accounts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_social_posts",
+   "name": "List social posts",
+   "description": "Newest first, with every account's status.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor returned in the previous response's `pagination.nextCursor`. Omit to start from the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (clamped to 100)."
+     },
+     "status": {
+      "type": "string",
+      "description": "`queue` (scheduled or going out), `drafts`, `published` (fully or partly), `attention` (failed or partly failed), `canceled`, or a single post status."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/social/posts",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_storage_connections",
+   "name": "List storage connections",
+   "description": "The workspace's storage connections, for `response.storage.connection`. They are added, tested and deleted on the **Storage** page in the app. No secrets are returned.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/storage-connections",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_webhook_subscriptions",
+   "name": "List webhook subscriptions",
+   "description": "Returns every webhook subscription in the API key's workspace, newest first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor returned in the previous response's `pagination.nextCursor`. Omit to start from the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (clamped to 100)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/webhooks/subscriptions",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_workflow_runs",
+   "name": "List a workflow's runs",
+   "description": "Newest first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Opaque cursor returned in the previous response's `pagination.nextCursor`. Omit to start from the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size (clamped to 100)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/workflows/{id}/runs",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.list_workflows",
+   "name": "List workflows",
+   "description": "The workspace's workflows, most recently changed first (at most 200).",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/workflows",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.open_dynamic_url",
+   "name": "Open a dynamic url",
+   "description": "A template's dynamic URL, switched on in the app's Integrations, API & Forms dialog: `/r/d/.?key=value&\u2026`. Every query parameter is a modification, as in `POST /render` (`headline`, `page2@headline`, `headline.color`); values are URL-decoded. Names starting with `_` are reserved: `_page` picks the page of an image (default 1) or the pages of a PDF (`1,3`), `_scale` is 1, 2 or 3, `_size` is a Smart",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "The URL's public id and the format, e.g. `Q2x5a1RqZmVt0GZ4aWw.png` (`png`, `jpg`, `jpeg`, `webp` or `pdf`)."
+     },
+     "modifications": {
+      "type": "object",
+      "description": "Any number of `key=value` pairs, each a modification."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/r/d/{file}",
+    "path": [
+     "file"
+    ],
+    "query": [
+     "modifications"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.open_signed_url",
+   "name": "Open a signed url",
+   "description": "The URL returned by `POST /signed-urls`: `...`. Renders the signed request (or serves it from the render cache) and answers with the file. No authentication: the signature is the credential. A query string is ignored. Cache: within the URL's cache time, the same request is served from the stored file for free while the file is kept (a short Data retention setting means it renders again sooner), an",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.jamframe.com/v1/r/s/{token}",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.remove_image_background",
+   "name": "Remove an image's background",
+   "description": "Cuts the subject out of a picture and stores the result in the API key's workspace brand library as a transparent PNG; `url` is ready for `modifications` (an image layer's parameter). The cut-out runs on our servers with U\u00b2-Net (`method: local`): the original pixels are kept at full size and only an alpha channel is added, with edges refined against the picture and logos on flat colours keyed out ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "The picture (http or https)."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name for the new brand-library asset (default: \"Image\"), suffixed with \"(no background)\"."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/images/remove-background",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "name"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.render_public_form",
+   "name": "Render a public form",
+   "description": "Render the template with the visitor's answers, keyed by field (`key` in `GET /api/public/forms/{publicId}`). Text is trimmed (line breaks kept only in long text), colours are `#rrggbb`, image and file fields take a public `https://` URL or, for upload fields, the `url` of an upload of this form. An empty optional answer keeps the template's value; keys that are not visible fields are ignored. Cos",
+   "input": {
+    "type": "object",
+    "properties": {
+     "publicId": {
+      "type": "string",
+      "description": "The form's public id (the last part of its `/f/` link)."
+     },
+     "values": {
+      "type": "object",
+      "description": "Answers by field key."
+     },
+     "turnstileToken": {
+      "type": "string",
+      "description": "Required when the form's `turnstileSiteKey` is not empty."
+     }
+    },
+    "required": [
+     "publicId",
+     "values"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/api/public/forms/{publicId}/render",
+    "path": [
+     "publicId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "values",
+     "turnstileToken"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.render_template",
+   "name": "Render a template",
+   "description": "Renders a template from the API key's workspace, or a template from the template library (by its id), with your values and returns the files. Library templates are charged to your workspace like your own, and the render log records the library template's id. - **Images** (`png`, `jpeg`, `webp`) give one file per page, so a multi-page template is a carousel. `content` is a single string when one fi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": "Id of a design in the API key's workspace or of a template-library template. A library template can also be named by its slug (`tool-quote-card-paper`)."
+     },
+     "modifications": {
+      "type": "object",
+      "description": "Values to fill in, keyed by modification key: `key`, `pageN@key`, `key.property` or `pageN@key.property` (see \"Modification keys\" in the introduction). Keys are at most 200 characters."
+     },
+     "response": {
+      "type": "object",
+      "description": "How to render and how to return the result. Every field is optional."
+     },
+     "async": {
+      "type": "boolean",
+      "description": "Run as a render job and answer `202` with its `jobId` at once (see `GET /render-jobs/{id}`). Videos (`mp4`, `webm`, `gif`) are always jobs; this makes the request return without waiting."
+     },
+     "webhookUrl": {
+      "type": "string",
+      "description": "Render jobs only (`\"async\": true` or a video): JamFrame POSTs `{ \"event\": \"render.completed\" | \"render.failed\" | \"render.canceled\", \"job\": \u2026 }` here when the job ends (see the `renderJobCallback` webhook). Must be `https://` in production and must not point to a private or loopback address. Sending it with a synchronous image or PDF render is a `400`."
+     },
+     "tag": {
+      "type": "string",
+      "description": "Render jobs only (`\"async\": true` or a video): your own text, such as an order id. It comes back as the job's `tag` in `GET /render-jobs/{id}`, the job list, `webhookUrl` callbacks and `render.*` webhook events. Sending it with a synchronous image or PDF render is a `400`."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "description": "How long the file links in the answer work, in seconds: 5 minutes by default, at most 7 days (`expiresAt` says until when). A render job keeps it: each `GET /render-jobs/{id}`, and each webhook, carries fresh links that work this long. Files are kept as the organization's Data retention setting says (90 days by default); `GET /renders/{id}` gives a fresh link while they are. For a link that doesn'"
+     },
+     "translate": {
+      "type": "boolean",
+      "description": "Translate every text layer's final text (after `modifications` and AI layers) into `lang` with AI, in one call per render. `{{placeholders}}`, links, e-mail addresses, @handles, #hashtags and numbers are kept as they are. Cached per text and language: a repeat costs no AI credits. Needs `lang`. A video's voiceover lines are translated the same way, then spoken in that language (renders that play t"
+     },
+     "lang": {
+      "type": "string",
+      "description": "The design's language, a BCP 47 tag such as `es`, `fr`, `pt-BR`, `tr` or `zh-Hant`. On its own it costs nothing and changes no text: the render follows the language's rules, so uppercase is right in Turkish (`i` becomes `\u0130`), lines break where Chinese, Japanese, Korean and Thai allow, and Chinese, Japanese and Korean characters take that language's shapes. With `translate`, it is also the language"
+     },
+     "translateNote": {
+      "type": "string",
+      "description": "With `translate` only: what the design is about, so the translation picks the right words, e.g. `real estate listing` or `menu of an Italian restaurant`. A different note is translated (and cached) apart."
+     },
+     "ai": {
+      "type": "object",
+      "description": "How the render's AI layers and translation behave."
+     }
+    },
+    "required": [
+     "templateId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/render",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "templateId",
+     "modifications",
+     "response",
+     "async",
+     "webhookUrl",
+     "tag",
+     "expiresIn",
+     "translate",
+     "lang",
+     "translateNote",
+     "ai"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.retry_social_post",
+   "name": "Retry failed accounts of a post",
+   "description": "Queues the failed accounts again (all of them, or `targetId`). When the render failed, it runs again (and is charged when it succeeds). An account that needs reconnecting must be reconnected in the app first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A social post id."
+     },
+     "targetId": {
+      "type": "string",
+      "description": "One account target to retry."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/social/posts/{id}/retry",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "targetId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.rotate_signed_url_key",
+   "name": "Revoke all signed urls",
+   "description": "Replaces the workspace's URL-signing secret. Every signed URL created before stops working at once (`403`); URLs created after use the new secret. Revoking an API key does not revoke the signed URLs it created: rotate the key for that.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/signed-urls/rotate-key",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.rotate_webhook_subscription_secret",
+   "name": "Rotate the signing secret",
+   "description": "Generates a new HMAC signing secret for this subscription and returns it. Update your verifier immediately: deliveries signed after this call use the new secret, and the old one stops working at once.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook subscription id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/webhooks/subscriptions/{id}/rotate-secret",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.rotate_workflow_webhook",
+   "name": "Get a new incoming webhook url",
+   "description": "For workflows with the incoming webhook trigger. The old URL stops working at once.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/workflows/{id}/webhook-token",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.run_workflow",
+   "name": "Run a workflow",
+   "description": "Queues a run now (drafts included). Each row renders the template (render credits) and goes to the deliveries. Answers 202 with the run; poll `GET /workflows/{id}/runs/{runId}`. Refused with 402 when the plan's runs this month or the render credits are used up, and with `503 VIDEO_UNAVAILABLE` when the workflow renders MP4 and video rendering is turned off.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     },
+     "payload": {
+      "type": "string",
+      "description": "Rows for a webhook-payload source (an array of objects, or one object)."
+     },
+     "maxRows": {
+      "type": "integer",
+      "description": "Render only the first N rows (a test run)."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/workflows/{id}/run",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "payload",
+     "maxRows"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.test_auth",
+   "name": "Test api key",
+   "description": "Verifies the bearer API key and returns a human-readable `username` for the connected workspace. Intended as Zapier's \"Test Auth\" / connection-label endpoint: a 2xx response confirms the key is valid and the returned `username` is safe to show in the integration UI.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/auth",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.test_webhook_subscription",
+   "name": "Send a sample event",
+   "description": "Queues a sample delivery for the requested event type so you can check your endpoint and pull a sample payload. The delivery goes through the normal dispatcher: signature, headers and retries are the same as for a real event. The sample uses an obviously fake design id (`sample_design_id`). If `eventType` is omitted, the first event the subscription listens for is used. Returns `202 Accepted` once",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The webhook subscription id."
+     },
+     "eventType": {
+      "type": "string",
+      "description": "An event a subscription can listen to. Sent as the `X-Webhook-Event` header on every delivery.",
+      "enum": [
+       "design.created",
+       "design.updated",
+       "design.deleted",
+       "render.completed",
+       "render.failed",
+       "social.post.published",
+       "social.post.failed",
+       "workflow.run.completed",
+       "workflow.run.failed"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/webhooks/subscriptions/{id}/test",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "eventType"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.transcribe_media",
+   "name": "Transcribe audio or video into subtitles",
+   "description": "Transcribes the speech in an audio file or a video's soundtrack and splits it into subtitle cues: at most 2 lines of 42 characters, ending at sentence ends, pauses and commas, on screen 1\u20137 seconds (`style: short`: one line of up to 24 characters, for vertical social video). Returns the cues and the same as SRT and WebVTT: pass `cues` (or `srt`) as `modifications.subtitles` in an MP4 render to bur",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "An audio file (MP3, M4A, WAV, Ogg) or a video (MP4, WebM) with sound, up to 100 MB."
+     },
+     "language": {
+      "type": "string",
+      "description": "ISO-639-1 code such as `en`; detected when omitted."
+     },
+     "style": {
+      "type": "string",
+      "description": "`standard`: up to 2 lines of 42 characters. `short`: one line of up to 24 characters.",
+      "enum": [
+       "standard",
+       "short"
+      ]
+     },
+     "maxCharsPerLine": {
+      "type": "integer",
+      "description": ""
+     },
+     "maxLines": {
+      "type": "integer",
+      "description": ""
+     },
+     "start": {
+      "type": "number",
+      "description": "Seconds into the file to start from."
+     },
+     "duration": {
+      "type": "number",
+      "description": "Seconds to transcribe (default: to the end)."
+     },
+     "offset": {
+      "type": "number",
+      "description": "Seconds added to every cue (where `start` lands on your video)."
+     },
+     "words": {
+      "type": "boolean",
+      "description": "Include the word timestamps."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/ai/transcribe",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "language",
+     "style",
+     "maxCharsPerLine",
+     "maxLines",
+     "start",
+     "duration",
+     "offset",
+     "words"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.update_workflow",
+   "name": "Change a workflow",
+   "description": "Fields sent replace the old ones. `status: active` needs a complete definition whose template, social accounts and Google accounts exist in the workspace; otherwise 400 with `detail.problems`. Activating a scheduled workflow sets `nextRunAt`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The workflow's id."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "definition": {
+      "type": "object",
+      "description": "The steps, as JSON with a version. Step objects may carry an `id` (1\u201332 letters, digits, `_` or `-`); one is assigned otherwise. `{{Column}}` placeholders in `action.mapping`, social captions and Slack messages are filled from each row (`{{render.url}}` too in deliveries). Secret fields (`source.token`, a Slack step's `webhookUrl`) are write-only: responses show `{ set: true, tail }`; send that ba"
+     },
+     "status": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "draft",
+       "active"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.jamframe.com/v1/workflows/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "definition",
+     "status"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "jamframe.upload_to_public_form",
+   "name": "Upload an image to a public form",
+   "description": "Upload an image for an upload field, then send its `url` as that field's answer. PNG, JPEG, WebP or GIF, decided from the file's bytes (SVG and anything else is refused), at most 10 MB, 10,000 px a side and 40 megapixels. Uploads are kept 24 hours, then deleted; they never appear in the owner's brand library. Accepted only while the form could render (on, unexpired, room under its credit cap for o",
+   "input": {
+    "type": "object",
+    "properties": {
+     "publicId": {
+      "type": "string",
+      "description": "The form's public id (the last part of its `/f/` link)."
+     },
+     "field": {
+      "type": "string",
+      "description": "The key of an upload field of the form."
+     },
+     "X-Turnstile-Token": {
+      "type": "string",
+      "description": "A Turnstile token, when there is no upload pass yet (or it ran out)."
+     },
+     "X-Upload-Pass": {
+      "type": "string",
+      "description": "The `uploadPass.pass` an earlier upload of this visit returned."
+     },
+     "file": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "field",
+     "file",
+     "publicId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.jamframe.com/v1/api/public/forms/{publicId}/uploads",
+    "path": [
+     "publicId"
+    ],
+    "query": [
+     "field"
+    ],
+    "header": [
+     "X-Turnstile-Token",
+     "X-Upload-Pass"
+    ],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

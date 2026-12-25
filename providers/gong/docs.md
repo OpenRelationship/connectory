@@ -14,20 +14,20 @@ vouches for**: read it, then read their reference.
 ---
 # Gong
 
-> Gong is the #1 Revenue AI Operating System (Revenue AI OS) for B2B go-to-market teams. Gong captures and analyzes customer interactions across calls, emails, and web conferencing, then uses AI to deliver actionable insights that help revenue teams improve sales execution, forecast accurately, coach reps, and grow predictably. Trusted by 5,000+ customers including Fortune 10 companies, Gong is recognized as a Leader in The Forrester Wave™ for Revenue Orchestration Platforms and a Leader in the 2025 Gartner® Magic Quadrant™ for Revenue Action Orchestration.
+> Gong is the Revenue AI company, helping revenue teams win more with less work. Powered by the world’s largest revenue graph, Gong learns from every customer interaction and connects it to what happened next. Its purpose-built agents work side by side with people: agents handle the research, outreach, and admin, while people build relationships and make decisions. Built-in context, permissions, and oversight keep people in control. More than 5,000 organizations worldwide, including Anthropic, AT&T, Cisco, Experian, Snowflake and more, use Gong to unlock their full revenue potential.
 
-Gong was co-founded by CEO Amit Bendov and CPO Eilon Reshef. The company was built to solve a fundamental problem: revenue leaders were making decisions based on guesswork rather than what customers were actually saying. Gong uses proprietary AI models trained on billions of sales interactions to analyze every customer touchpoint — calls, emails, meetings, and CRM data — and turn them into actionable intelligence.
+Gong was co-founded by CEO Amit Bendov and Chief Product Officer Eilon Reshef. The company was built to solve a fundamental problem: revenue leaders were making decisions based on guesswork rather than what customers were actually saying. Gong uses proprietary AI models trained on billions of sales interactions to analyze every customer touchpoint — calls, emails, meetings, and CRM data — and turn them into actionable intelligence.
 
 Key concepts:
-- **Revenue AI OS**: Gong's unified platform where humans, AI agents, and tools work together to optimize revenue outcomes across the entire customer lifecycle.
+- **Revenue AI**: Gong's unified platform where humans, AI agents, and tools work together to optimize revenue outcomes across the entire customer lifecycle.
 - **Gong Revenue Graph**: A living network of revenue data that automatically captures and connects every customer interaction across a business — the data foundation powering all of Gong's AI.
 - **Gong Agents**: Specialized AI agents (AI Tasker, AI Deal Monitor, AI Tracker, AI Deal Predictor, and others) that automate follow-ups, pipeline edits, enablement triggers, and forecast corrections.
-- **Gong Collective**: The integration and partner ecosystem with 250+ integrations including Salesforce, HubSpot, Microsoft Teams, Zoom, Slack, and more.
+- **Gong Collective**: The integration and partner ecosystem with 450+ integrations including Salesforce, HubSpot, Microsoft Teams, Zoom, Slack, and more.
 - **Revenue Intelligence**: A category Gong pioneered in 2019 — technology that automatically captures customer interactions, analyzes them with AI, and surfaces insights to drive winning outcomes across the entire go-to-market organization.
 - **Conversation Intelligence**: Gong's foundational capability — recording, transcribing, and analyzing sales calls and meetings to surface coaching opportunities, deal risks, and buyer signals.
 - **Gong Labs**: Gong's data research team that analyzes tens of millions of sales interactions and publishes data-backed findings on what separates top sellers from the rest.
 
-Gong serves sales reps, sales leaders, revenue operations, customer success, and enablement teams across technology/SaaS, financial services, healthcare, and manufacturing industries. The platform supports multilingual capabilities across global markets and integrates with CRMs, communication platforms, and 250+ other tools. The company employs over 20 in-house AI models trained specifically for revenue workflows.
+Gong serves sales reps, sales leaders, revenue operations, customer success, and enablement teams across technology/SaaS, financial services, healthcare, and manufacturing industries. The platform supports multilingual capabilities across global markets and integrates with CRMs, communication platforms, and 450+ other tools. The company employs over 20 in-house AI models trained specifically for revenue workflows.
 
 ## Platform & Core Products
 
@@ -50,6 +50,7 @@ Gong serves sales reps, sales leaders, revenue operations, customer success, and
 
 ## API & Developer Resources
 
+- [Gong API](https://help.gong.io/apidocs/introduction): Gong public API reference
 - [Gong API Overview](https://help.gong.io/docs/what-the-gong-api-provides): What the Gong API provides — import call data, build custom reporting, correlate Gong data with external systems
 - [API Access & Authentication](https://help.gong.io/docs/receive-access-to-the-api): How to get API keys and authenticate with the Gong REST API (base URL: api.gong.io/v2/)
 - [Gong Engage API](https://help.gong.io/docs/gong-engage-api-capabilities): Manage and customize Engage flows at scale — list flows, assign prospects, override flow content

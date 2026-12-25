@@ -52,7 +52,6 @@ vouches for**: read it, then read their reference.
 ## Video Generation APIs
 
 ### Kling Models (Most Popular)
-- [Kling 2.1 Pro](/api-reference/image-to-video/kling-v2.1-pro/overview): High-quality video from images
 - [Kling 2.5 Pro](/api-reference/image-to-video/kling-v2.5-pro/overview): Enhanced motion quality
 - [Kling 2.6 Pro](/api-reference/image-to-video/kling-v2-6-pro): Latest Kling with motion control
 - [Kling 2.6 Motion Control](/api-reference/image-to-video/kling-motion/overview): Precise camera and motion control
@@ -74,7 +73,8 @@ vouches for**: read it, then read their reference.
 
 ### Other Video Models
 - [LTX 2.0 Pro](/api-reference/text-to-video/ltx-2-pro): Text-to-video generation
-- [Seedance Pro](/api-reference/image-to-video/seedance-pro-1080p/post-seedance-pro-1080p): ByteDance video model
+- [Seedance 2.5 Pro](/api-reference/video/seedance-2-5-pro/overview): ByteDance video model
+- [Seedance 2.0 Pro](/api-reference/video/seedance-2-pro/overview): ByteDance video model, previous generation
 - [PixVerse V5](/api-reference/image-to-video/pixverse/overview): Creative video effects
 - [OmniHuman 1.5](/api-reference/video/omni-human-1-5): Audio-driven human animation
 - [VFX Video Effects](/api-reference/video/vfx/overview): AI-powered visual effects
@@ -114,10 +114,19 @@ vouches for**: read it, then read their reference.
 
 - [Overview](/api-reference/analytics/overview): Track team credit consumption and discover team resources
 - [Team Credit Usage](/api-reference/analytics/team-credit-usage/overview): POST /v1/analytics/team-credit-usage - Query credit consumption over time
-- [Team Members](/api-reference/analytics/team-members): GET /v1/analytics/team-members - List members with user_id, email, role, status
-- [Team API Keys](/api-reference/analytics/team-api-keys): GET /v1/analytics/team-api-keys - List API keys with api_key_id, display_name, status
-- [Team Groups](/api-reference/analytics/team-groups): GET /v1/analytics/team-groups - List groups with group_id, name, member_count
+- [Team Members](/api-reference/analytics/team-members): GET /v1/analytics/team-members - List members with email, role, status
+- [Team API Keys](/api-reference/analytics/team-api-keys): GET /v1/analytics/team-api-keys - List API keys with api_key_id, display_name, status, created_at, created_by
+- [Team Groups](/api-reference/analytics/team-groups): GET /v1/analytics/team-groups - List groups with group_id, name, parent_group_id, member_count
 - [Team Projects](/api-reference/analytics/team-projects): GET /v1/analytics/team-projects - List projects with project_reference (UUID), name
+
+## Audit Logs API
+
+- [Overview](/api-reference/audit-logs/overview): Pull your enterprise audit trail: events feed, CSV export, filters and pagination
+- [Event Catalog](/api-reference/audit-logs/event-catalog): Event types, their fields, and how to join generations, charges and refunds
+- [Search Events](/api-reference/audit-logs/events): GET /v1/analytics/audit-logs/events - Audit events with filters and cursor pagination
+- [Request Export](/api-reference/audit-logs/export): POST /v1/analytics/audit-logs/export - Request a CSV export of a date range
+- [List Reports](/api-reference/audit-logs/reports): GET /v1/analytics/audit-logs/reports - List export reports and poll their status
+- [Report Download URL](/api-reference/audit-logs/report-download-url): GET /v1/analytics/audit-logs/reports/{reference}/download-url - Signed URL of a completed report
 
 ## Stock Content APIs
 

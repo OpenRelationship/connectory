@@ -1,0 +1,1005 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "templatefox",
+ "source": "https://api.templatefox.com/openapi.json",
+ "operations": [
+  {
+   "slug": "templatefox.create_agent_template",
+   "name": "Create a template with the authoring agent",
+   "description": "Describe the image template you want; the TemplateFox agent authors it for you \u2014 valid HTML that renders deterministically AND stays editable in the visual editor, with every layer named and drivable through `/v1/image/create` modifications. The job is asynchronous: poll `GET /v1/agent/jobs/{job_id}`. When completed, the response always includes a **preview_url** (rendered PNG) plus the `template_",
+   "input": {
+    "type": "object",
+    "properties": {
+     "instructions": {
+      "type": "string",
+      "description": "What the template should look like and which layers it needs, in natural language."
+     },
+     "name": {
+      "type": "string",
+      "description": "Template name"
+     },
+     "preset": {
+      "type": "string",
+      "description": "Canvas preset (or pass width + height)"
+     },
+     "width": {
+      "type": "string",
+      "description": "Canvas width in px"
+     },
+     "height": {
+      "type": "string",
+      "description": "Canvas height in px"
+     },
+     "brand": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "instructions",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/agent/templates",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "instructions",
+     "name",
+     "preset",
+     "width",
+     "height",
+     "brand"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.create_image",
+   "name": "Generate image from template",
+   "description": "Generate an image (PNG, JPEG or WebP) from an image template. **Authentication:** API Key required (`x-api-key` header) ## Request Body | Field | Type | Required | Description | |-------|------|----------|-------------| | `template_id` | string | \u2705 Yes | Template short ID (12 characters) | | `modifications` | array | No | Modify elements by layer name (see below) | | `format` | string | No | `png`",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     },
+     "modifications": {
+      "type": "string",
+      "description": "Modify template elements by their layer name (set in the editor's Layers panel). Each item targets a layer and can set its text, image, colors, or visibility. Unknown layer names are skipped and reported in the response `warnings`."
+     },
+     "data": {
+      "type": "object",
+      "description": "Optional key-value data merged into `{{ }}` template variables. For most image templates, prefer `modifications` instead."
+     },
+     "format": {
+      "type": "string",
+      "description": "Image output format options",
+      "enum": [
+       "png",
+       "jpeg",
+       "webp"
+      ]
+     },
+     "width": {
+      "type": "string",
+      "description": "Output width in pixels (height follows the template aspect ratio). Defaults to the template's native pixel width."
+     },
+     "quality": {
+      "type": "integer",
+      "description": "Compression quality for `jpeg`/`webp` (1-100). Ignored for `png`."
+     },
+     "export_type": {
+      "type": "string",
+      "description": "Output delivery type options",
+      "enum": [
+       "url",
+       "binary"
+      ]
+     },
+     "expiration": {
+      "type": "integer",
+      "description": "URL expiration in seconds. Min: 60 (1 min), Max: 604800 (7 days). Only applies to `url` export type."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Custom filename (without extension). If not provided, defaults to 'document'. Only applies to `url` export type."
+     },
+     "store_s3": {
+      "type": "boolean",
+      "description": "Upload to your configured S3 bucket instead of CDN"
+     },
+     "s3_filepath": {
+      "type": "string",
+      "description": "Custom path prefix in your S3 bucket. Uses default prefix if not provided."
+     },
+     "s3_bucket": {
+      "type": "string",
+      "description": "Override the default bucket configured in your S3 integration."
+     },
+     "version": {
+      "type": "string",
+      "description": "Optional version tag (e.g. `prod`) or version number (e.g. `3`). When omitted, uses the current draft."
+     }
+    },
+    "required": [
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/image/create",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "template_id",
+     "modifications",
+     "data",
+     "format",
+     "width",
+     "quality",
+     "export_type",
+     "expiration",
+     "filename",
+     "store_s3",
+     "s3_filepath",
+     "s3_bucket",
+     "version"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.create_pdf",
+   "name": "Generate pdf from template",
+   "description": "Generate a PDF from a saved template with dynamic data. **Authentication:** API Key required (`x-api-key` header) ## Request Body | Field | Type | Required | Description | |-------|------|----------|-------------| | `template_id` | string | \u2705 Yes | Template short ID (12 characters) | | `data` | object | \u2705 Yes | Key-value data to render in template | | `export_type` | string | No | `url` (default) ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     },
+     "data": {
+      "type": "object",
+      "description": "Key-value data to render in the template. Keys must match template variables."
+     },
+     "export_type": {
+      "type": "string",
+      "description": "Output delivery type options",
+      "enum": [
+       "url",
+       "binary"
+      ]
+     },
+     "expiration": {
+      "type": "integer",
+      "description": "URL expiration in seconds. Min: 60 (1 min), Max: 604800 (7 days). Only applies to `url` export type."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Custom filename for the PDF (without .pdf extension). If not provided, defaults to 'document'. Only applies to `url` export type."
+     },
+     "store_s3": {
+      "type": "boolean",
+      "description": "Upload to your configured S3 bucket instead of CDN"
+     },
+     "s3_filepath": {
+      "type": "string",
+      "description": "Custom path prefix in your S3 bucket. Uses default prefix if not provided."
+     },
+     "s3_bucket": {
+      "type": "string",
+      "description": "Override the default bucket configured in your S3 integration."
+     },
+     "pdf_variant": {
+      "type": "string",
+      "description": "Generate a standards-compliant PDF variant. Use `pdf/a-2b` for archival compliance (most common). Use `pdf/a-3b` if you need file attachments (e.g. Factur-X, ZUGFeRD). When not set, a standard PDF is generated."
+     },
+     "version": {
+      "type": "string",
+      "description": "Optional version tag (e.g. `prod`) or version number (e.g. `3`). When omitted, uses the current draft."
+     }
+    },
+    "required": [
+     "data",
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/pdf/create",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "template_id",
+     "data",
+     "export_type",
+     "expiration",
+     "filename",
+     "store_s3",
+     "s3_filepath",
+     "s3_bucket",
+     "pdf_variant",
+     "version"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.create_pdf_async",
+   "name": "Generate pdf asynchronously",
+   "description": "Queue a PDF generation job for async processing. **Authentication:** API Key required (`x-api-key` header) ## How It Works 1. Submit a job with template and data 2. Receive a `job_id` immediately 3. Poll `/v1/pdf/status/{job_id}` for completion 4. Optionally receive a webhook notification ## When to Use Async Use async generation when: - Processing large documents or batches - You can't wait for s",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     },
+     "data": {
+      "type": "object",
+      "description": "Key-value data to render in the template."
+     },
+     "export_type": {
+      "type": "string",
+      "description": "PDF export type options for async generation",
+      "enum": [
+       "url"
+      ]
+     },
+     "expiration": {
+      "type": "integer",
+      "description": "URL expiration in seconds (60-604800). Default: 86400 (24 hours)."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Custom filename for the PDF (without .pdf extension)."
+     },
+     "store_s3": {
+      "type": "boolean",
+      "description": "Upload to your configured S3 bucket instead of CDN."
+     },
+     "s3_filepath": {
+      "type": "string",
+      "description": "Custom path prefix in your S3 bucket."
+     },
+     "s3_bucket": {
+      "type": "string",
+      "description": "Override the default bucket configured in your S3 integration."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "URL to receive POST notification when job completes or fails. Must be a public HTTPS URL."
+     },
+     "webhook_secret": {
+      "type": "string",
+      "description": "Secret for HMAC-SHA256 signing of webhook payloads (min 16 chars)."
+     },
+     "pdf_variant": {
+      "type": "string",
+      "description": "Generate a standards-compliant PDF variant. Use `pdf/a-3b` for archival compliance (most common). Use `pdf/a-3b` if you need file attachments (e.g. Factur-X). When not set, a standard PDF is generated."
+     },
+     "version": {
+      "type": "string",
+      "description": "Optional version tag (e.g. `prod`) or version number (e.g. `3`). When omitted, uses the template's default version if set, otherwise the current draft."
+     }
+    },
+    "required": [
+     "data",
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/pdf/create-async",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "template_id",
+     "data",
+     "export_type",
+     "expiration",
+     "filename",
+     "store_s3",
+     "s3_filepath",
+     "s3_bucket",
+     "webhook_url",
+     "webhook_secret",
+     "pdf_variant",
+     "version"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.create_template_version",
+   "name": "Create a version snapshot",
+   "description": "Create an immutable snapshot of the current template draft.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     },
+     "tag": {
+      "type": "string",
+      "description": "Version tag (e.g. 'prod', 'staging', 'v1'). Lowercase alphanumeric with hyphens/underscores, 2-50 chars."
+     },
+     "description": {
+      "type": "string",
+      "description": "Optional description for this version"
+     }
+    },
+    "required": [
+     "tag",
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/templates/{template_id}/versions",
+    "path": [
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "tag",
+     "description"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.delete_s3_config",
+   "name": "Delete s3 configuration",
+   "description": "Delete S3 storage configuration. **Authentication:** API Key required (`x-api-key` header) **Usage:** Remove your S3 integration. Generated PDFs will use the default CDN storage after deletion. **Warning:** This action is irreversible. You'll need to reconfigure S3 to use it again. **No credits consumed:** This is a configuration endpoint. **Rate Limits:** 60 requests/min (free), 120 requests/min ",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.templatefox.com/v1/integrations/s3",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.delete_template_version",
+   "name": "Delete a version",
+   "description": "Delete a specific version snapshot.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID"
+     },
+     "version_number": {
+      "type": "integer",
+      "description": "Version number to delete"
+     }
+    },
+    "required": [
+     "template_id",
+     "version_number"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.templatefox.com/v1/templates/{template_id}/versions/{version_number}",
+    "path": [
+     "template_id",
+     "version_number"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.extract_pdf_pages",
+   "name": "Extract pages from a pdf",
+   "description": "Return a single PDF containing only the selected pages of the input, in the order specified. Replaces the need for splitting + reassembling client-side. **Pages syntax:** 1-indexed, comma-separated. Supports ranges (`1-3`) and singles (`5`). Order is preserved: `5,1,3` outputs those 3 pages in that order. **Credits:** 1 credit per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "export_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "url",
+       "binary"
+      ]
+     },
+     "expiration": {
+      "type": "integer",
+      "description": "URL expiration in seconds. Min 60, max 604800. Only applies to `url` export type."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Custom filename (without `.pdf`). Defaults to a generic name."
+     },
+     "pdf_url": {
+      "type": "string",
+      "description": "Public HTTPS URL to download the PDF from"
+     },
+     "pdf_base64": {
+      "type": "string",
+      "description": "PDF file encoded as a base64 string"
+     },
+     "pages": {
+      "type": "string",
+      "description": "1-indexed page selection. Supports ranges and singles separated by commas, e.g. `1-3, 5, 7-9`. Order is preserved (`5,1,3` outputs those 3 pages in that order)."
+     }
+    },
+    "required": [
+     "pages"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/pdf-tools/extract-pages",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "export_type",
+     "expiration",
+     "filename",
+     "pdf_url",
+     "pdf_base64",
+     "pages"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.get_account",
+   "name": "Get account info",
+   "description": "Get account information including remaining credits. **Authentication:** API Key required (`x-api-key` header) or JWT token **Usage:** Check credit balance before performing operations. **No credits consumed:** This is a read-only endpoint. **Rate Limits:** 60 requests/min (free), 120 requests/min (paid). Headers included in response.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/account",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.get_agent_job",
+   "name": "Get authoring agent job status",
+   "description": "Poll the status of an authoring-agent job. **Authentication:** API Key required (`x-api-key` header) ## Status Values | Status | Description | |--------|-------------| | `pending` | Job is queued | | `processing` | The agent is authoring (typically 30s-3min) | | `completed` | Done \u2014 `template_id` and `preview_url` are set | | `failed` | Job failed (see error_message); credits were refunded | Poll ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Job UUID"
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/agent/jobs/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.get_pdf_job",
+   "name": "Get pdf job status",
+   "description": "Get the current status of an async PDF generation job. **Authentication:** API Key required (`x-api-key` header) ## Status Values | Status | Description | |--------|-------------| | `pending` | Job is queued, waiting to be processed | | `processing` | Job is being processed | | `completed` | PDF generated successfully | | `failed` | Job failed (check error_message) | ## Polling Recommendations - P",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": "Async job ID (UUID returned by the create-async endpoint)"
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/pdf/jobs/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.get_s3_config",
+   "name": "Get s3 configuration",
+   "description": "Get current S3 storage configuration. **Authentication:** API Key required (`x-api-key` header) **Usage:** Retrieve your S3 integration settings. Secret access key is masked for security. **Returns 404** if S3 is not configured. **No credits consumed:** This is a read-only endpoint. **Rate Limits:** 60 requests/min (free), 120 requests/min (paid). Headers included in response.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/integrations/s3",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.get_template_fields",
+   "name": "Get template fields",
+   "description": "Get the dynamic fields for a template. **Authentication:** API Key required (`x-api-key` header) or JWT token **Usage:** This endpoint is designed for no-code tool integrations (Zapier, Make.com). It returns an array of field definitions used to dynamically generate input forms. **Response format:** Array of field objects with: `key`, `label`, `type`, `required`, optional `helpText`, and optional ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     }
+    },
+    "required": [
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/templates/{template_id}/fields",
+    "path": [
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.get_template_layers",
+   "name": "Get template layers",
+   "description": "List the addressable layers of a template. **Authentication:** API Key required (`x-api-key` header) or JWT token **Usage:** The image API (`/v1/image/create`) targets elements by layer name via its `modifications` array. This endpoint returns every named layer of the template \u2014 the counterpart of `/fields` for `{{ }}` variables \u2014 so a caller (or an agent) can discover what is modifiable without o",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     }
+    },
+    "required": [
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/templates/{template_id}/layers",
+    "path": [
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.list_pdf_jobs",
+   "name": "List pdf jobs",
+   "description": "List async PDF generation jobs for your team. **Authentication:** API Key required (`x-api-key` header) Supports pagination and filtering by status.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results to return"
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Number of results to skip (for pagination)"
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter jobs by status"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/pdf/jobs",
+    "path": [],
+    "query": [
+     "limit",
+     "offset",
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.list_template_versions",
+   "name": "List template versions",
+   "description": "List all snapshot versions for a template (excludes the working draft).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     }
+    },
+    "required": [
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/templates/{template_id}/versions",
+    "path": [
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.list_templates",
+   "name": "List templates",
+   "description": "List all templates for the authenticated user. **Authentication:** API Key required (`x-api-key` header) or JWT token **Usage:** This endpoint is designed for no-code tools (Zapier, Make, n8n) to populate template selection dropdowns. **No credits consumed:** This is a read-only endpoint. **Rate Limits:** 60 requests/min (free), 120 requests/min (paid). Headers included in response.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "description": "Filter by product kind: `pdf` or `image`"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/templates",
+    "path": [],
+    "query": [
+     "kind"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.list_transactions",
+   "name": "List transactions",
+   "description": "List transaction history for the authenticated user. **Authentication:** API Key required (`x-api-key` header) or JWT token **Pagination:** Use `limit` and `offset` query parameters. **Transaction types:** - `PDFGEN`: PDF generation (consumes credits) - `REFUND`: Credit refund (on failed generation) - `PURCHASE`: Credit purchase - `BONUS`: Bonus credits **Credits field:** - Positive value = credit",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Number of records to return"
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Number of records to skip"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.templatefox.com/v1/account/transactions",
+    "path": [],
+    "query": [
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.merge_pdf",
+   "name": "Merge pdfs",
+   "description": "Concatenate 2 or more PDFs into a single PDF, in the order provided. Each input PDF is supplied as either an HTTPS URL or a base64 string. **Credits:** 1 credit per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "export_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "url",
+       "binary"
+      ]
+     },
+     "expiration": {
+      "type": "integer",
+      "description": "URL expiration in seconds. Min 60, max 604800. Only applies to `url` export type."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Custom filename (without `.pdf`). Defaults to a generic name."
+     },
+     "pdfs": {
+      "type": "array",
+      "description": "Ordered list of PDFs to merge. Each entry has either `pdf_url` or `pdf_base64`. Minimum 2."
+     }
+    },
+    "required": [
+     "pdfs"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/pdf-tools/merge",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "export_type",
+     "expiration",
+     "filename",
+     "pdfs"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.revise_agent_template",
+   "name": "Revise a template with the authoring agent",
+   "description": "Send natural-language feedback on an existing image template; the agent revises the draft while keeping layer names stable. Asynchronous \u2014 poll `GET /v1/agent/jobs/{job_id}`; the completed job always includes a fresh **preview_url**. **Authentication:** API Key required (`x-api-key` header) ## Credits A revision costs **10 credits**, deducted when the job is queued and fully refunded if the job fa",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID (12 characters)"
+     },
+     "feedback": {
+      "type": "string",
+      "description": "Natural-language feedback on the current template."
+     },
+     "brand": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "feedback",
+     "template_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/agent/templates/{template_id}/revise",
+    "path": [
+     "template_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "feedback",
+     "brand"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.rotate_pdf",
+   "name": "Rotate pages of a pdf",
+   "description": "Rotate every page by the same angle (`rotation`), or apply a per-page rotation map (`page_rotations`). Rotations are cumulative with the page's existing rotation. Allowed angles: 0, 90, 180, 270. **Credits:** 1 credit per call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "export_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "url",
+       "binary"
+      ]
+     },
+     "expiration": {
+      "type": "integer",
+      "description": "URL expiration in seconds. Min 60, max 604800. Only applies to `url` export type."
+     },
+     "filename": {
+      "type": "string",
+      "description": "Custom filename (without `.pdf`). Defaults to a generic name."
+     },
+     "pdf_url": {
+      "type": "string",
+      "description": "Public HTTPS URL to download the PDF from"
+     },
+     "pdf_base64": {
+      "type": "string",
+      "description": "PDF file encoded as a base64 string"
+     },
+     "rotation": {
+      "type": "string",
+      "description": "Rotation in degrees applied to every page. Must be 0, 90, 180 or 270. Cumulative with the page's existing rotation."
+     },
+     "page_rotations": {
+      "type": "string",
+      "description": "1-indexed map of page number to rotation in degrees (0/90/180/270). Cumulative with the page's existing rotation. Use this OR `rotation`, not both."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/pdf-tools/rotate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "export_type",
+     "expiration",
+     "filename",
+     "pdf_url",
+     "pdf_base64",
+     "rotation",
+     "page_rotations"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.save_s3_config",
+   "name": "Save s3 configuration",
+   "description": "Save or update S3-compatible storage configuration. **Authentication:** API Key required (`x-api-key` header) **Usage:** Configure your S3-compatible storage to receive generated PDFs directly in your own bucket instead of the default CDN. **Supported providers:** - Amazon S3 - DigitalOcean Spaces - Cloudflare R2 - MinIO - Any S3-compatible storage **Secret key behavior:** - For new configuration:",
+   "input": {
+    "type": "object",
+    "properties": {
+     "endpoint_url": {
+      "type": "string",
+      "description": "S3-compatible endpoint URL. Must start with https://"
+     },
+     "access_key_id": {
+      "type": "string",
+      "description": "Access key ID for S3 authentication"
+     },
+     "secret_access_key": {
+      "type": "string",
+      "description": "Secret access key. Required for new configuration, optional for updates (keeps existing if omitted)"
+     },
+     "bucket_name": {
+      "type": "string",
+      "description": "S3 bucket name. Must follow S3 naming conventions (lowercase, no underscores)"
+     },
+     "default_prefix": {
+      "type": "string",
+      "description": "Default path prefix for uploaded files. Can include slashes for folder structure"
+     }
+    },
+    "required": [
+     "access_key_id",
+     "bucket_name",
+     "endpoint_url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/integrations/s3",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "endpoint_url",
+     "access_key_id",
+     "secret_access_key",
+     "bucket_name",
+     "default_prefix"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.test_s3_connection",
+   "name": "Test s3 connection",
+   "description": "Test S3 connection with stored credentials. **Authentication:** API Key required (`x-api-key` header) **Usage:** Verify your S3 configuration is working correctly. The test will: 1. Connect to the endpoint 2. Verify bucket access 3. Check write permissions by uploading a small test file **Prerequisite:** S3 must be configured first using `POST /v1/integrations/s3` **No credits consumed:** This is ",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.templatefox.com/v1/integrations/s3/test",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "templatefox.update_template_version",
+   "name": "Update a version",
+   "description": "Update a version's tag or description.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "template_id": {
+      "type": "string",
+      "description": "Template short ID"
+     },
+     "version_number": {
+      "type": "integer",
+      "description": "Version number to update"
+     },
+     "tag": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "template_id",
+     "version_number"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.templatefox.com/v1/templates/{template_id}/versions/{version_number}",
+    "path": [
+     "template_id",
+     "version_number"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "tag",
+     "description"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

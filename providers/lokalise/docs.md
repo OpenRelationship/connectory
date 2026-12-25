@@ -20,7 +20,11 @@ vouches for**: read it, then read their reference.
 
 ## Projects and languages
 
+- [Content integration project type](https://docs.lokalise.com/en/articles/8486609-content-integration-project-type.md): Connect your content platforms to localize landing pages, email, marketing campaigns, knowledge bases, and more!
+
 ## Keys and files
+
+- [HTML parsing and custom parsing rules](https://docs.lokalise.com/en/articles/8997307-html-parsing-and-custom-parsing-rules.md): Learn how HTML is parsed in "Content integration" projects and how to set up custom HTML parsing rules.
 
 ## Translate and collaborate
 
@@ -40,6 +44,7 @@ vouches for**: read it, then read their reference.
 - [Lokalise Vantage: Braze integration](https://docs.lokalise.com/en/articles/15432624-lokalise-vantage-braze-integration.md): Learn how to connect Braze to Lokalise Vantage, translate campaigns, canvases, and email templates, and send localized content back to Braze.
 - [Lokalise Vantage: Contentful integration](https://docs.lokalise.com/en/articles/14181439-lokalise-vantage-contentful-integration.md): Learn how to use the Contentful integration in Lokalise Vantage to import, translate, review, and export Contentful entries.
 - [Lokalise Vantage: Google Docs integration](https://docs.lokalise.com/en/articles/14123206-lokalise-vantage-google-docs-integration.md): Learn how to use the Google Docs integration in Lokalise Vantage to import files and start translating content directly from Drive.
+- [Lokalise Vantage: Intercom integration](https://docs.lokalise.com/en/articles/18332546-lokalise-vantage-intercom-integration.md): Learn how to connect Intercom to Lokalise Vantage, translate articles and dynamic content, preview translations, and send localized content back to Intercom.
 - [Lokalise Vantage: Strapi integration](https://docs.lokalise.com/en/articles/14484063-lokalise-vantage-strapi-integration.md): Learn how to use the Strapi integration in Lokalise Vantage to import content from Strapi, translate it, and send translations back to Strapi.
 - [Lokalise Vantage: SendGrid integration](https://docs.lokalise.com/en/articles/15799645-lokalise-vantage-sendgrid-integration.md): Learn how to translate SendGrid Dynamic Templates with Lokalise Vantage.
 - [Lokalise Vantage: Webflow integration](https://docs.lokalise.com/en/articles/15261141-lokalise-vantage-webflow-integration.md): Learn how to use the Webflow integration in Lokalise Vantage to import website content, select pages or collections, and translate them in Vantage.

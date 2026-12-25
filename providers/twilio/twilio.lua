@@ -10,7 +10,7 @@ return {
   provider = "twilio",
   name = "Twilio",
   base = "https://api.twilio.com",
-  docs = "https://nango.dev/docs/integrations/all/twilio",
+  docs = "https://nango.dev/docs/api-integrations/twilio",
   auth = {
     kind = "basic",
     header = "authorization",

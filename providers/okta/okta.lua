@@ -10,7 +10,7 @@ return {
   provider = "okta",
   name = "Okta",
   base = "https://{subdomain}.okta.com",
-  docs = "https://nango.dev/docs/integrations/all/okta",
+  docs = "https://nango.dev/docs/api-integrations/okta",
   auth = {
     kind = "oauth",
     header = "authorization",

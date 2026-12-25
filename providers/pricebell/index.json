@@ -1,0 +1,889 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "pricebell",
+ "source": "https://pricebell.dev/openapi.json",
+ "operations": [
+  {
+   "slug": "pricebell.add_channel",
+   "name": "Add a chat channel",
+   "description": "Adds a Discord or Slack incoming webhook, or a Telegram bot and chat, at most 5 per account. Only these services' own addresses are accepted. Anyone with the address or token can post in that chat: it is stored encrypted, and adding one through the API is logged. Send a test next. A webhook's address or a bot's token is never sent back: only its last characters (ending_in). Needs a plan or a credi",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "service": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "discord",
+       "slack",
+       "telegram"
+      ]
+     },
+     "url": {
+      "type": "string",
+      "description": "Discord or Slack: the incoming webhook's address"
+     },
+     "chat_id": {
+      "type": "string",
+      "description": "Telegram: the chat's id (a number, -100\u2026 for a group) or @channel"
+     },
+     "receives": {
+      "type": "object",
+      "description": "What the channel receives. Every alert when a field is left out; account notices only when asked for."
+     }
+    },
+    "required": [
+     "service"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.pricebell.dev/api/v1/channels",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "service",
+     "url",
+     "chat_id",
+     "receives"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.check_product",
+   "name": "Check the price now",
+   "description": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=true the answer waits for it. Read last_error if it didn't go through.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "wait": {
+      "type": "boolean",
+      "description": "Answer once the check is done (up to 45 seconds). Counts as a history read (600 per hour)."
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}/check",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "wait"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.compare_regions",
+   "name": "Compare a product across countries",
+   "description": "The same product tracked in several countries, cheapest first: each country's local price, the price converted into the comparison's currency, and how much dearer it is than the cheapest (gap_percent). home is the country the comparison started from, which the \"cheaper in another country\" alert compares the others with. Prices are converted at the day's reference exchange rates: the European Centr",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id of any of the compared products"
+     },
+     "currency": {
+      "type": "string",
+      "description": "Currency the prices are converted into; the comparison keeps the last one chosen (EUR or USD at first, after the account's language)",
+      "enum": [
+       "EUR",
+       "USD",
+       "GBP"
+      ]
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}/compare",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "currency"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.delete_product",
+   "name": "Stop tracking a product",
+   "description": "Removes the product and its price history.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.get_account",
+   "name": "Plan and remaining credits",
+   "description": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read, and the API and MCP requests made this month out of the plan's. Not counted as a request. Requests are counted per calendar month (UTC) and per minute, in the space a key works in, on its owner's plan: 200 a",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/account",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.get_google_product_history",
+   "name": "Price history of any product id",
+   "description": "Every price PriceBell read for a product ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't part of it. A history of more than 5000 points is thinned evenly, keeping its first and last point. No credit is used and nothing is read from Google Shopping, so ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "google_product_id": {
+      "type": "string",
+      "description": "Google Shopping product ID (the catalogid in a Google Shopping link)"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Country whose Google Shopping results are read, in its currency, e.g. us (US): us (USD), gb (GBP), fr (EUR), de (EUR), es (EUR), it (EUR), nl (EUR), be (EUR), at (EUR), ch (CHF), ie (EUR), pt (EUR), pl (PLN), se (SEK), dk (DKK), no (NOK), fi (EUR), cz (CZK), hu (HUF), ro (RON), gr (EUR), tr (TRY), ca (CAD), mx (MXN), br (BRL), ar (ARS), cl (CLP), co (COP), au (AUD), nz (NZD), in (INR), sg (SGD), a",
+      "enum": [
+       "us",
+       "gb",
+       "fr",
+       "de",
+       "es",
+       "it",
+       "nl",
+       "be",
+       "at",
+       "ch",
+       "ie",
+       "pt"
+      ]
+     },
+     "days": {
+      "type": "integer",
+      "description": "History period in days. The free plan reads the last 30: history_days says which period was returned."
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "google_product_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/history",
+    "path": [],
+    "query": [
+     "google_product_id",
+     "marketplace",
+     "days"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.get_product",
+   "name": "Get a product and its price history",
+   "description": "The product's latest state and every price read of the period, oldest first. The history covers every read of this product ID on this marketplace, including those made before you added it, so a product added today can come with months of prices; created_at says when you added it. A price the store gave in another currency than the marketplace's isn't part of it. A history of more than 5000 points ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "days": {
+      "type": "integer",
+      "description": "History period in days. The free plan reads the last 30: history_days says which period was returned."
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "days"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.get_sellers",
+   "name": "Get a product's sellers",
+   "description": "The sellers of a tracked product at its latest check, cheapest first: each offer that is the product as sold new (accessories, used, refurbished and rental offers, copies and multipacks are left out by the check), who sells it, its price and struck-through price, and whether your rules for the product leave it out. pinned marks the product you track itself; the others are the same product listed u",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}/sellers",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.leave_comparison",
+   "name": "Take a product out of its comparison",
+   "description": "The product leaves its comparison and stays tracked on its own.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id of any of the compared products"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}/compare",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.list_channels",
+   "name": "List your chat channels",
+   "description": "Where your alerts go besides email: Discord or Slack webhooks and Telegram chats, with what each receives and whether it was stopped. A webhook's address or a bot's token is never sent back: only its last characters (ending_in). Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/channels",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.list_products",
+   "name": "List tracked products",
+   "description": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with google_product_id (and marketplace) to know if a product is tracked, or with filter to get the same lists as the app's tabs.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "google_product_id": {
+      "type": "string",
+      "description": "Only this product ID"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Only this Google Shopping store",
+      "enum": [
+       "us",
+       "gb",
+       "fr",
+       "de",
+       "es",
+       "it",
+       "nl",
+       "be",
+       "at",
+       "ch",
+       "ie",
+       "pt"
+      ]
+     },
+     "filter": {
+      "type": "string",
+      "description": "Only the products of one of the app's watchlist filters. all: Every tracked product (default). drops: Cheaper now than when the product was added. target: At or below its target price. out_of_stock: No offer at the last check. attention: The last check didn't go through (last_error is set): no credits, not found or Google Shopping unavailable. paused: Paused by you: not checked, not charged.",
+      "enum": [
+       "all",
+       "drops",
+       "target",
+       "out_of_stock",
+       "attention",
+       "paused"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Products per page"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/products",
+    "path": [],
+    "query": [
+     "google_product_id",
+     "marketplace",
+     "filter",
+     "page",
+     "limit"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.remove_channel",
+   "name": "Remove a chat channel",
+   "description": "Deletes the channel, its address or token and its history.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://www.pricebell.dev/api/v1/channels/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.search_google_shopping",
+   "name": "Search google shopping",
+   "description": "Google Shopping search results (sponsored included), to find the product ID of a product. Free, limited to 30 searches per hour.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Keywords"
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Country whose Google Shopping results are read, in its currency, e.g. us (US): us (USD), gb (GBP), fr (EUR), de (EUR), es (EUR), it (EUR), nl (EUR), be (EUR), at (EUR), ch (CHF), ie (EUR), pt (EUR), pl (PLN), se (SEK), dk (DKK), no (NOK), fi (EUR), cz (CZK), hu (HUF), ro (RON), gr (EUR), tr (TRY), ca (CAD), mx (MXN), br (BRL), ar (ARS), cl (CLP), co (COP), au (AUD), nz (NZD), in (INR), sg (SGD), a",
+      "enum": [
+       "us",
+       "gb",
+       "fr",
+       "de",
+       "es",
+       "it",
+       "nl",
+       "be",
+       "at",
+       "ch",
+       "ie",
+       "pt"
+      ]
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://www.pricebell.dev/api/v1/search",
+    "path": [],
+    "query": [
+     "query",
+     "marketplace"
+    ],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.test_channel",
+   "name": "Send a test message",
+   "description": "Posts a short test message to the channel, at most once every 20 seconds (rate_limited otherwise). A failed test doesn't count against the channel. Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.pricebell.dev/api/v1/channels/{id}/test",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.track_in_regions",
+   "name": "Also track a product in other countries",
+   "description": "Tracks the same product in other countries, each one a product of your watchlist (its own checks and credits, within your plan's product limit: all of them fit, or none is added), searched there with the product's title, with its drop alerts and check interval (not its target price, which is in its own currency). They join its comparison. Countries already tracked join as they are.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id of any of the compared products"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "regions": {
+      "type": "array",
+      "description": "Countries (marketplace ids) to also track the product in"
+     },
+     "currency": {
+      "type": "string",
+      "description": "Currency the prices are converted into; the comparison keeps the last one chosen (EUR or USD at first, after the account's language)",
+      "enum": [
+       "EUR",
+       "USD",
+       "GBP"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "regions"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}/compare",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "regions",
+     "currency"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.track_product",
+   "name": "Track a product",
+   "description": "Adds a product ID or a Google Shopping link to your watchlist. A product ID alone works only for a product PriceBell already knows in that country (a search result, or one added by its link before): otherwise send its Google Shopping link. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's don",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "product": {
+      "type": "string",
+      "description": "product ID (6883422599141817139) or Google Shopping product link. A product ID alone works only for a product PriceBell already knows in that country (a search result, or one added by its link before): otherwise send its Google Shopping link."
+     },
+     "marketplace": {
+      "type": "string",
+      "description": "Country whose Google Shopping results are read, in its currency, e.g. us (US): us (USD), gb (GBP), fr (EUR), de (EUR), es (EUR), it (EUR), nl (EUR), be (EUR), at (EUR), ch (CHF), ie (EUR), pt (EUR), pl (PLN), se (SEK), dk (DKK), no (NOK), fi (EUR), cz (CZK), hu (HUF), ro (RON), gr (EUR), tr (TRY), ca (CAD), mx (MXN), br (BRL), ar (ARS), cl (CLP), co (COP), au (AUD), nz (NZD), in (INR), sg (SGD), a",
+      "enum": [
+       "us",
+       "gb",
+       "fr",
+       "de",
+       "es",
+       "it",
+       "nl",
+       "be",
+       "at",
+       "ch",
+       "ie",
+       "pt"
+      ]
+     },
+     "target_price": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it."
+     },
+     "interval_minutes": {
+      "type": "integer",
+      "description": "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 30 with Business, 5 with Scale, 5 with Volume, 5 with Enterprise.",
+      "enum": [
+       5,
+       30,
+       60,
+       360,
+       720,
+       1440
+      ]
+     },
+     "wait": {
+      "type": "boolean",
+      "description": "Answer once the first check is done (up to 45 seconds). Counts as a history read (600 per hour)."
+     }
+    },
+    "required": [
+     "product"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://www.pricebell.dev/api/v1/products",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "product",
+     "marketplace",
+     "target_price",
+     "interval_minutes",
+     "wait"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.update_channel",
+   "name": "Turn a channel on or off, or choose what it receives",
+   "description": "enabled: false stops it; true starts it again, its failures counted from zero. receives replaces what it receives. Needs a plan or a credit pack (chat_alerts_paid otherwise).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The channel's id"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": ""
+     },
+     "receives": {
+      "type": "object",
+      "description": "What the channel receives. Every alert when a field is left out; account notices only when asked for."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.pricebell.dev/api/v1/channels/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "enabled",
+     "receives"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.update_comparison",
+   "name": "Set the comparison's currency and alert",
+   "description": "The currency prices are converted into, and the \"cheaper in another country\" alert: an email (and chat channels) when another country's converted price is at least alert_percent below home's, once when it gets there, then again only after the gap closed. It costs the credits of a price alert. Send only what changes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id of any of the compared products"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "currency": {
+      "type": "string",
+      "description": "Currency the prices are converted into; the comparison keeps the last one chosen (EUR or USD at first, after the account's language)",
+      "enum": [
+       "EUR",
+       "USD",
+       "GBP"
+      ]
+     },
+     "alert": {
+      "type": "boolean",
+      "description": "Turn the alert on or off"
+     },
+     "alert_percent": {
+      "type": "integer",
+      "description": "How much cheaper, in %, another country has to be"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}/compare",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "currency",
+     "alert",
+     "alert_percent"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "pricebell.update_product",
+   "name": "Change alerts and checks",
+   "description": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, offered again, target price) email for the first 5 products added among the active ones with an alert set; the others stay tracked, without emails (alerts_paused: true), until one of those has its alert turned off or is paused. A plan or a credit pack alerts on every product. alert_on",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "product_id returned when the product was added"
+     },
+     "X-Workspace": {
+      "type": "string",
+      "description": "The space this request works in: the key's own (a workspace id, or \"personal\"). Any other answers 404 workspace_not_found. Without it, the key's space."
+     },
+     "target_price": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it."
+     },
+     "interval_minutes": {
+      "type": "integer",
+      "description": "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 30 with Business, 5 with Scale, 5 with Volume, 5 with Enterprise.",
+      "enum": [
+       5,
+       30,
+       60,
+       360,
+       720,
+       1440
+      ]
+     },
+     "alert_on_drop": {
+      "type": "boolean",
+      "description": "Email when the price drops or the product is offered again (on the free plan, for the first 5 products with an alert)"
+     },
+     "paused": {
+      "type": "boolean",
+      "description": "Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://www.pricebell.dev/api/v1/products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-Workspace"
+    ],
+    "body": [
+     "target_price",
+     "interval_minutes",
+     "alert_on_drop",
+     "paused"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

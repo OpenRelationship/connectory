@@ -10,7 +10,7 @@ return {
   provider = "rock-gym-pro",
   name = "Rock Gym Pro",
   base = "https://api.rockgympro.com",
-  docs = "https://nango.dev/docs/integrations/all/rock-gym-pro",
+  docs = "https://nango.dev/docs/api-integrations/rock-gym-pro",
   auth = {
     kind = "basic",
     header = "authorization",

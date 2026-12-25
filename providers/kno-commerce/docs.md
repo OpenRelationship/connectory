@@ -60,7 +60,6 @@ vouches for**: read it, then read their reference.
 - [Make Integration](https://docs.knocommerce.com/en/articles/10681647-make-integration.md): Integrating KnoCommerce and Make.com
 - [RudderStack Integration](https://docs.knocommerce.com/en/articles/10704850-rudderstack-integration.md): Connecting KnoCommerce to Rudderstack via webhooks
 - [Zapier integration](https://docs.knocommerce.com/en/articles/10656850-zapier-integration.md)
-- [Shopify Tagging Integration](https://docs.knocommerce.com/en/articles/11066623-shopify-tagging-integration.md): How to use Shopify Flow and KnoCommerce to push tags into your Shopify platform for orders and customers
 - [ORCA Analytics Integration](https://docs.knocommerce.com/en/articles/11535438-orca-analytics-integration.md): Connect KnoCommerce with Orca Analytics
 - [Podscribe Integration](https://docs.knocommerce.com/en/articles/11564195-podscribe-integration.md): Connect your KnoCommerce data to Podscribe
 

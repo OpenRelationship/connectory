@@ -1,0 +1,360 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "conversion-tools",
+ "source": "https://api.conversiontools.io/openapi.yaml",
+ "operations": [
+  {
+   "slug": "conversion-tools.create_task",
+   "name": "Create a conversion task",
+   "description": "Create a new conversion task. This is the main endpoint for performing conversions. **WARNING: This counts against your quota** (unless using sandbox mode). **Sandbox Mode:** Add `sandbox: true` to the options to test without consuming quota. Returns mock data in 2-5 seconds. **Workflow:** 1. Upload file (or provide URL for some conversions) 2. Create task with conversion type and options 3. Poll ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Conversion type identifier, for example `convert.xml_to_excel`. The full, current list of types and their options is available from `GET /conversions` (no token required). Filter it with `?input=` and `?output=`."
+     },
+     "options": {
+      "type": "object",
+      "description": "Conversion-specific options. Common options include: - `file_id`: File ID from upload (required for most conversions) - `url`: Public URL (required for website conversions) - `sandbox`: Set to `true` for unlimited testing without quota usage"
+     },
+     "callbackUrl": {
+      "type": "string",
+      "description": "Webhook URL for task completion notification"
+     }
+    },
+    "required": [
+     "options",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.conversiontools.io/v1/tasks",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "options",
+     "callbackUrl"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.delete_task_files",
+   "name": "Delete task files immediately",
+   "description": "Permanently delete all files associated with a task (source, result, artifacts). Available on every plan. This action is irreversible. After deletion, download endpoints will return 410 Gone.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task_id": {
+      "type": "string",
+      "description": "Task ID"
+     }
+    },
+    "required": [
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.conversiontools.io/v1/tasks/{task_id}/delete",
+    "path": [
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.download_file",
+   "name": "Download a file",
+   "description": "Download a file by its ID. This is typically used to download conversion results. **Note:** File download does NOT count against your quota.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The file ID returned from upload or task completion"
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/files/{file_id}",
+    "path": [
+     "file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.get_auth_info",
+   "name": "Get authenticated user info",
+   "description": "Get information about the authenticated user. **Note:** This does NOT count against your quota.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/auth",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.get_config",
+   "name": "Get api configuration",
+   "description": "Returns the custom converters enabled for your account and your published AI Studio converters. Most accounts have none. For the standard conversion catalog, use `GET /conversions`. **Note:** This does NOT count against your quota.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/config",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.get_conversion",
+   "name": "Get one conversion type",
+   "description": "Returns one conversion type with its options. No API token is required.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Conversion type identifier, for example `convert.xml_to_excel`. The full, current list of types and their options is available from `GET /conversions` (no token required). Filter it with `?input=` and `?output=`."
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/conversions/{type}",
+    "path": [
+     "type"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.get_file_info",
+   "name": "Get file metadata",
+   "description": "Get metadata about a file including size, name, and preview (for text files). **Note:** This does NOT count against your quota.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The file ID"
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/files/{file_id}/info",
+    "path": [
+     "file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.get_task_status",
+   "name": "Get task status",
+   "description": "Get the current status of a conversion task. Poll this endpoint every 5-10 seconds until the task completes. **Note:** Polling does NOT count against your quota. **Status values:** - `PENDING`: Task is queued - `RUNNING`: Task is being processed - `SUCCESS`: Task completed successfully - download the result file - `ERROR`: Task failed - check the error field",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task_id": {
+      "type": "string",
+      "description": "The task ID returned from task creation"
+     }
+    },
+    "required": [
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/tasks/{task_id}",
+    "path": [
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.list_conversions",
+   "name": "List available conversion types",
+   "description": "Lists every standard conversion type with its input and output format and its options. Use the `type` value when creating a task, and pass the source as `file_id` (an uploaded file) or `url` (a public link to the input) in the task options. No API token is required, and this does NOT count against your quota.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "input": {
+      "type": "string",
+      "description": "Only conversions from this format. Accepts a format or an alias, e.g. `xml`, `pdf`."
+     },
+     "output": {
+      "type": "string",
+      "description": "Only conversions to this format. Accepts a format or an alias, e.g. `excel`, `xlsx`."
+     },
+     "ai": {
+      "type": "boolean",
+      "description": "`true` for AI-powered conversions only, `false` to leave them out."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/conversions",
+    "path": [],
+    "query": [
+     "input",
+     "output",
+     "ai"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.list_tasks",
+   "name": "List all tasks",
+   "description": "Get all tasks for the authenticated user (up to 50 most recent tasks). **Note:** This does NOT count against your quota.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Filter tasks by status",
+      "enum": [
+       "PENDING",
+       "RUNNING",
+       "SUCCESS",
+       "ERROR"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.conversiontools.io/v1/tasks",
+    "path": [],
+    "query": [
+     "status"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.update_task_retention",
+   "name": "Update task retention mode",
+   "description": "Update the retention mode for a task. Only paid users can use ttl_15m mode. If the task is already completed, dateExpires will be recomputed immediately. **Retention modes:** - `standard_24h`: Files deleted after 24 hours (default for API tasks) - `standard_2h`: Files deleted after 2 hours (default for conversions made on the website) - `ttl_15m`: Files deleted after 15 minutes (paid users only)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "task_id": {
+      "type": "string",
+      "description": "Task ID"
+     },
+     "retentionMode": {
+      "type": "string",
+      "description": "Retention mode",
+      "enum": [
+       "standard_24h",
+       "standard_2h",
+       "ttl_15m"
+      ]
+     }
+    },
+    "required": [
+     "retentionMode",
+     "task_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.conversiontools.io/v1/tasks/{task_id}/retention",
+    "path": [
+     "task_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "retentionMode"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "conversion-tools.upload_file",
+   "name": "Upload a file",
+   "description": "Upload a file to the server for conversion. The file will be stored temporarily and can be used in task creation. **Note:** File upload does NOT count against your quota. Only task creation counts. **For large files (>100MB):** Consider using chunked upload with Content-Range header.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "The file to upload"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.conversiontools.io/v1/files",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

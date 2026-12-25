@@ -12,6 +12,160 @@ vouches for**: read it, then read their reference.
 - Source: https://docs.incident.io/llms-full.txt
 
 ---
+# incident.io
+
+> This file is very large and may be truncated. For an index of this content, please refer to https://docs.incident.io/llms.txt instead.
+
+# Agent permissions
+Source: https://docs.incident.io/admin/agent-permissions
+
+Decide what incident.io agents can see and do, and give them more access only when the work calls for it.
+
+Agent permissions control what incident.io's agents can see and do in your organization. Each agent has default permissions that it uses every time it runs. You can remove permissions from the default. You can also add permissions to a single workflow or investigation rule, so an agent gets extra access only for the work that needs it.
+
+Set agent permissions at **Settings → Permissions → Agents**.
+
+![The Agents tab in Settings → Permissions, listing Investigations, Workflow agent steps and the incident.io Agent,
+with a Conditional permissions list below](https://mintcdn.com/incidentio-18bb4170/EiBKEs9DEhkxNI_1/images/admin/agent-permissions/agents-tab.png?fit=max\&auto=format\&n=EiBKEs9DEhkxNI_1\&q=85\&s=b4d8a5a3db3c9dd4d9ad10641c4e7b62)
+
+The Agents tab, with each agent's default permissions and one investigation rule that adds permissions
+
+## What you can do with agent permissions
+
+* **Let one triage workflow act on incidents, and keep other workflows read-only.** Remove permissions such as changing severity, declining incidents or creating escalations from the default for workflow agent steps. Then add them to the one workflow that needs them.
+* **Keep an agent away from a source it doesn't need.** Remove **View telemetry** or **View documents** from Investigations, or limit them to the sources it should read.
+* **Show your security team exactly what each agent can do.** Every agent's permissions are in one place.
+
+## Agents
+
+The Agents tab lists the agents your organization uses. An agent only appears if your organization has its feature.
+
+| Agent | What it does |
+| - | - |
+| **Investigations** | Investigates incidents and alerts to find the root cause. |
+| **Workflow agent steps** | Runs the [agent steps](/workflows/agent-step) in your workflows. |
+
+> [!NOTE]
+>
+> The list also shows the **incident.io Agent**, which answers when you chat with it or mention **@incident**. It uses
+> your own permissions, so it can only see and do what you can. You can't change its permissions.
+
+## Default permissions
+
+Each agent has two kinds of default permission:
+
+* **Locked**: the agent needs these to work, so they're always on. They show a lock icon, and you can't remove them.
+* **Recommended**: on to start with. Remove any you don't want the agent to have.
+
+You can also add other permissions that agents support, such as **Resolve alerts** or **Create incidents**. **Book incident debriefs** lets an agent book and edit debriefs. **Remove incident debriefs** lets it unlink debriefs or delete their calendar events.
+
+| Agent | Locked | Recommended |
+| - | - | - |
+| **Investigations** | View incidents, View custom fields, View catalog, Use AI chat | View telemetry, Use read-only connector tools, View code analysis, View documents, Merge incidents |
+| **Workflow agent steps** | View incidents, Use AI chat | See below |
+
+Workflow agent steps start with the permissions most workflows need to act on incidents:
+
+* **View**: catalog, documents, telemetry, code analysis, on-call, alerts, incident actions and custom fields. They can also use read-only connector tools.
+* **Update incidents**: post updates, change the name and summary, change status, severity and type, update custom fields and timestamps, assign roles, and add people to private incidents.
+* **Change incident state**: decline, cancel and merge incidents.
+* **Create**: actions, follow-ups, attachments, streams and escalations.
+* **Other**: write post-mortems and publish to status pages.
+
+A change to an agent's default permissions applies to every run of that agent. This includes workflows and investigation rules with [additional permissions](#additional-permissions-for-a-workflow-or-investigation-rule).
+
+### Permissions on specific resources
+
+Most permissions apply across your account. Some can be limited to specific resources, so an agent reads only what its work needs:
+
+* **View telemetry**, on specific telemetry sources.
+* **Use read-only connector tools**, on specific connectors or tools.
+* **View code analysis**, on specific repositories, or the GitHub organization or GitLab group above them.
+* **View documents**, on specific document sets.
+
+When you edit an agent, these permissions say **Choose where**. Tick **Account** to cover them all, or tick the ones the agent should use. You can do the same in the permissions a workflow or investigation rule adds. See [How permissions work](/admin/how-permissions-work) for how resources inherit access.
+
+### Permissions agents can never have
+
+You can't add these permissions to any agent. So an agent can never change who has access to your organization or how it's secured.
+
+* **Access**: Manage access groups, Manage permissions, Bypass SAML login
+* **Credentials**: Manage API keys, Create user API keys, Manage all users' API keys, Manage all users' OAuth sessions, Manage secrets, Use secrets
+* **Users**: Manage users, Manage user seats, Manage user settings
+* **Security**: Manage organization security settings, Manage sensitive data
+* **AI settings**: Manage AI settings (including spend limits), Manage AI security settings
+* **Billing**: Manage billing settings
+
+### Workflows
+
+A workflow's additional permissions apply to all of its agent steps. They don't apply to its other steps.
+
+1. Open the workflow, then open one of its agent steps.
+2. Under **Permissions**, select **Edit**.
+3. Select **Add permissions**.
+4. Tick the permissions to add, then select **Save**.
+
+In a saved workflow, the change applies from the next run.
+
+![The Agent permissions drawer for a workflow, with Add permissions selected. Default permissions are ticked with a
+lock, and Add incident timeline items and Book incident debriefs are ticked as
+additions](https://mintcdn.com/incidentio-18bb4170/EiBKEs9DEhkxNI_1/images/admin/agent-permissions/workflow-agent-permissions.png?fit=max\&auto=format\&n=EiBKEs9DEhkxNI_1\&q=85\&s=742f95237c06118374d91f03fbd527f0)
+
+A workflow that adds two permissions to the default for workflow agent steps
+
+### Investigation rules
+
+Investigation rules decide how investigations behave for different kinds of incidents. Rules are checked in order, and an incident uses the first rule it matches. Incidents that match no rule use the default rule. The default rule always uses the default permissions for Investigations.
+
+To give investigations more permissions for some incidents:
+
+1. Open [Investigation settings](https://app.incident.io/~/investigations?drawer=investigation-settings).
+2. Add a rule, or edit a rule, and choose which incidents it includes. For example, incidents of type Security.
+3. Next to **Permissions**, select **Edit**.
+4. Select **Add permissions**, tick the permissions to add, then select **Save**.
+5. Save the rule.
+
+An investigation uses the permissions of the rule its incident matches, for all its work on that incident. The incident can change so that it matches a different rule, for example when its severity goes up. Then the investigation uses the new rule's permissions from that point.
+
+![The Edit investigation rule drawer for a rule named Critical incidents. Its Permissions section says it adds 3
+permissions on top of the 9 default permissions](https://mintcdn.com/incidentio-18bb4170/EiBKEs9DEhkxNI_1/images/admin/agent-permissions/investigation-rule-permissions.png?fit=max\&auto=format\&n=EiBKEs9DEhkxNI_1\&q=85\&s=23f9569c94cc4a28d3552914832c90fd)
+
+An investigation rule that adds permissions for critical incidents
+
+## Who can change agent permissions
+
+To change agent permissions, one of your access groups must hold **Manage access groups** or **Manage permissions**. This applies to the default permissions and to the additional permissions on workflows and investigation rules. Everyone else can view them. See [Who can change access](/admin/how-permissions-work#who-can-change-access).
+
+Your [audit log](/admin/audit-logs) records every change. A change to a workflow's or investigation rule's permissions also shows on the audit log entry for that workflow or rule.
+
+## When you remove a permission
+
+Changes apply immediately, including to runs that are in progress.
+
+An agent only loads the tools its permissions allow. When you remove a permission, the agent can do less, but the run doesn't stop. On a workflow run, the agent step shows the tools it couldn't use. It also shows which permissions to add under **Permissions** if you want it to use them.
+
+## FAQs
+
+> [accordion] Does an investigation get the permissions of the person who started it?
+>
+> No. An investigation uses the default permissions for Investigations, and the permissions its matching rule adds.
+> When you chat with the incident.io Agent, or ask **@incident** a question, it uses your own permissions.
+
+> [accordion] Can an agent manage users, API keys or billing?
+>
+> No. Agents can never have permissions that manage access, credentials, users, security settings, AI settings or
+> billing. See [Permissions agents can never have](#permissions-agents-can-never-have).
+
+> [accordion] Why can't I remove some permissions?
+>
+> Every agent keeps its locked permissions, because it needs them to work. In a workflow or investigation rule, the
+> default permissions are locked too. Change them in the default.
+
+> [accordion] Can a workflow or investigation rule have fewer permissions than the default?
+>
+> No. A workflow or rule can only add permissions. Remove the permission from the default, then add it to the
+> workflows and rules that still need it.
+
 # AI governance
 Source: https://docs.incident.io/admin/ai-governance
 
@@ -19,34 +173,33 @@ The controls you can apply to AI usage, where each one lives, and what it affect
 
 Most AI controls live in [Settings → AI governance](https://app.incident.io/~/settings/ai-governance). The rest sit with the feature they control.
 
-<img alt="The AI governance settings page, showing the store incident channel messages and AI incident access sections" />
+![The AI governance settings page, showing the AI incident access and AI data redaction sections](https://mintcdn.com/incidentio-18bb4170/XaLNxuJOIL7We6RK/images/ai-governance/settings-page.png?fit=max\&auto=format\&n=XaLNxuJOIL7We6RK\&q=85\&s=02f45fd47df0ea88040cecbf5e17adaf)
 
 ## Every AI control
 
-| Control                         | Where to set it                                                | Default                       | What it affects                                                                                         |
-| ------------------------------- | -------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Store incident channel messages | **Settings → AI governance**                                   | Enabled                       | Whether we keep incident channel messages. Most AI features need this on.                               |
-| AI incident access              | **Settings → AI governance**                                   | All incidents and alerts      | Whether AI features work in private incidents and alerts                                                |
-| AI data redaction               | **Settings → AI governance**. Contact us to unlock it          | Off                           | Strips credit card numbers, US Social Security numbers and phone numbers before content reaches a model |
-| AI subprocessors                | **Settings → AI governance**. Contact us to change             | All allowed                   | Which providers may receive your data                                                                   |
-| @incident                       | **Settings → AI governance → Store incident channel messages** | Enabled on Pro and Enterprise | Chatting to the agent in Slack, the Microsoft Teams incident tab, the dashboard and the mobile app      |
-| Suggestions                     | **Settings → Suggestions**                                     | Off                           | Suggested summaries, follow-ups and updates, and the catch-up posted to someone joining a channel       |
-| Investigations                  | **Investigations → Investigation settings**                    | Off                           | Whether investigations run, and [when](/investigations/triggering)                                      |
-| Proposing code fixes            | **Investigations → Investigation settings**                    | Off                           | Whether an investigation opens a draft pull request without being asked                                 |
-| Code scanning, per repository   | **Investigations → Code changes**                              | Off                           | Whether we read a repository's merge requests and use it as investigation context                       |
-| Scribe                          | **Settings → Calls → Scribe**                                  | Off                           | Whether [Scribe](/ai/scribe) joins incident calls, transcribes them and posts notes                     |
-| Scribe auto-join                | **Settings → Calls → Scribe**                                  | On                            | Whether Scribe joins every incident call, or waits to be invited                                        |
-| Meeting Notes                   | **Settings → Calls → Scribe**                                  | On                            | Whether people can add Meeting Notes to post-mortems to record debrief calls                            |
-| Transcript viewing              | Contact us                                                     | On                            | Whether people can read call transcripts in the dashboard and through the API                           |
-| Auto-delete call notes          | **Settings → Calls → Scribe**                                  | Never                         | Deletes transcripts and notes 7, 14 or 90 days after the call                                           |
-| Remote MCP server               | **Settings → MCP**                                             | On                            | Whether AI clients such as Claude or ChatGPT can query your incidents, alerts and escalations           |
+| Control | Where to set it | Default | What it affects |
+| - | - | - | - |
+| AI incident access | **Settings → AI governance** | All incidents and alerts | Whether AI features work in private incidents and alerts |
+| AI data redaction | **Settings → AI governance**. Contact us to unlock it | Off | Strips credit card numbers, US Social Security numbers, phone numbers and email addresses before content reaches a model |
+| AI subprocessors | **Settings → AI governance**. Contact us to change | All allowed | Which providers may receive your data |
+| Suggestions | **Settings → Suggestions** | Off | Suggested summaries, follow-ups and updates, and the catch-up posted to someone joining a channel |
+| Investigations | **Investigations → Investigation settings** | Off | Whether investigations run, and [when](/investigations/triggering) |
+| Proposing code fixes | **Investigations → Investigation settings** | Off | Whether an investigation opens a draft pull request without being asked |
+| Code scanning, per repository | **Investigations → Code changes** | Off | Whether we read a repository's merge requests and use it as investigation context |
+| Scribe | **Settings → Calls → Scribe** | Off | Whether [Scribe](/ai/scribe) joins incident calls, transcribes them and posts notes |
+| Scribe auto-join | **Settings → Calls → Scribe** | On | Whether Scribe joins every incident call, or waits to be invited |
+| Meeting Notes | **Settings → Calls → Scribe** | On | Whether people can add Meeting Notes to post-mortems to record debrief calls |
+| Transcript viewing | Contact us | On | Whether people can read call transcripts and download recordings, in the dashboard and through the API |
+| Call recording | **Settings → Calls → Scribe** | Off | Whether Scribe keeps a recording of the incident calls it joins, to download from the call notes |
+| Auto-delete call notes | **Settings → Calls → Scribe** | Never | Deletes transcripts, recordings and notes 7, 14 or 90 days after the call |
+| Remote MCP server | **Settings → MCP** | On | Whether AI clients such as Claude or ChatGPT can query your incidents, alerts and escalations |
 
 ## Who can change these settings
 
 * The **Manage security settings** permission covers incident channel message storage, alongside your organization name and your SAML and SCIM configuration. By default, only account owners have this permission.
 * The **Manage organization settings** permission covers everything else. Admin and Owner hold it by default.
 
-You can grant either to a custom role. See [user roles and permissions](/admin/user-permissions).
+You can grant either to a custom access group. See [access groups and permissions](/admin/user-permissions).
 
 To unlock AI data redaction or turn off transcript viewing, email [help@incident.io](mailto:help@incident.io).
 
@@ -54,7 +207,7 @@ Every change is recorded in your [audit log](/admin/audit-logs).
 
 ## Message storage
 
-AI features use the incident channel conversation as key context, so this must be enabled to use most AI features. This includes the `@incident` agent in Slack, the web dashboard and mobile app, as well as Investigations.
+AI features use the incident channel conversation as key context, so most of them need incident channel messages stored. This includes the `@incident` agent in Slack, the web dashboard and mobile app, as well as Investigations.
 
 Your data, including messages, is never used to train models.
 
@@ -64,7 +217,7 @@ Even with private access allowed, a private incident never surfaces in search re
 
 ## AI data redaction
 
-[AI data redaction](/admin/managing-sensitive-data#ai-data-redaction) strips credit card numbers, US Social Security numbers and phone numbers from incident channel messages, the attachments AI reads and Scribe transcripts before they reach a model. Other content, including alert payloads, custom fields and code, is sent as written.
+[AI data redaction](/admin/managing-sensitive-data#ai-data-redaction) strips credit card numbers, US Social Security numbers, phone numbers and email addresses from incident channel messages, the attachments AI reads and Scribe transcripts before they reach a model. Other content, including alert payloads, custom fields and code, is sent as written. See [where redaction applies](/admin/managing-sensitive-data#where-redaction-applies).
 
 ## Subprocessors
 
@@ -74,35 +227,31 @@ AI features route across whichever LLM providers you allow. Opting out of Google
 
 ## FAQs
 
-<AccordionGroup>
-  <Accordion title="Do you train models on our data?">
-    No. We hold zero data retention agreements with the LLM providers behind our AI features, OpenAI, Anthropic and
-    Google Vertex, so what we send them is not stored by them and is never used to train or fine-tune a model. The audio
-    providers behind Scribe and voicemail don't retain your data either. See [AI data handling](/admin/ai-usage).
-  </Accordion>
+> [accordion] Do you train models on our data?
+>
+> No. We hold zero data retention agreements with the LLM providers behind our AI features, OpenAI, Anthropic and
+> Google Vertex, so what we send them is not stored by them and is never used to train or fine-tune a model. The audio
+> providers behind Scribe and voicemail don't retain your data either. See [AI data handling](/admin/ai-usage).
 
-  <Accordion title="Can we bring our own model or API key?">
-    Not currently. Our AI features use a combination of models across providers, chosen for accuracy, so there is no
-    bring-your-own-model or bring-your-own-key option.
-  </Accordion>
+> [accordion] Can we bring our own model or API key?
+>
+> Not currently. Our AI features use a combination of models across providers, chosen for accuracy, so there is no
+> bring-your-own-model or bring-your-own-key option.
 
-  <Accordion title="Where do we get your subprocessor list and DPA?">
-    Our [Trust Center](https://trust.incident.io/) holds the current subprocessor list, the data processing addendum,
-    and our SOC 2 Type II report.
-  </Accordion>
-</AccordionGroup>
+> [accordion] Where do we get your subprocessor list and DPA?
+>
+> Our [Trust Center](https://trust.incident.io/) holds the current subprocessor list, the data processing addendum,
+> and our SOC 2 Type II report.
 
 ## Related
 
-<CardGroup>
-  <Card title="AI data handling" icon="shield" href="/admin/ai-usage">
-    Which providers we use, and how your data is handled.
-  </Card>
+> [card] [AI data handling](/admin/ai-usage)
+>
+> Which providers we use, and how your data is handled.
 
-  <Card title="Managing sensitive data" icon="eraser" href="/admin/managing-sensitive-data">
-    Prevent, erase and redact sensitive information.
-  </Card>
-</CardGroup>
+> [card] [Managing sensitive data](/admin/managing-sensitive-data)
+>
+> Prevent, erase and redact sensitive information.
 
 # AI data handling
 Source: https://docs.incident.io/admin/ai-usage
@@ -113,7 +262,7 @@ incident.io uses AI to help take away some of the overhead of incident response 
 
 Our AI features are powered by OpenAI, Anthropic, and Google Vertex. We send data on-demand to their APIs when required by a feature — this includes (but is not limited to) incident updates, summaries, and custom fields. This data is not stored by them and is not used for any reason other than to provide these services. This means it is explicitly *not* used for training purposes.
 
-Audio is handled by two further providers. [Scribe](/ai/scribe) joins your incident calls through Recall.ai, and ElevenLabs transcribes the call audio. We store the resulting transcript, not the audio.
+Audio is handled by two further providers. [Scribe](/ai/scribe) joins your incident calls through Recall.ai, and ElevenLabs transcribes the call audio. By default, we store the resulting transcript, not the audio or video. If you turn on [call recording](/ai/scribe#feature-call-recording), we also keep a recording of each incident call Scribe joins. Recordings are never sent to an AI model.
 
 ElevenLabs also transcribes voicemail left on your [call routes](/on-call/live-call-routing#send-calls-to-voicemail). Voicemail works differently: we store the recording as well as the transcript, so you can listen back to it.
 
@@ -141,12 +290,10 @@ You don't need to set anything up to get started. Every account comes with a def
 
 To customize either, go to [Settings → Announcements](https://app.incident.io/~/settings/announcements).
 
-<Frame>
-  <img
-    alt="The Announcements settings page, showing the Templates and Rules
-sections"
-  />
-</Frame>
+![The Announcements settings page, showing the Templates and Rules
+sections](https://mintcdn.com/incidentio-18bb4170/L9ToxNtmN_TtGxo_/images/announcements/settings-overview.png?fit=max\&auto=format\&n=L9ToxNtmN_TtGxo_\&q=85\&s=93aa94a3dc5f901754258d0122564b18)
+
+The Announcements settings page, with your Templates and Rules
 
 ## Templates
 
@@ -154,27 +301,25 @@ A template controls what an announcement post looks like. Every account starts w
 
 Click a template to edit it. You can add or remove fields and actions, reorder them, and configure which emojis appear next to each field, with a live preview of the post as you go.
 
-<Frame>
-  <img
-    alt="The Edit announcement template drawer, showing the fields and actions and a live preview of the
-post"
-  />
-</Frame>
+![The Edit announcement template drawer, showing the fields and actions and a live preview of the
+post](https://mintcdn.com/incidentio-18bb4170/L9ToxNtmN_TtGxo_/images/announcements/edit-template.png?fit=max\&auto=format\&n=L9ToxNtmN_TtGxo_\&q=85\&s=cba33bc82b2f8d203e13fbb2eddf43cc)
+
+Editing an announcement template, with a live preview of the post
 
 To add a field or action, click **Add** and pick from the list.
 
-<Frame>
-  <img alt="Adding a field to a template by picking from the Add menu" />
-</Frame>
+![Adding a field to a template by picking from the Add menu](https://mintcdn.com/incidentio-18bb4170/L9ToxNtmN_TtGxo_/images/announcements/add-field.png?fit=max\&auto=format\&n=L9ToxNtmN_TtGxo_\&q=85\&s=0657e5bdd47abb8cc6b48ea1c700718d)
+
+Adding a field to a template
 
 ### Using more than one template
 
 You're not limited to a single template. Click **Add template** to create additional templates. This is useful when you want variations for specific purposes, such as a stripped-back post for a particular audience, or a template paired with a specific [announcement rule](#rules) so different incidents are announced differently.
 
-<Info>
-  You can also choose a template in the **Post an incident announcement** step of a [workflow](/workflows). Leaving it
-  blank falls back to your default template.
-</Info>
+> [!NOTE]
+>
+> You can also choose a template in the **Post an incident announcement** step of a [workflow](/workflows). Leaving it
+> blank falls back to your default template.
 
 ## Rules
 
@@ -182,20 +327,18 @@ Rules control which incidents get announced, and where. By default, we announce 
 
 Click a rule to edit it. You can change which channel it posts to, add conditions so it only fires for specific incidents (for example, announcing critical incidents in `#customer-support` too), and pick which template it uses.
 
-<Frame>
-  <img
-    alt="The Edit announcement rule drawer, showing the rule's settings, conditions, and a live preview of the
-post"
-  />
-</Frame>
+![The Edit announcement rule drawer, showing the rule's settings, conditions, and a live preview of the
+post](https://mintcdn.com/incidentio-18bb4170/L9ToxNtmN_TtGxo_/images/announcements/edit-rule.png?fit=max\&auto=format\&n=L9ToxNtmN_TtGxo_\&q=85\&s=71aeaeffab009e0e06477b96af3c6071)
+
+Editing an announcement rule, with a live preview of the post
 
 Click **Add rule** to create a new rule, for instance to call out specific incident types or severities in a separate channel.
 
-<Note>
-  Don't delete whichever channel you're using for default announcements. On Slack, if you already had an `#incidents`
-  channel when you installed our app, we'll have created a channel called `#incident-io-incidents` instead, which you
-  can rename to whatever you'd like.
-</Note>
+> [!NOTE]
+>
+> Don't delete whichever channel you're using for default announcements. On Slack, if you already had an `#incidents`
+> channel when you installed our app, we'll have created a channel called `#incident-io-incidents` instead, which you
+> can rename to whatever you'd like.
 
 For more on redirecting announcements to a different channel, see [Announcement channels](/incidents/change-announcements).
 
@@ -206,46 +349,45 @@ You can give one or more teams ownership of a template or a rule:
 * **Templates**: set the **Template owner** field when you create or edit a template. Your default template can't be team-owned, and choosing which template is the organization default stays an account-level action.
 * **Rules**: set the **Announcement rule owner** field in the rule's create or edit drawer.
 
-Ownership assigns the template or rule to a team. If your organization uses [team roles](/admin/team-roles), that ownership also controls who can manage it: only members of an owning team with the **Manage announcements** permission, or anyone who holds it account-wide, can make changes, and reassigning ownership always needs that permission granted account-wide. See [Team resources](/catalog/team-resources) for what ownership means more generally.
+Ownership assigns the template or rule to a team. If your organization uses [team permissions](/admin/team-permissions), that ownership also controls who can manage it: only members of an owning team with the **Manage announcements** permission, or anyone who holds it account-wide, can make changes, and reassigning ownership always needs that permission granted account-wide. See [Team resources](/catalog/team-resources) for what ownership means more generally.
 
 Each team can see the templates and rules they own on their own **Settings → Announcements** page.
 
-<Frame>
-  <img
-    alt="The Announcements tab of a team's settings, listing the template and rule owned by that
-team"
-  />
-</Frame>
+![The Announcements tab of a team's settings, listing the template and rule owned by that
+team](https://mintcdn.com/incidentio-18bb4170/1bOtFU7v3wez4HQd/images/announcements/team-owned-announcements.png?fit=max\&auto=format\&n=1bOtFU7v3wez4HQd\&q=85\&s=85945d0e7c850ded50d986aeccec0bfc)
+
+A team's owned announcement templates and rules, on their team settings page
 
 ## FAQs
 
-<AccordionGroup>
-  <Accordion title="What's different on Microsoft Teams?">
-    Not much. Templates and rules are configured in the same place and work the same way on both platforms.
+> [accordion] What's different on Microsoft Teams?
+>
+> Not much. Templates and rules are configured in the same place and work the same way on both platforms.
+>
+> The main difference is the default announcement channel: on Slack it's your `#incidents` channel, whereas on Microsoft Teams it's the General channel of your Incidents team. See [Announcement channels](/incidents/change-announcements) for more.
 
-    The main difference is the default announcement channel: on Slack it's your `#incidents` channel, whereas on Microsoft Teams it's the General channel of your Incidents team. See [Announcement channels](/incidents/change-announcements) for more.
-  </Accordion>
-
-  <Accordion title="Can I @mention a Slack user group in an announcement post?">
-    The announcement builder does not currently support free-form text or @mentioning Slack user groups directly in the announcement post.
-
-    If you need to notify a specific team when an incident is announced, consider these alternatives:
-
-  </Accordion>
-</AccordionGroup>
+> [accordion] Can I @mention a Slack user group in an announcement post?
+>
+> The announcement builder does not currently support free-form text or @mentioning Slack user groups directly in the announcement post.
+>
+> If you need to notify a specific team when an incident is announced, consider these alternatives:
+>
+> * **Announce to the team's Slack channel**: Use a [rule](#rules) to post directly to the relevant team's channel.
+> * **Invite the user group via a workflow**: Set up a [workflow](/workflows) to automatically invite the Slack user group to the incident channel.
+> * **Auto-subscribe to certain incidents**: Encourage folks to [auto-subscribe](/incidents/subscribing) to incidents belonging to their team.
 
 # API keys
 Source: https://docs.incident.io/admin/api-keys
 
 Control API access with account-level and team-scoped permissions.
 
-Create and manage API keys from [**Settings → API keys**](https://app.incident.io/~/settings/api-keys).
+Create and manage API keys from [**Settings → API keys**](https://app.incident.io/~/settings/api-keys). A key works with the [API](/api-reference/introduction) directly, with our [SDKs](/integrations/sdks), and with the [Terraform](/admin/terraform) and [Pulumi](/admin/pulumi) providers.
 
 ## Creating an API key
 
-<Warning>
-  We'll only show the API key token once at creation time, so store it somewhere safe.
-</Warning>
+> [!WARNING]
+>
+> We'll only show the API key token once at creation time, so store it somewhere safe.
 
 API keys can have account-level permissions, team-scoped permissions, or a combination of both. This means teams can manage their own config via the API without risking changes to other teams' resources.
 
@@ -253,7 +395,7 @@ When you create a new API key, you choose which permissions it has. You can only
 
 ### Account-level permissions
 
-Account-level permissions apply across your entire organization. These are the same permissions available when creating [custom roles](/admin/user-permissions#custom-roles), such as creating incidents, managing workflows, or reading catalog data.
+Account-level permissions apply across your entire organization, such as creating incidents, managing workflows, or reading catalog data. See the [permissions reference](#permissions-reference) for the full list.
 
 ### Team-scoped permissions
 
@@ -263,100 +405,124 @@ Team-scoped permissions restrict what a key can do to resources owned by specifi
 
 Each permission bundles a set of underlying API scopes, so you grant capabilities without assembling scopes by hand. In the create dialog, hover the scopes badge on a permission to see exactly what it includes.
 
-These are the same permissions used to build [custom roles](/admin/user-permissions#custom-roles), so a key can never do more than a user with the equivalent role. You can only grant permissions you already hold; any you don't have appear locked.
+API key permissions are a separate set from the permissions you grant to [access groups](/admin/user-permissions#permissions-reference). You can only grant a key permissions whose scopes you already hold yourself, so a key can never do more than you can. Any you can't grant appear locked.
 
 A **Team** value of *Yes* means the permission can also be scoped to specific teams, restricting it to resources those teams own.
 
 ### Incidents and investigations
 
-| Permission                                                               | What it allows                                                                            | Team |
-| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ---- |
-| **View data** `viewer`                                                   | Read-only access to public incidents and most organization settings.                      |      |
-| **View all incident data** `global_access`                               | Adds read access to private incidents, alerts, and escalations.                           |      |
-| **Create incidents** `incident_creator`                                  | Open incidents and set fields, role assignments, timestamps, and attachments at creation. |      |
-| **Edit incidents** `incident_editor`                                     | Update, decline, merge, or cancel incidents, and manage calls and linked alerts.          |      |
-| **Manage incident memberships** `incident_memberships_editor`            | View all incident data, including private incidents, and grant or revoke incident access. |      |
-| **Opt out of post-incident flow** `post_incident_flow_opt_out`           | Close an incident by opting it out of the post-incident flow.                             |      |
-| **Manage postmortems** `postmortems_manage`                              | Manage postmortems, including updating their status and running imports.                  |      |
-| **Download investigation artifacts** `investigation_download`            | Download AI investigation artifacts attached to incidents.                                |      |
-| **View call transcripts** `call_transcripts_viewer`                      | View call sessions and the transcripts Scribe captured for them.                          |      |
-| **View participant workload** `incident_workload_viewer`                 | View participant-workload analytics (who's been involved in how many incidents).          |      |
-| **View private participant workload** `incident_workload_private_viewer` | View participant-workload analytics, including for private incidents.                     |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **View data** `viewer` | Read-only access to public incidents and most organization settings. | |
+| **View all incident data** `global_access` | Adds read access to private incidents, alerts, and escalations. | |
+| **Create incidents** `incident_creator` | Open incidents and set fields, role assignments, timestamps, and attachments at creation. | |
+| **Edit incidents** `incident_editor` | Update, decline, merge, or cancel incidents, and manage calls and linked alerts. | |
+| **Manage incident memberships** `incident_memberships_editor` | View all incident data, including private incidents, and grant or revoke incident access. | |
+| **Opt out of post-incident flow** `post_incident_flow_opt_out` | Close an incident by opting it out of the post-incident flow. | |
+| **Manage postmortems** `postmortems_manage` | Manage postmortems, including updating their status and running imports. | |
+| **Download investigation artifacts** `investigation_download` | Download AI investigation artifacts attached to incidents. | |
+| **Run investigations** `investigations_editor` | Start, steer, and mute investigations. | |
+| **Manage post-incident tasks** `post_incident_tasks_editor` | View incidents and complete, skip, re-open, and assign their post-incident tasks. | |
+| **Link alerts to incidents** `incident_alerts_link` | View alerts and link them to incidents. | |
+| **View call transcripts** `call_transcripts_viewer` | View call sessions and the transcripts Scribe captured for them. | |
+| **View participant workload** `incident_workload_viewer` | View participant-workload analytics (who's been involved in how many incidents). | |
+| **View private participant workload** `incident_workload_private_viewer` | View participant-workload analytics, including for private incidents. | |
 
 ### Catalog and teams
 
-| Permission                                            | What it allows                                      | Team |
-| ----------------------------------------------------- | --------------------------------------------------- | ---- |
-| **View catalog** `catalog_viewer`                     | Read-only access to catalog types and entries.      |      |
-| **Manage catalog** `catalog_editor`                   | Create, edit, and delete catalog types and entries. | Yes  |
-| **Manage team memberships** `team_memberships_manage` | Update team memberships and edit catalog entries.   |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **View catalog** `catalog_viewer` | Read-only access to catalog types and entries. | |
+| **Manage catalog** `catalog_editor` | Create, edit, and delete catalog types and entries. | Yes |
+| **Manage team memberships** `team_memberships_manage` | Update team memberships and edit catalog entries. | |
 
 ### On-call, escalations, and notifications
 
-| Permission                                                                        | What it allows                                                                                          | Team |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---- |
-| **Manage on-call resources** `on_call_editor`                                     | Full on-call surface: alerts, sources, routes, schema, schedules, escalations, and maintenance windows. | Yes  |
-| **View on-call resources** `on_call_viewer`                                       | Read-only view of on-call resources like alerts, escalations, and schedules.                            |      |
-| **Create escalations** `escalation_creator`                                       | Create, respond to, and cancel escalations.                                                             | Yes  |
-| **Manage notification methods** `notification_methods_manage`                     | Configure the on-call paging provider, and users' notification methods and rules.                       |      |
-| **View unredacted notification methods** `notification_methods_unredacted_viewer` | View users' notification methods, including unredacted phone numbers. Grant sparingly.                  |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **Manage on-call resources** `on_call_editor` | Full on-call surface: alerts, sources, routes, schema, schedules, escalations, and maintenance windows. | Yes |
+| **View on-call resources** `on_call_viewer` | Read-only view of on-call resources like alerts, escalations, and schedules. | |
+| **Create escalations** `escalation_creator` | Create, respond to, and cancel escalations. | Yes |
+| **Manage notification methods** `notification_methods_manage` | Configure the on-call paging provider, and users' notification methods and rules. | |
+| **View unredacted notification methods** `notification_methods_unredacted_viewer` | View users' notification methods, including unredacted phone numbers. Grant sparingly. | |
+| **Send heartbeat pings** `heartbeats_ping` | Send heartbeat pings and nothing else. | Yes |
 
 ### Schedules
 
-| Permission                                                | What it allows                                                | Team |
-| --------------------------------------------------------- | ------------------------------------------------------------- | ---- |
-| **Create and update schedules** `schedules_editor`        | Create, update, delete, and view schedules.                   | Yes  |
-| **Read schedules** `schedules_reader`                     | Read-only access to schedules.                                | Yes  |
-| **Manage schedule overrides** `schedule_overrides_editor` | Create, update, and delete schedule overrides, not schedules. | Yes  |
+| Permission | What it allows | Team |
+| - | - | - |
+| **Create and update schedules** `schedules_editor` | Create, update, delete, and view schedules. | Yes |
+| **Read schedules** `schedules_reader` | Read-only access to schedules. | Yes |
+| **Manage schedule overrides** `schedule_overrides_editor` | Create, update, and delete schedule overrides, not schedules. | Yes |
 
 ### On-call pay
 
-| Permission                                         | What it allows                                                 | Team |
-| -------------------------------------------------- | -------------------------------------------------------------- | ---- |
-| **View pay configurations** `pay_configs_viewer`   | Read-only access to pay configurations and their rules.        |      |
-| **Manage pay configurations** `pay_configs_editor` | Create, update, and delete pay configurations and their rules. |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **View pay configurations** `pay_configs_viewer` | Read-only access to pay configurations and their rules. | |
+| **Manage pay configurations** `pay_configs_editor` | Create, update, and delete pay configurations and their rules. | |
+| **View pay reports** `pay_reports_viewer` | View and download on-call pay reports. | |
+| **Manage pay reports** `pay_reports_editor` | Generate, publish, and delete on-call pay reports. Publishing emails each person in the report their own pay breakdown. | |
 
 ### Workflows
 
-| Permission                                                                    | What it allows                                                         | Team |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---- |
-| **Manage workflows** `workflows_editor`                                       | Create, update, delete, and view workflows.                            | Yes  |
-| **Manage workflows that run on private incidents** `private_workflows_editor` | Everything in workflows, plus workflows that run on private incidents. | Yes  |
-| **Workflows on private escalations** `private_escalation_workflows_editor`    | Manage workflows that run on private escalations.                      |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **View workflows** `workflows_viewer` | View workflows and their run history. | |
+| **Manage workflows** `workflows_editor` | Create, update, delete, and view workflows. | Yes |
+| **Manage workflows that run on private incidents** `private_workflows_editor` | Everything in workflows, plus workflows that run on private incidents. | Yes |
+| **Workflows on private escalations** `private_escalation_workflows_editor` | Manage workflows that run on private escalations. | |
 
 ### Status pages
 
-| Permission                                       | What it allows                                                             | Team |
-| ------------------------------------------------ | -------------------------------------------------------------------------- | ---- |
-| **Publish status pages** `status_page_publisher` | Create status page incidents and maintenance windows, and publish updates. |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **View status pages** `status_page_viewer` | View status page incidents and maintenance windows. | |
+| **Publish status pages** `status_page_publisher` | Create status page incidents and maintenance windows, and publish updates. | |
 
 ### Secrets
 
-| Permission                          | What it allows                                               | Team |
-| ----------------------------------- | ------------------------------------------------------------ | ---- |
-| **Manage secrets** `secrets_manage` | View, create, update, rotate, delete, and reference secrets. | Yes  |
-| **Use secrets** `secrets_use`       | View secret metadata and reference secrets.                  | Yes  |
+| Permission | What it allows | Team |
+| - | - | - |
+| **Manage secrets** `secrets_manage` | View, create, update, rotate, delete, and reference secrets. | Yes |
+| **Use secrets** `secrets_use` | View secret metadata and reference secrets. | Yes |
 
-### Telemetry
+### Telemetry, documents, and connectors
 
-| Permission                                                       | What it allows                                                               | Team |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---- |
-| **Query restricted telemetry** `telemetry_query_restricted`      | Query [restricted telemetry data sources](/nexus/telemetry/access-controls). | Yes  |
-| **Update telemetry data sources** `telemetry_data_source_update` | Update the configuration and credentials of telemetry data sources.          | Yes  |
+| Permission | What it allows | Team |
+| - | - | - |
+| **View telemetry** `telemetry_viewer` | View and query telemetry data. | |
+| **View documents** `documents_viewer` | Search and read knowledge base documents. | |
+| **Use read-only connector tools** `read_connector_tools_use` | Call [connector](/nexus/extensions/connectors#who-can-use-a-connector) tools that only read from the connected system. | |
+| **Use all connector tools** `connector_tools_use` | Call every connector tool, including ones that change or destroy things in the connected system. | |
+
+A key holds the connector tool permissions across your whole account. You can't limit them to specific connectors.
+
+### Policies
+
+| Permission | What it allows | Team |
+| - | - | - |
+| **View policies** `policies_viewer` | View policies and policy findings. | |
+| **Manage policy findings** `policy_findings_manage` | Dismiss and restore policy findings. | |
+| **Manage policies on private incidents** `private_policies_editor` | Manage policies that run on private incidents. | |
 
 ### Organization and security
 
-| Permission                                              | What it allows                                                                         | Team |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---- |
-| **Manage organization settings** `manage_settings`      | Change organization-level configuration such as custom fields, and manage the catalog. |      |
-| **Update security settings** `security_settings_editor` | Update the organization's security settings. Grant sparingly.                          |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **Manage organization settings** `manage_settings` | Change organization-level configuration such as custom fields, and manage the catalog. | |
+| **Update security settings** `security_settings_editor` | Update the organization's security settings. Grant sparingly. | |
+| **Manage glossary entries** `glossary_entries_manage` | Create, update, reorder, and archive glossary entries. | |
+| **View audit logs** `audit_logs_viewer` | View audit logs. | |
+| **View users** `users_viewer` | List and view users. | |
+| **End user sessions** `user_sessions_revoke` | End all dashboard and mobile sessions for a user, without deactivating them. | |
 
 ### API keys and attribution
 
-| Permission                                          | What it allows                                                                                                                                                                   | Team |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| **Manage API keys** `api_keys_manage`               | View, create, edit, delete, or rotate API keys. A key with this permission can create more keys, but only within its own access. Can't be granted through the public API.        | Yes  |
-| **Act on behalf of users** `act_on_behalf_of_users` | Attach the on-behalf-of header to attribute API actions to a specific user. Grants no actions on its own, so pair it with another permission. Availability depends on your plan. |      |
+| Permission | What it allows | Team |
+| - | - | - |
+| **Manage API keys** `api_keys_manage` | View, create, edit, delete, or rotate API keys. A key with this permission can create more keys, but only within its own access. Can't be granted through the public API. | Yes |
+| **Act on behalf of users** `act_on_behalf_of_users` | Attach the on-behalf-of header to attribute API actions to a specific user. Grants no actions on its own, so pair it with another account-level permission. A key with any team-scoped permission can't use the header. Availability depends on your plan. | |
 
 ## Best practices
 
@@ -369,36 +535,34 @@ A **Team** value of *Yes* means the permission can also be scoped to specific te
 
 Existing API keys can be edited after creation. You can update the key's name, add or remove account-level permissions, and add or remove team-scoped permissions.
 
-To edit a key, you need the same permissions required to manage it — see [Permissions required](#permissions-required) below.
+To edit a key, you need the same permissions required to manage it. See [Permissions required](#permissions-required) below.
 
 ## Permissions required
 
 To manage API keys, you need one of:
 
-* The account-level **Manage API keys** permission (via a [base or custom role](/admin/user-permissions))
-* The team-scoped **Manage API keys** permission (via a [team role](/admin/team-roles))
+* The account-level **Manage API keys** permission (via a [default or custom access group](/admin/user-permissions))
+* The team-scoped **Manage API keys** permission (via a [team permission](/admin/team-permissions))
 
 Users with only team-scoped permissions can create, edit, and delete keys within their team, but cannot manage keys belonging to other teams.
 
 ## FAQs
 
-<AccordionGroup>
-  <Accordion title="What's the difference between a permission and a scope?">
-    A scope is a single, granular capability in the API. A permission bundles several scopes together into something
-    meaningful, like the **Edit incidents** permission. You choose permissions when creating a key, not individual
-    scopes. To see the scopes behind a permission, hover its scopes badge in the create dialog.
-  </Accordion>
+> [accordion] What's the difference between a permission and a scope?
+>
+> A scope is a single, granular capability in the API. A permission bundles several scopes together into something
+> meaningful, like the **Edit incidents** permission. You choose permissions when creating a key, not individual
+> scopes. To see the scopes behind a permission, hover its scopes badge in the create dialog.
 
-  <Accordion title="Can an API key be scoped to multiple teams?">
-    Yes. A key can be associated with multiple teams, but it will have the same set of team-scoped permissions across
-    all of them.
-  </Accordion>
+> [accordion] Can an API key be scoped to multiple teams?
+>
+> Yes. A key can be associated with multiple teams, but it will have the same set of team-scoped permissions across
+> all of them.
 
-  <Accordion title="Can a key have both global and team-scoped permissions?">
-    Yes. A single key can have account-level permissions (e.g., read catalog data) alongside team-scoped permissions
-    (e.g., manage schedules for a specific team).
-  </Accordion>
-</AccordionGroup>
+> [accordion] Can a key have both global and team-scoped permissions?
+>
+> Yes. A single key can have account-level permissions (e.g., read catalog data) alongside team-scoped permissions
+> (e.g., manage schedules for a specific team).
 
 # Audit logs
 Source: https://docs.incident.io/admin/audit-logs
@@ -407,18 +571,19 @@ Track configuration changes and permission updates across your account
 
 Audit logs track configuration, permission, and security changes made within your incident.io account, so you have a record of who changed what and when. Available on the [Enterprise plan](https://incident.io/pricing), powered by [WorkOS](https://workos.com/), with entries retained for one year.
 
-<Note>
-  You need the **View audit logs** permission, which Owners and Admins have by default. You can also grant it to a [custom role](/admin/user-permissions#custom-roles).
-</Note>
+> [!NOTE]
+>
+> You need the **View audit logs** permission, which Owners and Admins have by default. You can also grant it to a [custom access group](/admin/user-permissions#custom-access-groups).
 
 ## What’s tracked
 
 Audit logs cover configuration, permission, and security events. They record:
 
 * Alert sources, routes, priorities, and escalation paths
-* Schedules, schedule overrides, and holiday feeds
+* Schedules, schedule overrides, holiday feeds, and notification pauses
 * Custom fields, incident types, roles, statuses, timestamps, and severities
 * Workflows, nudges, announcement rules, post-incident tasks, and post-mortem templates
+* Summary and update formats
 * Status pages, policies, and Catalog types
 * User creation, updates, deactivation, logins, and role assignments
 * SCIM group role and seat mappings
@@ -433,7 +598,7 @@ Day-to-day incident work is recorded in each incident's activity log rather than
 
 Each entry records the actor (person or system making the change), the target (what was modified), and contextual details like location and user agent. Entries follow a versioned schema, so older entries stay parseable. See the [audit log entry schema](/api-reference/audit-logs) for every entry type and its fields.
 
-<img alt="The Audit Logs table, with Actor, Event and Date and time columns and a filter box above" />
+![The Audit Logs table, with Actor, Event and Date and time columns and a filter box above](https://mintcdn.com/incidentio-18bb4170/aih-bzVNJc6xN5Zn/images/help-centre/audit-logs/screenshot-1.png?fit=max\&auto=format\&n=aih-bzVNJc6xN5Zn\&q=85\&s=96054254eb5e2414552487e020d8376d)
 
 ## Viewing audit logs
 
@@ -445,7 +610,7 @@ Access audit logs at [Settings → Security](https://app.incident.io/~/settings/
 
 Entries reach you by log stream or CSV export rather than through the API.
 
-<img alt="Streaming Audit Log Configuration, offering S3, Datadog, Splunk, Google Cloud Storage, Microsoft Sentinel and Generic HTTPS" />
+![Streaming Audit Log Configuration, offering S3, Datadog, Splunk, Google Cloud Storage, Microsoft Sentinel and Generic HTTPS](https://mintcdn.com/incidentio-18bb4170/x_mvWkR2DHebgTRj/images/help-centre/audit-logs/screenshot-2.png?fit=max\&auto=format\&n=x_mvWkR2DHebgTRj\&q=85\&s=5791c098ed1035f73a45278fbeb83bd5)
 
 ## Retention
 
@@ -490,17 +655,15 @@ For details on how to add or remove seats, see [Managing seats](/admin/managing-
 
 ## FAQs
 
-<AccordionGroup>
-  <Accordion title="Do you have a W-9 or W8-BEN form?">
-    We’re a UK-based company so we use a W8-BEN form instead of a W-9. You can download our [W8-BEN
-    form](https://incident.io/docs/files/W-8BEN-E.pdf).
-  </Accordion>
+> [accordion] Do you have a W-9 or W8-BEN form?
+>
+> We’re a UK-based company so we use a W8-BEN form instead of a W-9. You can download our [W8-BEN
+> form](/files/W-8BEN-E/W-8-BEN-E.pdf).
 
-  <Accordion title="How do seat types affect billing?">
-    Responder and On-call seats are billed independently. A user with both seats counts against both pools. Viewers are
-    free and unlimited on all plans. See [Seat types & viewers](/admin/seat-types) for the full breakdown.
-  </Accordion>
-</AccordionGroup>
+> [accordion] How do seat types affect billing?
+>
+> Responder and On-call seats are billed independently. A user with both seats counts against both pools. Viewers are
+> free and unlimited on all plans. See [Seat types & viewers](/admin/seat-types) for the full breakdown.
 
 # Changing plans
 Source: https://docs.incident.io/admin/change-plan
@@ -529,9 +692,9 @@ To downgrade to the Basic (free) plan:
 2. If you've recently paid for a subscription, you may be eligible for a prorated refund
 3. Downgrading removes access to premium features — see the [pricing page](https://incident.io/pricing) for what's included in each plan
 
-<Warning>
-  The Basic plan has a limit of 5 responder/on-call seats. If you're downgrading to Basic, ensure you have no more than 5 active responders by changing excess users to "Viewer only" access.
-</Warning>
+> [!WARNING]
+>
+> The Basic plan has a limit of 5 responder/on-call seats. If you're downgrading to Basic, ensure you have no more than 5 active responders by changing excess users to "Viewer only" access.
 
 # Channel bookmarks
 Source: https://docs.incident.io/admin/channel-bookmarks
@@ -542,11 +705,11 @@ You can create custom bookmarks within your incident channels, to give snapshot 
 
 1. To create a custom bookmark, first navigate to [Settings](https://app.incident.io/~/settings/slack-channel) → [Slack Channel](https://app.incident.io/~/settings/slack-channel).
 
-<img alt="The Slack Channel settings page for configuring bookmarks" />
+![The Slack Channel settings page for configuring bookmarks](https://mintcdn.com/incidentio-18bb4170/e2x1yCidKCk3BCKz/images/help-centre/customizing-your-incident-channel-bookmarks/screenshot-1.png?fit=max\&auto=format\&n=e2x1yCidKCk3BCKz\&q=85\&s=8ebbad2091a1c1baa8a47bcb651f2e39)
 
 2. Click the "+ Add New button", and create. You will have three options for the kind of bookmark you'd like to add:
 
-<img alt="Bookmark type picker showing pre-defined property, pre-defined link, and custom link options" />
+![Bookmark type picker showing pre-defined property, pre-defined link, and custom link options](https://mintcdn.com/incidentio-18bb4170/e2x1yCidKCk3BCKz/images/help-centre/customizing-your-incident-channel-bookmarks/screenshot-2.png?fit=max\&auto=format\&n=e2x1yCidKCk3BCKz\&q=85\&s=e42698319aac68ad3cc1ff4de5a28c9f)
 
 "Pre-defined property" is a field that contains useful information about the incident (i.e. the status of the severity), and will update as it is changed.
 
@@ -556,25 +719,31 @@ You can create custom bookmarks within your incident channels, to give snapshot 
 
 3. You can also choose under what condition a bookmark appears (i.e. a link to a critical incident doc only appears on critical incidents).
 
-<img alt="Configuring conditions for when a bookmark appears, such as severity level" />
+![Configuring conditions for when a bookmark appears, such as severity level](https://mintcdn.com/incidentio-18bb4170/e2x1yCidKCk3BCKz/images/help-centre/customizing-your-incident-channel-bookmarks/screenshot-3.png?fit=max\&auto=format\&n=e2x1yCidKCk3BCKz\&q=85\&s=d3dfe8bdea69731e24643432f9a19e8a)
 
 4. Next click "Create", and your bookmarks will appear at the top of the incident channel when the conditions you selected are met.
 
-<img alt="Bookmarks displayed at the top of an incident channel in Slack" />
+![Bookmarks displayed at the top of an incident channel in Slack](https://mintcdn.com/incidentio-18bb4170/e2x1yCidKCk3BCKz/images/help-centre/customizing-your-incident-channel-bookmarks/screenshot-4.png?fit=max\&auto=format\&n=e2x1yCidKCk3BCKz\&q=85\&s=3f9881c862482f5af75224a31678c70f)
 
 Bookmarks are a great way to give at-a-glance information to team members when they join an incident.
 
-<AccordionGroup>
-  <Accordion title="Why are my bookmarks showing up in the wrong order?">
-    The [Slack API](https://api.slack.com/methods/bookmarks.add) limits what we're able to do with the bookmarks in your incident channel. Currently, we're only able to append bookmarks to the end of the list. This might mean that sometimes, you see bookmarks end up in a different order than the one you've set up.
+> [accordion] Why are my bookmarks showing up in the wrong order?
+>
+> The [Slack API](https://api.slack.com/methods/bookmarks.add) limits what we're able to do with the bookmarks in your incident channel. Currently, we're only able to append bookmarks to the end of the list. This might mean that sometimes, you see bookmarks end up in a different order than the one you've set up.
+>
+> The alternative is to individually remove and re-add all of the bookmarks we've created. This turned out to be visually much more jarring, and it also resulted in the reordering of any bookmarks that had been manually added to the channel. Although having bookmarks out of order isn't ideal, we feel like this is the best option for now.
+>
+> Some actions, such as creating a call for your incident, happen in the background after we've created your incident channel. In these cases, you're likely to see the "Join the call" button show up at the end of your list of bookmarks. We've got much more control over announcement messages: you'll see that the order here will always be what you expect.
+>
+> We always keep an eye out for improvements to the Slack API, and we hope to be able to improve this in the future.
 
-    The alternative is to individually remove and re-add all of the bookmarks we've created. This turned out to be visually much more jarring, and it also resulted in the reordering of any bookmarks that had been manually added to the channel. Although having bookmarks out of order isn't ideal, we feel like this is the best option for now.
-
-    Some actions, such as creating a call for your incident, happen in the background after we've created your incident channel. In these cases, you're likely to see the "Join the call" button show up at the end of your list of bookmarks. We've got much more control over announcement messages: you'll see that the order here will always be what you expect.
-
-    We always keep an eye out for improvements to the Slack API, and we hope to be able to improve this in the future.
-  </Accordion>
-</AccordionGroup>
+> [accordion] How are role bookmarks labeled?
+>
+> A role bookmark shows the role name followed by the person assigned to it, for example "Lead: Jane".
+>
+> We drop "Incident " from the start of the role name to keep the bookmark short. "Incident Lead" becomes "Lead" and "Incident Manager" becomes "Manager". A role like "Major Incident Commander" shows in full, because it doesn't start with "Incident".
+>
+> You can't set a custom title on a role bookmark. To change the label, rename the role in [Settings → Incident roles](https://app.incident.io/~/settings/incident-roles).
 
 # Default timezone
 Source: https://docs.incident.io/admin/default-timezone
@@ -595,10 +764,10 @@ The following areas are **not** affected by this setting:
 * **Insights** — display in the user's local timezone
 * **Status page emails** — remain in UTC
 
-<Info>
-  If you don't see the timezone setting in your organization settings, contact your Customer Success Manager to have the
-  feature enabled.
-</Info>
+> [!NOTE]
+>
+> If you don't see the timezone setting in your organization settings, contact your Customer Success Manager to have the
+> feature enabled.
 
 # Deleting your organization
 Source: https://docs.incident.io/admin/delete-account
@@ -613,9 +782,9 @@ Since account deletion requires administrative verification, contact us at [help
 
 We'll handle the deletion and cancel your plan. Once complete, all users lose access and automated emails stop. If you want to use incident.io again in the future, you'll need to create a new account.
 
-<Note>
-  Looking to delete an individual user account instead? See [Deleting users](/admin/delete-users).
-</Note>
+> [!NOTE]
+>
+> Looking to delete an individual user account instead? See [Deleting users](/admin/delete-users).
 
 # Deleting users
 Source: https://docs.incident.io/admin/delete-users
@@ -626,9 +795,9 @@ User accounts in incident.io are synced to your Slack workspace, so they're mana
 
 If you're an Enterprise customer using SCIM, you can de-provision users via SCIM.
 
-<Note>
-  Looking to delete your entire organization? See [Deleting your organization](/admin/delete-account).
-</Note>
+> [!NOTE]
+>
+> Looking to delete your entire organization? See [Deleting your organization](/admin/delete-account).
 
 # Duplicate user errors
 Source: https://docs.incident.io/admin/duplicate-users
@@ -649,9 +818,167 @@ To resolve this:
 2. Go to [Settings → Users](https://app.incident.io/~/settings/users/users) and search for the user's name. You should see multiple items in the list
 3. One of those users should be a 'SAML only' user, meaning they won't have a `Slack` connection badge. This user will also have a 'Deactivate User' button in the bottom left → click this!
 
-<img alt="A SAML-only user profile showing the Deactivate user button" />
+![A SAML-only user profile showing the Deactivate user button](https://mintcdn.com/incidentio-18bb4170/XsSsM18yW6o4p-bZ/images/help-centre/duplicate-user-error/screenshot-1.png?fit=max\&auto=format\&n=XsSsM18yW6o4p-bZ\&q=85\&s=26cb9b721f3d4b6a1f5e6b1e9d656e69)
 
 Once you have just a single active user, and the email addresses match, the user should now be able to log in successfully.
+
+# How permissions work
+Source: https://docs.incident.io/admin/how-permissions-work
+
+Decide who can see and change what, for your people and for incident.io agents.
+
+Permissions decide what people and incident.io's agents can see and do in your account. You give a permission to an access group or an agent, and you choose where it applies: across the whole account, or on specific resources such as one telemetry source or one connector.
+
+Every permission you give answers three questions:
+
+| Question | Answer | Example |
+| - | - | - |
+| Who gets it? | An access group or an agent | The Payments engineers group |
+| What can they do? | A permission | View telemetry |
+| Where does it apply? | Across the account, or on specific resources | The payments database source |
+
+In that example, Payments engineers can view telemetry on the payments database source.
+
+## Access groups and agents
+
+The Owner access group always holds every permission, on every resource. You can't change it.
+
+> [!NOTE]
+>
+> The incident.io Agent, which answers when you chat with it or mention **@incident**, has no permissions of its own. It
+> uses the permissions of the person talking to it.
+
+## Permissions
+
+A permission is one thing a person or agent can do, such as **View telemetry**, **Manage workflows** or **Use read-only connector tools**. People and agents use the same permissions, although [some can never be given to an agent](/admin/agent-permissions#permissions-agents-can-never-have).
+
+Permissions only add up. If one access group gives a person a permission, no other group can take it away. To give someone less access, remove the permission from the group or agent that holds it, or [stop a resource inheriting access](#stop-a-resource-inheriting-access).
+
+For the full list, see the [permissions reference](/admin/user-permissions#permissions-reference).
+
+## Where a permission applies
+
+Most permissions apply across the account. Some can also be given on specific resources, so a group or agent gets access to those resources and nothing else.
+
+| Resource | Permissions you can give on it |
+| - | - |
+| Telemetry sources | View telemetry, Install integrations, Configure integrations |
+| Connectors and their tools | Use read-only connector tools, Use all connector tools |
+| Repositories, GitHub organizations, GitLab groups | View code analysis, Manage code changes |
+| Document sets | View documents |
+
+When you give one of these permissions, you choose where it applies:
+
+* **Account**, at the top of the list. This covers every resource of that kind, including ones you connect later.
+* **Specific resources** that you pick from a list. This covers each resource you pick and everything under it,
+  including what is added under it later.
+
+![Choosing the telemetry sources an access group can view](https://mintcdn.com/incidentio-18bb4170/epTp1Zwex2ynNOVZ/images/admin/how-permissions-work/choose-where.png?fit=max\&auto=format\&n=epTp1Zwex2ynNOVZ\&q=85\&s=fe5da8a7b7726aca5ed67f65f64f0fa0)
+
+## Inheritance
+
+Resources sit under other resources, and the account sits above them all. A resource inherits the access given on everything above it.
+
+```text theme={null}
+Account
+├── Telemetry source (for example, Grafana)
+│   └── A source discovered behind it
+├── Connector
+│   └── Tool
+└── GitHub organization
+    └── Repository
+```
+
+So a permission given on a connector applies to every tool of that connector. A permission given across the account applies to every resource. Access never flows upwards: a permission on one tool gives nothing on its connector.
+
+### Stop a resource inheriting access
+
+A resource that holds sensitive data can stop inheriting. Access given above it then no longer applies to it. The only access left is:
+
+* Owners, who always have access.
+* Access added to the resource itself.
+
+Resources below it keep inheriting from it. You can stop inheritance on telemetry sources, connectors, connector tools, repositories and document sets.
+
+![A connector's access, with the switch that stops it inheriting from the account](https://mintcdn.com/incidentio-18bb4170/epTp1Zwex2ynNOVZ/images/admin/how-permissions-work/resource-access.png?fit=max\&auto=format\&n=epTp1Zwex2ynNOVZ\&q=85\&s=c84a2e17322a782380872c126ce767be)
+
+> [!WARNING]
+>
+> Stopping inheritance also removes who can change the resource's access, unless that was added to the resource itself.
+> If your own access is inherited, you lose it too, and an Owner has to add you back.
+
+## Who can change access
+
+Two permissions let you change access:
+
+* **Manage access groups** lets you change the permissions of any access group or agent. Owners hold it by default.
+* **Manage permissions** given across the account lets you do the same. Given on one resource, it lets you change who has access to that resource only.
+
+Everyone can view access groups, agents and their permissions.
+
+## Set up access
+
+You give access from **Settings → Permissions**, and you check it on the resource.
+
+### See who has access to a resource
+
+Open the resource and find its **Access** section:
+
+* On a telemetry source, select **Manage** next to **Access** in its settings.
+* On a connector or one of its tools, select **Manage access**.
+* On a document set, open its menu and select **Manage access**.
+
+Each permission lists the access groups and agents that hold it. **Inherited** shows where the access comes from. **Added here** means it was given on this resource. Select any group or agent to open it and change its permissions.
+
+## Audit log
+
+On plans with [audit logs](/admin/audit-logs), every change to an access group's or agent's permissions is recorded, with who made it. So is each time a resource stops or starts inheriting access.
+
+## FAQs
+
+> [accordion] I removed a permission. Why does someone still have access?
+>
+> They hold it another way. The resource's **Access** section lists every access group and agent with access, and
+> whether each one is inherited or added on the resource. Owners always have access.
+
+> [accordion] Can I block one person from a resource?
+>
+> Permissions only add access, so there is no block. Stop the resource inheriting, then give access to an access group
+> that the person isn't in.
+
+> [accordion] Does a resource I connect later get the same access?
+>
+> Yes, if it sits under something the permission was given on. A permission on the account covers every new resource.
+> A permission on a resource covers what is added under it later. For example, give it on a GitHub organization, and a
+> repository added to that organization gets it too. A new resource anywhere else doesn't get it.
+
+> [accordion] How is this different from team permissions?
+>
+> [Team permissions](/admin/team-permissions) let a team manage the things it owns, such as its schedules, escalation
+> paths and workflows. The permissions on this page cover telemetry sources, connectors, code and documents.
+
+> [accordion] Do agents get access to private incidents?
+>
+> Only if you give an agent that permission, and only when your [AI incident access](/admin/ai-governance) setting
+> allows it.
+
+## Related
+
+> [card] [Access groups and permissions](/admin/user-permissions)
+>
+> Default and custom access groups, and the full permissions reference.
+
+> [card] [Agent permissions](/admin/agent-permissions)
+>
+> What each agent can do by default, and how to add permissions for one workflow or rule.
+
+> [card] [Connectors](/nexus/extensions/connectors#permissions)
+>
+> Who can use a connector's tools, and which tools are turned on.
+
+> [card] [Telemetry access controls](/nexus/telemetry/access-controls)
+>
+> Who can query and manage each telemetry source.
 
 # Incident forms
 Source: https://docs.incident.io/admin/incident-forms
@@ -662,339 +989,4 @@ As a responder progresses through an incident, they will encounter several forms
 
 These forms exist to make sure that responders share the right information at the right time, so that:
 
-* Automations can run correctly (e.g. workflows that invite the right people depending on what service is affected, or rule-based suggestions tailored to certain situations)
-* The wider team is aligned on the core facts of the incident (what product is impacted, how widespread is it, who's leading), and is kept up to date (e.g. via subscriptions)
-* You can analyze patterns in incidents via insights
-
-There's always a balance to find here: ask for too much information too soon and responders will be wasting time filling in forms when they should be fixing the issue. Ask for too little, and you can't build targeted automations or keep your teams up-to-date.
-
-We allow you to configure your incident forms to help get this right, giving you the ability to only ask for the information that you need.
-
-You can access these settings via [Settings → Forms](https://app.incident.io/~/settings/forms).
-
-Here, you can configure:
-
-* The **Declare** form, shown when declaring a new incident
-* The **Accept** form, shown when accepting a triage incident
-* The **Update** form, shown when sharing an update for an incident
-* The **Resolve** form, shown when you resolve an incident
-* The **Escalate** form, shown when you manually escalate from an incident
-
-## Choosing which fields to include
-
-You can now control exactly which fields will show on each form, and see the impact of those changes in real time. For example, you can hide the summary field when declaring an incident unless it’s at least a **Major** severity.
-
-These work ‘in real time’ too, so when you change the severity from Minor to Major, the summary field will appear in your form.
-
-<img alt="Form configuration showing field visibility conditions based on severity" />
-
-## Choosing when to make a field required
-
-Required fields are a blessing and a curse: it’s useful to ensure that a responder fills in a field and doesn’t forget, but having lots of required fields can be very frustrating when you’re trying to fix a problem.
-
-You can now choose when you want a field to be required: for example, you might have a role as **Comms Lead** which is required if the severity is Critical, but not for lower severity incidents.
-
-<img alt="Setting a role as required only for Critical severity incidents" />
-
-As a bonus, if you have a dropdown custom field, you can choose to include a ‘no value’ item in the dropdown. Use this to ensure that a user makes an active choice to input 'no value' instead of just forgetting to fill out the field.
-
-## Configuring forms by incident type
-
-You can configure a bespoke form that’ll only apply to incidents of that particular type. For the Declare form, as soon as the user chooses that particular type, the rest of the form will change to match that specific type's form configuration.
-
-<img alt="Configuring a bespoke declare form for a specific incident type" />
-
-If an incident type is [owned by a team](/incidents/incident-types#team-ownership-and-permissions), overriding or editing its forms is restricted to that team (or anyone with the **Manage incident types** permission granted globally). Org-wide forms that aren't tied to a specific type still require the permission granted globally.
-
-## Default values
-
-To make it even easier to fill out these forms, you can configure default values against each element in the form. That means that you can now:
-
-* Choose a different default severity (instead of the lowest severity)
-* Set a default value for a custom field
-* Make incidents triage by default, instead of live
-
-<img alt="The Edit field modal with Default value set to Triage" />
-
-This also allows you to create templates, so you can make it easier for responders to populate summaries and updates consistently.
-
-<img alt="A summary template with pre-populated text for responders" />
-
-## Your form, your way
-
-You can now help your responders by setting placeholder text, as well as adding dividers and help text blocks. Field descriptions are set on the custom field itself, under **Settings → Custom fields**, so they read the same on every form.
-
-<img alt="Adding placeholder text, dividers, and help text to a form" />
-
-<Tip>
-  Only require what you absolutely must, and prefer requiring at incident close than at incident start. If you require 5 fields when opening an incident, responders will be forced to provide 5 values before they begin responding.
-</Tip>
-
-# Incident timestamps
-Source: https://docs.incident.io/admin/incident-timestamps
-
-Validate timestamp ordering to prevent incorrect durations and confusing timelines
-
-Timestamps are a great way to keep track of key moments within your incidents. Within incident.io we provide several default timestamps for you and allow you to create additional timestamps - both automatic and manually filled.
-
-In the heat of the moment, it can be hard to keep track of exactly when everything happened though, perhaps you made a mistake reading a log or pasted the wrong thing when manually entering them. Suddenly your statistics make no sense, you have a negative duration for your resolution time, or your post-mortem timeline just makes no sense.
-
-Validation can help save you from confusing timelines and incorrect metrics.
-
-## Enable validation on a duration metric
-
-Duration metrics define a relationship between 2 timestamps by having a start and an end. You can use a duration metric to enforce that relationship in your timestamps by turning on validation.
-
-[Navigate to your settings page and the timestamps tab](https://app.incident.io/~/settings/lifecycle?tab=timestamps), create a new metric or select an existing one to edit. Select the timestamps you wish to validate and that they are in the order you want to enforce.
-
-Make sure to tick **Enable validation** and then click save.
-
-<img alt="Creating a duration metric with validation enabled" />
-
-## Validation when editing timestamps
-
-Now that validation is enabled for that duration metric when you go to edit a timestamp in the dashboard and select the wrong date - you will be given a clear warning preventing you from submitting it.
-
-<img alt="A validation warning preventing submission of an out-of-order timestamp" />
-
-## Warning when resolving incidents
-
-You may have also configured your timestamps to be required when marking an incident as resolved. The values you enter here may also result in invalid durations however as we do not want to increase unnecessary friction we warn users - and notify them within the incident channel (see below) to prompt someone to fix it.
-
-<img alt="A validation warning shown when resolving an incident with invalid timestamps" />
-
-## Invalid durations notifications
-
-Some timestamps are automatically updated when an incident changes statuses, i.e. we will set the timestamp "Closed at" when an incident is closed. Depending on how you have configured your timestamps this automatic update may happen more than once (for example reopening and closing again an incident).
-
-This means that over time some of the timestamps you might have manually set might now be invalid and no longer make sense.
-
-We will highlight invalid timestamps in the incident's Properties panel, under **Timestamps and durations**:
-
-<img alt="Invalid timestamps highlighted in the incident Properties panel" />
-
-In addition to this and to help alert you when automatic changes have made a timestamp invalid we will post a message within the incident channel providing a helpful link to edit the duration directly.
-
-<img alt="A Slack message alerting that a timestamp is now invalid with a link to fix it" />
-
-Clicking this link takes you directly to an edit duration timestamps modal. From here you can quickly alter the dates and save.
-
-<img alt="The edit duration timestamps modal for correcting invalid values" />
-
-# Instance name, URL, and icon
-Source: https://docs.incident.io/admin/instance-customization
-
-Change your incident.io instance name, URL, or icon
-
-incident.io allows you to customize various aspects of your instance to align with your organization's branding. This article explains how to modify your instance name, URL, and icon.
-
-## Changing your incident.io instance name
-
-Your incident.io instance name is tied to your Slack workspace name. To change it:
-
-1. Contact incident.io support
-2. Request the instance name change, specifying your desired new instance name
-3. The support team will process your request and update the incident.io instance name
-
-## Modifying your incident.io instance URL
-
-To change your incident.io instance URL (e.g., from app.incident.io/oldname to app.incident.io/newname):
-
-1. Contact incident.io support
-2. Request a URL change, specifying your desired new URL
-3. The support team will process your request and update the URL
-
-## Updating your incident.io instance icon
-
-By default, your instance icon is synced from your Slack workspace. You can also upload a custom icon directly in [**Settings → Organization**](https://app.incident.io/~/settings/organization) — this is available to all customers on both Slack and Microsoft Teams.
-
-To update via Slack:
-
-1. Change your Slack workspace icon following the [official Slack instructions](https://slack.com/intl/en-gb/help/articles/204379773-Upload-a-Slack-icon#free,-pro-and-business+-subscriptions-1)
-2. Wait for the next sync between Slack and incident.io
-3. The new icon will automatically appear in your incident.io instance
-
-<Info>
-  The daily sync between Slack and incident.io may take some time. If you don't see the icon update within 48 hours, contact incident.io support.
-</Info>
-
-# IP allowlists
-Source: https://docs.incident.io/admin/ip-allowlists
-
-Restrict access to your incident.io workspace by IP address
-
-Once enabled, all authenticated requests to your [incident.io](http://incident.io/) workspace must originate from an allowed IP.
-
-This includes:
-
-* Dashboard usage
-* Public API access
-* Mobile app traffic
-
-This *excludes*:
-
-* Public alert ingestion endpoints
-* Public webhook endpoints used by third parties
-
-Requests from IPs outside the configured allowlist will receive a 403 response.
-
-```json theme={null}
-{
-  "type": "resource_forbidden",
-  "status": 403,
-  "request_id": "g329NK8-",
-  "errors": [
-    {
-      "code": "forbidden",
-      "message": "Unauthorized"
-    }
-  ]
-}
-```
-
-## Permissions
-
-In order for a user to manage the IP allowlist, they must have the "Manage security settings" scope. This is configured in [Settings → Permissions](https://app.incident.io/~/settings/permissions), on the **Account-level** tab: open a role, then find **Manage security settings** under **Security & billing**.
-
-<img alt="The Manage security settings permission selected in the Security & billing group" />
-
-Similarly, in order for an API key to manage the IP allowlist, it must have the "Manage security settings" permission.
-
-## Configuring your allowlist
-
-Navigate to [Settings > Security](https://app.incident.io/~/settings/security) and scroll down to "IP allowlists".
-
-Click "Manage" to open the drawer, and enter your selection of IPv4 addresses and/or CIDR IP prefixes.
-
-<img alt="IP allowlist configuration showing named IP addresses and CIDR ranges" />
-
-Your current IP will be pre-filled in the list. Any request to modify an enabled allowlist will be rejected if it does not contain the requestor's IP, to prevent lockout.
-
-<Info>
-  Once enabled, the allowlist will immediately become active. Ensure that your allowlist is complete before enabling it.
-</Info>
-
-To enable the allowlist, enable the toggle and click "Save"
-
-<img alt="The IP allowlist toggle enabled" />
-
-## Disabling the allowlist
-
-Use the same toggle as before to disable your allowlist, and click "Save".
-
-This will allow requests from all IPs to access your [incident.io](http://incident.io/) workspace.
-
-Your list of IPs and CIDRs will remain available for future use.
-
-# Managing seats
-Source: https://docs.incident.io/admin/managing-seats
-
-How to add, remove, and change seats on your incident.io account
-
-Your incident.io plan includes Responder and On-call paid seats, and unlimited Viewer seats. See [Seat types & viewers](/admin/seat-types) for details of each.
-
-## Changing a user's seat type
-
-You can manage seat assignments from [Settings > Users](https://app.incident.io/~/settings/users).
-
-For Responder seats, users who take any of the Responder actions listed at [seat types & viewers](/admin/seat-types) will automatically be upgraded to a Responder seat.
-
-For On-call, we'll ask you to confirm seat assignment for a user when you:
-
-* Add them to a schedule
-* Add them to an escalation path
-
-Users are only removed from a paid Responder or On-call seat if:
-
-## Adding seats
-
-How you add seats depends on your plan.
-
-### Team plan
-
-On the **Team** plan, just assign seats as you need them. We'll bill you prorated on your next invoice (see [Billing methods](/admin/billing#monthly-billing)).
-
-### Pro and Enterprise plans
-
-On the **Pro** and **Enterprise** plans you can always purchase additional On-call and Responder seats by contacting your account manager.
-
-You can also purchase On-call seats self-serve from [Settings > Billing](https://app.incident.io/~/settings/billing). Additional seats will be purchased, provisioned immediately and invoiced on your next invoice.
-
-<Note>
-  * Only users with Admin or Billing permissions can purchase seats.
-  * We will send an invoice for the purchased seats to your billing contact within a few days.
-</Note>
-
-## Removing seats
-
-### Team plan
-
-On the Team plan, you can remove seats at any time.
-
-### Pro and Enterprise plans
-
-On Pro and Enterprise plans, seat counts are set by your contract. To reduce them, speak to your account manager — changes take effect at your next renewal.
-
-# Managing sensitive data
-Source: https://docs.incident.io/admin/managing-sensitive-data
-
-Remove or redact sensitive information from alerts, escalations, incidents, and AI features.
-
-When responding to incidents, sensitive information can end up in places you didn't expect — alert payloads, Slack messages, escalation details, or call transcripts. incident.io gives you tools to prevent sensitive data from entering the platform, erase it when it does, and redact it before it reaches AI models.
-
-## Prevention
-
-The best approach is to stop sensitive data from reaching incident.io in the first place.
-
-* **Use IDs, not raw values.** If your monitoring detects an issue with a customer, send a customer ID (e.g., `customer_12345`) rather than their name, email, or account details. Responders can look up details in your internal systems.
-* **Keep PII out of your logs.** If alerts are triggered from log queries, sensitive data in your logs will end up in your alerts.
-* **Be mindful in Slack and Teams.** It's common for data to be pasted into an incident channel without checking for sensitive fields.
-
-<Tip>
-  You can build a [workflow](/workflows/getting-started) that posts a reminder in new incident channels, prompting responders to avoid sharing sensitive data.
-</Tip>
-
-## Erasing data
-
-If sensitive information has already made its way into incident.io, you can permanently erase it from several places.
-
-<Warning>
-  Erasing data is permanent and cannot be undone. The original content is replaced with a placeholder value.
-</Warning>
-
-By default, only account owners can erase data. You can grant this to other roles by enabling the **Permanently erase data** permission in your [custom RBAC configuration](/admin/user-permissions).
-
-### Alerts
-
-Alerts are the most common way sensitive data enters incident.io, because they're often generated automatically from monitoring tools.
-
-To erase an alert, navigate to the alert in the dashboard and select **Erase data** from the overflow menu. This permanently replaces the alert's title, description, and attributes. Any linked escalation will also have its title and description erased.
-
-If sensitive data keeps arriving from a particular alert source, update the source configuration to strip it out before it reaches incident.io.
-
-### Escalations
-
-To erase an escalation, navigate to it in the dashboard and select **Erase data** from the overflow menu. The title and description are replaced with a placeholder value.
-
-### Incident details
-
-Most incident fields are directly editable, so you can clean up sensitive data without erasing:
-
-* Edit the **name**, **summary**, and any **custom field** values from the incident page
-* Edit any **incident updates** that reference sensitive information
-
-### Messages in Slack and Microsoft Teams
-
-When a message in an incident channel is edited or deleted in Slack or Microsoft Teams, any copy stored by incident.io is updated to reflect the change. So if sensitive data is posted in the channel, editing or deleting it at the source removes it from incident.io too.
-
-### Activity log and timeline
-
-Changes to an incident are recorded in the activity log and timeline. To erase sensitive data from timeline entries:
-
-1. Open the incident and go to the **Post-incident** tab
-2. Click the pencil icon to enter edit mode under **Timeline**
-3. Use **Erase data** in the overflow menu of the relevant entry
-
-## AI data redaction
-
-incident.io has Zero Data Retention agreements with all AI providers (OpenAI, Anthropic, and Google Vertex), meaning they don't store a
+* Automations can run correctly (e.g. workflows that invite the right people depending on what service is affected, 

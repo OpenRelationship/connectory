@@ -10,7 +10,7 @@ return {
   provider = "instantly",
   name = "Instantly",
   base = "https://api.instantly.ai/api",
-  docs = "https://nango.dev/docs/integrations/all/instantly",
+  docs = "https://nango.dev/docs/api-integrations/instantly",
   auth = {
     kind = "key",
     header = "authorization",

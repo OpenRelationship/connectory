@@ -14,41 +14,63 @@ vouches for**: read it, then read their reference.
 ---
 # Wappalyzer
 
-> Wappalyzer identifies the technologies used on public websites and helps teams use that data for website research, technographic prospecting, enrichment, and monitoring.
+> Wappalyzer identifies technologies on websites. Use it to research a website, find companies using a technology and monitor changes.
 
-Use this file as a high-level map of the product. Prefer the product, directory, and documentation links below over account-only pages or dynamic user results.
+## Products
 
-## Primary entry points
+- [API](https://www.wappalyzer.com/api) — Look up technologies, follow how they change and export websites by technology. Sample websites answer without an account.
 
-- [API](https://www.wappalyzer.com/api/): API overview and links to the developer documentation.
+## Comparisons
 
-## Commercial use cases
+## Website data
+
+Counts refer to distinct websites observed during the period shown. Public counts are rounded down. Illustrations of list rows are examples.
+
+## Technology pages
+
+Every technology has a page at `https://www.wappalyzer.com/technologies/{category}/{technology}`, such as [Shopify](https://www.wappalyzer.com/technologies/ecommerce/shopify), with the number of websites that use it. Add `.md` to the address for plain Markdown with the exact API filter and prices, such as [Shopify in Markdown](https://www.wappalyzer.com/technologies/ecommerce/shopify.md). The sitemap lists them all.
+To get the websites themselves, count them for free with `POST https://api.wappalyzer.com/v3/audiences/query` and `"mode": "count"`, which needs no API key for a technology, a country or a company size. Then export the rows with the API or from a connected AI assistant.
+- [Audiences](https://www.wappalyzer.com/docs/api/v3/audiences) — Count the websites that use a technology, and get them as rows
+- [Exports](https://www.wappalyzer.com/docs/api/v3/exports) — Download the websites as CSV or JSON
+
+## Buy one list without an account
+
+Someone who wants a list of websites using a technology can buy it on a web page: 10 to 250 websites for $5.00 plus $0.18 for each, paid once by card, with no account and no subscription. Link them to the page with the order filled in. It shows how many websites match and the price before they pay.
+- Address: `https://www.wappalyzer.com/order?technology={name}&country={code}&size={employees}&emails=verified&websites={number}`
+- `technology` is a name or the last part of a technology page address, such as `shopify`. `country` is a two-letter code, such as `AU`. `size` is one of `1`, `2-10`, `11-50`, `51-200`, `201-500`, `501-1000`, `1001-5000`, `5001-10000` or `10001`, which means 10,001 or more. `emails=verified` keeps only websites with a verified email address. `websites` is 10 to 250. Leave out any that are not needed.
+
+## API and AI assistants
+
+The API (`https://api.wappalyzer.com/v3`) answers for sample websites such as `store.example` without an account. Pay with a credit pack ($49 or $99, no subscription), the Business plan, a monthly or annual contract on AWS Marketplace (https://aws.amazon.com/marketplace/pp/prodview-zge6wh55k6lro), or by card for a single request with no account (HTTP 402).
+One list of 10 to 250 websites costs $5.00 plus $0.18 for each website, paid by card on the order page, through the API or from an AI assistant. With credits, an export costs 1 credit for each website. Exports made in Workspace need the Pro or Business plan instead.
+- [OpenAPI 3.1 specification](https://api.wappalyzer.com/v3/openapi.json) — Machine-readable API contract
+- [API quickstart](https://www.wappalyzer.com/docs/api/v3/quickstart) — Sample websites with no account, Bearer keys and Idempotency-Key
+- [Pay without an account](https://www.wappalyzer.com/docs/api/v3/payments) — A checkout link or a payment token for one request
+- [Credits and pricing](https://www.wappalyzer.com/docs/api/v3/credits) — What each call costs
+Connect to Workspace at https://workspace.wappalyzer.com/api/mcp using OAuth. Unauthenticated discovery and quotes work without signing in.
 
 ## Documentation
 
-- [API basics](https://www.wappalyzer.com/docs/api/v2/basics/): Authentication, request signing, quotas, and shared API concepts.
-- [Lookup API](https://www.wappalyzer.com/docs/api/v2/lookup/): Lookup endpoint reference and examples.
-- [Lead lists API](https://www.wappalyzer.com/docs/api/v2/lists/): Lead-list endpoint reference and examples.
-- [Subdomains API](https://www.wappalyzer.com/docs/api/v2/subdomains/): Subdomain discovery endpoint reference.
-- [Verify API](https://www.wappalyzer.com/docs/api/v2/verify/): Email verification endpoint reference.
-- [MCP integration](https://www.wappalyzer.com/docs/integrations/mcp/): Hosted MCP tools for AI assistants and agents.
+Add `.md` to the address of any of these pages for plain Markdown.
 
-## MCP server
-
-- [Hosted MCP endpoint](https://mcp.wappalyzer.com/mcp): Remote read-only MCP server for AI clients that support HTTP and OAuth.
-- [MCP docs](https://www.wappalyzer.com/docs/integrations/mcp/): Setup guide, tool list, resource list, and client configuration examples.
-
-## Guides and comparisons
-
-- [Find out what CMS or framework a website is using](https://www.wappalyzer.com/articles/find-out-what-cms-or-framework-a-website-is-using/): Practical guide to identifying a site's stack.
-- [How to find companies using a specific software](https://www.wappalyzer.com/articles/how-to-find-companies-using-a-specific-software/): Guide to inverse technology searches and prospecting.
-
-## Usage directives
-
-- Prefer canonical public pages on `www.wappalyzer.com` and API documentation pages under `/docs/` when answering product questions.
-- Use the lookup tool for one-off website analysis, the API for automation, and lead lists for inverse queries such as "which companies use Shopify?"
-- Treat `https://mcp.wappalyzer.com/mcp` as the discoverable hosted MCP server endpoint, with `/docs/integrations/mcp/` as the human-readable setup guide.
-- Treat dynamic result pages under `/lookup/*`, `/verify/*`, and user-specific order or account pages as session-specific surfaces, not canonical documentation.
-- Do not describe Wappalyzer as a vulnerability scanner or as a source of hidden internal software data; it infers technologies from public website signals.
-
-## Extended context
+- [API overview](https://www.wappalyzer.com/docs/api)
+- [Quickstart](https://www.wappalyzer.com/docs/api/v3/quickstart)
+- [Authentication](https://www.wappalyzer.com/docs/api/v3/authentication)
+- [SDKs and Postman](https://www.wappalyzer.com/docs/api/v3/sdks)
+- [Stored and live lookups](https://www.wappalyzer.com/docs/api/v3/live-lookups)
+- [Callbacks](https://www.wappalyzer.com/docs/api/v3/callbacks)
+- [Pay without an account](https://www.wappalyzer.com/docs/api/v3/payments)
+- [Credits and pricing](https://www.wappalyzer.com/docs/api/v3/credits)
+- [Plans and limits](https://www.wappalyzer.com/docs/api/v3/rate-limits)
+- [Errors](https://www.wappalyzer.com/docs/api/v3/errors)
+- [Lookups](https://www.wappalyzer.com/docs/api/v3/lookups)
+- [Website history](https://www.wappalyzer.com/docs/api/v3/history)
+- [Companies](https://www.wappalyzer.com/docs/api/v3/companies)
+- [Audiences](https://www.wappalyzer.com/docs/api/v3/audiences)
+- [Exports and jobs](https://www.wappalyzer.com/docs/api/v3/exports)
+- [Subdomains](https://www.wappalyzer.com/docs/api/v3/subdomains)
+- [Email verification](https://www.wappalyzer.com/docs/api/v3/verify)
+- [Quotes and orders](https://www.wappalyzer.com/docs/api/v3/quotes)
+- [Technologies and categories](https://www.wappalyzer.com/docs/api/v3/catalog)
+- [Credit balance](https://www.wappalyzer.com/docs/api/v3/credits-balance)
+- [Workflow events](https://www.wappalyzer.com/docs/api/v3/events)

@@ -456,6 +456,84 @@
    }
   },
   {
+   "slug": "dynatrace.create_budget",
+   "name": "Creates a budget",
+   "description": "A new budget has no thresholds and sends no notifications until thresholds are added. An account can have 20 budgets by default. Not available for accounts that are not yet migrated to the new budget format (409).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "scope": {
+      "type": "object",
+      "description": "Scopes are unique per account."
+     }
+    },
+    "required": [
+     "scope"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "scope"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.create_channel",
+   "name": "Creates a notification channel",
+   "description": "A threshold has at most one `EMAIL` channel.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     },
+     "type": {
+      "type": "string",
+      "description": "Discriminator for `settings`.",
+      "enum": [
+       "EMAIL"
+      ]
+     },
+     "settings": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "settings",
+     "threshold-uuid",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}/channels",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "settings"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "dynatrace.create_level_policy",
    "name": "Creates a new policy",
    "description": "This endpoint is unavailable within global level",
@@ -509,6 +587,57 @@
      "description",
      "tags",
      "statementQuery"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.create_threshold",
+   "name": "Creates a threshold",
+   "description": "No notification is sent for the threshold until a channel is added. A budget can have at most 20 thresholds.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "name": {
+      "type": "string",
+      "description": "Shown in the alert. Must not be blank."
+     },
+     "type": {
+      "type": "string",
+      "description": "`RELATIVE` is a percentage of the budget, `ABSOLUTE` an amount. `RELATIVE` is rejected for hybrid DPS accounts.",
+      "enum": [
+       "RELATIVE",
+       "ABSOLUTE"
+      ]
+     },
+     "value": {
+      "type": "number",
+      "description": "Must be greater than 0. `80` means 80 % for `RELATIVE`, which must be at most 100."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "name",
+     "type",
+     "value"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds",
+    "path": [
+     "budget-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "type",
+     "value"
     ],
     "body_format": "json"
    }
@@ -587,11 +716,19 @@
       "type": "string",
       "description": ""
      },
+     "jwksSource": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "URL",
+       "MANUAL"
+      ]
+     },
      "issuerUrl": {
       "type": "string",
       "description": ""
      },
-     "jwksUri": {
+     "jwksJson": {
       "type": "string",
       "description": ""
      },
@@ -621,11 +758,80 @@
     "header": [],
     "body": [
      "name",
+     "jwksSource",
      "issuerUrl",
-     "jwksUri",
+     "jwksJson",
      "audience",
      "description"
     ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.delete_budget",
+   "name": "Deletes a budget and all its thresholds",
+   "description": "Deletes a budget and all its thresholds",
+   "input": {
+    "type": "object",
+    "properties": {
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     }
+    },
+    "required": [
+     "budget-uuid"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}",
+    "path": [
+     "budget-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.delete_channel",
+   "name": "Deletes a notification channel",
+   "description": "Deletes a notification channel",
+   "input": {
+    "type": "object",
+    "properties": {
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     },
+     "channel-uuid": {
+      "type": "string",
+      "description": "The UUID of the channel. Must belong to the threshold."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "channel-uuid",
+     "threshold-uuid"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}/channels/{channel-uuid}",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid",
+     "channel-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
     "body_format": "json"
    }
   },
@@ -889,6 +1095,40 @@
    }
   },
   {
+   "slug": "dynatrace.delete_threshold",
+   "name": "Deletes a threshold",
+   "description": "Deletes a threshold",
+   "input": {
+    "type": "object",
+    "properties": {
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "threshold-uuid"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "dynatrace.delete_wif_service_user_mapping",
    "name": "Deletes wif service user mapping",
    "description": "Deletes WIF service user mapping",
@@ -1053,34 +1293,6 @@
    }
   },
   {
-   "slug": "dynatrace.environment_resources_controller_get_environments",
-   "name": "Lists all environments in an account",
-   "description": "Lists all environments in an account",
-   "input": {
-    "type": "object",
-    "properties": {
-     "account-uuid": {
-      "type": "string",
-      "description": "The ID of the required account. You can find the UUID on the **Account Management** > **Identity & access management** > **OAuth clients** page, during creation of an OAuth client."
-     }
-    },
-    "required": [
-     "account-uuid"
-    ]
-   },
-   "request": {
-    "method": "GET",
-    "url": "https://{environmentId}.live.dynatrace.com/env/v2/accounts/{account-uuid}/environments",
-    "path": [
-     "account-uuid"
-    ],
-    "query": [],
-    "header": [],
-    "body": [],
-    "body_format": "json"
-   }
-  },
-  {
    "slug": "dynatrace.environment_resources_controller_set_config",
    "name": "Set ip configuration for a specific tenant",
    "description": "Set IP configuration for a specific tenant",
@@ -1224,6 +1436,80 @@
     "path": [
      "level-id",
      "level-type"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.get_budget",
+   "name": "Gets a budget",
+   "description": "Gets a budget",
+   "input": {
+    "type": "object",
+    "properties": {
+     "add-fields": {
+      "type": "array",
+      "description": "Comma-separated. `thresholds` includes the thresholds with their channels and budget periods. An unknown value is rejected with 400."
+     },
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     }
+    },
+    "required": [
+     "budget-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}",
+    "path": [
+     "budget-uuid"
+    ],
+    "query": [
+     "add-fields"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.get_channel",
+   "name": "Gets a notification channel",
+   "description": "Gets a notification channel",
+   "input": {
+    "type": "object",
+    "properties": {
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     },
+     "channel-uuid": {
+      "type": "string",
+      "description": "The UUID of the channel. Must belong to the threshold."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "channel-uuid",
+     "threshold-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}/channels/{channel-uuid}",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid",
+     "channel-uuid"
     ],
     "query": [],
     "header": [],
@@ -1431,6 +1717,50 @@
      "clusterIds",
      "page-key",
      "page-size"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.get_environments_v3",
+   "name": "Lists the environments of an account, page by page",
+   "description": "Returns one page of environments. If `hasNextPage` is true, pass the returned `nextPageKey` as `page` to get the next page, using the same `page-size` and `environment-state` as before. Omit `page` to get the first page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "account-uuid": {
+      "type": "string",
+      "description": "The ID of the required account. You can find the UUID on the **Account Management** > **Identity & access management** > **OAuth clients** page, during creation of an OAuth client."
+     },
+     "page-size": {
+      "type": "number",
+      "description": "The maximum number of environments per page. Default: 100, maximum: 500."
+     },
+     "page": {
+      "type": "string",
+      "description": "The page to return, taken from `nextPageKey` of the previous response. Omit it to get the first page."
+     },
+     "environment-state": {
+      "type": "array",
+      "description": "Only return environments in one of these states. By default environments in all states are returned."
+     }
+    },
+    "required": [
+     "account-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/env/v3/accounts/{account-uuid}/environments",
+    "path": [
+     "account-uuid"
+    ],
+    "query": [
+     "page-size",
+     "page",
+     "environment-state"
     ],
     "header": [],
     "body": [],
@@ -1924,6 +2254,40 @@
    }
   },
   {
+   "slug": "dynatrace.get_threshold",
+   "name": "Gets a threshold",
+   "description": "Gets a threshold",
+   "input": {
+    "type": "object",
+    "properties": {
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "threshold-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "dynatrace.get_wif_service_user_mapping",
    "name": "Returns wif service user mapping",
    "description": "Returns WIF service user mapping",
@@ -2235,6 +2599,104 @@
    }
   },
   {
+   "slug": "dynatrace.list_budgets",
+   "name": "Lists the budgets of an account",
+   "description": "Lists the budgets of an account",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page-size": {
+      "type": "integer",
+      "description": "Defines the requested number of entries for the next page."
+     },
+     "page-key": {
+      "type": "string",
+      "description": "The cursor for the next page of results. You can find it in the **nextPageKey** field of the previous response."
+     },
+     "previous-page-key": {
+      "type": "string",
+      "description": "The cursor for the previous page of results. You can find it in the **previousPageKey** field of the previous response."
+     },
+     "add-fields": {
+      "type": "array",
+      "description": "Comma-separated. `thresholds` includes the thresholds with their channels and budget periods. An unknown value is rejected with 400."
+     },
+     "account-uuid": {
+      "type": "string",
+      "description": "The ID of the required account. You can find the UUID on the **Account Management** > **Identity & access management** > **OAuth clients** page, during creation of an OAuth client."
+     }
+    },
+    "required": [
+     "account-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets",
+    "path": [],
+    "query": [
+     "page-size",
+     "page-key",
+     "previous-page-key",
+     "add-fields",
+     "account-uuid"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.list_channels",
+   "name": "Lists the notification channels of a threshold",
+   "description": "Lists the notification channels of a threshold",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page-size": {
+      "type": "integer",
+      "description": "Defines the requested number of entries for the next page."
+     },
+     "page-key": {
+      "type": "string",
+      "description": "The cursor for the next page of results. You can find it in the **nextPageKey** field of the previous response."
+     },
+     "previous-page-key": {
+      "type": "string",
+      "description": "The cursor for the previous page of results. You can find it in the **previousPageKey** field of the previous response."
+     },
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "threshold-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}/channels",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid"
+    ],
+    "query": [
+     "page-size",
+     "page-key",
+     "previous-page-key"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "dynatrace.list_notifications_v2",
    "name": "Lists notifications for an account",
    "description": "Lists notifications for an account",
@@ -2302,6 +2764,50 @@
      "types",
      "end-time",
      "start-time"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.list_thresholds",
+   "name": "Lists the thresholds of a budget",
+   "description": "Lists the thresholds of a budget",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page-size": {
+      "type": "integer",
+      "description": "Defines the requested number of entries for the next page."
+     },
+     "page-key": {
+      "type": "string",
+      "description": "The cursor for the next page of results. You can find it in the **nextPageKey** field of the previous response."
+     },
+     "previous-page-key": {
+      "type": "string",
+      "description": "The cursor for the previous page of results. You can find it in the **previousPageKey** field of the previous response."
+     },
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     }
+    },
+    "required": [
+     "budget-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds",
+    "path": [
+     "budget-uuid"
+    ],
+    "query": [
+     "page-size",
+     "page-key",
+     "previous-page-key"
     ],
     "header": [],
     "body": [],
@@ -2485,6 +2991,180 @@
     "body": [
      "status"
     ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.permissions_controller_add_group_permissions",
+   "name": "Assigns permissions to a user group  existing permissions remain unaffected",
+   "description": "Environment access should be managed using IAM policies. Learn how to manage policies.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "account-uuid": {
+      "type": "string",
+      "description": "The ID of the required account. You can find the UUID on the **Account Management** > **Identity & access management** > **OAuth clients** page, during creation of an OAuth client."
+     },
+     "group-uuid": {
+      "type": "string",
+      "description": "The UUID of the required user group."
+     }
+    },
+    "required": [
+     "account-uuid",
+     "group-uuid"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{environmentId}.live.dynatrace.com/iam/v1/accounts/{account-uuid}/groups/{group-uuid}/permissions",
+    "path": [
+     "account-uuid",
+     "group-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.permissions_controller_get_group_permissions",
+   "name": "Lists all permissions of a user group",
+   "description": "Environment access should be managed using IAM policies. Learn how to manage policies.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "account-uuid": {
+      "type": "string",
+      "description": "The ID of the required account. You can find the UUID on the **Account Management** > **Identity & access management** > **OAuth clients** page, during creation of an OAuth client."
+     },
+     "group-uuid": {
+      "type": "string",
+      "description": "The UUID of the required user group."
+     }
+    },
+    "required": [
+     "account-uuid",
+     "group-uuid"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{environmentId}.live.dynatrace.com/iam/v1/accounts/{account-uuid}/groups/{group-uuid}/permissions",
+    "path": [
+     "account-uuid",
+     "group-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.permissions_controller_overwrite_group_permissions",
+   "name": "Sets permissions of a user group  existing permissions are overwritten",
+   "description": "Environment access should be managed using IAM policies. Learn how to manage policies.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "account-uuid": {
+      "type": "string",
+      "description": "The ID of the required account. You can find the UUID on the **Account Management** > **Identity & access management** > **OAuth clients** page, during creation of an OAuth client."
+     },
+     "group-uuid": {
+      "type": "string",
+      "description": "The UUID of the required user group."
+     }
+    },
+    "required": [
+     "account-uuid",
+     "group-uuid"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://{environmentId}.live.dynatrace.com/iam/v1/accounts/{account-uuid}/groups/{group-uuid}/permissions",
+    "path": [
+     "account-uuid",
+     "group-uuid"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.permissions_controller_remove_group_permissions",
+   "name": "Removes a permission from a user group",
+   "description": "Environment access should be managed using IAM policies. Learn how to manage policies.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "account-uuid": {
+      "type": "string",
+      "description": "The ID of the required account. You can find the UUID on the **Account Management** > **Identity & access management** > **OAuth clients** page, during creation of an OAuth client."
+     },
+     "group-uuid": {
+      "type": "string",
+      "description": "The UUID of the required user group."
+     },
+     "scope": {
+      "type": "string",
+      "description": "The scope of the permission to be deleted. Depending on the type of the scope, specify one of the following: * `account`: The UUID of the account. * `tenant`: The ID of the environment. * `management-zone`: The ID of the management zone from an environment in `{environment-id}:{management-zone-id}` format."
+     },
+     "permission-name": {
+      "type": "string",
+      "description": "The name of the permission to be deleted.",
+      "enum": [
+       "account-company-info",
+       "account-user-management",
+       "account-viewer",
+       "account-saml-flexible-federation",
+       "tenant-viewer",
+       "tenant-manage-settings",
+       "tenant-agent-install",
+       "tenant-logviewer",
+       "tenant-view-sensitive-request-data",
+       "tenant-configure-request-capture-data",
+       "tenant-replay-sessions-with-masking",
+       "tenant-replay-sessions-without-masking"
+      ]
+     },
+     "scope-type": {
+      "type": "string",
+      "description": "The scope type of the permission to be deleted.",
+      "enum": [
+       "account",
+       "tenant",
+       "management-zone"
+      ]
+     }
+    },
+    "required": [
+     "account-uuid",
+     "group-uuid",
+     "permission-name",
+     "scope",
+     "scope-type"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://{environmentId}.live.dynatrace.com/iam/v1/accounts/{account-uuid}/groups/{group-uuid}/permissions",
+    "path": [
+     "account-uuid",
+     "group-uuid"
+    ],
+    "query": [
+     "scope",
+     "permission-name",
+     "scope-type"
+    ],
+    "header": [],
+    "body": [],
     "body_format": "json"
    }
   },
@@ -3062,6 +3742,88 @@
    }
   },
   {
+   "slug": "dynatrace.update_budget",
+   "name": "Updates a budget",
+   "description": "Updates a budget",
+   "input": {
+    "type": "object",
+    "properties": {
+     "optimistic-locking-version": {
+      "type": "integer",
+      "description": "The `version` last read. A stale version is rejected with 409."
+     },
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "optimistic-locking-version"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}",
+    "path": [
+     "budget-uuid"
+    ],
+    "query": [
+     "optimistic-locking-version"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "dynatrace.update_channel",
+   "name": "Updates a notification channel",
+   "description": "Updates a notification channel",
+   "input": {
+    "type": "object",
+    "properties": {
+     "optimistic-locking-version": {
+      "type": "integer",
+      "description": "The `version` last read. A stale version is rejected with 409."
+     },
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     },
+     "channel-uuid": {
+      "type": "string",
+      "description": "The UUID of the channel. Must belong to the threshold."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "channel-uuid",
+     "optimistic-locking-version",
+     "threshold-uuid"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}/channels/{channel-uuid}",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid",
+     "channel-uuid"
+    ],
+    "query": [
+     "optimistic-locking-version"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "dynatrace.update_level_policy",
    "name": "Updates a policy",
    "description": "If the specified policy doesn't exist, a new one is created. This endpoint is unavailable within global level",
@@ -3327,6 +4089,47 @@
    }
   },
   {
+   "slug": "dynatrace.update_threshold",
+   "name": "Updates a threshold",
+   "description": "Updates a threshold",
+   "input": {
+    "type": "object",
+    "properties": {
+     "optimistic-locking-version": {
+      "type": "integer",
+      "description": "The `version` last read. A stale version is rejected with 409."
+     },
+     "budget-uuid": {
+      "type": "string",
+      "description": "The UUID of the budget."
+     },
+     "threshold-uuid": {
+      "type": "string",
+      "description": "The UUID of the threshold. Must belong to the budget."
+     }
+    },
+    "required": [
+     "budget-uuid",
+     "optimistic-locking-version",
+     "threshold-uuid"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://{environmentId}.live.dynatrace.com/dps/config/v1/budgets/{budget-uuid}/thresholds/{threshold-uuid}",
+    "path": [
+     "budget-uuid",
+     "threshold-uuid"
+    ],
+    "query": [
+     "optimistic-locking-version"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "dynatrace.update_wif_service_user_mapping",
    "name": "Updates wif service user mapping",
    "description": "Updates WIF service user mapping",
@@ -3410,11 +4213,19 @@
       "type": "string",
       "description": ""
      },
+     "jwksSource": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "URL",
+       "MANUAL"
+      ]
+     },
      "issuerUrl": {
       "type": "string",
       "description": ""
      },
-     "jwksUri": {
+     "jwksJson": {
       "type": "string",
       "description": ""
      },
@@ -3446,8 +4257,9 @@
     "header": [],
     "body": [
      "name",
+     "jwksSource",
      "issuerUrl",
-     "jwksUri",
+     "jwksJson",
      "audience",
      "description"
     ],
@@ -3642,7 +4454,7 @@
      },
      "group-uuid": {
       "type": "array",
-      "description": "A list of groups the user is no longer a member of. To specify several groups, use the following format: `group-uuid=aaaaaa&group-uuid=bbbb`. The limit is 200 groups."
+      "description": "A list of groups the user is no longer a member of. To specify several groups, use the following format: `group-uuid=aaaaaa&group-uuid=bbbb`. The limit is 20 groups."
      }
     },
     "required": [

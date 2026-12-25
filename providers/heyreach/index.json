@@ -4,6 +4,287 @@
  "source": "https://docs.heyreach.io/openapi.json",
  "operations": [
   {
+   "slug": "heyreach.ai_context_create",
+   "name": "Create ai context entry",
+   "description": "Create an entry in the key's workspace. ### Body Parameters - **name** _(string, required)_: at most 128 characters. - **whoAreYou**, **whatYouSell**, **howDifferent** _(string, required)_: at most 500 characters each. - **additionalContext** _(string, optional)_: at most 1,000 characters. - **followUpGoal** _(string, optional)_: at most 300 characters. - **icp** _(object, optional)_: the ideal cu",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "whoAreYou": {
+      "type": "string",
+      "description": ""
+     },
+     "whatYouSell": {
+      "type": "string",
+      "description": ""
+     },
+     "howDifferent": {
+      "type": "string",
+      "description": ""
+     },
+     "icp": {
+      "type": "string",
+      "description": ""
+     },
+     "additionalContext": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "followUpGoal": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     }
+    },
+    "required": [
+     "howDifferent",
+     "name",
+     "whatYouSell",
+     "whoAreYou"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/ai_context/Create",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "name",
+     "whoAreYou",
+     "whatYouSell",
+     "howDifferent",
+     "icp",
+     "additionalContext",
+     "followUpGoal"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.ai_context_delete",
+   "name": "Delete ai context entry",
+   "description": "Delete an entry. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `AI_MESSAGES_NOT_ENABLED`, on every call. Every call is scoped to the API key's workspace. - **404** `AI_CONTEXT_NOT_FOUND`: no entry with this id in the key's workspace. - **409** `AI_CONTEXT_IN_USE`: a campaign uses the entry. Campaigns in every workspace of the account count, not only the key's, so an entry that **GetAiContextEnt",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The context library entry id."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.heyreach.io/api//api/public/ai_context/Delete/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.ai_context_get",
+   "name": "Get ai context entry",
+   "description": "One entry. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `AI_MESSAGES_NOT_ENABLED`, on every call. Every call is scoped to the API key's workspace. - **404** `AI_CONTEXT_NOT_FOUND`: no entry with this id in the key's workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The context library entry id."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/ai_context/Get/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.ai_context_get_all",
+   "name": "Get ai context entries",
+   "description": "Every entry of the workspace, by name. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `AI_MESSAGES_NOT_ENABLED`, on every call. Every call is scoped to the API key's workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/ai_context/GetAll",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.ai_context_get_usage",
+   "name": "Get ai context entry usage",
+   "description": "The key's workspace campaigns that use the entry, with their open review tasks. Campaigns in the account's other workspaces are not listed, though **DeleteAiContextEntry** and **usedInCampaigns** count them. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `AI_MESSAGES_NOT_ENABLED`, on every call. Every call is scoped to the API key's workspace. - **404** `AI_CONTEXT_NOT_FOUND`: no entry with this",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The context library entry id."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/ai_context/GetUsage/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.ai_context_update",
+   "name": "Update ai context entry",
+   "description": "Replace every field of an entry. Campaigns using it write from the new text from now on; **usedInCampaigns** says how many. ### Body Parameters - **name** _(string, required)_: at most 128 characters. - **whoAreYou**, **whatYouSell**, **howDifferent** _(string, required)_: at most 500 characters each. - **additionalContext** _(string, optional)_: at most 1,000 characters. - **followUpGoal** _(stri",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The context library entry id."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "whoAreYou": {
+      "type": "string",
+      "description": ""
+     },
+     "whatYouSell": {
+      "type": "string",
+      "description": ""
+     },
+     "howDifferent": {
+      "type": "string",
+      "description": ""
+     },
+     "icp": {
+      "type": "string",
+      "description": ""
+     },
+     "additionalContext": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     },
+     "followUpGoal": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": ""
+     }
+    },
+    "required": [
+     "howDifferent",
+     "id",
+     "name",
+     "whatYouSell",
+     "whoAreYou"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.heyreach.io/api//api/public/ai_context/Update/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "name",
+     "whoAreYou",
+     "whatYouSell",
+     "howDifferent",
+     "icp",
+     "additionalContext",
+     "followUpGoal"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "heyreach.analytics_get_overall_stats",
    "name": "Get overall stats",
    "description": "## Gets the overall stats for the specified filters. - **Method:** `POST` - **Content-Type:** `application/json` --- ## **Request Body** - **accountIds**: Array of Ids of the LinkedIn senders. If empty - all the senders will be included. - **campaignIds:** Array of the Ids of the campaigns to be included. If empty - all the campaigns will be included. - **startDate:** - **endDate:** { \"accountIds\"",
@@ -619,9 +900,170 @@
    }
   },
   {
+   "slug": "heyreach.campaigns_create_v2",
+   "name": "Create v2",
+   "description": "## Creates a campaign in DRAFT status, with an optional sequence that may include voice notes. The v2 version of **Create**. It takes the same body, except that `sequence` is a **PublicSequenceNodeDtoV2**: a `MESSAGE` node carries `messageVersions` (text and voice versions) instead of `messages`. Use it instead of **Create** whenever the new campaign has a voice step. The node, `MESSAGE` payload a",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "name": {
+      "type": "string",
+      "description": "The campaign name."
+     },
+     "linkedInUserListId": {
+      "type": "integer",
+      "description": "ID of the lead list. Must exist and be of type USER_LIST."
+     },
+     "linkedInAccountIds": {
+      "type": "array",
+      "description": "Sender LinkedIn account IDs. All accounts must exist and be connected."
+     },
+     "excludeContactedFromOtherCampaigns": {
+      "type": "boolean",
+      "description": ""
+     },
+     "excludeHasOtherAccConversations": {
+      "type": "boolean",
+      "description": ""
+     },
+     "excludeContactedFromSenderInOtherCampaign": {
+      "type": "boolean",
+      "description": ""
+     },
+     "excludeListId": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "A separate list of leads to always exclude. Must not equal `linkedInUserListId`."
+     },
+     "excludeFromLeadBlacklist": {
+      "type": "boolean",
+      "description": ""
+     },
+     "excludeFromCompanyBlacklist": {
+      "type": "boolean",
+      "description": ""
+     },
+     "schedule": {
+      "type": "object",
+      "description": "When the campaign runs. See **UpdateSchedule** for every field. If omitted, defaults to Mon-Fri 09:00-17:00 UTC."
+     },
+     "sequence": {
+      "type": "object",
+      "description": "One node of a campaign sequence on the v2 endpoints (**GetCampaignSequenceV2**, **UpdateSequenceV2**, **CreateV2**). Nodes form a tree through `conditionalNode` and `unconditionalNode`. The START node is implicit - the root is your first action node - and every path ends with an `END` node."
+     },
+     "aiContextLibraryEntryId": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The AI context library entry (`/api/public/ai_context`) the campaign's drafts are written from. An entry of another workspace answers 404 `AI_CONTEXT_NOT_FOUND`. Required, together with `aiGoal`, once the campaign's sequence has an AI step: a write that carries AI steps without them answers 400 `SEQUENCE_INVALID`."
+     },
+     "aiGoal": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "What the campaign's AI drafts work towards, for example `Book a 15-minute intro call`. At most 300 characters, else 400 `FIELD_VALUE_INVALID`. Required, together with `aiContextLibraryEntryId`, once the campaign's sequence has an AI step: a write that carries AI steps without them answers 400 `SEQUENCE_INVALID`."
+     },
+     "aiTone": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Tone of every AI draft of the campaign: `Professional`, `Friendly`, `Direct` or `Enthusiastic`. Any case. An empty string clears it."
+     },
+     "aiRules": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Your own instructions for every AI draft of the campaign, in plain language, at most 300 characters. Write each rule as a short sentence of its own, for example `Keep it under 60 words. No emojis. Ask for a 15-minute call.` Drafts leave out links and figures, and are written in English, unless a rule asks otherwise by name (for example `Include our calendar link` or `Write in German`). An empty st"
+     },
+     "aiNoteExample": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "One sample connection note, written the way you would write it, at most 300 characters. Drafts follow its style, length and structure, never its facts. Send one note per field, not several joined together. When neither `aiRules` nor the context entry names a language, drafts use the language of this example. An empty string clears it."
+     },
+     "aiMessageExample": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "One sample LinkedIn message, written the way you would write it, at most 8,000 characters. Drafts follow its style, length and structure, never its facts. Send one message per field, not several joined together. When neither `aiRules` nor the context entry names a language, drafts use the language of this example. An empty string clears it."
+     },
+     "aiReviewOn": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether AI drafts wait for a person's approval before they are sent. Default `true`."
+     },
+     "aiReviewDeadlineDays": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Days a draft waits for approval, 1-30. Default `3`."
+     },
+     "aiAutoSendFallback": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether the step's fallback text is sent automatically when the review deadline passes. When `false`, the draft waits until someone decides. Default `true`."
+     }
+    },
+    "required": [
+     "linkedInAccountIds",
+     "linkedInUserListId",
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/campaign/CreateV2",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "name",
+     "linkedInUserListId",
+     "linkedInAccountIds",
+     "excludeContactedFromOtherCampaigns",
+     "excludeHasOtherAccConversations",
+     "excludeContactedFromSenderInOtherCampaign",
+     "excludeListId",
+     "excludeFromLeadBlacklist",
+     "excludeFromCompanyBlacklist",
+     "schedule",
+     "sequence",
+     "aiContextLibraryEntryId",
+     "aiGoal",
+     "aiTone",
+     "aiRules",
+     "aiNoteExample",
+     "aiMessageExample",
+     "aiReviewOn",
+     "aiReviewDeadlineDays",
+     "aiAutoSendFallback"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "heyreach.campaigns_get_all",
    "name": "Get all",
-   "description": "Get a paginated collection of all campaigns. Get up to 100 campaigns per request.",
+   "description": "Get a paginated collection of all campaigns. Get up to 100 campaigns per request. The AI fields (`aiContextLibraryEntryId`, `aiGoal`, `aiTone`, `aiRules`, `aiNoteExample`, `aiMessageExample`, `aiReviewOn`, `aiReviewDeadlineDays`, `aiAutoSendFallback`) apply to every AI step of the campaign. Each is left out when it is not set; the review settings are left out when the campaign has no AI step. All ",
    "input": {
     "type": "object",
     "properties": {
@@ -679,7 +1121,7 @@
   {
    "slug": "heyreach.campaigns_get_by_id",
    "name": "Get by id",
-   "description": "Get a Campaign by id",
+   "description": "Get a Campaign by id The AI fields (`aiContextLibraryEntryId`, `aiGoal`, `aiTone`, `aiRules`, `aiNoteExample`, `aiMessageExample`, `aiReviewOn`, `aiReviewDeadlineDays`, `aiAutoSendFallback`) apply to every AI step of the campaign. Each is left out when it is not set; the review settings are left out when the campaign has no AI step. All of them are left out when the account does not have AI Messag",
    "input": {
     "type": "object",
     "properties": {
@@ -729,6 +1171,40 @@
    "request": {
     "method": "GET",
     "url": "https://api.heyreach.io/api//api/public/campaign/GetCampaignSequence?campaignId=<long>",
+    "path": [],
+    "query": [
+     "campaignId"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.campaigns_get_campaign_sequence_v2",
+   "name": "Get campaign sequence v2",
+   "description": "## Retrieves the current sequence (workflow) of a campaign with every message version in full - text and voice alike. The v2 version of **GetCampaignSequence**, and the read to use for a campaign with voice notes. A `MESSAGE` node's payload carries `messageVersions`: every version of the step, voice versions included, each with the length and transcript of the recording behind it. The returned obj",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "integer",
+      "description": "The campaign whose sequence to retrieve."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/campaign/GetCampaignSequenceV2?campaignId=<long>",
     "path": [],
     "query": [
      "campaignId"
@@ -899,7 +1375,7 @@
   {
    "slug": "heyreach.campaigns_resume",
    "name": "Resume",
-   "description": "Resumes the specified campaign.",
+   "description": "Resumes the specified campaign. ### Errors - **400** `SENDER_VOICE_MISSING`: the campaign has voice steps and some of its LinkedIn senders have no voice assigned; the message lists their account ids. Assign a voice with **SetSenderVoice** and resume again. The other 400s of this method carry no `errorCode`.",
    "input": {
     "type": "object",
     "properties": {
@@ -1160,6 +1636,102 @@
    }
   },
   {
+   "slug": "heyreach.campaigns_update_sequence_v2",
+   "name": "Update sequence v2",
+   "description": "## Creates or fully replaces the sequence (workflow) of a campaign, voice steps included. The v2 version of **UpdateSequence**, and the write to use for any campaign whose sequence has voice notes. Two things differ from v1: 1. A `MESSAGE` node's payload carries `messageVersions` instead of `messages`, so you can read, write and delete voice versions, not only text. 2. The `messageVersions` list y",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "campaignId": {
+      "type": "integer",
+      "description": "The campaign to update."
+     },
+     "sequence": {
+      "type": "object",
+      "description": "One node of a campaign sequence on the v2 endpoints (**GetCampaignSequenceV2**, **UpdateSequenceV2**, **CreateV2**). Nodes form a tree through `conditionalNode` and `unconditionalNode`. The START node is implicit - the root is your first action node - and every path ends with an `END` node."
+     },
+     "aiTone": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Tone of every AI draft of the campaign: `Professional`, `Friendly`, `Direct` or `Enthusiastic`. Any case. An empty string clears it."
+     },
+     "aiRules": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Your own instructions for every AI draft of the campaign, in plain language, at most 300 characters. Write each rule as a short sentence of its own, for example `Keep it under 60 words. No emojis. Ask for a 15-minute call.` Drafts leave out links and figures, and are written in English, unless a rule asks otherwise by name (for example `Include our calendar link` or `Write in German`). An empty st"
+     },
+     "aiNoteExample": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "One sample connection note, written the way you would write it, at most 300 characters. Drafts follow its style, length and structure, never its facts. Send one note per field, not several joined together. When neither `aiRules` nor the context entry names a language, drafts use the language of this example. An empty string clears it."
+     },
+     "aiMessageExample": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "One sample LinkedIn message, written the way you would write it, at most 8,000 characters. Drafts follow its style, length and structure, never its facts. Send one message per field, not several joined together. When neither `aiRules` nor the context entry names a language, drafts use the language of this example. An empty string clears it."
+     },
+     "aiReviewOn": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether AI drafts wait for a person's approval before they are sent. Default `true`."
+     },
+     "aiReviewDeadlineDays": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Days a draft waits for approval, 1-30. Default `3`."
+     },
+     "aiAutoSendFallback": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether the step's fallback text is sent automatically when the review deadline passes. When `false`, the draft waits until someone decides. Default `true`."
+     }
+    },
+    "required": [
+     "campaignId",
+     "sequence"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/campaign/UpdateSequenceV2",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "campaignId",
+     "sequence",
+     "aiTone",
+     "aiRules",
+     "aiNoteExample",
+     "aiMessageExample",
+     "aiReviewOn",
+     "aiReviewDeadlineDays",
+     "aiAutoSendFallback"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "heyreach.campaigns_update_settings",
    "name": "Update settings",
    "description": "## Updates the general settings of a campaign: name, lead list, and exclusion options. Allowed statuses: DRAFT, SCHEDULED, PAUSED. Returns 400 for any other status (e.g. IN_PROGRESS, FINISHED). If the campaign was SCHEDULED, it reverts to DRAFT. **Important:** this is a full replacement of the settings below - every exclusion field you omit from the body will be reset to its default (`false` for b",
@@ -1197,6 +1769,69 @@
      "excludeListId": {
       "type": "string",
       "description": ""
+     },
+     "aiContextLibraryEntryId": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The AI context library entry (`/api/public/ai_context`) the campaign's drafts are written from. An entry of another workspace answers 404 `AI_CONTEXT_NOT_FOUND`. Optional here, and applied when sent. A campaign whose sequence has AI steps needs it together with `aiGoal`, which **CreateV2** and **UpdateSequenceV2** check: they answer 400 `SEQUENCE_INVALID` without them."
+     },
+     "aiGoal": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "What the campaign's AI drafts work towards, for example `Book a 15-minute intro call`. At most 300 characters, else 400 `FIELD_VALUE_INVALID`. Optional here, and applied when sent. A campaign whose sequence has AI steps needs it together with `aiContextLibraryEntryId`, which **CreateV2** and **UpdateSequenceV2** check: they answer 400 `SEQUENCE_INVALID` without them."
+     },
+     "aiTone": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Tone of every AI draft of the campaign: `Professional`, `Friendly`, `Direct` or `Enthusiastic`. Any case. An empty string clears it."
+     },
+     "aiRules": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Your own instructions for every AI draft of the campaign, in plain language, at most 300 characters. Write each rule as a short sentence of its own, for example `Keep it under 60 words. No emojis. Ask for a 15-minute call.` Drafts leave out links and figures, and are written in English, unless a rule asks otherwise by name (for example `Include our calendar link` or `Write in German`). An empty st"
+     },
+     "aiNoteExample": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "One sample connection note, written the way you would write it, at most 300 characters. Drafts follow its style, length and structure, never its facts. Send one note per field, not several joined together. When neither `aiRules` nor the context entry names a language, drafts use the language of this example. An empty string clears it."
+     },
+     "aiMessageExample": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "One sample LinkedIn message, written the way you would write it, at most 8,000 characters. Drafts follow its style, length and structure, never its facts. Send one message per field, not several joined together. When neither `aiRules` nor the context entry names a language, drafts use the language of this example. An empty string clears it."
+     },
+     "aiReviewOn": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether AI drafts wait for a person's approval before they are sent. Default `true`."
+     },
+     "aiReviewDeadlineDays": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Days a draft waits for approval, 1-30. Default `3`."
+     },
+     "aiAutoSendFallback": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether the step's fallback text is sent automatically when the review deadline passes. When `false`, the draft waits until someone decides. Default `true`."
      }
     },
     "required": [
@@ -1223,7 +1858,16 @@
      "excludeContactedFromOtherCampaigns",
      "excludeHasOtherAccConversations",
      "excludeContactedFromSenderInOtherCampaign",
-     "excludeListId"
+     "excludeListId",
+     "aiContextLibraryEntryId",
+     "aiGoal",
+     "aiTone",
+     "aiRules",
+     "aiNoteExample",
+     "aiMessageExample",
+     "aiReviewOn",
+     "aiReviewDeadlineDays",
+     "aiAutoSendFallback"
     ],
     "body_format": "json"
    }
@@ -1298,6 +1942,330 @@
      "profileUrl",
      "leadMemberId"
     ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.find_leads_get_filter_options",
+   "name": "Get filter options",
+   "description": "The values the `seniorities`, `industries` and `companySizes` filters of **SearchLeads** and **SaveLeads** accept. Use these exact values; any other value matches nothing. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `FIND_LEADS_NOT_ENABLED`. - **502** `FIND_LEADS_SEARCH_UNAVAILABLE`: the HeyReach leads database can't be reached right now. Retry in a minute.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/find_leads/GetFilterOptions",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.find_leads_get_import",
+   "name": "Get import",
+   "description": "The latest Find leads import into a lead list: whether it is still running, how many leads it has added, and what it cost. Poll it after **SaveLeads** until `status` is `SUCCEEDED`, `FAILED` or `STOPPED`; once a minute is plenty. An import that can't reach the HeyReach leads database keeps retrying for about an hour before it fails, so `IN_PROGRESS` can last a while. A failed or stopped import kee",
+   "input": {
+    "type": "object",
+    "properties": {
+     "listId": {
+      "type": "integer",
+      "description": "The lead list whose import to read."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/find_leads/GetImport",
+    "path": [],
+    "query": [
+     "listId"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.find_leads_get_limits",
+   "name": "Get limits",
+   "description": "The account's Find leads pool this month, shared by all its workspaces, and what leads above it cost. Check it before **SaveLeads**. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `FIND_LEADS_NOT_ENABLED`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/find_leads/GetLimits",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.find_leads_save_leads",
+   "name": "Save leads",
+   "description": "Start importing the first `leadCount` people matching the filters into a lead list. Answers at once; the import runs in the background and the leads arrive in the list over the next minutes. Follow the import with **GetImport**. Give `listId` (a lead list in this workspace) or `newListName`, not both. A list takes one import at a time: it refuses another save until its import finishes or is stoppe",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "filters": {
+      "type": "object",
+      "description": "Search filters. Set at least one. Blank values are ignored. Each list filter takes up to 100 values (`pastCompanies` up to 1,000), each value up to 500 characters."
+     },
+     "leadCount": {
+      "type": "integer",
+      "description": "How many matching people to save, from 1 to the plan's maximum per import (`maxPerImport` in **GetLimits**). Lowered only to the number of people who match."
+     },
+     "listId": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "An existing lead list in this workspace to add the leads to. Set either `listId` or `newListName`."
+     },
+     "newListName": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The name of a new lead list to create for the leads. Set either `listId` or `newListName`."
+     },
+     "excludeAlreadyImported": {
+      "type": "boolean",
+      "description": "Skip people this workspace already saved through Find leads, as **SearchLeads** leaves them out with the same flag. People already in the list are always skipped."
+     },
+     "selectedIds": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "The **SearchLeads** record ids of the people to save, up to the maximum per import (`maxPerImport` in **GetLimits**), from pages this workspace loaded for the same filters in the last 24 hours. Leave it out to save the first matches."
+     }
+    },
+    "required": [
+     "filters",
+     "leadCount"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/find_leads/SaveLeads",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "filters",
+     "leadCount",
+     "listId",
+     "newListName",
+     "excludeAlreadyImported",
+     "selectedIds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.find_leads_search_leads",
+   "name": "Search leads",
+   "description": "Search the HeyReach leads database, 25 people at a time. Without `cursor` it answers how many people match the filters and the first 25 of them. Free: searching does not use the lead pool, so refine the filters until the preview looks right, then save with the same filters in **SaveLeads**. For the next 25, send `nextCursor` back as `cursor` with the same filters. A cursor belongs to the filters i",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "The `nextCursor` of the previous page. Send it only with the filters it was returned for. Leave it out for the first page."
+     },
+     "excludeAlreadyImported": {
+      "type": "boolean",
+      "description": "Leave out people this workspace already saved through Find leads, from the count and the pages. Later pages follow the first page's choice, carried in the cursor."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "jobTitles": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Job titles to match, as `jobTitleMatch` says."
+     },
+     "jobTitleMatch": {
+      "type": "string",
+      "description": "How `jobTitles` match: `EXACT` matches the exact phrase, `CONTAINS` matches titles that contain it.",
+      "enum": [
+       "EXACT",
+       "CONTAINS"
+      ]
+     },
+     "seniorities": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Seniority levels. Only values from **GetFilterOptions**; any other value matches nothing."
+     },
+     "monthsInRoleMin": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Minimum months in the current role, 0 to 1200."
+     },
+     "monthsInRoleMax": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Maximum months in the current role, 0 to 1200, and no lower than `monthsInRoleMin`."
+     },
+     "countries": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Country names."
+     },
+     "statesOrProvinces": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "State or province names."
+     },
+     "cities": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "City names."
+     },
+     "industries": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Company industries. Only values from **GetFilterOptions**; any other value matches nothing."
+     },
+     "companySizes": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Company size bands. Only values from **GetFilterOptions**; any other value matches nothing."
+     },
+     "personName": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A person's name."
+     },
+     "pastCompanies": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Names of companies the person worked at before."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/find_leads/SearchLeads",
+    "path": [],
+    "query": [
+     "cursor",
+     "excludeAlreadyImported"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "jobTitles",
+     "jobTitleMatch",
+     "seniorities",
+     "monthsInRoleMin",
+     "monthsInRoleMax",
+     "countries",
+     "statesOrProvinces",
+     "cities",
+     "industries",
+     "companySizes",
+     "personName",
+     "pastCompanies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.find_leads_stop_import",
+   "name": "Stop import",
+   "description": "Stop the running import into a lead list. A stopped import can't be resumed. Leads already added stay in the list and only they use the lead pool; credits for extra leads not saved are refunded at once. The list then accepts another save. An import that already finished or was stopped is left as it is. No body. Answers the list's latest import: `importId`, `status` (`STOPPED` once stopped), `saved",
+   "input": {
+    "type": "object",
+    "properties": {
+     "listId": {
+      "type": "integer",
+      "description": "The lead list whose import to stop."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/find_leads/StopImport",
+    "path": [],
+    "query": [
+     "listId"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
     "body_format": "json"
    }
   },
@@ -1441,6 +2409,52 @@
      "to",
      "filters"
     ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.inbox_get_voice_message_audio",
+   "name": "Get voice message audio",
+   "description": "Download the audio of a voice message. Take the ids from **GetChatroom**: the conversation's `linkedInAccountId` as `accountId`, its `id` as `conversationId`, and the `messageId` of a message whose `type` is `voice_note`. The response body is the audio file itself, not JSON, sent with its stored content type - typically `audio/mp4`. ### Errors - **403** `You do not have an active subscription. Ple",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountId": {
+      "type": "integer",
+      "description": "The LinkedIn account (sender) the conversation belongs to."
+     },
+     "conversationId": {
+      "type": "string",
+      "description": "The conversation id."
+     },
+     "messageId": {
+      "type": "string",
+      "description": "The `messageId` of the voice message."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "accountId",
+     "conversationId",
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/inbox/GetVoiceMessageAudio/{accountId}/{conversationId}/{messageId}",
+    "path": [
+     "accountId",
+     "conversationId",
+     "messageId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
     "body_format": "json"
    }
   },
@@ -3000,6 +4014,291 @@
    }
   },
   {
+   "slug": "heyreach.message_tasks_approve",
+   "name": "Approve message task",
+   "description": "Approve the task's draft. The campaign sends it on the lead's next campaign pass. Approving is final. If the lead is stopped, removed from the campaign or moves past the step before the send, nothing is sent and the task becomes `Obsolete`. A draft whose **reviewFlags** include `customer_text_pattern` or `injection_suspected` can only be approved in the HeyReach web app. You can still choose its f",
+   "input": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "integer",
+      "description": "The review task id."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "taskId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/message_tasks/Approve/{taskId}",
+    "path": [
+     "taskId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.message_tasks_bulk_approve",
+   "name": "Bulk approve message tasks",
+   "description": "Approve up to 100 tasks. Every id is checked first: an id outside the key's workspace, a flagged draft or too few credits refuses the whole batch, and nothing is approved. Then the tasks are approved one by one, in the order sent. If a task stops being open during the batch (someone decided it, or it expired), the batch stops there with 409 `AI_DRAFT_NOT_AWAITING_REVIEW`. **stoppedAtTaskId** names",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "taskIds": {
+      "type": "array",
+      "description": "At most 100. A repeated id counts once."
+     }
+    },
+    "required": [
+     "taskIds"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/message_tasks/BulkApprove",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "taskIds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.message_tasks_bulk_use_fallback",
+   "name": "Bulk use message task fallback",
+   "description": "Send the fallback text for up to 100 tasks. Every id is checked first: an id outside the key's workspace refuses the whole batch, and nothing is changed. Then the fallback is chosen for the tasks one by one, in the order sent. A fallback charges no AI credits. If a task stops being open during the batch (someone decided it, or it expired), the batch stops there with 409 `AI_DRAFT_NOT_AWAITING_REVI",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "taskIds": {
+      "type": "array",
+      "description": "At most 100. A repeated id counts once."
+     },
+     "confirmed": {
+      "type": "boolean",
+      "description": "Must be `true`."
+     },
+     "reasonCode": {
+      "type": "string",
+      "description": "Optional, for every task. `wrong_facts`, `too_salesy`, `too_generic`, `wrong_tone`, `off_goal` or `too_long`."
+     }
+    },
+    "required": [
+     "confirmed",
+     "taskIds"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/message_tasks/BulkUseFallback",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "taskIds",
+     "confirmed",
+     "reasonCode"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.message_tasks_counts",
+   "name": "Get message task counts",
+   "description": "How many review tasks of the workspace are open: all of them (**open**), the connection request notes (**openConnectionNotes**) and the messages (**openMessages**). Every call is scoped to the API key's workspace. ### Errors - **401** (missing or invalid API key) and **429** (too many requests): see the [overview](/hey-reach-api/message-tasks). - **403** `NO_ACTIVE_SUBSCRIPTION`: the account has n",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/message_tasks/Counts",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.message_tasks_get",
+   "name": "Get message task",
+   "description": "One review task with its draft and fallback text: the List fields plus **draftText**, **fallbackText** and **reviewDeadlineUtc**. Every call is scoped to the API key's workspace. ### Errors - **401** (missing or invalid API key) and **429** (too many requests): see the [overview](/hey-reach-api/message-tasks). - **403** `NO_ACTIVE_SUBSCRIPTION`: the account has no active subscription. - **403** `A",
+   "input": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "integer",
+      "description": "The review task id."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "taskId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/message_tasks/Get/{taskId}",
+    "path": [
+     "taskId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.message_tasks_list",
+   "name": "List message tasks",
+   "description": "List the workspace's review tasks, soonest due first; tasks without a due time come last. Each item carries ids, state and times only: no lead or sender details. **GetMessageTask** returns the draft and fallback text. Every call is scoped to the API key's workspace. ### Query Parameters - **campaignId** _(long, optional)_: only the tasks of this campaign. - **linkedInAccountId** _(int, optional)_:",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "integer",
+      "description": "Only the tasks of this campaign."
+     },
+     "linkedInAccountId": {
+      "type": "integer",
+      "description": "Only the tasks of this sender."
+     },
+     "kind": {
+      "type": "string",
+      "description": "Only the tasks of this kind. AiMessageReview is the only kind.",
+      "enum": [
+       "AiMessageReview"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "`Open` (default), `Done`, `Expired` or `Obsolete`.",
+      "enum": [
+       "Open",
+       "Done",
+       "Expired",
+       "Obsolete"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": "Zero-based page; default 0."
+     },
+     "size": {
+      "type": "integer",
+      "description": "Page size, 1 to 100; default 20."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/message_tasks/List",
+    "path": [],
+    "query": [
+     "campaignId",
+     "linkedInAccountId",
+     "kind",
+     "status",
+     "page",
+     "size"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.message_tasks_use_fallback",
+   "name": "Use message task fallback",
+   "description": "Send the step's fallback text instead of the draft. The campaign sends it on the lead's next campaign pass. A fallback charges no AI credits. Choosing the fallback is final. If the lead is stopped, removed from the campaign or moves past the step before the send, nothing is sent and the task becomes `Obsolete`. You can choose the fallback for a draft flagged `customer_text_pattern` or `injection_s",
+   "input": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "integer",
+      "description": "The review task id."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "confirmed": {
+      "type": "boolean",
+      "description": "Must be `true`."
+     },
+     "reasonCode": {
+      "type": "string",
+      "description": "Optional. `wrong_facts`, `too_salesy`, `too_generic`, `wrong_tone`, `off_goal` or `too_long`."
+     }
+    },
+    "required": [
+     "confirmed",
+     "taskId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/message_tasks/UseFallback/{taskId}",
+    "path": [
+     "taskId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "confirmed",
+     "reasonCode"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
    "slug": "heyreach.my_network_get_my_network_for_sender",
    "name": "Get my network for sender",
    "description": "# GetMyNetworkForSender **Endpoint** `POST /`api/public/MyNetwork/GetMyNetworkForSender **Description** Gets paginated list of the network for the specified sender --- ## Request Body Example ``` json { \"pageNumber\": 0, \"pageSize\": 100, \"senderId\": 1234 } ``` StartFragment ## Request Parameters - **`senderId`** (number): The id of the sender account for which to retrieve the network",
@@ -3087,6 +4386,563 @@
      "senderAccountId",
      "leadProfileUrl",
      "leadLinkedInId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_bulk_commit",
+   "name": "Bulk commit",
+   "description": "Assign voices to many senders in one call. All or nothing: one invalid entry rejects the whole batch. Each entry takes exactly one of `predefinedVoiceId`, `customVoiceId` or `elevenLabsVoiceId`, under the same rules as **SetSenderVoice**. ### Errors - **400** `VOICE_ASSIGNMENTS_MISSING`, `VOICE_SELECTION_INVALID`, `VOICE_ASSIGNMENTS_DUPLICATE_ACCOUNT`, `LINKEDIN_ACCOUNT_NOT_FOUND`, `CUSTOM_VOICE_U",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "assignments": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "assignments"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/voice/BulkCommit",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "assignments"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_create_custom_voice",
+   "name": "Create custom voice",
+   "description": "Clone a custom voice from a recorded or uploaded audio sample of **15\u201330 seconds**, sent as a multipart `file` part whose own `Content-Type` is the audio's MIME type (`audio/mpeg`, `audio/mp3`, `audio/wav`, `audio/x-wav`, `audio/mp4`, `audio/m4a`, `audio/x-m4a`, `audio/ogg`, `audio/webm`, `audio/aac` or `audio/flac`). The file may be at most 25 MiB; a request body over 26 MiB is refused with a bar",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "file": {
+      "type": "string",
+      "description": "The audio sample, 15\u201330 seconds, at most 25 MiB. The part's own `Content-Type` must be the audio's MIME type."
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "gender": {
+      "type": "string",
+      "description": "Defaults to MALE.",
+      "enum": [
+       "MALE",
+       "FEMALE"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "description": "Defaults to RECORDED.",
+      "enum": [
+       "RECORDED",
+       "UPLOADED"
+      ]
+     },
+     "ignoreSoftWarnings": {
+      "type": "boolean",
+      "description": "Set to true to clone despite the soft warnings a previous call returned for the same audio."
+     },
+     "clientRequestId": {
+      "type": "string",
+      "description": "One GUID per recording, reused for the re-submit and for any retry."
+     },
+     "consentConfirmed": {
+      "type": "boolean",
+      "description": "Optional; not required through the API."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/voice/CreateCustomVoice",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "file",
+     "name",
+     "gender",
+     "source",
+     "ignoreSoftWarnings",
+     "clientRequestId",
+     "consentConfirmed"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_delete_custom_voice",
+   "name": "Delete custom voice",
+   "description": "Delete one of the workspace's cloned voices and unassign it from every sender using it. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `VOICE_NOTES_NOT_ENABLED`. - **404** `CUSTOM_VOICE_NOT_FOUND`: the voice does not exist in the workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.heyreach.io/api//api/public/voice/DeleteCustomVoice/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_get_eleven_labs_connection",
+   "name": "Get eleven labs connection",
+   "description": "The workspace's ElevenLabs connection: its status, the last four characters of the key, when the library was last synced and how many imported voices it offers. Read-only: a key is connected in the app, and the key itself is never returned. Answers `200` with `isConnected` false when no key is connected, and also works while ElevenLabs voices are not enabled for the workspace. ### Errors - **403**",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/voice/GetElevenLabsConnection",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_get_eleven_labs_voices",
+   "name": "Get eleven labs voices",
+   "description": "The workspace's imported ElevenLabs library, ordered by name. Reads what the last import, the daily library sync or **RefreshElevenLabsLibrary** stored; ElevenLabs is not called. The daily sync runs while a sender in the workspace uses an ElevenLabs voice. Assign a voice with **SetSenderVoice** by its `voiceId` (as `customVoiceId`) or its `elevenLabsVoiceId`. A voice with an `availableUntil` date ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "search": {
+      "type": "string",
+      "description": "Case-insensitive match on the voice name."
+     },
+     "offset": {
+      "type": "integer",
+      "description": "How many voices to skip. 0 or more; defaults to 0."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many voices to return, 1 to 500; defaults to 100."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/voice/GetElevenLabsVoices",
+    "path": [],
+    "query": [
+     "search",
+     "offset",
+     "limit"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_get_sender_voice",
+   "name": "Get sender voice",
+   "description": "Get the voice assigned to a sender (LinkedIn account). ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `VOICE_NOTES_NOT_ENABLED`. - **404** `LINKEDIN_ACCOUNT_NOT_FOUND`: the account is not in the workspace (checked first, for an unknown and another workspace's account alike). `SENDER_VOICE_NOT_ASSIGNED`: the account has no voice assigned.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountId": {
+      "type": "integer",
+      "description": ""
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "accountId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/voice/GetSenderVoice/{accountId}",
+    "path": [
+     "accountId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_get_static_clip",
+   "name": "Get static clip",
+   "description": "Read back a static voice clip by the `clipId` **UploadStaticClip** returned: its duration, its transcript and why a transcript is absent. Metadata only; the audio is not available through the API. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `VOICE_NOTES_NOT_ENABLED`. - **404** `STATIC_CLIP_NOT_FOUND`: no clip with this id in the workspace (an unknown id and another workspace's clip alike).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "clipId": {
+      "type": "integer",
+      "description": ""
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "clipId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/voice/GetStaticClip/{clipId}",
+    "path": [
+     "clipId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_get_static_clips",
+   "name": "Get static clips",
+   "description": "List the workspace's uploaded static voice clips, newest first, so you can pick a `clipId` for a `STATIC` voice step without uploading one. Each item has the shape **GetStaticClip** returns; metadata only, never audio. ### Errors - **400** `PAGING_OUT_OF_RANGE`: `offset` is negative or `limit` is outside 1\u2013100. - **403** `NO_ACTIVE_SUBSCRIPTION` or `VOICE_NOTES_NOT_ENABLED`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "offset": {
+      "type": "integer",
+      "description": "How many clips to skip, newest first. 0 or more; defaults to 0."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many clips to return, 1 to 100; defaults to 50."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/voice/GetStaticClips",
+    "path": [],
+    "query": [
+     "offset",
+     "limit"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_get_voice_usage",
+   "name": "Get voice usage",
+   "description": "Where a voice is in use: the LinkedIn accounts it is assigned to and whether any of them is in a running campaign. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `VOICE_NOTES_NOT_ENABLED`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": ""
+     },
+     "kind": {
+      "type": "string",
+      "description": "The voice's kind; defaults to CUSTOM.",
+      "enum": [
+       "PREDEFINED",
+       "CUSTOM"
+      ]
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/voice/GetVoiceUsage/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "kind"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_get_voices",
+   "name": "Get voices",
+   "description": "Get the workspace's voice library: every active predefined voice plus the workspace's own cloned voices, each with the LinkedIn accounts it is assigned to. An ElevenLabs voice is listed here only while a sender uses it; the whole imported ElevenLabs library is **GetElevenLabsVoices**. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `VOICE_NOTES_NOT_ENABLED`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "gender": {
+      "type": "string",
+      "description": "Optional gender filter.",
+      "enum": [
+       "MALE",
+       "FEMALE"
+      ]
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.heyreach.io/api//api/public/voice/GetVoices",
+    "path": [],
+    "query": [
+     "gender"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_refresh_eleven_labs_library",
+   "name": "Refresh eleven labs library",
+   "description": "Re-sync the imported library with the workspace's ElevenLabs account: voices new in ElevenLabs are added, changed ones updated (including a new `availableUntil` date), removed ones dropped (an assigned one is kept and marked unavailable) and returned ones restored. No body. Answers the connection, in the shape **GetElevenLabsConnection** returns, and what the sync did. ### Errors - **403** `NO_ACT",
+   "input": {
+    "type": "object",
+    "properties": {
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/voice/RefreshElevenLabsLibrary",
+    "path": [],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_remove_sender_voice",
+   "name": "Remove sender voice",
+   "description": "Unassign the sender's voice. Succeeds when the sender has no voice. ### Errors - **403** `NO_ACTIVE_SUBSCRIPTION` or `VOICE_NOTES_NOT_ENABLED`. - **404** `LINKEDIN_ACCOUNT_NOT_FOUND`: the account is not in the workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountId": {
+      "type": "integer",
+      "description": ""
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     }
+    },
+    "required": [
+     "accountId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.heyreach.io/api//api/public/voice/RemoveSenderVoice/{accountId}",
+    "path": [
+     "accountId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_set_sender_voice",
+   "name": "Set sender voice",
+   "description": "Assign a voice to a sender (LinkedIn account). Provide exactly one of `predefinedVoiceId`, `customVoiceId` or `elevenLabsVoiceId`. An ElevenLabs voice is assigned by its `voiceId` from **GetElevenLabsVoices** as `customVoiceId`, or by its ElevenLabs id as `elevenLabsVoiceId`, which is looked up in the workspace's imported library; ElevenLabs itself is not called. A voice with an `availableUntil` d",
+   "input": {
+    "type": "object",
+    "properties": {
+     "accountId": {
+      "type": "integer",
+      "description": ""
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "predefinedVoiceId": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": ""
+     },
+     "customVoiceId": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "A cloned voice, or an imported ElevenLabs voice (`voiceId` from GetElevenLabsVoices)."
+     },
+     "elevenLabsVoiceId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "An ElevenLabs voice id that is in the workspace's imported library."
+     }
+    },
+    "required": [
+     "accountId"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.heyreach.io/api//api/public/voice/SetSenderVoice/{accountId}",
+    "path": [
+     "accountId"
+    ],
+    "query": [],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "predefinedVoiceId",
+     "customVoiceId",
+     "elevenLabsVoiceId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "heyreach.voice_upload_static_clip",
+   "name": "Upload static clip",
+   "description": "Upload a static voice clip (your own recording, sent as is) for a `STATIC` voice step, as a multipart `file` part whose own `Content-Type` is the audio's MIME type. The clip may be at most **50 seconds** long and 25 MiB large. Returns the `clipId` to use in the sequence step, the measured duration and a best-effort transcript. Never clones a voice. The optional `name` part is not stored yet; ident",
+   "input": {
+    "type": "object",
+    "properties": {
+     "ignoreSoftWarnings": {
+      "type": "boolean",
+      "description": "Set to true to store the clip despite the warnings a previous call returned for the same audio. Defaults to false."
+     },
+     "X-API-KEY": {
+      "type": "string",
+      "description": "API key header using this scheme. Example: \"X-API-KEY: {API_KEY}\""
+     },
+     "file": {
+      "type": "string",
+      "description": "The clip, at most 50 seconds and 25 MiB. The part's own `Content-Type` must be the audio's MIME type."
+     },
+     "name": {
+      "type": "string",
+      "description": "Not stored yet."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.heyreach.io/api//api/public/voice/UploadStaticClip",
+    "path": [],
+    "query": [
+     "ignoreSoftWarnings"
+    ],
+    "header": [
+     "X-API-KEY"
+    ],
+    "body": [
+     "file",
+     "name"
     ],
     "body_format": "json"
    }

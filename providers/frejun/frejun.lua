@@ -1,0 +1,68 @@
+-- FreJun — every call this API accepts, as data.
+--
+-- GENERATED from https://api.frejun.ai/openapi.json
+-- Published on the vendor's own documentation site (https://api.frejun.ai).
+-- 41 operations · do not edit
+--
+-- The credential is never in here. `auth.env` names an environment variable; the value
+-- stays in the environment, which is what makes this file safe to publish.
+return {
+  provider = "frejun",
+  name = "FreJun",
+  base = "https://api.frejun.ai",
+  docs = "https://nango.dev/docs/api-integrations/frejun",
+  auth = {
+    kind = "key",
+    header = "x-api-key",
+    format = "{token}",
+    env = "FREJUN_API_KEY",
+    user_env = nil,
+    pass_env = nil,
+    param = nil,
+  },
+  config = {},
+  headers = {},
+  operations = {
+    ["frejun.assign_virtual_numbers"] = { method = "POST", url = "https://api.frejun.ai/api/v1/virtual-numbers/assign", query = {"search", "location", "voice_app", "sip_trunk"}, body = {"vn_ids", "apply_to_all", "voice_app_id", "sip_trunk_id"} },
+    ["frejun.create_ip_acl"] = { method = "POST", url = "https://api.frejun.ai/api/v1/sip/ip-acls", body = {"name", "addresses"} },
+    ["frejun.create_secret"] = { method = "POST", url = "https://api.frejun.ai/api/v1/secrets", body = {"name"} },
+    ["frejun.create_sip_trunk"] = { method = "POST", url = "https://api.frejun.ai/api/v1/sip/trunks", body = {"name", "domain_name", "channel_limit", "recording", "secure", "transport", "webhook_url", "authentication_type", "auth_credential", "auth_addresses", "ip_acl_id", "inbound_route", "secret_id", "webhook_api_version"} },
+    ["frejun.create_voice_app"] = { method = "POST", url = "https://api.frejun.ai/api/v1/voice/apps", body = {"name", "flow_url", "webhook_url", "fallback_url", "vn_ids", "secret_id", "webhook_api_version", "channel_limit"} },
+    ["frejun.delete_ip_acl"] = { method = "DELETE", url = "https://api.frejun.ai/api/v1/sip/ip-acls/{ip_acl_id}", path = {"ip_acl_id"} },
+    ["frejun.delete_secret"] = { method = "DELETE", url = "https://api.frejun.ai/api/v1/secrets/{secret_id}", path = {"secret_id"} },
+    ["frejun.delete_sip_trunk"] = { method = "DELETE", url = "https://api.frejun.ai/api/v1/sip/trunks/{trunk_id}", path = {"trunk_id"} },
+    ["frejun.delete_voice_app"] = { method = "DELETE", url = "https://api.frejun.ai/api/v1/voice/apps/{voice_app_id}", path = {"voice_app_id"} },
+    ["frejun.get_recording_download_url"] = { method = "GET", url = "https://api.frejun.ai/api/v1/recordings", query = {"recording_id", "expires_in"} },
+    ["frejun.hangup_call"] = { method = "POST", url = "https://api.frejun.ai/api/v1/voice/calls/{call_id}/hangup", path = {"call_id"}, body = {"leg_id", "reason"} },
+    ["frejun.initiate_call"] = { method = "POST", url = "https://api.frejun.ai/api/v1/voice/calls/initiate", header = {"Idempotency-Key"}, body = {"from_number", "to_number", "flow_url", "status_callback_url", "record"} },
+    ["frejun.list_call_legs"] = { method = "GET", url = "https://api.frejun.ai/api/v1/voice/calls/{call_id}/legs", path = {"call_id"} },
+    ["frejun.list_ip_acls"] = { method = "GET", url = "https://api.frejun.ai/api/v1/sip/ip-acls", query = {"limit", "search", "cursor_after", "cursor_before"} },
+    ["frejun.list_secrets"] = { method = "GET", url = "https://api.frejun.ai/api/v1/secrets", query = {"limit", "search", "cursor_after", "cursor_before"} },
+    ["frejun.list_sip_calls"] = { method = "GET", url = "https://api.frejun.ai/api/v1/sip/calls", query = {"trunk_id", "from_number", "to_number", "created_after", "created_before", "limit", "cursor_after", "cursor_before"} },
+    ["frejun.list_sip_trunk_virtual_numbers"] = { method = "GET", url = "https://api.frejun.ai/api/v1/sip/trunks/{trunk_id}/virtual-numbers", path = {"trunk_id"}, query = {"limit", "search", "location", "cursor_after", "cursor_before"} },
+    ["frejun.list_sip_trunks"] = { method = "GET", url = "https://api.frejun.ai/api/v1/sip/trunks", query = {"limit", "search", "status", "cursor_after", "cursor_before"} },
+    ["frejun.list_virtual_numbers"] = { method = "GET", url = "https://api.frejun.ai/api/v1/virtual-numbers", query = {"limit", "search", "location", "voice_app", "sip_trunk", "cursor_after", "cursor_before"} },
+    ["frejun.list_voice_app_virtual_numbers"] = { method = "GET", url = "https://api.frejun.ai/api/v1/voice/apps/{voice_app_id}/virtual-numbers", path = {"voice_app_id"}, query = {"search", "location", "limit", "cursor_after", "cursor_before"} },
+    ["frejun.list_voice_apps"] = { method = "GET", url = "https://api.frejun.ai/api/v1/voice/apps", query = {"search", "status", "limit", "cursor_after", "cursor_before"} },
+    ["frejun.list_voice_calls"] = { method = "GET", url = "https://api.frejun.ai/api/v1/voice/calls", query = {"state", "from_number", "to_number", "created_after", "created_before", "limit", "cursor_after", "cursor_before"} },
+    ["frejun.list_webhook_events"] = { method = "GET", url = "https://api.frejun.ai/api/v1/events", query = {"call_id", "type", "occurred_after", "delivery_status", "limit", "cursor_after", "cursor_before"} },
+    ["frejun.mute_call"] = { method = "POST", url = "https://api.frejun.ai/api/v1/voice/calls/{call_id}/mute", path = {"call_id"}, body = {"leg_id", "on"} },
+    ["frejun.play_audio"] = { method = "POST", url = "https://api.frejun.ai/api/v1/voice/calls/{call_id}/play", path = {"call_id"}, body = {"leg_id", "media_url", "loop", "on_dtmf"} },
+    ["frejun.redeliver_webhook_event"] = { method = "POST", url = "https://api.frejun.ai/api/v1/events/{event_id}/redeliver", path = {"event_id"} },
+    ["frejun.retrieve_ip_acl"] = { method = "GET", url = "https://api.frejun.ai/api/v1/sip/ip-acls/{ip_acl_id}", path = {"ip_acl_id"} },
+    ["frejun.retrieve_secret"] = { method = "GET", url = "https://api.frejun.ai/api/v1/secrets/{secret_id}", path = {"secret_id"} },
+    ["frejun.retrieve_sip_call"] = { method = "GET", url = "https://api.frejun.ai/api/v1/sip/calls/{call_id}", path = {"call_id"} },
+    ["frejun.retrieve_sip_trunk"] = { method = "GET", url = "https://api.frejun.ai/api/v1/sip/trunks/{trunk_id}", path = {"trunk_id"} },
+    ["frejun.retrieve_voice_app"] = { method = "GET", url = "https://api.frejun.ai/api/v1/voice/apps/{voice_app_id}", path = {"voice_app_id"} },
+    ["frejun.retrieve_voice_call"] = { method = "GET", url = "https://api.frejun.ai/api/v1/voice/calls/{call_id}", path = {"call_id"} },
+    ["frejun.retrieve_webhook_event"] = { method = "GET", url = "https://api.frejun.ai/api/v1/events/{event_id}", path = {"event_id"} },
+    ["frejun.send_dtmf"] = { method = "POST", url = "https://api.frejun.ai/api/v1/voice/calls/{call_id}/dtmf", path = {"call_id"}, body = {"leg_id", "digits", "duration_ms"} },
+    ["frejun.transfer_call"] = { method = "POST", url = "https://api.frejun.ai/api/v1/voice/calls/{call_id}/transfer", path = {"call_id"}, body = {"target", "mode", "timeout", "record", "ringback", "dial_music", "confirm_sound", "on_failure"} },
+    ["frejun.unassign_virtual_numbers"] = { method = "POST", url = "https://api.frejun.ai/api/v1/virtual-numbers/unassign", query = {"search", "location", "voice_app", "sip_trunk"}, body = {"vn_ids", "apply_to_all"} },
+    ["frejun.update_ip_acl"] = { method = "PATCH", url = "https://api.frejun.ai/api/v1/sip/ip-acls/{ip_acl_id}", path = {"ip_acl_id"}, body = {"name", "addresses"} },
+    ["frejun.update_secret"] = { method = "PATCH", url = "https://api.frejun.ai/api/v1/secrets/{secret_id}", path = {"secret_id"}, body = {"name", "rotate"} },
+    ["frejun.update_sip_trunk"] = { method = "PATCH", url = "https://api.frejun.ai/api/v1/sip/trunks/{trunk_id}", path = {"trunk_id"}, body = {"name", "channel_limit", "recording", "secure", "transport", "is_active", "webhook_url", "webhook_api_version", "authentication_type", "auth_credential", "auth_addresses", "ip_acl_id", "inbound_route", "secret_id"} },
+    ["frejun.update_virtual_number"] = { method = "PATCH", url = "https://api.frejun.ai/api/v1/virtual-numbers/{vn_id}", path = {"vn_id"}, body = {"name"} },
+    ["frejun.update_voice_app"] = { method = "PATCH", url = "https://api.frejun.ai/api/v1/voice/apps/{voice_app_id}", path = {"voice_app_id"}, body = {"name", "flow_url", "webhook_url", "fallback_url", "status", "channel_limit", "secret_id", "webhook_api_version"} },
+  },
+}

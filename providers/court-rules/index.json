@@ -1,0 +1,823 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "court-rules",
+ "source": "https://docs.courtrules.app/api-reference/openapi.json",
+ "operations": [
+  {
+   "slug": "court-rules.check_document",
+   "name": "Check document compliance",
+   "description": "Runs the deterministic lint engine against the provided document metadata and filing context. Returns structured compliance results with per-rule pass/fail status. Only `page_count` and `word_count` are required in the document object. Omitted optional sections cause their corresponding checks to be silently skipped.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "judge_slug": {
+      "type": "string",
+      "description": "URL-safe judge identifier"
+     },
+     "district_id": {
+      "type": "string",
+      "description": "Federal district identifier"
+     },
+     "document_scope": {
+      "type": "string",
+      "description": "Filter rules relevant to this document type",
+      "enum": [
+       "brief_support",
+       "brief_reply",
+       "brief_opposition",
+       "reconsideration_support",
+       "reconsideration_reply",
+       "letter",
+       "discovery_letter",
+       "proposed_findings",
+       "affidavit",
+       "settlement_statement",
+       "objection_response",
+       "rule_56_1_statement"
+      ]
+     },
+     "motion_type": {
+      "type": "string",
+      "description": "Filter rules relevant to this motion type",
+      "enum": [
+       "Rule_12",
+       "Rule_56",
+       "Rule_50",
+       "Rule_59",
+       "Rule_60",
+       "Daubert",
+       "TRO",
+       "preliminary_injunction",
+       "reconsideration",
+       "discovery",
+       "motion_to_amend",
+       "motion_in_limine"
+      ]
+     },
+     "is_pro_se": {
+      "type": "boolean",
+      "description": "Whether the filing party is self-represented"
+     },
+     "pmc_completed": {
+      "type": "boolean",
+      "description": "Whether a pre-motion conference was held or waived for this motion"
+     },
+     "opposing_party_pro_se": {
+      "type": "boolean",
+      "description": "Whether the opposing party is self-represented (affects Rule 56 notice requirements)"
+     },
+     "filing_role": {
+      "type": "string",
+      "description": "Filer's role in the motion sequence",
+      "enum": [
+       "movant",
+       "opponent",
+       "reply"
+      ]
+     },
+     "document": {
+      "type": "object",
+      "description": "Measured properties of the draft. Within this object, only page_count and word_count are required. The caption, signature_block, sections, format, and privacy blocks are optional, and each block must be filled in completely or left out entirely. When a block is left out, its checks are skipped."
+     }
+    },
+    "required": [
+     "district_id",
+     "document",
+     "document_scope",
+     "filing_role",
+     "is_pro_se",
+     "judge_slug",
+     "opposing_party_pro_se",
+     "pmc_completed"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.courtrules.app/api/v1/check",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "judge_slug",
+     "district_id",
+     "document_scope",
+     "motion_type",
+     "is_pro_se",
+     "pmc_completed",
+     "opposing_party_pro_se",
+     "filing_role",
+     "document"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.classify_document",
+   "name": "Classify a pdf document for compliance checking",
+   "description": "Upload a PDF and receive document classification (scope, motion type) plus a partial request body for POST /check. The response includes a `supported` boolean: `true` for classifiable federal court filings, `false` (with `confidence: \"low\"`) for state court forms, blank templates, or non-legal documents. The check_request includes judge, district, scope, and document metadata; you must add is_pro_",
+   "input": {
+    "type": "object",
+    "properties": {
+     "judge_slug": {
+      "type": "string",
+      "description": "URL-safe judge identifier"
+     },
+     "district_id": {
+      "type": "string",
+      "description": "Federal district identifier"
+     },
+     "pdf_base64": {
+      "type": "string",
+      "description": "Base64-encoded PDF file"
+     },
+     "filename": {
+      "type": "string",
+      "description": "Original filename of the PDF. Recommended: always include if available"
+     }
+    },
+    "required": [
+     "district_id",
+     "judge_slug",
+     "pdf_base64"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.courtrules.app/api/v1/classify",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "judge_slug",
+     "district_id",
+     "pdf_base64",
+     "filename"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_court",
+   "name": "Get court details",
+   "description": "Returns details for one court: circuit, state, status, and roster size.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier (e.g. edny, sdny, ca-los-angeles-superior)"
+     }
+    },
+    "required": [
+     "district_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/courts/{district_id}",
+    "path": [
+     "district_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_court_holidays",
+   "name": "Get holidays for a court",
+   "description": "Returns court holidays and closure dates for a single court. Filter by calendar year or date range.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier"
+     },
+     "year": {
+      "type": "integer",
+      "description": "Calendar year"
+     },
+     "date_from": {
+      "type": "string",
+      "description": "Only include holidays on or after this date"
+     },
+     "date_to": {
+      "type": "string",
+      "description": "Only include holidays on or before this date"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of holidays to return"
+     }
+    },
+    "required": [
+     "district_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/courts/{district_id}/holidays",
+    "path": [
+     "district_id"
+    ],
+    "query": [
+     "year",
+     "date_from",
+     "date_to",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_document_pdf",
+   "name": "Get source pdf",
+   "description": "Returns the stored PDF for a document version. Documents stored in another format (HTML pages, Word files) return 415 with the source_url to read instead.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Document version ID"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/documents/{id}/pdf",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_profile",
+   "name": "Get judge profile with citations",
+   "description": "For courts with compliance profiles (edny today), returns the judge's full compliance profile, including verbatim source citations from standing order PDFs. For every other court, returns the court-wide rules and the judge's own rules with their source quotes, the same data as /rules.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "judge_slug": {
+      "type": "string",
+      "description": "Judge URL slug"
+     },
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier"
+     }
+    },
+    "required": [
+     "district_id",
+     "judge_slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/profile",
+    "path": [],
+    "query": [
+     "judge_slug",
+     "district_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_reference_pdf",
+   "name": "Get reference pdf (frcp or local rules)",
+   "description": "Returns a reference PDF (Federal Rules of Civil Procedure or district local rules).",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/documents/reference/{key}/pdf",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_rulebook",
+   "name": "Get a rulebook",
+   "description": "Returns one rulebook: its name, abbreviations, jurisdiction, issuer, official page, the number of rules in force, and when Court Rules last read the official source.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "rulebook_id": {
+      "type": "string",
+      "description": "Rulebook identifier from GET /api/v1/rulebooks"
+     }
+    },
+    "required": [
+     "rulebook_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/rulebooks/{rulebook_id}",
+    "path": [
+     "rulebook_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_rulebook_rule",
+   "name": "Get a rule of a rulebook",
+   "description": "Returns one rule with its official text as structured blocks and as plain text. The number must match the rulebook's own number exactly, such as 3.1113 or 4:46-2, and must be URL-encoded. History notes and committee comments come in blocks and are left out of plain_text. Read the rule's requirements with /extracted-rules?rulebook_id=...&rule_number=....",
+   "input": {
+    "type": "object",
+    "properties": {
+     "rulebook_id": {
+      "type": "string",
+      "description": "Rulebook identifier from GET /api/v1/rulebooks"
+     },
+     "number": {
+      "type": "string",
+      "description": "Official rule number, exactly as the rulebook prints it and without the word Rule. URL-encode it: numbers can hold dots, colons, hyphens and spaces. Leading and trailing spaces are not allowed."
+     }
+    },
+    "required": [
+     "number",
+     "rulebook_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/rulebooks/{rulebook_id}/rules/{number}",
+    "path": [
+     "rulebook_id",
+     "number"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.get_rules",
+   "name": "Get rules for a judge",
+   "description": "Returns the rules that apply to a judge. For courts with compliance profiles (edny today), returns the hierarchical rule set (FRCP, Local Rules, Standing Order), optionally filtered by document scope and motion type. For every other court, returns the court-wide rules and the judge's own rules with their source quotes; document_scope and motion_type do not apply there.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "judge_slug": {
+      "type": "string",
+      "description": "Judge slug identifier"
+     },
+     "district_id": {
+      "type": "string",
+      "description": "District identifier"
+     },
+     "document_scope": {
+      "type": "string",
+      "description": "Filter rules relevant to this document type",
+      "enum": [
+       "brief_support",
+       "brief_reply",
+       "brief_opposition",
+       "reconsideration_support",
+       "reconsideration_reply",
+       "letter",
+       "discovery_letter",
+       "proposed_findings",
+       "affidavit",
+       "settlement_statement",
+       "objection_response",
+       "rule_56_1_statement"
+      ]
+     },
+     "motion_type": {
+      "type": "string",
+      "description": "Filter rules relevant to this motion type",
+      "enum": [
+       "Rule_12",
+       "Rule_56",
+       "Rule_50",
+       "Rule_59",
+       "Rule_60",
+       "Daubert",
+       "TRO",
+       "preliminary_injunction",
+       "reconsideration",
+       "discovery",
+       "motion_to_amend",
+       "motion_in_limine"
+      ]
+     }
+    },
+    "required": [
+     "district_id",
+     "judge_slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/rules",
+    "path": [],
+    "query": [
+     "judge_slug",
+     "district_id",
+     "document_scope",
+     "motion_type"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.list_court_holidays",
+   "name": "List court holidays",
+   "description": "Returns court holidays and closure dates. Filter by court, calendar year, or date range.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier"
+     },
+     "year": {
+      "type": "integer",
+      "description": "Calendar year"
+     },
+     "date_from": {
+      "type": "string",
+      "description": "Only include holidays on or after this date"
+     },
+     "date_to": {
+      "type": "string",
+      "description": "Only include holidays on or before this date"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of holidays to return"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/holidays",
+    "path": [],
+    "query": [
+     "district_id",
+     "year",
+     "date_from",
+     "date_to",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.list_courts",
+   "name": "List all courts",
+   "description": "Returns every court we map, with its circuit, state, status, and roster size. Courts with status live have rules you can read with /rules and /extracted-rules. The full list is returned in one response.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/courts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.list_documents",
+   "name": "List source documents for a judge",
+   "description": "Returns the current source documents (standing orders, individual practices, court rules pages) for a judge, with metadata and document version IDs. Use judge_slug \"court\" for a court's court-wide documents. Documents with mime_type application/pdf can be downloaded from /documents/{id}/pdf; read other formats at their source_url.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "judge_slug": {
+      "type": "string",
+      "description": "Judge URL slug"
+     },
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier"
+     }
+    },
+    "required": [
+     "district_id",
+     "judge_slug"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/documents",
+    "path": [],
+    "query": [
+     "judge_slug",
+     "district_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.list_extracted_rules",
+   "name": "Search extracted filing rules",
+   "description": "Returns validated extracted filing rules from active source documents, newest first. Use this for e-filing, service, fee, timing, courtesy copy, and courtroom preference rules in any court we cover. Results are paged: meta.total is the number of matching rules, and meta.next_offset is the offset of the next page (null on the last page). Searches with q or case_type examine at most 10,000 candidate",
+   "input": {
+    "type": "object",
+    "properties": {
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier"
+     },
+     "judge_slug": {
+      "type": "string",
+      "description": "Judge, calendar, department, or courtroom slug. Court-level rules use \"court\"."
+     },
+     "include_court_rules": {
+      "type": "boolean",
+      "description": "When judge_slug is supplied, also include court-level rules where judge_slug is \"court\"."
+     },
+     "logic_type": {
+      "type": "string",
+      "description": "Filter by structured filing rule type",
+      "enum": [
+       "CourtesyCopyRule",
+       "PageWordLimitRule",
+       "PreMotionConferenceRule",
+       "AdjournmentRequirementRule",
+       "BundlingRule",
+       "FormatConstraint",
+       "DocumentRequirement",
+       "CommunicationRule",
+       "SealingProcedure",
+       "ElectronicFilingRule",
+       "FilingTimingRule",
+       "ServiceRule"
+      ]
+     },
+     "workflow_phase": {
+      "type": "string",
+      "description": "Filter by workflow phase",
+      "enum": [
+       "FILING",
+       "CASE_INITIATION",
+       "MOTION_PRACTICE",
+       "TRIAL_PREP",
+       "POST_JUDGMENT"
+      ]
+     },
+     "case_type": {
+      "type": "string",
+      "description": "Filter by case type. General rules and rules without a case-type limit are included.",
+      "enum": [
+       "civil",
+       "criminal",
+       "habeas",
+       "prisoner",
+       "social_security",
+       "bankruptcy",
+       "pro_se",
+       "general",
+       "family",
+       "probate",
+       "small_claims",
+       "unlawful_detainer"
+      ]
+     },
+     "q": {
+      "type": "string",
+      "description": "Search summary, source text, tags, and structured data"
+     },
+     "topic": {
+      "type": "string",
+      "description": "Only rules that have this topic. ai_use: Rules in which a court or judge says something about artificial intelligence (AI) in filings and proceedings, whether or not they ask something of the filer. Cannot be combined with rulebook_id.",
+      "enum": [
+       "ai_use"
+      ]
+     },
+     "rulebook_id": {
+      "type": "string",
+      "description": "Rulebook identifier from GET /api/v1/rulebooks. Returns the requirements read from that rulebook's current rules instead of a court's documents. Cannot be combined with district_id, judge_slug, include_court_rules or topic."
+     },
+     "rule_number": {
+      "type": "string",
+      "description": "With rulebook_id: only the requirements read from this rule, by its official number. Requires rulebook_id."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of rules to return in this page"
+     },
+     "offset": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Number of matching rules to skip. Use meta.next_offset to fetch the next page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/extracted-rules",
+    "path": [],
+    "query": [
+     "district_id",
+     "judge_slug",
+     "include_court_rules",
+     "logic_type",
+     "workflow_phase",
+     "case_type",
+     "q",
+     "topic",
+     "rulebook_id",
+     "rule_number",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.list_judges",
+   "name": "List judges",
+   "description": "Returns the current judges (and, in some state courts, departments or courtrooms) for a court. Use a judge's slug with /rules and /extracted-rules.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier"
+     }
+    },
+    "required": [
+     "district_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/judges",
+    "path": [],
+    "query": [
+     "district_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.list_rulebook_rules",
+   "name": "List the rules of a rulebook",
+   "description": "Returns the rules of one rulebook in rulebook order, without their text. Search by number, heading or text, filter by status or by whether a rule has requirements, and page with limit and offset: meta.total is the number of matching rules, and meta.next_offset is the offset of the next page (null on the last page). Read one rule's text with /rulebooks/{rulebook_id}/rules/{number}, and its requirem",
+   "input": {
+    "type": "object",
+    "properties": {
+     "rulebook_id": {
+      "type": "string",
+      "description": "Rulebook identifier from GET /api/v1/rulebooks"
+     },
+     "q": {
+      "type": "string",
+      "description": "Words to find in a rule's number, heading or operative text. Every word must appear. History notes and committee comments are not searched."
+     },
+     "legal_status": {
+      "type": "string",
+      "description": "Only rules with this status: in_force, repealed or reserved",
+      "enum": [
+       "in_force",
+       "repealed",
+       "reserved"
+      ]
+     },
+     "has_requirements": {
+      "type": "boolean",
+      "description": "true: only rules whose current text has at least one requirement. false: only rules with none, including rules whose requirements have not been read yet."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of rules to return in this page"
+     },
+     "offset": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Number of matching rules to skip. Use meta.next_offset to fetch the next page."
+     }
+    },
+    "required": [
+     "rulebook_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/rulebooks/{rulebook_id}/rules",
+    "path": [
+     "rulebook_id"
+    ],
+    "query": [
+     "q",
+     "legal_status",
+     "has_requirements",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "court-rules.list_rulebooks",
+   "name": "List rulebooks",
+   "description": "Returns the official rulebooks you can read, such as the California Rules of Court. A rulebook is an official set of numbered rules published as one book. Filter by jurisdiction, scope, a court the rulebook names, or words in its name. The full list comes in one response. Read a rulebook's rules with /rulebooks/{rulebook_id}/rules.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "jurisdiction": {
+      "type": "string",
+      "description": "Only rulebooks that apply in this jurisdiction: a state code, DC, or US",
+      "enum": [
+       "AL",
+       "AK",
+       "AZ",
+       "AR",
+       "CA",
+       "CO",
+       "CT",
+       "DE",
+       "FL",
+       "GA",
+       "HI",
+       "ID"
+      ]
+     },
+     "scope": {
+      "type": "string",
+      "description": "Only rulebooks of this scope: national, statewide or court",
+      "enum": [
+       "national",
+       "statewide",
+       "court"
+      ]
+     },
+     "district_id": {
+      "type": "string",
+      "description": "Court identifier. Returns the court-level rulebooks that name this court in governed_court_ids. Statewide and national rulebooks name no courts, so find them with jurisdiction and scope."
+     },
+     "q": {
+      "type": "string",
+      "description": "Words to find in a rulebook's name, abbreviations, identifier or issuer. Every word must appear."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.courtrules.app/api/v1/rulebooks",
+    "path": [],
+    "query": [
+     "jurisdiction",
+     "scope",
+     "district_id",
+     "q"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

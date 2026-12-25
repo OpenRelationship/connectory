@@ -10,7 +10,7 @@ return {
   provider = "builtwith",
   name = "BuiltWith",
   base = "https://api.builtwith.com",
-  docs = "https://nango.dev/docs/integrations/all/builtwith",
+  docs = "https://nango.dev/docs/api-integrations/builtwith",
   auth = {
     kind = "key",
     header = "authorization",

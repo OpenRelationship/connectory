@@ -10,7 +10,7 @@ return {
   provider = "google-play",
   name = "Google Play",
   base = "https://play.googleapis.com",
-  docs = "https://nango.dev/docs/integrations/all/google-play",
+  docs = "https://nango.dev/docs/api-integrations/google-play",
   auth = {
     kind = "oauth",
     header = "authorization",

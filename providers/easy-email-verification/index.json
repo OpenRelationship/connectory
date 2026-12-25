@@ -1,0 +1,213 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "easy-email-verification",
+ "source": "https://easyemailverification.com/openapi.json",
+ "operations": [
+  {
+   "slug": "easy-email-verification.delete_bulk_job",
+   "name": "Delete a bulk job and its results",
+   "description": "Delete a bulk job and its results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Job id (`list_id`) returned by `POST /bulk/upload`."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.easyemailverification.com/v1/bulk/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "easy-email-verification.download_bulk_results",
+   "name": "Download the results of a completed bulk job",
+   "description": "Returns the results as CSV with the header `Email,Result,Reason,Disposable,AcceptAll,Role,Free,User,Domain,MXRecord,DomainMX,IsSafeToSend,DidYouMean,Success,Message,HttpCode`. Jobs and their results are deleted automatically 30 days after upload.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Job id (`list_id`) returned by `POST /bulk/upload`."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.easyemailverification.com/v1/bulk/download/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "easy-email-verification.get_bulk_job",
+   "name": "Get the status of a bulk job",
+   "description": "Get the status of a bulk job",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Job id (`list_id`) returned by `POST /bulk/upload`."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.easyemailverification.com/v1/bulk/status/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "easy-email-verification.get_credits",
+   "name": "Remaining credits of the account",
+   "description": "Does not consume credits. With the sandbox key it returns fixed values.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.easyemailverification.com/v1/credits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "easy-email-verification.list_bulk_jobs",
+   "name": "List the bulk jobs of the account",
+   "description": "List the bulk jobs of the account",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.easyemailverification.com/v1/bulk/status",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "easy-email-verification.upload_bulk_file",
+   "name": "Upload a list for bulk verification",
+   "description": "Uploads a TXT or CSV file with one email address per line and starts an asynchronous verification job. Lines that contain `@` and are longer than 5 characters are counted. The account needs enough credits for every counted line; credits of addresses with an inconclusive answer (see Credits) are given back. Maximum file size: 16 MB. Poll `GET /bulk/status/{id}` and download the result with `GET /bu",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "TXT or CSV file, one email address per line."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.easyemailverification.com/v1/bulk/upload",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "easy-email-verification.verify",
+   "name": "Verify a single email address",
+   "description": "Verifies one email address. Each verification consumes one credit, except when the receiving server gave no conclusive answer (timeout, error, block or `no_connect`; see Credits). Catch-all addresses return `result: unknown` and are charged. `success: true` means the request was processed; it does not mean the address is deliverable. Use `result`, `reason` and `safe_to_send`. Do not treat `unknown",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "Email address to verify. URL-encode it (for example `+` as `%2B`)."
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.easyemailverification.com/v1/verify",
+    "path": [],
+    "query": [
+     "email"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "easy-email-verification.verify_batch",
+   "name": "Verify a small batch of email addresses",
+   "description": "Verifies up to 50 email addresses in one request and returns one result per address. Each address consumes one credit, except inconclusive answers (timeout, error, block or `no_connect`; see Credits). For larger lists use the bulk endpoints.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "emails": {
+      "type": "array",
+      "description": "Addresses to verify (maximum 50)."
+     }
+    },
+    "required": [
+     "emails"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.easyemailverification.com/v1/verify",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "emails"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

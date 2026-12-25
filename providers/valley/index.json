@@ -1,0 +1,3814 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "valley",
+ "source": "https://joinvalley.co/openapi.json",
+ "operations": [
+  {
+   "slug": "valley.delete_warmlist_by_workspace_id_monitored_profiles_by_profile_id",
+   "name": "Remove a monitored profile and delete its associated post engagement records",
+   "description": "Remove a monitored profile and delete its associated post engagement records. Returns 409 when a campaign would be left with no monitored profiles: add a replacement to it first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "profileId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "profileId",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/monitored-profiles/{profileId}",
+    "path": [
+     "workspaceId",
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.delete_warmlist_by_workspace_id_prospects",
+   "name": "Delete warmlist prospects by id list or by filter (select all)",
+   "description": "Delete warmlist prospects by ID list or by filter (selectAll). When selectAll is true, engagementType is required.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "prospectIds": {
+      "type": "array",
+      "description": "Specific prospect IDs to delete."
+     },
+     "selectAll": {
+      "type": "boolean",
+      "description": "Delete all prospects matching the filters below."
+     },
+     "engagementType": {
+      "type": "string",
+      "description": "Required when selectAll is true. One of: NEW_FOLLOWERS, PROFILE_VIEWERS, POST_ENGAGEMENTS."
+     },
+     "monitoredProfileId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     },
+     "postId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     },
+     "postEngagementType": {
+      "type": "string",
+      "description": "COMMENT or REACTION. Only for POST_ENGAGEMENTS."
+     },
+     "icpFit": {
+      "type": "array",
+      "description": "Filter by ICP fit: LOW, MEDIUM, HIGH."
+     },
+     "profilePrivacy": {
+      "type": "string",
+      "description": "\"open\" or \"closed\"."
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/prospects",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "prospectIds",
+     "selectAll",
+     "engagementType",
+     "monitoredProfileId",
+     "postId",
+     "postEngagementType",
+     "icpFit",
+     "profilePrivacy"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.delete_warmlist_by_workspace_id_prospects_low_icp",
+   "name": "Delete all low icp fit warmlist prospects matching the given filters",
+   "description": "Delete all LOW ICP-fit warmlist prospects matching the given filters.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "engagementType": {
+      "type": "string",
+      "description": "Required. One of: NEW_FOLLOWERS, PROFILE_VIEWERS, POST_ENGAGEMENTS.",
+      "enum": [
+       "PROFILE_VIEWERS",
+       "POST_ENGAGEMENTS",
+       "NEW_FOLLOWERS",
+       "WEBSITE_INTENT"
+      ]
+     },
+     "monitoredProfileId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     },
+     "postId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     }
+    },
+    "required": [
+     "engagementType",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/prospects/low-icp",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "engagementType",
+     "monitoredProfileId",
+     "postId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.delete_webhooks_by_id",
+   "name": "Delete a webhook permanently",
+   "description": "Delete a webhook permanently. Valley stops POSTing to its URL immediately; there is no undo. To stop delivery temporarily use PATCH with enabled=false instead. WORKSPACE webhooks require ADMIN/OWNER.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.joinvalley.co/public/v1/webhooks/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.delete_workspace_grants",
+   "name": "Revoke a user's api workspace grant",
+   "description": "Revoke a user's API workspace grant. Requires an OWNER or ADMIN membership on the target workspace (or a workspace key for it). Idempotent: revoking a missing or already-revoked grant succeeds.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": ""
+     },
+     "user_email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "user_email",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.joinvalley.co/public/v1/workspace-grants",
+    "path": [],
+    "query": [
+     "workspace_id",
+     "user_email"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.delete_workspace_products_by_id_rules_by_rule_id",
+   "name": "Delete a pitch rule from a workspace product",
+   "description": "Delete a pitch rule from a workspace product.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "ruleId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "ruleId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products/{id}/rules/{ruleId}",
+    "path": [
+     "id",
+     "ruleId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.delete_writing_styles_by_id_samples_by_source_id",
+   "name": "Delete a writing sample from a writing style",
+   "description": "Delete a writing sample from a writing style.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "sourceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "sourceId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.joinvalley.co/public/v1/writing-styles/{id}/samples/{sourceId}",
+    "path": [
+     "id",
+     "sourceId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_analytics_overview",
+   "name": "Get workspace level analytics totals and per campaign breakdown",
+   "description": "Get workspace-level analytics totals and per-campaign breakdown. Workspace admins and owners see all campaigns in the workspace, Workspace members see only their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "description": "Required. Start of the date range in YYYY-MM-DD format (e.g. 2026-01-01)."
+     },
+     "endDate": {
+      "type": "string",
+      "description": "Required. End of the date range in YYYY-MM-DD format (e.g. 2026-01-31). Must be on or after startDate."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Required. The workspace to scope the analytics to. Admins and owners see all campaigns; members see only their own."
+     },
+     "group_by": {
+      "type": "string",
+      "description": "Dimension to group results by. Currently only \"campaign\" is supported.",
+      "enum": [
+       "campaign"
+      ]
+     },
+     "granularity": {
+      "type": "string",
+      "description": "Time bucket size for the time series. Defaults to day.",
+      "enum": [
+       "day",
+       "week"
+      ]
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/analytics/overview",
+    "path": [],
+    "query": [
+     "startDate",
+     "endDate",
+     "workspaceId",
+     "group_by",
+     "granularity",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_approvals_messages",
+   "name": "List outreach messages by approval status",
+   "description": "List outreach messages by approval status. Workspace admins and owners see messages from all campaigns in the workspace. Workspace members see only their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "view": {
+      "type": "string",
+      "description": "Required. \"pending\" for messages awaiting approval, \"approved\" for approved messages, \"scheduled\" for messages scheduled to send.",
+      "enum": [
+       "pending",
+       "approved",
+       "scheduled"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of records to return (1\u2013100, default 20)."
+     },
+     "offset": {
+      "type": "number",
+      "description": "Number of records to skip. Capped at 1,000."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by prospect first or last name."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Required. Scope to a specific workspace. Admins and owners see all campaigns in the workspace; members see only their own."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to filter messages to."
+     },
+     "tagIds": {
+      "type": "string",
+      "description": "Comma-separated tag IDs to filter by."
+     },
+     "types": {
+      "type": "string",
+      "description": "Comma-separated message types to filter by (e.g. CONNECT,INMAIL,FOLLOW_UP,RE_ENGAGEMENT)."
+     },
+     "from": {
+      "type": "string",
+      "description": "Filter messages created on or after this date (YYYY-MM-DD)."
+     },
+     "to": {
+      "type": "string",
+      "description": "Filter messages created on or before this date (YYYY-MM-DD)."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort order by message created_at. Defaults to newest.",
+      "enum": [
+       "newest",
+       "oldest"
+      ]
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. STRONG,GOOD)."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages",
+    "path": [],
+    "query": [
+     "view",
+     "limit",
+     "offset",
+     "search",
+     "workspaceId",
+     "campaignIds",
+     "tagIds",
+     "types",
+     "from",
+     "to",
+     "sort",
+     "prospectInterestLevel",
+     "icpFit",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_approvals_responses",
+   "name": "List ai drafted responses to prospect replies (the \"response ready\" approvals)",
+   "description": "List AI-drafted responses to prospect replies (the \"Response Ready\" approvals). These are the replies Valley drafts once a prospect answers, and they are NOT returned by /public/v1/approvals/messages on any view, which covers first-touch and follow-up drafts only. Workspace admins and owners see every campaign in the workspace; members see only their own. Note that a pending draft is discarded ser",
+   "input": {
+    "type": "object",
+    "properties": {
+     "view": {
+      "type": "string",
+      "description": "Required. \"pending\" for drafts awaiting review, \"sent\" for responses already approved and delivered. There is no \"approved\" or \"scheduled\" view: approving a response sends it immediately.",
+      "enum": [
+       "pending",
+       "sent"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of records to return (1\u2013100, default 20)."
+     },
+     "offset": {
+      "type": "number",
+      "description": "Number of records to skip. Capped at 1,000."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Required. Scope to a specific workspace."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to filter to."
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest levels (e.g. INTERESTED,MIGHT_BE_INTERESTED)."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by prospect first or last name."
+     },
+     "from": {
+      "type": "string",
+      "description": "Only drafts created on or after this date (YYYY-MM-DD)."
+     },
+     "to": {
+      "type": "string",
+      "description": "Only drafts created on or before this date (YYYY-MM-DD)."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort order by draft created_at. Defaults to newest.",
+      "enum": [
+       "newest",
+       "oldest"
+      ]
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope to a specific workspace member by user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/approvals/responses",
+    "path": [],
+    "query": [
+     "view",
+     "limit",
+     "offset",
+     "workspaceId",
+     "campaignIds",
+     "prospectInterestLevel",
+     "search",
+     "from",
+     "to",
+     "sort",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_campaigns_by_campaign_id",
+   "name": "Retrieve a single campaign by id",
+   "description": "Retrieve a single campaign by ID. Workspace admins and owners can access other workspace members campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_campaigns_by_campaign_id_analytics",
+   "name": "Get time series and breakdown analytics for a single campaign",
+   "description": "Get time-series and breakdown analytics for a single campaign. Workspace admins and owners can access analytics for workspace members.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "description": "Start of the date range in YYYY-MM-DD format (e.g. 2026-01-01)."
+     },
+     "endDate": {
+      "type": "string",
+      "description": "End of the date range in YYYY-MM-DD format (e.g. 2026-01-31). Must be on or after startDate."
+     },
+     "granularity": {
+      "type": "string",
+      "description": "Time bucket size for the time series. Defaults to day.",
+      "enum": [
+       "day",
+       "week"
+      ]
+     },
+     "campaignId": {
+      "type": "string",
+      "description": "The campaign ID to fetch analytics for."
+     }
+    },
+    "required": [
+     "campaignId",
+     "endDate",
+     "startDate"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}/analytics",
+    "path": [
+     "campaignId"
+    ],
+    "query": [
+     "startDate",
+     "endDate",
+     "granularity"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_campaigns_by_campaign_id_prospects",
+   "name": "List prospects in a campaign with filtering and pagination",
+   "description": "List prospects in a campaign with filtering and pagination. Workspace admins and owners can access campaigns created on behalf of other workspace members.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     },
+     "search": {
+      "type": "string",
+      "description": ""
+     },
+     "status": {
+      "type": "string",
+      "description": ""
+     },
+     "sort": {
+      "type": "string",
+      "description": ""
+     },
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}/prospects",
+    "path": [
+     "campaignId"
+    ],
+    "query": [
+     "limit",
+     "offset",
+     "search",
+     "status",
+     "sort"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_campaigns_get_all",
+   "name": "List campaigns",
+   "description": "List campaigns. Workspace members see only their own campaigns. Workspace admins and owners see all campaigns in the workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of records to return (1\u2013100, default 20)."
+     },
+     "offset": {
+      "type": "number",
+      "description": "Number of records to skip. Capped at 1,000."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort order. newest = created_at desc (default), oldest = created_at asc.",
+      "enum": [
+       "newest",
+       "oldest"
+      ]
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Scope results to a specific workspace. Admins and owners will see all campaigns in the workspace; members will see only their own."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/get-all",
+    "path": [],
+    "query": [
+     "limit",
+     "offset",
+     "sort",
+     "workspaceId",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_do_not_contact",
+   "name": "List the workspace do not contact entries",
+   "description": "List the workspace Do Not Contact entries. Use type=prospects (default) or type=companies.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "prospects",
+       "companies"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/do-not-contact",
+    "path": [],
+    "query": [
+     "workspaceId",
+     "type",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_import_jobs_by_job_id",
+   "name": "Check the status of a prospect import job created via add lead to campaign",
+   "description": "Check the status of a prospect import job created via add-lead-to-campaign. Workspace admins and owners can access import jobs for other workspace members.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "jobId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/import-jobs/{jobId}",
+    "path": [
+     "jobId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_inbox_conversations",
+   "name": "List inbox conversations with filtering and pagination",
+   "description": "List inbox conversations with filtering and pagination. Workspace admins and owners see conversations from all campaigns in the workspace. Workspace members see only their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "view": {
+      "type": "string",
+      "description": "Required. \"inbox\" for active conversations, \"archived\" for archived ones.",
+      "enum": [
+       "inbox",
+       "archived"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": "Maximum number of records to return (1\u2013100, default 20)."
+     },
+     "offset": {
+      "type": "number",
+      "description": "Number of records to skip. Capped at 1,000."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by prospect first or last name."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Required. Scope to a specific workspace. Admins and owners see all campaigns in the workspace; members see only their own."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to filter conversations to."
+     },
+     "tagIds": {
+      "type": "string",
+      "description": "Comma-separated tag IDs to filter by."
+     },
+     "messageType": {
+      "type": "string",
+      "description": "Comma-separated message type filters (e.g. INMAIL_SENT, CONNECT_SENT, FOLLOWUP_SENT)."
+     },
+     "otherMessageType": {
+      "type": "string",
+      "description": "Filter by message state: unread, response_ready, or reengagement_sent.",
+      "enum": [
+       "unread",
+       "response_ready",
+       "reengagement_sent"
+      ]
+     },
+     "from": {
+      "type": "string",
+      "description": "Filter conversations created on or after this date (YYYY-MM-DD)."
+     },
+     "to": {
+      "type": "string",
+      "description": "Filter conversations created on or before this date (YYYY-MM-DD)."
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort order. inbox view: by last_inbound_at (most recent prospect reply first); archived view: by updated_at. Defaults to newest.",
+      "enum": [
+       "newest",
+       "oldest"
+      ]
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. STRONG,GOOD)."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/inbox/conversations",
+    "path": [],
+    "query": [
+     "view",
+     "limit",
+     "offset",
+     "search",
+     "workspaceId",
+     "campaignIds",
+     "tagIds",
+     "messageType",
+     "otherMessageType",
+     "from",
+     "to",
+     "sort",
+     "prospectInterestLevel",
+     "icpFit",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_prospect_lists",
+   "name": "List the saved lists in a workspace, newest first",
+   "description": "List the saved lists in a workspace, newest first. Workspace owners, admins and managers see every seat's lists (filter one seat with ownerId); members see their own. type=PLAY returns the lists plays built, which stay after their campaign is deleted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Required unless the key is scoped to one workspace."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": ""
+     },
+     "type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "SALES_NAV",
+       "CRUST",
+       "WIZA_SEARCH",
+       "CSV",
+       "LINKEDIN_SEARCH",
+       "SALES_NAV_SEARCH",
+       "RECRUITER_SEARCH",
+       "LINKEDIN_POST",
+       "WARM_LIST",
+       "CLAY",
+       "DEEP_SEARCH",
+       "PLAY"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/prospect-lists",
+    "path": [],
+    "query": [
+     "workspaceId",
+     "ownerId",
+     "type",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_prospect_lists_by_list_id_prospects",
+   "name": "The people on a saved list, with each person's email (only an address valley found and verified, or one you brought)",
+   "description": "The people on a saved list, with each person's email (only an address Valley found and verified, or one you brought) and where they stand in the workspace now: the live campaign they are in, whether they were ever messaged, whether they are on Do Not Contact, and `available` when none of those apply. Paged by cursor: pass back nextCursor until it is null.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Required unless the key is scoped to one workspace."
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "cursor": {
+      "type": "string",
+      "description": ""
+     },
+     "listId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "listId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/prospect-lists/{listId}/prospects",
+    "path": [
+     "listId"
+    ],
+    "query": [
+     "workspaceId",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_templates",
+   "name": "List message templates",
+   "description": "List message templates. Optionally filter by workspace or campaign type.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "MESSAGING",
+       "FIRST_DEGREE_MESSAGE",
+       "INMAIL"
+      ]
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/templates",
+    "path": [],
+    "query": [
+     "workspaceId",
+     "type",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_users_me",
+   "name": "Retrieve the authenticated user's profile and workspace memberships",
+   "description": "Retrieve the authenticated user's profile and workspace memberships.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/users/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist",
+   "name": "Get warmlist configuration and monitored profiles across your workspaces",
+   "description": "Get warmlist configuration and monitored profiles across your workspaces.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_config",
+   "name": "Get warmlist workspace settings and active engagement configs",
+   "description": "Get warmlist workspace settings and active engagement configs.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: view config for a specific workspace member by their user ID"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/config",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_engagers",
+   "name": "List warmlist prospects who engaged with your linked in posts",
+   "description": "List warmlist prospects who engaged with your LinkedIn posts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     },
+     "sort": {
+      "type": "string",
+      "description": "newest (default) or oldest"
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated: low,medium,high"
+     },
+     "monitoredProfileId": {
+      "type": "string",
+      "description": "Filter by monitored profile ID"
+     },
+     "postId": {
+      "type": "string",
+      "description": "Filter by post ID"
+     },
+     "postEngagementType": {
+      "type": "string",
+      "description": "Filter by engagement type: COMMENT or REACTION"
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: view data for a specific workspace member by their user ID"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/engagers",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [
+     "limit",
+     "offset",
+     "sort",
+     "icpFit",
+     "monitoredProfileId",
+     "postId",
+     "postEngagementType",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_followers",
+   "name": "List warmlist prospects who followed your linked in page",
+   "description": "List warmlist prospects who followed your LinkedIn page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     },
+     "sort": {
+      "type": "string",
+      "description": "newest (default) or oldest"
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated: low,medium,high"
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: view data for a specific workspace member by their user ID"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/followers",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [
+     "limit",
+     "offset",
+     "sort",
+     "icpFit",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_monitored_profiles",
+   "name": "List active monitored linked in profiles for post engagement tracking",
+   "description": "List active monitored LinkedIn profiles for post-engagement tracking.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: list monitored profiles for a specific workspace member"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/monitored-profiles",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [
+     "limit",
+     "offset",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_monitored_profiles_by_profile_id_posts",
+   "name": "Get posts and engagement stats for a specific monitored profile",
+   "description": "Get posts and engagement stats for a specific monitored profile.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     },
+     "postEngagementType": {
+      "type": "string",
+      "description": "Filter by engagement type: COMMENT or REACTION"
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: view posts for a specific workspace member's monitored profile"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "profileId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "profileId",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/monitored-profiles/{profileId}/posts",
+    "path": [
+     "workspaceId",
+     "profileId"
+    ],
+    "query": [
+     "limit",
+     "offset",
+     "postEngagementType",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_prospects_by_prospect_id",
+   "name": "Get a single warmlist prospect with their full engagement history",
+   "description": "Get a single warmlist prospect with their full engagement history.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: view a specific workspace member's prospect by their user ID"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "prospectId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "prospectId",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/prospects/{prospectId}",
+    "path": [
+     "workspaceId",
+     "prospectId"
+    ],
+    "query": [
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_stats",
+   "name": "Get icp fit stats for warmlist prospects, broken down by engagement type",
+   "description": "Get ICP fit stats for warmlist prospects, broken down by engagement type.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated: low,medium,high"
+     },
+     "engagementType": {
+      "type": "string",
+      "description": "Comma-separated: viewers,followers,engagers"
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: view stats for a specific workspace member"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/stats",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [
+     "icpFit",
+     "engagementType",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_warmlist_by_workspace_id_viewers",
+   "name": "List warmlist prospects who viewed your linked in profile",
+   "description": "List warmlist prospects who viewed your LinkedIn profile.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     },
+     "sort": {
+      "type": "string",
+      "description": "newest (default) or oldest"
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated: low,medium,high"
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: view data for a specific workspace member by their user ID"
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/viewers",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [
+     "limit",
+     "offset",
+     "sort",
+     "icpFit",
+     "ownerId"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_webhooks",
+   "name": "List outbound webhooks visible to the caller: their own personal webhooks plus every workspace scoped one",
+   "description": "List outbound webhooks visible to the caller: their own PERSONAL webhooks plus every WORKSPACE-scoped one. Paused webhooks are included with isActive=false. Optionally scoped to one workspace.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Restrict to one workspace (membership validated). A workspace API key is always locked to its own workspace."
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/webhooks",
+    "path": [],
+    "query": [
+     "workspaceId",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_webhooks_by_id",
+   "name": "Get one webhook by id: destination url, triggers, scope, payload opt ins, and whether it is active",
+   "description": "Get one webhook by id: destination URL, triggers, scope, payload opt-ins, and whether it is active.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/webhooks/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_workspace_grants",
+   "name": "List the live api workspace grants on a workspace",
+   "description": "List the live API workspace grants on a workspace. Requires an OWNER or ADMIN membership on that workspace (or a workspace key for it).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/workspace-grants",
+    "path": [],
+    "query": [
+     "workspace_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_workspace_products",
+   "name": "List workspace products used as context for ai generated outreach",
+   "description": "List workspace products used as context for AI-generated outreach.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products",
+    "path": [],
+    "query": [
+     "workspaceId",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_workspace_products_by_id",
+   "name": "Get a single workspace product by id, including its pitch rules",
+   "description": "Get a single workspace product by id, including its pitch rules.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_workspace_products_by_id_rules",
+   "name": "List the pitch rules (dos   don'ts) for a workspace product",
+   "description": "List the pitch rules (DOs / DON'Ts) for a workspace product.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products/{id}/rules",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_workspaces",
+   "name": "List all workspaces the api key can access",
+   "description": "List all workspaces the API key can access. Keys are user-scoped: a workspace appears if the key's user is a member of it, or if it has been explicitly granted to them via /public/v1/workspace-grants. Granted-only workspaces report access: \"grant\".",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": "Number of records to skip. Capped at 1,000."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/workspaces",
+    "path": [],
+    "query": [
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_workspaces_by_workspace_id_users",
+   "name": "List all members of a workspace",
+   "description": "List all members of a workspace. Pass include=sendSettings to add each member's LinkedIn seat send budget and today's channel ceilings.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     },
+     "include": {
+      "type": "string",
+      "description": "Comma-separated extras. Supported: sendSettings."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/workspaces/{workspaceId}/users",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [
+     "limit",
+     "offset",
+     "include"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_writing_styles",
+   "name": "List writing styles available for ai personalised campaigns",
+   "description": "List writing styles available for AI-personalised campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "limit": {
+      "type": "number",
+      "description": ""
+     },
+     "offset": {
+      "type": "number",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/writing-styles",
+    "path": [],
+    "query": [
+     "workspaceId",
+     "limit",
+     "offset"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_writing_styles_by_id",
+   "name": "Get a single writing style by id, including its samples and status",
+   "description": "Get a single writing style by id, including its samples and status.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/writing-styles/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.get_writing_styles_presets",
+   "name": "Returns the built in preset templates (dos, donts, samples)",
+   "description": "Returns the built-in preset templates (dos, donts, samples). Copy a preset onto a writing style via PATCH /public/v1/writing-styles/:id.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.joinvalley.co/public/v1/writing-styles/presets",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.patch_approvals_messages_by_message_id",
+   "name": "Edit the body of an unsent message draft",
+   "description": "Edit the body of an unsent message draft. Works for every draft in the sequence: the first outreach message, follow-ups, and re-engagements alike. A draft stays editable while it is pending approval and after it has been approved but not yet sent (the send path reads the latest body at send time), so an approved draft can still be corrected before its send window. Once a message has been sent it c",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "message": {
+      "type": "string",
+      "description": "The new message body. Replaces the existing draft in full."
+     },
+     "subject": {
+      "type": "string",
+      "description": "INMAIL only. Replaces the InMail subject line. Max 200 characters. Cannot be blank: omit the field to leave the existing subject unchanged."
+     }
+    },
+    "required": [
+     "message",
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/{messageId}",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "message",
+     "subject"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.patch_campaigns_by_campaign_id",
+   "name": "Update a campaign's settings",
+   "description": "Update a campaign's settings.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "outreachCountPerDay": {
+      "type": "integer",
+      "description": ""
+     },
+     "autoPilot": {
+      "type": "boolean",
+      "description": ""
+     },
+     "withdrawRequestAfter": {
+      "type": "integer",
+      "description": ""
+     },
+     "reEngagementConfig": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "outreachCountPerDay",
+     "autoPilot",
+     "withdrawRequestAfter",
+     "reEngagementConfig"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.patch_webhooks_by_id",
+   "name": "Update a webhook",
+   "description": "Update a webhook. Only the fields you send are changed. triggerTypes replaces the full list. enabled=false pauses delivery without deleting the webhook; enabled=true resumes it. WORKSPACE webhooks require ADMIN/OWNER.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "label": {
+      "type": "string",
+      "description": ""
+     },
+     "webhookUrl": {
+      "type": "string",
+      "description": "New absolute http(s) endpoint."
+     },
+     "triggerTypes": {
+      "type": "array",
+      "description": "Events that fire this webhook. PROSPECT_RESPONSE and SEND_FIRST_PROSPECT_RESPONSE are mutually exclusive; if both are sent only PROSPECT_RESPONSE is kept."
+     },
+     "payloadFields": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Optional payload opt-ins (extra fields to include in the delivered JSON). null clears them."
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "false pauses delivery, true resumes it."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.joinvalley.co/public/v1/webhooks/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "label",
+     "webhookUrl",
+     "triggerTypes",
+     "payloadFields",
+     "enabled"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.patch_workspace_products_by_id",
+   "name": "Update a workspace product",
+   "description": "Update a workspace product. Only the fields you send are changed.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": "string",
+      "description": ""
+     },
+     "painPoints": {
+      "type": "array",
+      "description": ""
+     },
+     "valueProposition": {
+      "type": "array",
+      "description": ""
+     },
+     "proofPoints": {
+      "type": "array",
+      "description": ""
+     },
+     "cta": {
+      "type": "string",
+      "description": ""
+     },
+     "meetingLink": {
+      "type": "string",
+      "description": ""
+     },
+     "outreachLanguage": {
+      "type": "string",
+      "description": ""
+     },
+     "websiteUrl": {
+      "type": "string",
+      "description": "Company / website URL."
+     },
+     "productUrl": {
+      "type": "string",
+      "description": ""
+     },
+     "customerProfile": {
+      "type": "string",
+      "description": "Ideal Customer Profile (ICP), free text."
+     },
+     "competitors": {
+      "type": "string",
+      "description": ""
+     },
+     "extraMaterials": {
+      "type": "array",
+      "description": ""
+     },
+     "qna": {
+      "type": "array",
+      "description": ""
+     },
+     "accessScope": {
+      "type": "string",
+      "description": "OWNER = private; WORKSPACE = shared (ADMIN/OWNER only).",
+      "enum": [
+       "OWNER",
+       "WORKSPACE"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "description",
+     "painPoints",
+     "valueProposition",
+     "proofPoints",
+     "cta",
+     "meetingLink",
+     "outreachLanguage",
+     "websiteUrl",
+     "productUrl",
+     "customerProfile",
+     "competitors",
+     "extraMaterials",
+     "qna",
+     "accessScope"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.patch_workspace_products_by_id_rules_by_rule_id",
+   "name": "Update a pitch rule on a workspace product",
+   "description": "Update a pitch rule on a workspace product.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "ruleId": {
+      "type": "string",
+      "description": ""
+     },
+     "rule": {
+      "type": "string",
+      "description": ""
+     },
+     "isDo": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "id",
+     "ruleId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products/{id}/rules/{ruleId}",
+    "path": [
+     "id",
+     "ruleId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "rule",
+     "isDo"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.patch_writing_styles_by_id",
+   "name": "Update a writing style",
+   "description": "Update a writing style. Only the fields you send are changed.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "dos": {
+      "type": "array",
+      "description": ""
+     },
+     "donts": {
+      "type": "array",
+      "description": ""
+     },
+     "connectSequenceExample": {
+      "type": "string",
+      "description": ""
+     },
+     "inmailSequenceExample": {
+      "type": "string",
+      "description": ""
+     },
+     "emailSequenceExample": {
+      "type": "string",
+      "description": ""
+     },
+     "qna": {
+      "type": "array",
+      "description": ""
+     },
+     "templateName": {
+      "type": "string",
+      "description": ""
+     },
+     "templateFollowUpConfig": {
+      "type": "object",
+      "description": ""
+     },
+     "accessScope": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "OWNER",
+       "WORKSPACE"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.joinvalley.co/public/v1/writing-styles/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "dos",
+     "donts",
+     "connectSequenceExample",
+     "inmailSequenceExample",
+     "emailSequenceExample",
+     "qna",
+     "templateName",
+     "templateFollowUpConfig",
+     "accessScope"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_messages_batch_approve",
+   "name": "Approve multiple pending outreach messages in batch",
+   "description": "Approve multiple pending outreach messages in batch. Workspace admins and owners can act on all campaigns in the workspace. Workspace members can only act on their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Scope to a specific workspace. One of workspaceId or campaignIds is required. Admins and owners see all campaigns; members see only their own."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to scope the operation to."
+     },
+     "confirmAll": {
+      "type": "boolean",
+      "description": "Set to true to act on all campaigns in the workspace. Requires workspaceId."
+     },
+     "types": {
+      "type": "string",
+      "description": "Comma-separated message types to filter by (e.g. CONNECT,INMAIL,FOLLOW_UP,RE_ENGAGEMENT)."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by prospect first or last name."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. STRONG,GOOD)."
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/batch-approve",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "campaignIds",
+     "confirmAll",
+     "types",
+     "search",
+     "icpFit",
+     "prospectInterestLevel",
+     "ownerId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_messages_batch_read_status",
+   "name": "Update the read status of multiple messages in batch",
+   "description": "Update the read status of multiple messages in batch.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "isRead": {
+      "type": "boolean",
+      "description": "Set to true to mark messages as read, false to mark as unread."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Scope to a specific workspace. One of workspaceId, campaignIds, or confirmAll is required."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to scope the operation to."
+     },
+     "confirmAll": {
+      "type": "boolean",
+      "description": "Set to true to act on all campaigns in the workspace. Requires workspaceId. Optionally narrow with campaignIds."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by prospect first or last name."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. HIGH, MEDIUM)."
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "from": {
+      "type": "string",
+      "description": "Filter messages created on or after this date (YYYY-MM-DD)."
+     },
+     "to": {
+      "type": "string",
+      "description": "Filter messages created on or before this date (YYYY-MM-DD)."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": [
+     "isRead"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/batch-read-status",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "isRead",
+     "workspaceId",
+     "campaignIds",
+     "confirmAll",
+     "search",
+     "icpFit",
+     "prospectInterestLevel",
+     "from",
+     "to",
+     "ownerId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_messages_batch_unapprove",
+   "name": "Unapprove multiple pending outreach messages in batch",
+   "description": "Unapprove multiple pending outreach messages in batch. Workspace admins and owners can act on all campaigns in the workspace. Workspace members can only act on their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Scope to a specific workspace. One of workspaceId or campaignIds is required. Admins and owners see all campaigns; members see only their own."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to scope the operation to."
+     },
+     "confirmAll": {
+      "type": "boolean",
+      "description": "Set to true to act on all campaigns in the workspace. Requires workspaceId."
+     },
+     "types": {
+      "type": "string",
+      "description": "Comma-separated message types to filter by (e.g. CONNECT,INMAIL,FOLLOW_UP,RE_ENGAGEMENT)."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by prospect first or last name."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. STRONG,GOOD)."
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/batch-unapprove",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "campaignIds",
+     "confirmAll",
+     "types",
+     "search",
+     "icpFit",
+     "prospectInterestLevel",
+     "ownerId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_messages_batch_unschedule",
+   "name": "Unschedule multiple pending messages in batch",
+   "description": "Unschedule multiple pending messages in batch. Workspace admins and owners can act on all campaigns in the workspace. Workspace members can only act on their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Scope to a specific workspace. One of workspaceId or campaignIds is required. Admins and owners see all campaigns; members see only their own."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to scope the operation to."
+     },
+     "confirmAll": {
+      "type": "boolean",
+      "description": "Set to true to act on all campaigns in the workspace. Requires workspaceId."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by prospect first or last name."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. STRONG,GOOD)."
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/batch-unschedule",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "campaignIds",
+     "confirmAll",
+     "search",
+     "icpFit",
+     "prospectInterestLevel",
+     "ownerId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_messages_by_message_id_approve",
+   "name": "Approve a pending outreach message for sending",
+   "description": "Approve a pending outreach message for sending.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/{messageId}/approve",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_messages_by_message_id_unapprove",
+   "name": "Unapprove a pending outreach message",
+   "description": "Unapprove a pending outreach message.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/{messageId}/unapprove",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_messages_by_message_id_unschedule",
+   "name": "Unschedule a message that is scheduled for sending",
+   "description": "Unschedule a message that is scheduled for sending.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/messages/{messageId}/unschedule",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_approvals_responses_by_message_id_approve",
+   "name": "Approve an ai drafted response and send it to the prospect",
+   "description": "Approve an AI-drafted response and send it to the prospect. Unlike outreach approval there is no scheduler in between: the reply goes out during this request and the draft moves straight to SENT. Pass an edited `message` to send different copy than the draft; the stored draft is updated to what was actually sent. A draft that was already sent returns 400. An id that no longer exists returns 404, w",
+   "input": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": ""
+     },
+     "message": {
+      "type": "string",
+      "description": "Optional edited body to send instead of the draft. Validated against the same per-type character limits as PATCH /approvals/messages/{id}."
+     }
+    },
+    "required": [
+     "messageId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/approvals/responses/{messageId}/approve",
+    "path": [
+     "messageId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "message"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_campaigns",
+   "name": "Create a new outreach campaign",
+   "description": "Create a new outreach campaign. By default it belongs to the API key's user. Pass `ownerId` to create it on a teammate's seat instead: the key's user must be a workspace owner, admin or manager, and the seat must be an active member with LinkedIn connected and not a Manager seat (Manager seats never send). A Manager key must always pass `ownerId`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "MESSAGING",
+       "FIRST_DEGREE_MESSAGE",
+       "INMAIL"
+      ]
+     },
+     "mode": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "AI",
+       "TEMPLATED"
+      ]
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "workspaceProductId": {
+      "type": "string",
+      "description": ""
+     },
+     "writingStyleId": {
+      "type": "string",
+      "description": ""
+     },
+     "templateId": {
+      "type": "string",
+      "description": ""
+     },
+     "outreachCountPerDay": {
+      "type": "integer",
+      "description": ""
+     },
+     "autoPilot": {
+      "type": "boolean",
+      "description": ""
+     },
+     "outreachLanguage": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "English",
+       "English (UK)",
+       "Albanian",
+       "Arabic",
+       "Bengali",
+       "Bosnian",
+       "Bulgarian",
+       "Chinese",
+       "Croatian",
+       "Czech",
+       "Danish",
+       "Dutch"
+      ]
+     },
+     "includedProfiles": {
+      "type": "string",
+      "description": ""
+     },
+     "withdrawRequestAfter": {
+      "type": "integer",
+      "description": ""
+     },
+     "isBlankConnect": {
+      "type": "boolean",
+      "description": ""
+     },
+     "followUpConfig": {
+      "type": "object",
+      "description": ""
+     },
+     "reEngagementConfig": {
+      "type": "object",
+      "description": ""
+     },
+     "prospectEnrichmentConfig": {
+      "type": "array",
+      "description": ""
+     },
+     "inputType": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "SALES_NAV_SEARCH_URL",
+       "LINKEDIN_POST_URL"
+      ]
+     },
+     "inputUrl": {
+      "type": "string",
+      "description": ""
+     },
+     "scrapeReactions": {
+      "type": "boolean",
+      "description": ""
+     },
+     "scrapeComments": {
+      "type": "boolean",
+      "description": ""
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "User id of the teammate whose seat the campaign belongs to and sends from. Owners, admins and managers only. Omit to create it on your own seat."
+     }
+    },
+    "required": [
+     "autoPilot",
+     "inputType",
+     "mode",
+     "name",
+     "outreachCountPerDay",
+     "type",
+     "workspaceId",
+     "workspaceProductId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/campaigns",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "type",
+     "mode",
+     "workspaceId",
+     "workspaceProductId",
+     "writingStyleId",
+     "templateId",
+     "outreachCountPerDay",
+     "autoPilot",
+     "outreachLanguage",
+     "includedProfiles",
+     "withdrawRequestAfter",
+     "isBlankConnect",
+     "followUpConfig",
+     "reEngagementConfig",
+     "prospectEnrichmentConfig",
+     "inputType",
+     "inputUrl",
+     "scrapeReactions",
+     "scrapeComments",
+     "ownerId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_campaigns_add_lead_to_campaign",
+   "name": "Add a prospect to a campaign by linked in url",
+   "description": "Add a prospect to a campaign by LinkedIn URL. Returns an import job ID for async tracking. Workspace admins and owners can add prospects to campaigns owned by other workspace members.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     },
+     "linkedinProfileUrl": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId",
+     "linkedinProfileUrl"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/add-lead-to-campaign",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "campaignId",
+     "linkedinProfileUrl"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_campaigns_by_campaign_id_archive",
+   "name": "Archive a campaign",
+   "description": "Archive a campaign. This is a one-way terminal action.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}/archive",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_campaigns_by_campaign_id_pause",
+   "name": "Pause a running campaign",
+   "description": "Pause a running campaign.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}/pause",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_campaigns_by_campaign_id_prospects",
+   "name": "Add people to a campaign: everyone on a saved list (list id), the ones you choose from it (list id + prospect ids), and",
+   "description": "Add people to a campaign: everyone on a saved list (listId), the ones you choose from it (listId + prospectIds), and/or anyone by LinkedIn profile URL (linkedinUrls), up to 1000 named people per call. Owners, admins and managers may target any seat's campaign; members their own. Each person comes back with an outcome: queued, or skipped as already_in_campaign, in_another_campaign (named in detail)",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Required unless the key is scoped to one workspace."
+     },
+     "listId": {
+      "type": "string",
+      "description": ""
+     },
+     "prospectIds": {
+      "type": "array",
+      "description": ""
+     },
+     "linkedinUrls": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}/prospects",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "listId",
+     "prospectIds",
+     "linkedinUrls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_campaigns_by_campaign_id_resume",
+   "name": "Resume a paused campaign",
+   "description": "Resume a paused campaign.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}/resume",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_campaigns_by_campaign_id_start",
+   "name": "Start a campaign that is in training status",
+   "description": "Start a campaign that is in TRAINING status.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "campaignId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "campaignId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/campaigns/{campaignId}/start",
+    "path": [
+     "campaignId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_do_not_contact",
+   "name": "Batch add linked in urls to the workspace do not contact list",
+   "description": "Batch-add LinkedIn URLs to the workspace Do Not Contact list. Accepts person, company, and school URLs. Entries are enqueued and applied asynchronously; the block then applies workspace-wide at both add time and send time. Known limitation: DNC entries are keyed per API user, so an identity your user already holds on another workspace's list cannot currently be re-recorded for this workspace \u2014 suc",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "urls": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "urls",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/do-not-contact",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "urls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_do_not_contact_sync",
+   "name": "Sync one outside record (for example a salesforce lead, contact or account) into the workspace do not contact list",
+   "description": "Sync one outside record (for example a Salesforce Lead, Contact or Account) into the workspace Do Not Contact list. action \"add\" blocks the record's emails, company domains (everyone at that company) and any Valley person matching them or its LinkedIn URLs, and stops their in-flight campaigns at the next send, LinkedIn and email alike. Calling add again for the same externalId with the same conten",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Required unless the key is scoped to one workspace."
+     },
+     "externalId": {
+      "type": "string",
+      "description": "The outside record id, e.g. a Salesforce record id."
+     },
+     "source": {
+      "type": "string",
+      "description": "The outside system. Defaults to \"salesforce\"."
+     },
+     "action": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "add",
+       "remove"
+      ]
+     },
+     "emails": {
+      "type": "array",
+      "description": ""
+     },
+     "domains": {
+      "type": "array",
+      "description": "Company domains: blocks everyone at that company. Freemail domains are refused."
+     },
+     "linkedinUrls": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "externalId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/do-not-contact/sync",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "externalId",
+     "source",
+     "action",
+     "emails",
+     "domains",
+     "linkedinUrls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_inbox_conversations_batch_archive",
+   "name": "Archive or unarchive multiple conversations in batch",
+   "description": "Archive or unarchive multiple conversations in batch. Workspace admins and owners can scope to all campaigns in a workspace. Workspace members can only act on their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "archive": {
+      "type": "boolean",
+      "description": "Set to true to archive conversations, false to unarchive."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Scope to a specific workspace. One of workspaceId, campaignIds, or confirmAll is required. Admins and owners see all campaigns in the workspace; members see only their own."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to scope the operation to."
+     },
+     "confirmAll": {
+      "type": "boolean",
+      "description": "Set to true to act on all campaigns in the workspace. Requires workspaceId. Optionally narrow with campaignIds."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. STRONG,GOOD)."
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": [
+     "archive"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/inbox/conversations/batch-archive",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "archive",
+     "workspaceId",
+     "campaignIds",
+     "confirmAll",
+     "icpFit",
+     "prospectInterestLevel",
+     "ownerId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_inbox_conversations_batch_read_status",
+   "name": "Update the read status of multiple conversations in batch",
+   "description": "Update the read status of multiple conversations in batch. Workspace admins and owners can scope to all campaigns in a workspace. Workspace members can only act on their own campaigns.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "isRead": {
+      "type": "boolean",
+      "description": "Set to true to mark conversations as read, false to mark as unread."
+     },
+     "workspaceId": {
+      "type": "string",
+      "description": "Scope to a specific workspace. One of workspaceId, campaignIds, or confirmAll is required. Admins and owners see all campaigns in the workspace; members see only their own."
+     },
+     "campaignIds": {
+      "type": "string",
+      "description": "Comma-separated campaign IDs to scope the operation to."
+     },
+     "confirmAll": {
+      "type": "boolean",
+      "description": "Set to true to act on all campaigns in the workspace. Requires workspaceId. Optionally narrow with campaignIds."
+     },
+     "icpFit": {
+      "type": "string",
+      "description": "Comma-separated ICP fit values to filter by (e.g. STRONG,GOOD)."
+     },
+     "prospectInterestLevel": {
+      "type": "string",
+      "description": "Comma-separated interest level values to filter by."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "Admin/Owner only: scope results to a specific workspace member by their user ID."
+     }
+    },
+    "required": [
+     "isRead"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/inbox/conversations/batch-read-status",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "isRead",
+     "workspaceId",
+     "campaignIds",
+     "confirmAll",
+     "icpFit",
+     "prospectInterestLevel",
+     "ownerId"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_inbox_conversations_by_conversation_id_archive",
+   "name": "Archive a conversation",
+   "description": "Archive a conversation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "conversationId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "conversationId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/inbox/conversations/{conversationId}/archive",
+    "path": [
+     "conversationId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_inbox_conversations_by_conversation_id_read",
+   "name": "Mark a conversation as read",
+   "description": "Mark a conversation as read.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "conversationId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "conversationId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/inbox/conversations/{conversationId}/read",
+    "path": [
+     "conversationId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_inbox_conversations_by_conversation_id_unarchive",
+   "name": "Unarchive a conversation",
+   "description": "Unarchive a conversation.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "conversationId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "conversationId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/inbox/conversations/{conversationId}/unarchive",
+    "path": [
+     "conversationId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_inbox_conversations_by_conversation_id_unread",
+   "name": "Mark a conversation as unread",
+   "description": "Mark a conversation as unread.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "conversationId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "conversationId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/inbox/conversations/{conversationId}/unread",
+    "path": [
+     "conversationId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_warmlist_by_workspace_id_monitored_profiles",
+   "name": "Add one or more linked in profiles to monitor for post engagements",
+   "description": "Add one or more LinkedIn profiles to monitor for post engagements.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "profileUrls": {
+      "type": "array",
+      "description": "LinkedIn profile URLs to monitor. Maximum 5 per request (workspace cap)."
+     }
+    },
+    "required": [
+     "profileUrls",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/monitored-profiles",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "profileUrls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_warmlist_by_workspace_id_prospects_dnc",
+   "name": "Add warmlist prospects to the do not contact list by id or filter",
+   "description": "Add warmlist prospects to the Do Not Contact list by ID or filter.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "prospectIds": {
+      "type": "array",
+      "description": "Specific prospect IDs."
+     },
+     "selectAll": {
+      "type": "boolean",
+      "description": "Target all prospects matching the filters below."
+     },
+     "engagementType": {
+      "type": "string",
+      "description": "Required when selectAll is true."
+     },
+     "monitoredProfileId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     },
+     "postId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     },
+     "postEngagementType": {
+      "type": "string",
+      "description": "COMMENT or REACTION."
+     },
+     "icpFit": {
+      "type": "array",
+      "description": ""
+     },
+     "profilePrivacy": {
+      "type": "string",
+      "description": "\"open\" or \"closed\"."
+     }
+    },
+    "required": [
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/prospects/dnc",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "prospectIds",
+     "selectAll",
+     "engagementType",
+     "monitoredProfileId",
+     "postId",
+     "postEngagementType",
+     "icpFit",
+     "profilePrivacy"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_warmlist_by_workspace_id_prospects_move_to_campaign",
+   "name": "Move warmlist prospects into a campaign for outreach",
+   "description": "Move warmlist prospects into a campaign for outreach.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": ""
+     },
+     "campaignId": {
+      "type": "string",
+      "description": "Target campaign ID."
+     },
+     "prospectIds": {
+      "type": "array",
+      "description": "Specific prospect IDs."
+     },
+     "selectAll": {
+      "type": "boolean",
+      "description": "Move all prospects matching the filters below."
+     },
+     "engagementType": {
+      "type": "string",
+      "description": "Required when selectAll is true."
+     },
+     "monitoredProfileId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     },
+     "postId": {
+      "type": "string",
+      "description": "Only for POST_ENGAGEMENTS."
+     },
+     "postEngagementType": {
+      "type": "string",
+      "description": "COMMENT or REACTION."
+     },
+     "icpFit": {
+      "type": "array",
+      "description": ""
+     },
+     "profilePrivacy": {
+      "type": "string",
+      "description": "\"open\" or \"closed\"."
+     }
+    },
+    "required": [
+     "campaignId",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/warmlist/{workspaceId}/prospects/move-to-campaign",
+    "path": [
+     "workspaceId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "campaignId",
+     "prospectIds",
+     "selectAll",
+     "engagementType",
+     "monitoredProfileId",
+     "postId",
+     "postEngagementType",
+     "icpFit",
+     "profilePrivacy"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_webhooks",
+   "name": "Register an outbound webhook",
+   "description": "Register an outbound webhook. Valley POSTs a JSON payload to webhookUrl whenever one of the triggerTypes fires. scope PERSONAL (default) fires only for the caller's own events; WORKSPACE fires for every member and requires ADMIN/OWNER.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "Required for a user API key. A workspace API key is locked to its own workspace."
+     },
+     "webhookUrl": {
+      "type": "string",
+      "description": "Absolute http(s) endpoint Valley will POST event payloads to."
+     },
+     "triggerTypes": {
+      "type": "array",
+      "description": "Events that fire this webhook. PROSPECT_RESPONSE and SEND_FIRST_PROSPECT_RESPONSE are mutually exclusive; if both are sent only PROSPECT_RESPONSE is kept."
+     },
+     "scope": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "PERSONAL",
+       "WORKSPACE"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "description": ""
+     },
+     "payloadFields": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Optional payload opt-ins (extra fields to include in the delivered JSON). null clears them."
+     }
+    },
+    "required": [
+     "triggerTypes",
+     "webhookUrl"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/webhooks",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "webhookUrl",
+     "triggerTypes",
+     "scope",
+     "label",
+     "payloadFields"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_workspace_grants",
+   "name": "Grant a user's api key visibility into a workspace without a workspace membership",
+   "description": "Grant a user's API key visibility into a workspace without a workspace membership. The granted user gains MEMBER-level access on grant-aware Public API endpoints (workspace listing and endpoints resolving scope through the shared workspace-scope helpers); remaining endpoints are being rolled onto the grant-aware path. Requires an OWNER or ADMIN membership on the target workspace (or a workspace ke",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "description": ""
+     },
+     "user_email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "user_email",
+     "workspace_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/workspace-grants",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspace_id",
+     "user_email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_workspace_products",
+   "name": "Create a new workspace product used as context for ai generated outreach",
+   "description": "Create a new workspace product used as context for AI-generated outreach.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "ID of the workspace to create the product in."
+     },
+     "name": {
+      "type": "string",
+      "description": "Product or company name."
+     },
+     "description": {
+      "type": "string",
+      "description": "Short description of what you offer."
+     },
+     "painPoints": {
+      "type": "array",
+      "description": "Customer pain points your product addresses."
+     },
+     "valueProposition": {
+      "type": "array",
+      "description": "Key value propositions of your product."
+     },
+     "proofPoints": {
+      "type": "array",
+      "description": "Social proof, case studies, or stats that back your claims."
+     },
+     "cta": {
+      "type": "string",
+      "description": "Optional. Call-to-action text used in outreach messages."
+     },
+     "meetingLink": {
+      "type": "string",
+      "description": "Optional. Booking or meeting link to include in outreach."
+     },
+     "outreachLanguage": {
+      "type": "string",
+      "description": "Optional. Language for outreach messages (e.g. \"English\", \"French\"). Case-insensitive. Defaults to \"English\"."
+     },
+     "websiteUrl": {
+      "type": "string",
+      "description": "Optional. Company / website URL (shown as \"Company URL\" in Studio)."
+     },
+     "productUrl": {
+      "type": "string",
+      "description": "Optional. Product URL."
+     },
+     "customerProfile": {
+      "type": "string",
+      "description": "Optional. Ideal Customer Profile (ICP). Free text; Studio uses an \"ALWAYS SCORE HIGH: / ALWAYS SCORE LOW:\" convention inside this text to drive prospect scoring."
+     },
+     "competitors": {
+      "type": "string",
+      "description": "Optional. Competitors, as free text."
+     },
+     "extraMaterials": {
+      "type": "array",
+      "description": "Optional additional context or materials for AI message generation."
+     },
+     "qna": {
+      "type": "array",
+      "description": "Optional Q&A pairs that give the AI more context about your product."
+     },
+     "accessScope": {
+      "type": "string",
+      "description": "Who can use this product. OWNER = private to you; WORKSPACE = shared across the workspace (ADMIN/OWNER only).",
+      "enum": [
+       "OWNER",
+       "WORKSPACE"
+      ]
+     }
+    },
+    "required": [
+     "description",
+     "name",
+     "painPoints",
+     "proofPoints",
+     "valueProposition",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "name",
+     "description",
+     "painPoints",
+     "valueProposition",
+     "proofPoints",
+     "cta",
+     "meetingLink",
+     "outreachLanguage",
+     "websiteUrl",
+     "productUrl",
+     "customerProfile",
+     "competitors",
+     "extraMaterials",
+     "qna",
+     "accessScope"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_workspace_products_by_id_rules",
+   "name": "Add a pitch rule (a do or a don't) to a workspace product",
+   "description": "Add a pitch rule (a DO or a DON'T) to a workspace product.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "rule": {
+      "type": "string",
+      "description": "The rule text."
+     },
+     "isDo": {
+      "type": "boolean",
+      "description": "true = a DO, false = a DON'T."
+     }
+    },
+    "required": [
+     "id",
+     "isDo",
+     "rule"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/workspace-products/{id}/rules",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "rule",
+     "isDo"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_writing_styles",
+   "name": "Create a new writing style (status: pending)",
+   "description": "Create a new writing style (status: PENDING). Populate `dos` and `donts` now or later via `PATCH /public/v1/writing-styles/:id`. A writing style needs rules before it can be linked to a campaign. **Required:** `workspaceId`, `name` **Optional:** `dos`, `donts`, `connectInstructions`, `inmailInstructions`, `qna`, `templateName`, `templateFollowUpConfig`, `accessScope` **accessScope:** - `OWNER` (de",
+   "input": {
+    "type": "object",
+    "properties": {
+     "workspaceId": {
+      "type": "string",
+      "description": "ID of the workspace to create the writing style in."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name for the writing style."
+     },
+     "dos": {
+      "type": "array",
+      "description": "List of things the AI should do when writing in this style."
+     },
+     "donts": {
+      "type": "array",
+      "description": "List of things the AI should avoid when writing in this style."
+     },
+     "connectInstructions": {
+      "type": "string",
+      "description": "Type any custom instructions here \u2014 tone preferences, message length guidelines, personalization rules, or any other direction for how your connect sequences should be written."
+     },
+     "inmailInstructions": {
+      "type": "string",
+      "description": "Type any custom instructions here \u2014 tone preferences, message length guidelines, personalization rules, or any other direction for how your InMail sequences should be written."
+     },
+     "qna": {
+      "type": "array",
+      "description": "Optional Q&A pairs that give the AI additional context about your tone and preferences."
+     },
+     "templateName": {
+      "type": "string",
+      "description": "Optional template label (e.g. \"Executive\", \"Startup\") used to categorise the style."
+     },
+     "templateFollowUpConfig": {
+      "type": "object",
+      "description": "Follow-up timing config (days between touches). Keys are f_1 through f_10; use 0 to skip a step."
+     },
+     "accessScope": {
+      "type": "string",
+      "description": "Who can use this writing style. OWNER = private to you; WORKSPACE = shared across the workspace (ADMIN/OWNER only).",
+      "enum": [
+       "OWNER",
+       "WORKSPACE"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "workspaceId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/writing-styles",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "workspaceId",
+     "name",
+     "dos",
+     "donts",
+     "connectInstructions",
+     "inmailInstructions",
+     "qna",
+     "templateName",
+     "templateFollowUpConfig",
+     "accessScope"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "valley.post_writing_styles_by_id_samples",
+   "name": "Add a writing sample (pasted content or a website url) to a writing style",
+   "description": "Add a writing sample (pasted CONTENT or a WEBSITE URL) to a writing style.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": ""
+     },
+     "type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "WEBSITE",
+       "CONTENT"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "description": "For WEBSITE: the URL. For CONTENT: an optional label."
+     },
+     "content": {
+      "type": "string",
+      "description": "For CONTENT: the pasted writing text."
+     }
+    },
+    "required": [
+     "id",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.joinvalley.co/public/v1/writing-styles/{id}/samples",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "source",
+     "content"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

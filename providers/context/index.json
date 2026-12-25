@@ -1,0 +1,2663 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "context",
+ "source": "https://docs.context.dev/openapi.json",
+ "operations": [
+  {
+   "slug": "context.cancel_batch",
+   "name": "Cancel a batch",
+   "description": "Stop a batch and get your unused credits back. Pages already in progress finish first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "batch_id": {
+      "type": "string",
+      "description": "ID of the batch."
+     }
+    },
+    "required": [
+     "batch_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/batch/{batch_id}/cancel",
+    "path": [
+     "batch_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.clear_batch_storage",
+   "name": "Clear the default s3 destination",
+   "description": "Remove the organization default. Batches can still specify their own `storage`. This leaves files in S3 and destinations for already prepared batches unchanged. Requires `batches:write`.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.context.dev/v1/batch/storage",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.create_access_policy",
+   "name": "Create an access policy",
+   "description": "Control exactly which websites your requests, API keys, or whole organization can reach. Create an allowlist or a blocklist in one call.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Display name for the access policy."
+     },
+     "allowed_domains": {
+      "type": "array",
+      "description": "Domains requests can reach, including their subdomains. Send this or `blocked_domains`, not both."
+     },
+     "blocked_domains": {
+      "type": "array",
+      "description": "Domains requests cannot reach, including their subdomains. Send this or `allowed_domains`, not both."
+     },
+     "applies_to": {
+      "type": "string",
+      "description": "Where the policy applies: `request` only when a request lists it, `api_keys` to every request from those keys, or `organization` to every request.",
+      "enum": [
+       "request",
+       "api_keys",
+       "organization"
+      ]
+     },
+     "api_key_ids": {
+      "type": "array",
+      "description": "IDs of the API keys this policy applies to. Required when `applies_to` is `api_keys`, and rejected otherwise."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/access-policies",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "allowed_domains",
+     "blocked_domains",
+     "applies_to",
+     "api_key_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.create_monitor",
+   "name": "Create a monitor",
+   "description": "Get alerted when a page, a sitemap, search results, or data on a site changes. Check as often as every 10 minutes and get a webhook for every change. Pass `webhook` to get notified. The first run starts right away and records a baseline.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "type": "string",
+      "description": "Monitor category. Always `web`.",
+      "enum": [
+       "web"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name for the monitor."
+     },
+     "target": {
+      "type": "string",
+      "description": "What to watch: a page, a sitemap, data extracted from a site, or web search results."
+     },
+     "change_detection": {
+      "type": "string",
+      "description": "How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`."
+     },
+     "schedule": {
+      "type": "string",
+      "description": "How often the monitor runs. Defaults to once a day."
+     },
+     "webhook": {
+      "type": "string",
+      "description": "Webhook that receives monitor events. `null` when no webhook is configured."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for grouping monitors. Filter monitors, changes, and credit usage by tag."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply to every run. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "name",
+     "target"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/monitors",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "mode",
+     "name",
+     "target",
+     "change_detection",
+     "schedule",
+     "webhook",
+     "tags",
+     "policies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.delete_access_policy",
+   "name": "Delete an access policy",
+   "description": "Delete an access policy. Requests, batches, and monitors that still list it in `policies` start failing, so remove it from them first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "policy_id": {
+      "type": "string",
+      "description": "ID of the access policy."
+     }
+    },
+    "required": [
+     "policy_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.context.dev/v1/access-policies/{policy_id}",
+    "path": [
+     "policy_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.delete_batch",
+   "name": "Delete a batch",
+   "description": "Permanently delete a finished batch and its results. Its webhook deliveries can no longer be retried.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "batch_id": {
+      "type": "string",
+      "description": "ID of the batch."
+     }
+    },
+    "required": [
+     "batch_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.context.dev/v1/batch/{batch_id}",
+    "path": [
+     "batch_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.delete_monitor",
+   "name": "Delete a monitor",
+   "description": "Delete a monitor along with its runs, changes, and baseline. Future runs and pending webhook retries stop.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     }
+    },
+    "required": [
+     "monitor_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}",
+    "path": [
+     "monitor_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_access_policy",
+   "name": "Retrieve an access policy",
+   "description": "See which domains a policy covers and exactly where it applies.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "policy_id": {
+      "type": "string",
+      "description": "ID of the access policy."
+     }
+    },
+    "required": [
+     "policy_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/access-policies/{policy_id}",
+    "path": [
+     "policy_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_batch",
+   "name": "Retrieve a batch",
+   "description": "Track a batch as it runs: pages done, credits used, and download links when it finishes. Results are kept for 180 days.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "batch_id": {
+      "type": "string",
+      "description": "ID of the batch."
+     }
+    },
+    "required": [
+     "batch_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/batch/{batch_id}",
+    "path": [
+     "batch_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_batch_results",
+   "name": "List batch results",
+   "description": "Read a finished batch's results as JSON, page by page, in the same shape as `POST /web/scrape`. Results are kept for 180 days.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "batch_id": {
+      "type": "string",
+      "description": "ID of the batch."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results to return per page. Pages can hold fewer to stay under about 8 MB, so rely on `next_cursor`."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": [
+     "batch_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/batch/{batch_id}/results",
+    "path": [
+     "batch_id"
+    ],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_brand_search",
+   "name": "Auto complete brand",
+   "description": "Add brand autocomplete to any search box. Get up to 10 brands as your user types, ranked by popularity, each with a ready-to-use logo. Pass a result's `domain` to `POST /brand` for the complete brand.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`."
+     },
+     "country": {
+      "type": "string",
+      "description": "Only return brands in this country, as an uppercase ISO 3166-1 alpha-2 code such as `US` or `GB`.",
+      "enum": [
+       "AD",
+       "AE",
+       "AF",
+       "AG",
+       "AI",
+       "AL",
+       "AM",
+       "AO",
+       "AQ",
+       "AR",
+       "AS",
+       "AT"
+      ]
+     },
+     "language": {
+      "type": "string",
+      "description": "Only return brands with this primary language, such as `english` or `french`.",
+      "enum": [
+       "afrikaans",
+       "albanian",
+       "amharic",
+       "arabic",
+       "armenian",
+       "assamese",
+       "aymara",
+       "azeri",
+       "basque",
+       "belarusian",
+       "bengali",
+       "bosnian"
+      ]
+     },
+     "autocomplete": {
+      "type": "boolean",
+      "description": "Match as the user types, so `stri` finds Stripe. Set to `false` to match whole words only."
+     },
+     "queryBy": {
+      "type": "array",
+      "description": "Fields to search: `name`, `domain`, or both, as a comma-separated list."
+     },
+     "typoTolerance": {
+      "type": "integer",
+      "description": "How many typos to allow. `0` requires exact spelling."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/brand/search",
+    "path": [],
+    "query": [
+     "query",
+     "country",
+     "language",
+     "autocomplete",
+     "queryBy",
+     "typoTolerance",
+     "tags"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_change",
+   "name": "Retrieve a monitor change",
+   "description": "See exactly what changed: a plain-language summary, the diff, the URLs, and the evidence behind it.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "change_id": {
+      "type": "string",
+      "description": "ID of the change."
+     }
+    },
+    "required": [
+     "change_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/changes/{change_id}",
+    "path": [
+     "change_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_log",
+   "name": "Retrieve a request log",
+   "description": "Open any request to see what you sent, what came back, how long it took, and what it cost. New requests take a few seconds to appear. If you get a 404 `NOT_FOUND` right after a request, retry shortly.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "description": "ID of the request, from its response's `request_id` or `X-Request-Id` header."
+     }
+    },
+    "required": [
+     "request_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/org/logs/{request_id}",
+    "path": [
+     "request_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_monitor",
+   "name": "Retrieve a monitor",
+   "description": "See what a monitor is watching, whether it's healthy, and the baseline it compares against.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     }
+    },
+    "required": [
+     "monitor_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}",
+    "path": [
+     "monitor_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_monitor_limits",
+   "name": "Retrieve monitor limits",
+   "description": "See how many monitors you have and how many your plan allows.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/limits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_monitor_run",
+   "name": "Retrieve a monitor run",
+   "description": "See how a run went: status, timing, credits, webhook deliveries, and the change it found, if any.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     },
+     "run_id": {
+      "type": "string",
+      "description": "ID of the run."
+     }
+    },
+    "required": [
+     "monitor_id",
+     "run_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}/runs/{run_id}",
+    "path": [
+     "monitor_id",
+     "run_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_usage",
+   "name": "Retrieve credit usage",
+   "description": "See your credit balance, usage this period, next refill, and plan limits in one call.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/org/usage",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_usage_history",
+   "name": "Retrieve usage history",
+   "description": "Chart up to a year of credits and requests by hour, day, or month. Break them down by endpoint, API key, or status code.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Start of the range. Defaults to 24 hours before `to` for `hour`, 30 days for `day`, and 366 days for `month`."
+     },
+     "to": {
+      "type": "string",
+      "description": "End of the range. Defaults to now."
+     },
+     "interval": {
+      "type": "string",
+      "description": "Bucket size. `hour` covers up to 7 days; `day` and `month` cover up to 366 days.",
+      "enum": [
+       "hour",
+       "day",
+       "month"
+      ]
+     },
+     "group_by": {
+      "type": "string",
+      "description": "Split each bucket by endpoint path, API key, or HTTP status code.",
+      "enum": [
+       "path",
+       "key_id",
+       "status_code"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/org/usage/history",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "interval",
+     "group_by"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_web_urls",
+   "name": "Map urls",
+   "description": "Map up to 100,000 URLs on a site in one call, with titles, descriptions, keywords, and language. Filter by regex or rank by topic. Newly discovered URLs can lack metadata.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "Domain to map, such as `stripe.com`."
+     },
+     "includeSubdomains": {
+      "type": "boolean",
+      "description": "Include URLs on subdomains."
+     },
+     "maxLinks": {
+      "type": "integer",
+      "description": "Maximum number of URLs to return."
+     },
+     "sitemapUrl": {
+      "type": "string",
+      "description": "Use this sitemap instead of discovering one. Must be on the domain or a subdomain."
+     },
+     "urlRegex": {
+      "type": "string",
+      "description": "Only return URLs matching this regex. Only matches count toward `maxLinks`."
+     },
+     "excludeUrlRegex": {
+      "type": "string",
+      "description": "Leave out URLs matching this regex, even when they match `urlRegex`."
+     },
+     "search": {
+      "type": "string",
+      "description": "Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1 credit."
+     },
+     "headers": {
+      "type": "object",
+      "description": "HTTP headers to send to the site. Credentials such as `Cookie` or `Authorization` skip the cache."
+     },
+     "customProxy": {
+      "type": "object",
+      "description": "Your own HTTP proxy. The site is fetched only through it, uncached."
+     },
+     "maxAgeMs": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 2 days."
+     },
+     "timeoutOpts": {
+      "type": "object",
+      "description": "How long to wait, and what to return when time runs out."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them."
+     },
+     "policies": {
+      "type": "array",
+      "description": "Comma-separated IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/web/urls",
+    "path": [],
+    "query": [
+     "domain",
+     "includeSubdomains",
+     "maxLinks",
+     "sitemapUrl",
+     "urlRegex",
+     "excludeUrlRegex",
+     "search",
+     "headers",
+     "customProxy",
+     "maxAgeMs",
+     "timeoutOpts",
+     "zdr",
+     "tags",
+     "policies"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.get_webhook_delivery",
+   "name": "Retrieve a webhook delivery",
+   "description": "Find out whether a webhook arrived, what happened on the last attempt, and when the next retry is due.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "delivery_id": {
+      "type": "string",
+      "description": "ID of the delivery."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them."
+     }
+    },
+    "required": [
+     "delivery_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/webhooks/deliveries/{delivery_id}",
+    "path": [
+     "delivery_id"
+    ],
+    "query": [
+     "tags"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_access_policies",
+   "name": "List access policies",
+   "description": "See every access policy in your organization, newest first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of access policies to return per page."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/access-policies",
+    "path": [],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_account_runs",
+   "name": "List runs for all monitors",
+   "description": "See every run across all your monitors in one feed, newest first.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Filter by run status.",
+      "enum": [
+       "queued",
+       "running",
+       "completed",
+       "failed",
+       "skipped"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of runs to return per page. Defaults to 25."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/runs",
+    "path": [],
+    "query": [
+     "status",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_batches",
+   "name": "List batches",
+   "description": "See every batch you've run, newest first. Filter by status or tag, or search by ID, start URL, or domain.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Filter by batch status.",
+      "enum": [
+       "pending",
+       "queued",
+       "running",
+       "cancelling",
+       "completed",
+       "cancelled",
+       "failed"
+      ]
+     },
+     "q": {
+      "type": "string",
+      "description": "Text to search for in batch IDs, start URLs, sitemap domains, and tags."
+     },
+     "search_type": {
+      "type": "string",
+      "description": "How `q` matches. `prefix` (default) matches the start of a term, for search as you type. `exact` matches whole terms.",
+      "enum": [
+       "exact",
+       "prefix"
+      ]
+     },
+     "tags": {
+      "type": "string",
+      "description": "Comma-separated tags. Returns batches that have any of them."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of batches to return per page."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/batch/list",
+    "path": [],
+    "query": [
+     "status",
+     "q",
+     "search_type",
+     "tags",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_changes",
+   "name": "List changes for all monitors",
+   "description": "See every change across all your monitors in one feed, newest first. Filter by monitor, type, tag, or time.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "Return only changes from this monitor."
+     },
+     "target_type": {
+      "type": "string",
+      "description": "Filter by target type.",
+      "enum": [
+       "page",
+       "sitemap",
+       "extract",
+       "search"
+      ]
+     },
+     "change_detection_type": {
+      "type": "string",
+      "description": "Filter by change detection type.",
+      "enum": [
+       "exact",
+       "semantic"
+      ]
+     },
+     "tag": {
+      "type": "string",
+      "description": "Return only changes that have this tag."
+     },
+     "since": {
+      "type": "string",
+      "description": "Return only changes detected at or after this time."
+     },
+     "until": {
+      "type": "string",
+      "description": "Return only changes detected at or before this time."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of changes to return per page. Defaults to 25."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/changes",
+    "path": [],
+    "query": [
+     "monitor_id",
+     "target_type",
+     "change_detection_type",
+     "tag",
+     "since",
+     "until",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_logs",
+   "name": "List request logs",
+   "description": "See your organization's API requests in one searchable feed, newest first. Filter by endpoint, key, status, error, tag, or text. Includes batches and monitor runs.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Return requests at or after this time. Defaults to 24 hours before `to`."
+     },
+     "to": {
+      "type": "string",
+      "description": "Return requests at or before this time. Defaults to now."
+     },
+     "path": {
+      "type": "string",
+      "description": "Filter by endpoint path, with or without the `/v1` prefix."
+     },
+     "key_id": {
+      "type": "string",
+      "description": "Filter by the ID of the API key that made the request."
+     },
+     "status_code": {
+      "type": "integer",
+      "description": "Filter by exact HTTP status code."
+     },
+     "error_code": {
+      "type": "string",
+      "description": "Filter by the `error_code` returned in the response."
+     },
+     "errors_only": {
+      "type": "boolean",
+      "description": "Return only requests that failed with a 4xx or 5xx status."
+     },
+     "tags": {
+      "type": "string",
+      "description": "Comma-separated tags. Returns requests that have any of them. Up to 20."
+     },
+     "search": {
+      "type": "string",
+      "description": "Text to find in the request query or body, such as a domain. Not case-sensitive."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of log entries to return per page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/org/logs",
+    "path": [],
+    "query": [
+     "from",
+     "to",
+     "path",
+     "key_id",
+     "status_code",
+     "error_code",
+     "errors_only",
+     "tags",
+     "search",
+     "page",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_monitor_changes",
+   "name": "List monitor changes",
+   "description": "See every change a monitor has caught, newest first, with the full diff and evidence.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     },
+     "tag": {
+      "type": "string",
+      "description": "Return only changes that have this tag."
+     },
+     "since": {
+      "type": "string",
+      "description": "Return only changes detected at or after this time."
+     },
+     "until": {
+      "type": "string",
+      "description": "Return only changes detected at or before this time."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of changes to return per page. Defaults to 25."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": [
+     "monitor_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}/changes",
+    "path": [
+     "monitor_id"
+    ],
+    "query": [
+     "tag",
+     "since",
+     "until",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_monitor_credit_usage",
+   "name": "Retrieve monitor credit usage",
+   "description": "See which monitors use the most credits. Filter by tag to split costs by customer, team, or project. Covers up to the 10,000 most recent runs in the time window.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Only include monitors that currently have this tag. Deleted monitors are left out."
+     },
+     "since": {
+      "type": "string",
+      "description": "Count only runs created at or after this time."
+     },
+     "until": {
+      "type": "string",
+      "description": "Count only runs created at or before this time."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/credit-usage",
+    "path": [],
+    "query": [
+     "tag",
+     "since",
+     "until"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_monitor_runs",
+   "name": "List monitor runs",
+   "description": "See every check a monitor has run, newest first, with its status, timing, and credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by run status.",
+      "enum": [
+       "queued",
+       "running",
+       "completed",
+       "failed",
+       "skipped"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of runs to return per page. Defaults to 25."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": [
+     "monitor_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}/runs",
+    "path": [
+     "monitor_id"
+    ],
+    "query": [
+     "status",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_monitors",
+   "name": "List monitors",
+   "description": "See everything you're watching, newest first. Search by name, URL, or instructions, and filter by status, type, or tag.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "description": "Text to search for in the fields listed in `search_by`."
+     },
+     "search_by": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Comma-separated fields to search with `q`. Defaults to all. For search monitors, `url` matches the query."
+     },
+     "search_type": {
+      "type": "string",
+      "description": "How `q` matches. `prefix` (default) matches the start of words and allows one typo. `exact` matches whole words.",
+      "enum": [
+       "exact",
+       "prefix"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "description": "Filter by monitor status.",
+      "enum": [
+       "active",
+       "paused",
+       "failed"
+      ]
+     },
+     "target_type": {
+      "type": "string",
+      "description": "Filter by target type.",
+      "enum": [
+       "page",
+       "sitemap",
+       "extract",
+       "search"
+      ]
+     },
+     "change_detection_type": {
+      "type": "string",
+      "description": "Filter by change detection type.",
+      "enum": [
+       "exact",
+       "semantic"
+      ]
+     },
+     "tags": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Comma-separated tags. Returns monitors that have any of them."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of monitors to return per page. Defaults to 25."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/monitors",
+    "path": [],
+    "query": [
+     "q",
+     "search_by",
+     "search_type",
+     "status",
+     "target_type",
+     "change_detection_type",
+     "tags",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_profiles",
+   "name": "List browser profiles",
+   "description": "See every saved sign-in your organization can scrape with, newest first. Pass a profile's `id` to `POST /web/scrape` as `sharedParams.profile.profileId` to scrape as that user.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of profiles to return per page."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/org/browser/profiles",
+    "path": [],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_webhook_deliveries",
+   "name": "List webhook deliveries",
+   "description": "See every webhook sent for your batches or monitors in the last 30 days, newest first. Filter by source, status, or time.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/webhooks/deliveries",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.list_webhook_delivery_attempts",
+   "name": "List webhook delivery attempts",
+   "description": "See every attempt to deliver a webhook, newest first, with the status code or error from your endpoint.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "delivery_id": {
+      "type": "string",
+      "description": "ID of the delivery."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of attempts to return per page."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": [
+     "delivery_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/webhooks/deliveries/{delivery_id}/attempts",
+    "path": [
+     "delivery_id"
+    ],
+    "query": [
+     "tags",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_brand",
+   "name": "Get a brand",
+   "description": "Turn a domain, name, email, ticker, URL, or card transaction into a complete brand: logos, colors, fonts, website styles, social links, and company details.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/brand",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_company_search",
+   "name": "Search companies",
+   "description": "Search 100 million companies in plain language, such as `Solar startups in California that raised a Series B`. Get headcount, revenue, funding, and social profiles. Pages with no matches are free.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Describe the companies you want, in plain language. Up to 500 characters in `fast` mode and 5000 in `ultra` mode."
+     },
+     "mode": {
+      "type": "string",
+      "description": "`fast` (2 credits) returns in about 2 seconds. `ultra` (10 credits) checks every company against each part of your query and can take up to 20 seconds, so set your client timeout to match.",
+      "enum": [
+       "fast",
+       "ultra"
+      ]
+     },
+     "filters": {
+      "type": "object",
+      "description": "Filters every result must match."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "`next_cursor` from the previous page. Keep the same `query`, `mode`, and `filters`."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/company/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "query",
+     "mode",
+     "filters",
+     "zdr",
+     "tags",
+     "cursor"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_news_search",
+   "name": "Search news",
+   "description": "Search live and historical news from publishers worldwide. Track a company by name, domain, ticker, or ISIN, or ask for any topic in plain language.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "searchBy": {
+      "type": "string",
+      "description": "Search for news about one company, or search all news in plain language."
+     },
+     "filterBy": {
+      "type": "object",
+      "description": "Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, plus an optional `date`."
+     },
+     "sortBy": {
+      "type": "object",
+      "description": "How to order results. Company searches default to `newest`; plain-language searches always use `relevance`."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of articles to return per page."
+     },
+     "cursor": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": [
+     "searchBy"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/news/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "searchBy",
+     "filterBy",
+     "sortBy",
+     "tags",
+     "policies",
+     "limit",
+     "cursor"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_parse",
+   "name": "Parse a file",
+   "description": "Turn PDFs, Word, Excel, PowerPoint, images, and 40+ other file types into clean Markdown. Set `ocr=true` to read scanned pages and images. Send the raw file bytes as the request body.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "extension": {
+      "type": "string",
+      "description": "File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or `warc.gz`. Send it when `Content-Type` is missing or generic.",
+      "enum": [
+       "warc",
+       "warc.gz",
+       "txt",
+       "text",
+       "md",
+       "markdown",
+       "html",
+       "htm",
+       "xhtml",
+       "xml",
+       "rss",
+       "atom"
+      ]
+     },
+     "includeLinks": {
+      "type": "boolean",
+      "description": "Keep link URLs in the Markdown."
+     },
+     "includeImages": {
+      "type": "boolean",
+      "description": "Include image references in the Markdown."
+     },
+     "shortenBase64Images": {
+      "type": "boolean",
+      "description": "Shorten inline base64 image data."
+     },
+     "useMainContentOnly": {
+      "type": "boolean",
+      "description": "Keep only the main content, without navigation, headers, footers, or sidebars. Works on HTML-like files."
+     },
+     "ocr": {
+      "type": "boolean",
+      "description": "Read text in images and scanned PDF pages. Adds 1 credit per page read."
+     },
+     "forceOcr": {
+      "type": "boolean",
+      "description": "Read every PDF page with OCR, even pages that already have text. Turns on `ocr`. Adds 1 credit per page read."
+     },
+     "describeFigures": {
+      "type": "boolean",
+      "description": "Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are searchable. Added after each caption as a `> **[Figure description]**` quote, without exact values. Adds 1 credit per page with a described figure."
+     },
+     "includeNumberedPages": {
+      "type": "boolean",
+      "description": "Start each PDF page with a `` marker, where `N` is the original page number."
+     },
+     "pdf": {
+      "type": "object",
+      "description": "PDF page range as a JSON object, such as `{\"start\": 2, \"end\": 5}`."
+     },
+     "client": {
+      "type": "string",
+      "description": "Client identifier for usage attribution."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/parse",
+    "path": [],
+    "query": [
+     "extension",
+     "includeLinks",
+     "includeImages",
+     "shortenBase64Images",
+     "useMainContentOnly",
+     "ocr",
+     "forceOcr",
+     "describeFigures",
+     "includeNumberedPages",
+     "pdf",
+     "client",
+     "zdr",
+     "tags"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_people_enrich",
+   "name": "Enrich a person",
+   "description": "Turn a work email, profile URL, or name into a full professional profile, with work history, education, and a match score from 0 to 100. You always get the best candidate, even a weak one, so set a score threshold. `not_found` results are free.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "social_urls": {
+      "type": "array",
+      "description": "Public profile URLs for the person. One is enough to identify them."
+     },
+     "name": {
+      "type": "object",
+      "description": "Name of the person. Without an email or profile URL, send `first`, `last`, and `company`, `education`, or `location`."
+     },
+     "email": {
+      "type": "string",
+      "description": "Work email address of the person. Free and disposable email providers return 422."
+     },
+     "company": {
+      "type": "object",
+      "description": "Company associated with the person. Send a `name`, a `domain`, or both."
+     },
+     "education": {
+      "type": "array",
+      "description": "Education history to help distinguish people with similar names."
+     },
+     "location": {
+      "type": "object",
+      "description": "Location associated with the person. Send at least one of `city`, `region`, or `country`."
+     },
+     "timeoutOpts": {
+      "type": "object",
+      "description": "How long to wait, and what to return when time runs out."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/people/enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "social_urls",
+     "name",
+     "email",
+     "company",
+     "education",
+     "location",
+     "timeoutOpts",
+     "zdr",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_people_search",
+   "name": "Search people",
+   "description": "Search 1 billion people in plain language, such as `VPs of sales at solar companies in California`, or with exact filters. Get their role, employer, skills, and profiles. Pages with no matches are free.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/people/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_scholar_search",
+   "name": "Search scholar",
+   "description": "Search the full text of research papers from arXiv and Europe PMC. Get the passage that matches your question and a direct link to the full paper.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search inside one paper, such as `protein folding pmid:34265844`, or send just the ID."
+     },
+     "filterBy": {
+      "type": "object",
+      "description": "Filter by publication date."
+     },
+     "sort": {
+      "type": "string",
+      "description": "`relevance` puts the closest matches first. `date_desc` puts the newest first and undated papers last. Both cover the top 250 matches.",
+      "enum": [
+       "relevance",
+       "date_desc"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of papers to return per page."
+     },
+     "cursor": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Cursor from the previous page's `next_cursor`. Omit for the first page."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/scholar/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "query",
+     "filterBy",
+     "sort",
+     "tags",
+     "limit",
+     "cursor"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_search",
+   "name": "Search everything",
+   "description": "Search the entire internet for web pages, news articles, research papers, 1 billion people, and 100 million companies. Basic web searches, up to 10 results without highlights, work without an API key, with rate limits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "What to search for, in plain language. Up to 500 characters, or 5000 in `ultra` mode."
+     },
+     "index": {
+      "type": "string",
+      "description": "What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with its own filters. Defaults to `web`."
+     },
+     "swarm": {
+      "type": "object",
+      "description": "Return only results not yet claimed by this swarm in the last 24 hours. Requires authentication and is unavailable with zero data retention."
+     },
+     "timeoutOpts": {
+      "type": "object",
+      "description": "Time limit for the request. It fails with 408 when time runs out."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Results per page."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "`next_cursor` from the previous page. Keep the same `query`, `index`, and `limit`. Not available on `web`, which returns every result in one page."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "query",
+     "index",
+     "swarm",
+     "timeoutOpts",
+     "zdr",
+     "tags",
+     "policies",
+     "limit",
+     "cursor"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_utility_prefetch",
+   "name": "Prefetch brand data",
+   "description": "Warm up a brand before you need it. Send a domain or work email, and the next lookup returns faster.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide` covers only the styleguide.",
+      "enum": [
+       "brand",
+       "styleguide"
+      ]
+     },
+     "identifier": {
+      "type": "string",
+      "description": "Domain or work email to prefetch. Provide exactly one."
+     },
+     "timeoutOpts": {
+      "type": "object",
+      "description": "Time limit for the request. It fails with 408 when time runs out."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "identifier",
+     "type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/utility/prefetch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "identifier",
+     "timeoutOpts",
+     "tags",
+     "policies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_web_answers",
+   "name": "Answer a research task",
+   "description": "Ask anything and get a researched answer in the exact JSON shape you want, with sources. Draws on the live web, 1 billion people, and 100 million companies.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "type": "string",
+      "description": "`fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits, the default) reads more sources for deeper research, in up to 50 seconds.",
+      "enum": [
+       "fast",
+       "ultra"
+      ]
+     },
+     "task": {
+      "type": "string",
+      "description": "What to research, in plain language, up to 2000 characters. Add domains or URLs to focus the research."
+     },
+     "json_format": {
+      "type": "object",
+      "description": "Example of the answer you want back, not a JSON Schema. Values that can't be found come back as `null`. Up to 8 levels deep, 500 values, and 16,000 characters. Defaults to `{ \"result\": \"\" }`."
+     },
+     "controls": {
+      "type": "object",
+      "description": "Choose which sites the research can use."
+     },
+     "timeoutOpts": {
+      "type": "object",
+      "description": "How long to wait, and what to return when time runs out."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "task"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/web/answers",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "mode",
+     "task",
+     "json_format",
+     "controls",
+     "timeoutOpts",
+     "zdr",
+     "tags",
+     "policies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.post_web_crawl",
+   "name": "Crawl a website",
+   "description": "Give it one URL and get up to 500 pages back as clean Markdown. Control the crawl by depth, path, and subdomain. Need more? Batches crawl up to 100,000.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Start URL, including `http://` or `https://`."
+     },
+     "maxPages": {
+      "type": "integer",
+      "description": "Maximum number of pages to crawl."
+     },
+     "maxDepth": {
+      "type": "integer",
+      "description": "Maximum link depth from the start URL. `0` crawls only the start URL. Omit for no depth limit."
+     },
+     "urlRegex": {
+      "type": "string",
+      "description": "Only crawl URLs matching this regex."
+     },
+     "excludeUrlRegex": {
+      "type": "string",
+      "description": "Skip URLs matching this regex, even when they match `urlRegex`. The start URL is always scraped."
+     },
+     "includeLinks": {
+      "type": "boolean",
+      "description": "Keep link URLs in the Markdown (`html-conversion` only)."
+     },
+     "includeImages": {
+      "type": "boolean",
+      "description": "Include image references in the Markdown (`html-conversion` only)."
+     },
+     "shortenBase64Images": {
+      "type": "boolean",
+      "description": "Shorten inline base64 image data (`html-conversion` only)."
+     },
+     "useMainContentOnly": {
+      "type": "boolean",
+      "description": "Keep only the main content, without navigation, headers, footers, or sidebars."
+     },
+     "sourcePreference": {
+      "type": "array",
+      "description": "Where to get the Markdown, in order of preference. `html-conversion` converts the page; `markdown-direct` uses Markdown the site publishes."
+     },
+     "followSubdomains": {
+      "type": "boolean",
+      "description": "Follow links to subdomains, such as `docs.example.com` from `example.com`."
+     },
+     "pdf": {
+      "type": "object",
+      "description": "Whether to parse PDFs and which pages to read."
+     },
+     "includeFrames": {
+      "type": "string",
+      "description": "Which iframes to include in each page's Markdown. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none."
+     },
+     "includeSelectors": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Keep only elements matching these CSS selectors."
+     },
+     "excludeSelectors": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "description": "Remove elements matching these CSS selectors. Overrides `includeSelectors`."
+     },
+     "maxAgeMs": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day."
+     },
+     "waitForMs": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`."
+     },
+     "settleAnimations": {
+      "type": "boolean",
+      "description": "Let CSS animations and transitions settle before reading each page."
+     },
+     "stopAfterMs": {
+      "type": "integer",
+      "description": "Time budget for the crawl, in milliseconds. When it runs out, you get the pages collected so far."
+     },
+     "country": {
+      "type": "string",
+      "description": "Country to fetch from, as an ISO 3166-1 alpha-2 code.",
+      "enum": [
+       "ad",
+       "ae",
+       "af",
+       "ag",
+       "ai",
+       "al",
+       "am",
+       "ao",
+       "ar",
+       "at",
+       "au",
+       "aw"
+      ]
+     },
+     "customProxy": {
+      "type": "object",
+      "description": "Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be combined with `country`."
+     },
+     "timeoutOpts": {
+      "type": "object",
+      "description": "How long to wait, and what to return when time runs out."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/web/crawl",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "maxPages",
+     "maxDepth",
+     "urlRegex",
+     "excludeUrlRegex",
+     "includeLinks",
+     "includeImages",
+     "shortenBase64Images",
+     "useMainContentOnly",
+     "sourcePreference",
+     "followSubdomains",
+     "pdf",
+     "includeFrames",
+     "includeSelectors",
+     "excludeSelectors",
+     "maxAgeMs",
+     "waitForMs",
+     "settleAnimations",
+     "stopAfterMs",
+     "country",
+     "customProxy",
+     "timeoutOpts",
+     "zdr",
+     "tags",
+     "policies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.retry_webhook_delivery",
+   "name": "Retry a webhook delivery",
+   "description": "Missed a webhook? Resend the original payload to your current URL, signed with your current secret. Available for 7 days after the event.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "delivery_id": {
+      "type": "string",
+      "description": "ID of the delivery."
+     },
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Unique key for this retry. Sending the same key again never resends the payload."
+     },
+     "force": {
+      "type": "boolean",
+      "description": "Resend even if the delivery already succeeded."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     }
+    },
+    "required": [
+     "delivery_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/webhooks/deliveries/{delivery_id}/retry",
+    "path": [
+     "delivery_id"
+    ],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "force",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.rotate_monitor_webhook_secret",
+   "name": "Rotate a monitor webhook secret",
+   "description": "Replace a monitor's webhook signing secret. The new one signs every delivery from now on, including retries.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     }
+    },
+    "required": [
+     "monitor_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}/webhook/rotate-secret",
+    "path": [
+     "monitor_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.run_monitor_now",
+   "name": "Run a monitor now",
+   "description": "Check for changes right now, without touching the schedule. Returns a run ID to poll. Paused monitors return `409`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     }
+    },
+    "required": [
+     "monitor_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}/run",
+    "path": [
+     "monitor_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.scrape_web",
+   "name": "Scrape anything",
+   "description": "Get HTML, Markdown, screenshots, images, bytes, and structured fields in one request. PDFs, DOCX, Excel, and 40+ other file types supported. Basic HTML and Markdown scrapes work without an API key, with rate limits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Public HTTP or HTTPS URL to scrape."
+     },
+     "formats": {
+      "type": "object",
+      "description": "Outputs to return. Turn on as many as you need in one request."
+     },
+     "sharedParams": {
+      "type": "object",
+      "description": "Browser and content settings for every output."
+     },
+     "markdownParams": {
+      "type": "object",
+      "description": "Options for the `markdown` output. Use with `formats.markdown: true`."
+     },
+     "screenshotParams": {
+      "type": "object",
+      "description": "Options for the `screenshot` output. Use with `formats.screenshot: true`."
+     },
+     "imageParams": {
+      "type": "object",
+      "description": "Options for the `images` output. Use with `formats.images: true`."
+     },
+     "parseParams": {
+      "type": "string",
+      "description": "Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with `formats.parse: true`."
+     },
+     "productParams": {
+      "type": "object",
+      "description": "Options for the `product` output. Use with `formats.product: true`."
+     },
+     "highlightsParams": {
+      "type": "object",
+      "description": "Query for the `highlights` output. Required with `formats.highlights: true`."
+     },
+     "jsonParams": {
+      "type": "object",
+      "description": "Schema and instructions for the `json` output. Required with `formats.json: true`."
+     },
+     "networkParams": {
+      "type": "object",
+      "description": "URL patterns for the `network` output. Required with `formats.network: true`."
+     },
+     "changesParams": {
+      "type": "object",
+      "description": "Options for the `changes` output. Use with `formats.changes: true`."
+     },
+     "maxAgeMs": {
+      "type": "integer",
+      "description": "Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days."
+     },
+     "swarm": {
+      "type": "object",
+      "description": "Reuse equivalent successful public scrapes at no additional charge for up to 24 hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR, credentials, custom proxies, actions, network capture or change detection."
+     },
+     "allowPartialFormats": {
+      "type": "boolean",
+      "description": "When keyless, return requested Markdown, HTML or custom parse results and report a per-output error for screenshots, images, bytes, JSON, highlights or product data. Requires at least one supported output. Other restrictions and authenticated requests are unchanged."
+     },
+     "timeoutOpts": {
+      "type": "object",
+      "description": "How long to wait, and what to return when time runs out."
+     },
+     "zdr": {
+      "type": "string",
+      "description": "`enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.",
+      "enum": [
+       "enabled",
+       "disabled"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/web/scrape",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "formats",
+     "sharedParams",
+     "markdownParams",
+     "screenshotParams",
+     "imageParams",
+     "parseParams",
+     "productParams",
+     "highlightsParams",
+     "jsonParams",
+     "networkParams",
+     "changesParams",
+     "maxAgeMs",
+     "swarm",
+     "allowPartialFormats",
+     "timeoutOpts",
+     "zdr",
+     "tags",
+     "policies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.set_batch_storage",
+   "name": "Set the default s3 destination",
+   "description": "Save or replace the S3 destination for batches in your organization. Context.dev writes `.context-dev-write-check` under the prefix before saving. Batches without an explicit `storage` use this default when prepared. Requires `batches:write`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Destination service for batch result files.",
+      "enum": [
+       "s3"
+      ]
+     },
+     "url": {
+      "type": "string",
+      "description": "S3 bucket and optional prefix. Each gzipped NDJSON file is written under the batch ID, for example `s3://my-bucket/context-dev/batch_9f2c8a/part-0.ndjson.gz`."
+     }
+    },
+    "required": [
+     "type",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.context.dev/v1/batch/storage",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "type",
+     "url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.submit_batch",
+   "name": "Submit a batch",
+   "description": "Scrape up to 100,000 URLs or crawl a whole site in one request, with every Scrape Anything format. Get a webhook when it's done. Pass `storage` to send results to S3 for this batch only. It overrides the organization default set with `PUT /batch/storage`. If S3 refuses the test write, submission returns 400. Omit `storage` to use the default, if configured. Pass `webhook` to get notified, or track",
+   "input": {
+    "type": "object",
+    "properties": {
+     "Idempotency-Key": {
+      "type": "string",
+      "description": "Unique key for this submission. Retrying with the same key and body returns the original batch instead of a new one."
+     },
+     "input": {
+      "type": "string",
+      "description": "What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`)."
+     },
+     "webhook": {
+      "type": "object",
+      "description": "Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt."
+     },
+     "storage": {
+      "type": "object",
+      "description": "Amazon S3 destination for batch results. Allow the Context.dev delivery role to use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id` equals your Context.dev organization ID. Results remain available from `GET /batch/{batch_id}/results` even if an upload fails."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Tags to store on the batch. Filter `GET /batch/list` by them later."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply to every page. A URL must pass all of them. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "input"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/batch/submit",
+    "path": [],
+    "query": [],
+    "header": [
+     "Idempotency-Key"
+    ],
+    "body": [
+     "input",
+     "webhook",
+     "storage",
+     "tags",
+     "policies"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.submit_feedback",
+   "name": "Submit agent feedback",
+   "description": "Found a bug, a wrong result, or a docs mismatch? Report it straight to the Context.dev team from your code or agent. Send `request_id`, `url`, or both. Any API key can submit.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "description": "ID of the API call you're reporting, from its `request_id` or `X-Request-Id` header. Send this, `url`, or both."
+     },
+     "category": {
+      "type": "string",
+      "description": "Kind of issue. Use `quality_degradation` for wrong or incomplete results and `bad_brand` for wrong or outdated brand data.",
+      "enum": [
+       "bug",
+       "docs_mismatch",
+       "friction",
+       "feature_gap",
+       "quality_degradation",
+       "bad_brand",
+       "other"
+      ]
+     },
+     "note": {
+      "type": "string",
+      "description": "What went wrong and what you expected instead. Leave out API keys and personal data."
+     },
+     "url": {
+      "type": "string",
+      "description": "URL you're reporting, such as a crawled page or a docs page. Send this, `request_id`, or both."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`."
+     }
+    },
+    "required": [
+     "category",
+     "note"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/feedback",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "request_id",
+     "category",
+     "note",
+     "url",
+     "tags"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.update_access_policy",
+   "name": "Update an access policy",
+   "description": "Change a policy's domains or scope. Updates apply right away, even to running batches and monitors. Fields you leave out stay the same.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "policy_id": {
+      "type": "string",
+      "description": "ID of the access policy."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name for the access policy."
+     },
+     "allowed_domains": {
+      "type": "array",
+      "description": "New list of allowed domains. Makes the policy an allowlist. Send this or `blocked_domains`, not both."
+     },
+     "blocked_domains": {
+      "type": "array",
+      "description": "New list of blocked domains. Makes the policy a blocklist. Send this or `allowed_domains`, not both."
+     },
+     "applies_to": {
+      "type": "string",
+      "description": "Where the policy applies: `request` only when a request lists it, `api_keys` to every request from those keys, or `organization` to every request.",
+      "enum": [
+       "request",
+       "api_keys",
+       "organization"
+      ]
+     },
+     "api_key_ids": {
+      "type": "array",
+      "description": "IDs of the API keys this policy applies to. Required when `applies_to` is `api_keys`, and rejected otherwise."
+     }
+    },
+    "required": [
+     "policy_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.context.dev/v1/access-policies/{policy_id}",
+    "path": [
+     "policy_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "allowed_domains",
+     "blocked_domains",
+     "applies_to",
+     "api_key_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "context.update_monitor",
+   "name": "Update a monitor",
+   "description": "Change what you watch, how often, or who gets alerted. Pause and resume any time. Changing the target or change detection replaces the baseline and queues a new baseline run.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "monitor_id": {
+      "type": "string",
+      "description": "ID of the monitor."
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name for the monitor."
+     },
+     "status": {
+      "type": "string",
+      "description": "`paused` stops scheduled runs. `active` resumes them and runs the monitor promptly.",
+      "enum": [
+       "active",
+       "paused"
+      ]
+     },
+     "target": {
+      "type": "string",
+      "description": "What to watch: a page, a sitemap, data extracted from a site, or web search results."
+     },
+     "change_detection": {
+      "type": "string",
+      "description": "How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`."
+     },
+     "schedule": {
+      "type": "string",
+      "description": "How often the monitor runs. Defaults to once a day."
+     },
+     "webhook": {
+      "type": "string",
+      "description": "Webhook that receives monitor events. `null` when no webhook is configured."
+     },
+     "tags": {
+      "type": "array",
+      "description": "Labels for grouping monitors. Filter monitors, changes, and credit usage by tag."
+     },
+     "policies": {
+      "type": "array",
+      "description": "IDs of access policies to apply to every run. Send an empty list to remove them. Access policies must be enabled for your organization."
+     }
+    },
+    "required": [
+     "monitor_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://api.context.dev/v1/monitors/{monitor_id}",
+    "path": [
+     "monitor_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "status",
+     "target",
+     "change_detection",
+     "schedule",
+     "webhook",
+     "tags",
+     "policies"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

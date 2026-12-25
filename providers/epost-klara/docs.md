@@ -18,7 +18,7 @@ vouches for**: read it, then read their reference.
 
 ## Machine-readable formats
 
-- [OpenAPI specification](https://developer.klara.ch/klara-openapi.json): the contract, 97 operations, OpenAPI 3.0.3
+- [OpenAPI specification](https://developer.klara.ch/klara-openapi.json): the contract, 124 operations, OpenAPI 3.0.3
 - [Build information](https://developer.klara.ch/build-info.json): when this was built and from which source
 
 ## Guides
@@ -42,19 +42,20 @@ vouches for**: read it, then read their reference.
 
 Each file lists the operations of one area with parameters, request and response bodies, and the permission each operation needs.
 
-- [Accounting](https://developer.klara.ch/md/reference-accounting.md): 24 operations
+- [Accounting](https://developer.klara.ch/md/reference-accounting.md): 47 operations
 - [Accounting Interface](https://developer.klara.ch/md/reference-accounting-interface.md): 1 operation
 - [Article](https://developer.klara.ch/md/reference-article.md): 28 operations
 - [Authentication](https://developer.klara.ch/md/reference-authentication.md): 3 operations
 - [Company](https://developer.klara.ch/md/reference-company.md): 3 operations
 - [Company documents](https://developer.klara.ch/md/reference-company-documents.md): 1 operation
 - [Company general](https://developer.klara.ch/md/reference-company-general.md): 4 operations
+- [Company insurances](https://developer.klara.ch/md/reference-company-insurances.md): 1 operation
 - [Customer](https://developer.klara.ch/md/reference-customer.md): 14 operations
-- [Finance](https://developer.klara.ch/md/reference-finance.md): 11 operations
+- [Finance](https://developer.klara.ch/md/reference-finance.md): 12 operations
 - [Individual](https://developer.klara.ch/md/reference-individual.md): 2 operations
 - [KLARA authentication generic](https://developer.klara.ch/md/reference-klara-authentication-generic.md): 1 operation
 - [Location](https://developer.klara.ch/md/reference-location.md): 1 operation
-- [Payroll](https://developer.klara.ch/md/reference-payroll.md): 3 operations
+- [Payroll](https://developer.klara.ch/md/reference-payroll.md): 5 operations
 - [Subscription](https://developer.klara.ch/md/reference-subscription.md): 1 operation
 
 ## Notes for agents

@@ -14,32 +14,17 @@ vouches for**: read it, then read their reference.
 ---
 # CleverReach Developers
 
-> CleverReach is an email marketing software provider. The Developer Platform provides REST APIs, Webhooks, and developer tools (SDKs, MCP server) to integrate applications with the CleverReach ecosystem.
+This file contains links to documentation sections following the llmstxt.org standard.
 
-Important notes:
+## Table of Contents
 
-- Prefer OAuth2 authentication flows over Personal Access Tokens for non-internal scripts.
-- Use Core API (v3) for Receiver, Form, and Mailing CRUD operations.
-- Use Flows API exclusively for complex automation rules (THEA).
-
-## Developer Onboarding & Account
-
-- [Authentication Guide](/docs/guides/authentication/): OAuth2 and API Token authentication documentation.
-
-## Integrations & Ecosystem
-
-## AI & Developer Tools
-
-- [Model Context Protocol (MCP) Server](/docs/guides/developer-tools/mcp-server): Add CleverReach capabilities to AI agents (Cursor, Claude).
-- [PHP SDK](/docs/guides/developer-tools/php-sdk): Official CleverReach PHP SDK documentation.
-
-## Core Documentation & API
-
-- [Guides & Quickstart](/docs/guides/): Developer Guides covering Webhooks, Double Opt-In, and Authentication.
-- [Core API v3 OpenAPI Spec](https://rest.cleverreach.com/v3/explorer/swagger.json): Machine-readable OpenAPI 3.0 specification for the main REST API.
-- [Core REST API (v3) Docs](/docs/api/main/): Human-readable endpoints reference for Core API.
-- [Flows API OpenAPI Spec](https://rest.cleverreach.com/flow/swagger.json): Machine-readable OpenAPI specification for the THEA marketing automation system.
-- [Flows API Docs](/docs/api/flows/): Human-readable endpoints reference for Flows API.
-- [Changelog](/docs/changelog/): Release notes, deprecations, and API updates.
-
-## Optional
+- [API Reference Overview](https://developers.cleverreach.com/docs/api-categories/introduction.md): CleverReach offers powerful and flexible APIs that allow you to deeply integrate email marketing and automation features directly into your existin...
+- [Authentication](https://developers.cleverreach.com/docs/guides/authentication.md): This guide explains how to use OAuth 2.0 Authorization Code to let users grant your app access to their CleverReach account. OAuth authorizes API a...
+- [Importing Recipients and Orders](https://developers.cleverreach.com/docs/guides/recipient-and-order-sync.md): Import recipients into a group and synchronize their order positions. See the API Explorer for available endpoints and parameters.
+- [Flows](https://developers.cleverreach.com/docs/guides/flows.md): This guide explains how Flows and Playbooks work, which types are available, and how to configure them through the API. Migrating from legacy Forms...
+- [Webhooks](https://developers.cleverreach.com/docs/guides/webhooks.md): Webhooks let your application receive notifications when selected events occur in CleverReach, instead of repeatedly polling the API. To receive th...
+- [Events and Payloads](https://developers.cleverreach.com/docs/guides/webhooks/events.md): Choose an event from the categories below. You can then configure your webhook for an entire category or a specific event.
+- [Configure Webhooks](https://developers.cleverreach.com/docs/guides/webhooks/setup.md): After choosing an event from the event catalog, use the REST API to register and manage its webhook. The access token used for these requests needs...
+- [PHP SDK](https://developers.cleverreach.com/docs/guides/developer-tools/php-sdk.md): The official **CleverReach PHP SDK** provides a seamless, object-oriented way to interact with the CleverReach API. Built on modern PHP standards (...
+- [CleverReach MCP Server](https://developers.cleverreach.com/docs/guides/developer-tools/mcp-server.md): The CleverReach MCP (Model Context Protocol) Server acts as an intelligent bridge between Large Language Models (like Claude, Cursor, or ChatGPT) a...
+- [MyContent Search Introduction](https://developers.cleverreach.com/docs/api-categories/mycontent.md): CleverReach offers you a pretty easy way to integrate your very own content by using the wizard. To do so, you have to set up a simple dynamic scri...

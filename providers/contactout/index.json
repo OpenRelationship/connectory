@@ -1,0 +1,1392 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "contactout",
+ "source": "https://api.contactout.com/openapi.yaml",
+ "operations": [
+  {
+   "slug": "contactout.bulk_contact_info_v1",
+   "name": "Bulk contact info v1",
+   "description": "Get contact info for up to 100 LinkedIn profiles in one synchronous request. By default returns a map of profile URL to email address list; with `include_phone: true`, each value is instead `{ emails, phones }`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profiles": {
+      "type": "array",
+      "description": "Array of LinkedIn profile URLs (max 100)."
+     },
+     "email_type": {
+      "type": "string",
+      "description": "Filter email type. `personal` returns only personal emails; `work` returns only work emails (triggers real-time verification); `personal,work` returns both.",
+      "enum": [
+       "personal",
+       "work",
+       "personal,work"
+      ]
+     },
+     "include_phone": {
+      "type": "boolean",
+      "description": "When true, each profile maps to `{ emails[], phones[] }` instead of a plain email array. Phones require phone-enabled non-legacy tokens and available phone credits; otherwise `phones` is empty."
+     }
+    },
+    "required": [
+     "profiles"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/people/linkedin/batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "profiles",
+     "email_type",
+     "include_phone"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.bulk_contact_info_v2",
+   "name": "Bulk contact info v2 (async)",
+   "description": "Get contact details for up to 1000 LinkedIn profiles asynchronously. Includes real-time work email finder. Returns a job_id for tracking results.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profiles": {
+      "type": "array",
+      "description": "Array of LinkedIn profile URLs (max 1000)."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "Optional URL to POST results to when the job completes."
+     },
+     "include_phone": {
+      "type": "boolean",
+      "description": "If true, includes phone numbers in results (requires phone credits)."
+     },
+     "email_type": {
+      "type": "string",
+      "description": "Filter email type. `personal` returns only personal emails; `work` returns only work emails (triggers real-time verification); `personal,work` returns both; `none` returns no emails and consumes no email credits.",
+      "enum": [
+       "personal",
+       "work",
+       "personal,work",
+       "none"
+      ]
+     }
+    },
+    "required": [
+     "profiles"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v2/people/linkedin/batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "profiles",
+     "callback_url",
+     "include_phone",
+     "email_type"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.bulk_verify_emails",
+   "name": "Bulk email verification",
+   "description": "Verify deliverability for up to 100 email addresses asynchronously. Returns a job_id for tracking.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "emails": {
+      "type": "array",
+      "description": "Array of email addresses to verify (max 100)."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "Optional URL to POST results to when the job completes."
+     }
+    },
+    "required": [
+     "emails"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/email/verify/batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "emails",
+     "callback_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.check_personal_email",
+   "name": "Personal email checker",
+   "description": "Check if a personal email is available for a LinkedIn profile. Does not consume credits. Only available to paid users.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profile": {
+      "type": "string",
+      "description": "Fully formed LinkedIn profile URL."
+     }
+    },
+    "required": [
+     "profile"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/people/linkedin/personal_email_status",
+    "path": [],
+    "query": [
+     "profile"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.check_phone",
+   "name": "Phone number checker",
+   "description": "Check if a phone number is available for a LinkedIn profile. Does not consume credits. Only available to paid users.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profile": {
+      "type": "string",
+      "description": "Fully formed LinkedIn profile URL."
+     }
+    },
+    "required": [
+     "profile"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/people/linkedin/phone_status",
+    "path": [],
+    "query": [
+     "profile"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.check_work_email",
+   "name": "Work email checker",
+   "description": "Check if a work email is available for a LinkedIn profile. Does not consume credits. Only available to paid users.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profile": {
+      "type": "string",
+      "description": "Fully formed LinkedIn profile URL."
+     }
+    },
+    "required": [
+     "profile"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/people/linkedin/work_email_status",
+    "path": [],
+    "query": [
+     "profile"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.count_people",
+   "name": "People count",
+   "description": "Get the total count of profiles matching the search criteria. Accepts the same filter parameters as People Search (e.g., job_title, company, location, skills, etc.). The page, data_types, and reveal_info parameters are accepted but ignored. Does not consume credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "job_title": {
+      "type": "array",
+      "description": ""
+     },
+     "exclude_job_titles": {
+      "type": "array",
+      "description": ""
+     },
+     "current_titles_only": {
+      "type": "boolean",
+      "description": ""
+     },
+     "include_related_job_titles": {
+      "type": "boolean",
+      "description": ""
+     },
+     "past_job_title": {
+      "type": "array",
+      "description": "Returns profiles that held these job titles in past (non-current) roles. Supports boolean operators (AND, OR, NOT). Operators must be capitalized. Cannot be combined with current_titles_only false. Cannot be combined with match_experience when both job_title and company are set."
+     },
+     "match_experience": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "current",
+       "past",
+       "past_only",
+       "both"
+      ]
+     },
+     "job_function": {
+      "type": "array",
+      "description": ""
+     },
+     "seniority": {
+      "type": "array",
+      "description": ""
+     },
+     "skills": {
+      "type": "array",
+      "description": ""
+     },
+     "languages": {
+      "type": "array",
+      "description": ""
+     },
+     "education": {
+      "type": "array",
+      "description": ""
+     },
+     "educations": {
+      "type": "array",
+      "description": ""
+     },
+     "location": {
+      "type": "array",
+      "description": ""
+     },
+     "location_radius": {
+      "type": "integer",
+      "description": ""
+     },
+     "current_work_location": {
+      "type": "array",
+      "description": ""
+     },
+     "past_work_location": {
+      "type": "array",
+      "description": ""
+     },
+     "company": {
+      "type": "array",
+      "description": ""
+     },
+     "past_company": {
+      "type": "array",
+      "description": "Returns profiles that worked at these companies in past (non-current) roles. Cannot be combined with company_filter set to past, past_only, or both. Cannot be combined with match_experience when both job_title and company are set."
+     },
+     "exclude_companies": {
+      "type": "array",
+      "description": "Array of company names to exclude. Scoped by exclude_companies_filter; default scope is both (current and past) and does not inherit company_filter."
+     },
+     "exclude_companies_filter": {
+      "type": "string",
+      "description": "When exclude_companies is set, controls whether exclusions apply to current employer, past roles only, or both. Independent of company_filter.",
+      "enum": [
+       "current",
+       "past",
+       "both"
+      ]
+     },
+     "company_filter": {
+      "type": "string",
+      "description": "past_only returns profiles with the company in past experience but not as their current employer.",
+      "enum": [
+       "current",
+       "past",
+       "past_only",
+       "both"
+      ]
+     },
+     "current_company_only": {
+      "type": "boolean",
+      "description": ""
+     },
+     "domain": {
+      "type": "array",
+      "description": ""
+     },
+     "industry": {
+      "type": "array",
+      "description": "Array of industries. Prefix a value with NOT to exclude it (e.g. \"NOT Computer Software\"). AND and OR are not supported for industry."
+     },
+     "keyword": {
+      "type": "string",
+      "description": ""
+     },
+     "company_size": {
+      "type": "array",
+      "description": ""
+     },
+     "min_funding_amount": {
+      "type": "integer",
+      "description": "Minimum total funding amount in USD of the current company."
+     },
+     "max_funding_amount": {
+      "type": "integer",
+      "description": "Maximum total funding amount in USD of the current company. Must be greater than min_funding_amount when both are set."
+     },
+     "recently_funded": {
+      "type": "boolean",
+      "description": "If true, only returns profiles whose current company's latest funding round was in the last 12 months."
+     },
+     "years_of_experience": {
+      "type": "array",
+      "description": ""
+     },
+     "years_in_current_role": {
+      "type": "array",
+      "description": "Array of years-in-role ranges (e.g., '1_2', '3_5'). Cannot be used with recently_changed_jobs."
+     },
+     "recently_changed_jobs": {
+      "type": "boolean",
+      "description": "If true, returns profiles whose current job started within the last 3 calendar months. Cannot be used with years_in_current_role."
+     },
+     "is_currently_working": {
+      "type": "boolean",
+      "description": "If true, returns only profiles with an active current role. If false, returns only profiles with no active current role. Omit to return both."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/people/count",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "job_title",
+     "exclude_job_titles",
+     "current_titles_only",
+     "include_related_job_titles",
+     "past_job_title",
+     "match_experience",
+     "job_function",
+     "seniority",
+     "skills",
+     "languages",
+     "education",
+     "educations",
+     "location",
+     "location_radius",
+     "current_work_location",
+     "past_work_location",
+     "company",
+     "past_company",
+     "exclude_companies",
+     "exclude_companies_filter",
+     "company_filter",
+     "current_company_only",
+     "domain",
+     "industry",
+     "keyword",
+     "company_size",
+     "min_funding_amount",
+     "max_funding_amount",
+     "recently_funded",
+     "years_of_experience",
+     "years_in_current_role",
+     "recently_changed_jobs",
+     "is_currently_working"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.email_to_linked_in",
+   "name": "Email to linked in profile",
+   "description": "Get the LinkedIn profile URL for a given email address.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/people/person",
+    "path": [],
+    "query": [
+     "email"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.enrich_domains",
+   "name": "Company information from domains",
+   "description": "Get company information based on given domain names (up to 30 per request).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domains": {
+      "type": "array",
+      "description": "Array of domain names (e.g., 'example.com')."
+     }
+    },
+    "required": [
+     "domains"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/domain/enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "domains"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.enrich_email",
+   "name": "Email address enrichment",
+   "description": "Get LinkedIn profile details and contact info for a given email address. Match rate is typically higher with personal emails.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "Email address to enrich."
+     },
+     "include": {
+      "type": "string",
+      "description": "Additional data to include. Currently supports `work_email`. Including work_email may increase response time due to real-time verification.",
+      "enum": [
+       "work_email"
+      ]
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/email/enrich",
+    "path": [],
+    "query": [
+     "email",
+     "include"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.enrich_linked_in_profile",
+   "name": "Linked in profile enrichment",
+   "description": "Get full profile details for a LinkedIn profile URL, including contact info, work history, education, skills, and more. Does not support Sales Navigator or Recruiter URLs.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profile": {
+      "type": "string",
+      "description": "Fully formed LinkedIn profile URL. Must begin with `http` and contain `linkedin.com/in/` or `linkedin.com/pub/`."
+     },
+     "profile_only": {
+      "type": "boolean",
+      "description": "If true, returns profile data without contact information. Consumes 1 search credit instead of email/phone credits."
+     }
+    },
+    "required": [
+     "profile"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/linkedin/enrich",
+    "path": [],
+    "query": [
+     "profile",
+     "profile_only"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.enrich_people",
+   "name": "People enrichment",
+   "description": "Get profile details using a combination of data points (name, email, phone, LinkedIn URL, company, education, location). Requires one primary identifier OR a name plus at least one secondary parameter.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "linkedin_url": {
+      "type": "string",
+      "description": "LinkedIn profile URL"
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address"
+     },
+     "phone": {
+      "type": "string",
+      "description": "Phone number"
+     },
+     "full_name": {
+      "type": "string",
+      "description": "Full name"
+     },
+     "first_name": {
+      "type": "string",
+      "description": "First name (use with last_name)"
+     },
+     "last_name": {
+      "type": "string",
+      "description": "Last name (use with first_name)"
+     },
+     "company": {
+      "type": "array",
+      "description": "Array of company names"
+     },
+     "company_domain": {
+      "type": "array",
+      "description": "Array of company domains"
+     },
+     "education": {
+      "type": "array",
+      "description": "Array of educational institutions"
+     },
+     "location": {
+      "type": "string",
+      "description": "Location/city"
+     },
+     "job_title": {
+      "type": "string",
+      "description": "Job title"
+     },
+     "include": {
+      "type": "array",
+      "description": "Contact data types to include in response"
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/people/enrich",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "linkedin_url",
+     "email",
+     "phone",
+     "full_name",
+     "first_name",
+     "last_name",
+     "company",
+     "company_domain",
+     "education",
+     "location",
+     "job_title",
+     "include"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.get_bulk_contact_info_v2_results",
+   "name": "Get bulk contact info v2 results",
+   "description": "Retrieve results of an async bulk contact info job by its ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v2/people/linkedin/batch/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.get_bulk_email_verify_results",
+   "name": "Get bulk email verification results",
+   "description": "Retrieve results of a bulk email verification job by its ID.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "job_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/email/verify/batch/{job_id}",
+    "path": [
+     "job_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.get_contact_info_from_linked_in",
+   "name": "Contact info from linked in profile",
+   "description": "Get contact details (emails, phone) for a single LinkedIn profile URL.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profile": {
+      "type": "string",
+      "description": "Fully formed LinkedIn profile URL. Must begin with `http` and contain `linkedin.com/in/` or `linkedin.com/pub/`."
+     },
+     "include_phone": {
+      "type": "boolean",
+      "description": "If true, includes phone numbers in the response (consumes phone credits)."
+     },
+     "email_type": {
+      "type": "string",
+      "description": "Filter email type. `personal` returns only personal emails; `work` returns only work emails (triggers real-time verification); `personal,work` returns both; `none` returns no emails.",
+      "enum": [
+       "personal",
+       "work",
+       "personal,work",
+       "none"
+      ]
+     }
+    },
+    "required": [
+     "profile"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/people/linkedin",
+    "path": [],
+    "query": [
+     "profile",
+     "include_phone",
+     "email_type"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.get_decision_makers",
+   "name": "Decision makers",
+   "description": "Get profiles of key decision makers within a specified company. At least one of linkedin_url, domain, or name is required.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "linkedin_url": {
+      "type": "string",
+      "description": "Company LinkedIn URL (e.g. https://linkedin.com/company/contactout)."
+     },
+     "domain": {
+      "type": "string",
+      "description": "Company domain (e.g. example.com)."
+     },
+     "name": {
+      "type": "string",
+      "description": "Company name."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number (default: 1)"
+     },
+     "reveal_info": {
+      "type": "boolean",
+      "description": "If true, contact_info is populated with emails/phones and credits are charged."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/people/decision-makers",
+    "path": [],
+    "query": [
+     "linkedin_url",
+     "domain",
+     "name",
+     "page",
+     "reveal_info"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.get_stats",
+   "name": "Api usage statistics",
+   "description": "Get your API usage statistics for a given billing period. Returns email, phone, and search credit usage along with quotas and remaining credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "period": {
+      "type": "string",
+      "description": "Billing period to retrieve stats for (YYYY-MM-DD format). Defaults to current month if not provided. Only the year and month are used; the day is ignored."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/stats",
+    "path": [],
+    "query": [
+     "period"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.list_tracked_companies",
+   "name": "List tracked companies",
+   "description": "List the companies you are tracking for decision maker changes. Does not consume credits.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/company/track",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.list_tracked_profiles",
+   "name": "List tracked profiles",
+   "description": "List the LinkedIn profiles you are tracking for job changes. Does not consume credits.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/people/track",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.people_identifiers",
+   "name": "Hashed contact info api",
+   "description": "Get hashed personal emails and phone numbers for a batch of LinkedIn profiles. Each value is normalized and hashed with SHA-256. A profile with multiple personal emails or phone numbers may return several hashes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profiles": {
+      "type": "array",
+      "description": "Array of LinkedIn profile URLs (max 100). At least 5 unique profiles are required."
+     },
+     "include": {
+      "type": "array",
+      "description": "Data to include: `personal_email`, `phone`. Each type is returned under its own key in `matches`. Including `phone` requires phone credits."
+     }
+    },
+    "required": [
+     "profiles"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/people/identifiers",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "profiles",
+     "include"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.search_companies",
+   "name": "Company search",
+   "description": "Search for company profiles matching various criteria including name, domain, size, location, industry, technologies, revenue, year founded, funding, and hiring.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number (default: 1)"
+     },
+     "linkedin_url": {
+      "type": "array",
+      "description": "Array of company LinkedIn URLs. Cannot be combined with other filters."
+     },
+     "name": {
+      "type": "array",
+      "description": ""
+     },
+     "domain": {
+      "type": "array",
+      "description": ""
+     },
+     "size": {
+      "type": "array",
+      "description": "Company size ranges (e.g., '1_10', '11_50')."
+     },
+     "hq_only": {
+      "type": "boolean",
+      "description": "Filter by headquarters location only."
+     },
+     "location": {
+      "type": "array",
+      "description": ""
+     },
+     "industry": {
+      "type": "array",
+      "description": ""
+     },
+     "technologies": {
+      "type": "array",
+      "description": "Array of technology names."
+     },
+     "min_revenue": {
+      "type": "integer",
+      "description": ""
+     },
+     "max_revenue": {
+      "type": "integer",
+      "description": ""
+     },
+     "year_founded_from": {
+      "type": "integer",
+      "description": "Minimum year founded."
+     },
+     "year_founded_to": {
+      "type": "integer",
+      "description": "Maximum year founded. Must be >= year_founded_from."
+     },
+     "min_funding_amount": {
+      "type": "integer",
+      "description": "Minimum latest funding round amount in USD."
+     },
+     "max_funding_amount": {
+      "type": "integer",
+      "description": "Maximum latest funding round amount in USD. Must be greater than min_funding_amount when both are set."
+     },
+     "recently_funded": {
+      "type": "boolean",
+      "description": "If true, only companies whose latest funding round was in the last 12 months."
+     },
+     "is_currently_hiring": {
+      "type": "boolean",
+      "description": "If true, only companies with at least one active job posting. If false, only companies that are not currently hiring. If omitted while hiring_job_titles or hiring_locations is set, treated as true. Cannot be false when those filters are set."
+     },
+     "hiring_job_titles": {
+      "type": "array",
+      "description": "Job titles the company is hiring for. Matches any of the given titles. Supports boolean operators. Cannot be used when is_currently_hiring is false."
+     },
+     "hiring_locations": {
+      "type": "array",
+      "description": "Locations the company is hiring in. Matches any of the given locations. Cannot be used when is_currently_hiring is false."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/company/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "page",
+     "linkedin_url",
+     "name",
+     "domain",
+     "size",
+     "hq_only",
+     "location",
+     "industry",
+     "technologies",
+     "min_revenue",
+     "max_revenue",
+     "year_founded_from",
+     "year_founded_to",
+     "min_funding_amount",
+     "max_funding_amount",
+     "recently_funded",
+     "is_currently_hiring",
+     "hiring_job_titles",
+     "hiring_locations"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.search_people",
+   "name": "People search",
+   "description": "Search for profiles matching various criteria including name, job title, skills, education, location, company, and more.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number (default: 1)"
+     },
+     "page_size": {
+      "type": "integer",
+      "description": "Maximum number of profiles to return per page. When not provided, 25 profiles are returned. Search credits are charged only for the number of profiles returned."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the profile"
+     },
+     "job_title": {
+      "type": "array",
+      "description": "Array of job titles. Supports boolean operators (AND, OR, NOT). Operators must be capitalized."
+     },
+     "exclude_job_titles": {
+      "type": "array",
+      "description": "Array of job titles to exclude."
+     },
+     "current_titles_only": {
+      "type": "boolean",
+      "description": "If false, matches current or past job titles."
+     },
+     "include_related_job_titles": {
+      "type": "boolean",
+      "description": "Include related job titles in results."
+     },
+     "past_job_title": {
+      "type": "array",
+      "description": "Returns profiles that held these job titles in past (non-current) roles. Supports boolean operators (AND, OR, NOT). Operators must be capitalized. Cannot be combined with current_titles_only false. Cannot be combined with match_experience when both job_title and company are set."
+     },
+     "match_experience": {
+      "type": "string",
+      "description": "Ensures job_title and company match in the same experience entry.",
+      "enum": [
+       "current",
+       "past",
+       "past_only",
+       "both"
+      ]
+     },
+     "job_function": {
+      "type": "array",
+      "description": "Filter by job function (e.g., Engineering, Marketing, Sales)."
+     },
+     "seniority": {
+      "type": "array",
+      "description": "Filter by seniority level (e.g., Manager, Vice President)."
+     },
+     "skills": {
+      "type": "array",
+      "description": "Array of skills. Supports boolean operators (AND, OR, NOT). Operators must be capitalized."
+     },
+     "languages": {
+      "type": "array",
+      "description": ""
+     },
+     "education": {
+      "type": "array",
+      "description": "Array of schools/degrees. Supports boolean operators (AND, OR, NOT). Operators must be capitalized."
+     },
+     "educations": {
+      "type": "array",
+      "description": ""
+     },
+     "location": {
+      "type": "array",
+      "description": ""
+     },
+     "location_radius": {
+      "type": "integer",
+      "description": "Search radius in miles. Only works when location is a city/area."
+     },
+     "current_work_location": {
+      "type": "array",
+      "description": "Filter profiles currently working in these locations."
+     },
+     "past_work_location": {
+      "type": "array",
+      "description": "Filter profiles who previously worked in these locations."
+     },
+     "company": {
+      "type": "array",
+      "description": ""
+     },
+     "past_company": {
+      "type": "array",
+      "description": "Returns profiles that worked at these companies in past (non-current) roles. Cannot be combined with company_filter set to past, past_only, or both. Cannot be combined with match_experience when both job_title and company are set."
+     },
+     "exclude_companies": {
+      "type": "array",
+      "description": "Array of company names to exclude. Scoped by exclude_companies_filter; default scope is both (current and past) and does not inherit company_filter."
+     },
+     "exclude_companies_filter": {
+      "type": "string",
+      "description": "When exclude_companies is set, controls whether exclusions apply to current employer, past roles only, or both. Independent of company_filter.",
+      "enum": [
+       "current",
+       "past",
+       "both"
+      ]
+     },
+     "company_filter": {
+      "type": "string",
+      "description": "past_only returns profiles with the company in past experience but not as their current employer.",
+      "enum": [
+       "current",
+       "past",
+       "past_only",
+       "both"
+      ]
+     },
+     "current_company_only": {
+      "type": "boolean",
+      "description": ""
+     },
+     "domain": {
+      "type": "array",
+      "description": ""
+     },
+     "industry": {
+      "type": "array",
+      "description": "Array of industries. Prefix a value with NOT to exclude it (e.g. \"NOT Computer Software\"). AND and OR are not supported for industry."
+     },
+     "keyword": {
+      "type": "string",
+      "description": "Keyword present anywhere in the profile. Supports boolean operators (AND, OR, NOT). Operators must be capitalized."
+     },
+     "company_size": {
+      "type": "array",
+      "description": "Array of company size ranges (e.g., '1_10', '11_50', '51_200', '201_500', '501_1000', '1001_5000', '5001_10000', '10001')."
+     },
+     "min_funding_amount": {
+      "type": "integer",
+      "description": "Minimum total funding amount in USD of the current company."
+     },
+     "max_funding_amount": {
+      "type": "integer",
+      "description": "Maximum total funding amount in USD of the current company. Must be greater than min_funding_amount when both are set."
+     },
+     "recently_funded": {
+      "type": "boolean",
+      "description": "If true, only returns profiles whose current company's latest funding round was in the last 12 months."
+     },
+     "years_of_experience": {
+      "type": "array",
+      "description": "Array of experience ranges (e.g., '1_2', '3_5', '6_10', '10')."
+     },
+     "years_in_current_role": {
+      "type": "array",
+      "description": "Array of years-in-role ranges (e.g., '1_2', '3_5'). Cannot be used with recently_changed_jobs."
+     },
+     "recently_changed_jobs": {
+      "type": "boolean",
+      "description": "If true, returns profiles whose current job started within the last 3 calendar months. Cannot be used with years_in_current_role."
+     },
+     "is_currently_working": {
+      "type": "boolean",
+      "description": "If true, returns only profiles with an active current role. If false, returns only profiles with no active current role. Omit to return both."
+     },
+     "data_types": {
+      "type": "array",
+      "description": "Only return profiles that have at least one of these contact data types."
+     },
+     "reveal_info": {
+      "type": "boolean",
+      "description": "If true, contact_info is populated with emails/phones and credits are charged."
+     },
+     "detailed_experience": {
+      "type": "boolean",
+      "description": "If true, experience returns structured objects instead of strings."
+     },
+     "detailed_education": {
+      "type": "boolean",
+      "description": "If true, education returns structured objects instead of strings."
+     },
+     "output_fields": {
+      "type": "array",
+      "description": "Limit response fields to specified list."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/people/search",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "page",
+     "page_size",
+     "name",
+     "job_title",
+     "exclude_job_titles",
+     "current_titles_only",
+     "include_related_job_titles",
+     "past_job_title",
+     "match_experience",
+     "job_function",
+     "seniority",
+     "skills",
+     "languages",
+     "education",
+     "educations",
+     "location",
+     "location_radius",
+     "current_work_location",
+     "past_work_location",
+     "company",
+     "past_company",
+     "exclude_companies",
+     "exclude_companies_filter",
+     "company_filter",
+     "current_company_only",
+     "domain",
+     "industry",
+     "keyword",
+     "company_size",
+     "min_funding_amount",
+     "max_funding_amount",
+     "recently_funded",
+     "years_of_experience",
+     "years_in_current_role",
+     "recently_changed_jobs",
+     "is_currently_working",
+     "data_types",
+     "reveal_info",
+     "detailed_experience",
+     "detailed_education",
+     "output_fields"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.track_companies",
+   "name": "Track companies",
+   "description": "Track up to 100 company domains per request and get notified when a decision maker joins, leaves, or changes role. Tracking is free but requires remaining search credits; 1 search credit is charged per affected decision maker listed in the webhooks.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domains": {
+      "type": "array",
+      "description": "Company domains to track (max 100)."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "HTTPS URL that receives tracking webhooks. Required at least once to set your account's webhook URL; optional after that. If provided, it overwrites your existing webhook URL. Shared between people and company tracking."
+     },
+     "notify_email": {
+      "type": "boolean",
+      "description": "Set to true to also email your account's contacts on each change, false to turn emails off. If omitted, the current setting is kept. Shared between people and company tracking."
+     }
+    },
+    "required": [
+     "domains"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/company/track",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "domains",
+     "callback_url",
+     "notify_email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.track_profiles",
+   "name": "Track profiles",
+   "description": "Track up to 100 LinkedIn profiles per request (max 1000 tracked profiles per account) and get notified when a person's job title or company changes. Tracking is free but requires remaining search credits; 1 search credit is charged per detected change.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "linkedin_urls": {
+      "type": "array",
+      "description": "LinkedIn profile URLs to track (max 100)."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "HTTPS URL that receives tracking webhooks. Required at least once to set your account's webhook URL; optional after that. If provided, it overwrites your existing webhook URL. Shared between people and company tracking."
+     },
+     "notify_email": {
+      "type": "boolean",
+      "description": "Set to true to also email your account's contacts on each change, false to turn emails off. If omitted, the current setting is kept. Shared between people and company tracking."
+     }
+    },
+    "required": [
+     "linkedin_urls"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.contactout.com/v1/people/track",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "linkedin_urls",
+     "callback_url",
+     "notify_email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.untrack_companies",
+   "name": "Untrack companies",
+   "description": "Stop tracking up to 100 company domains per request. Does not consume credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domains": {
+      "type": "array",
+      "description": "Company domains to stop tracking (max 100)."
+     }
+    },
+    "required": [
+     "domains"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.contactout.com/v1/company/track",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "domains"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.untrack_profiles",
+   "name": "Untrack profiles",
+   "description": "Stop tracking up to 100 LinkedIn profiles per request. Does not consume credits.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "linkedin_urls": {
+      "type": "array",
+      "description": "LinkedIn profile URLs to stop tracking (max 100)."
+     }
+    },
+    "required": [
+     "linkedin_urls"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.contactout.com/v1/people/track",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "linkedin_urls"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "contactout.verify_email",
+   "name": "Single email verification",
+   "description": "Verify the deliverability of a single email address. Returns: valid, invalid, accept_all, disposable, or unknown.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.contactout.com/v1/email/verify",
+    "path": [],
+    "query": [
+     "email"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

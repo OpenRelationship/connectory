@@ -1,0 +1,2448 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "zerobounce",
+ "source": "https://raw.githubusercontent.com/zerobounce/openapi/main/openapi.yaml",
+ "operations": [
+  {
+   "slug": "zerobounce.add_filter",
+   "name": "Add or update a filter rule",
+   "description": "Adds an allow or block rule. To change a rule, send the same `target` and `value` with the other `rule`. Rules take up to a minute to apply. Priority: email, then domain, then tld, then mx. Allowed addresses validate as `valid` / `allowed`, blocked ones as `do_not_mail` / `blocked`; validating them still uses credits.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/filters/add",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.add_warmup_sending_account",
+   "name": "Add a sending account",
+   "description": "Registers a from-address. `self_managed` needs `engagement_rule_id` (0-4); you then configure SMTP yourself. `zb_managed` ignores `engagement_rule_id`, takes `email_content` and `managed_sending`, and is provisioned asynchronously (confirmed by email). Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": ""
+     },
+     "onboarding_model": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "self_managed",
+       "zb_managed"
+      ]
+     },
+     "engagement_rule_id": {
+      "type": "integer",
+      "description": "Required for `self_managed`; ignored for `zb_managed`."
+     },
+     "ignore_conflict": {
+      "type": "boolean",
+      "description": "When not true, an address that is already registered gives 409."
+     },
+     "email_content": {
+      "type": "object",
+      "description": "`zb_managed` only."
+     },
+     "managed_sending": {
+      "type": "object",
+      "description": "`zb_managed` only."
+     }
+    },
+    "required": [
+     "from_address",
+     "onboarding_model"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/api/v1/warmup/sending-accounts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "from_address",
+     "onboarding_model",
+     "engagement_rule_id",
+     "ignore_conflict",
+     "email_content",
+     "managed_sending"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.change_warmup_from_address",
+   "name": "Change a from address",
+   "description": "Moves an account and its history to a new from-address. Despite the path, no SMTP credentials are stored.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Ignored; the key's team is used. Any integer works."
+     },
+     "old_from_address": {
+      "type": "string",
+      "description": ""
+     },
+     "new_from_address": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "new_from_address",
+     "old_from_address"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://{region}/api/v1/warmup/smtp-credentials",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "team_id",
+     "old_from_address",
+     "new_from_address"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.check_warmup_domain_dmarc",
+   "name": "Check spf, dkim and dmarc",
+   "description": "Checks the sender domain's authentication records. `from_address` must be a full email address; a bare domain is refused. The answer includes `SPF_status`, `DKIM_status`, `DMARC_status` and the `dkim_selector` checked.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": "A registered from-address."
+     },
+     "dkim_selector": {
+      "type": "string",
+      "description": "DKIM selector to check, such as `default` or `google`."
+     }
+    },
+    "required": [
+     "from_address"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/check-domain-dmarc",
+    "path": [],
+    "query": [
+     "from_address",
+     "dkim_selector"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.create_inbox_placement_test",
+   "name": "Create an inbox placement test",
+   "description": "Creates a test and returns the seed addresses to send to. Uses one inbox test credit. Without `providerIds`, `seedIds` or `providers` the test uses every active seed; it needs at least one non-gateway seed.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Unique among your tests. Letters, digits, spaces and `- / \\ , . & ' ( )`."
+     },
+     "testType": {
+      "type": "integer",
+      "description": "`1` Email (needs `senderEmail`), `2` Unique ID, `3` Auto Alias.",
+      "enum": [
+       1,
+       2,
+       3
+      ]
+     },
+     "senderEmail": {
+      "type": "string",
+      "description": "Required for `testType` 1; matched against the `From` header."
+     },
+     "providerIds": {
+      "type": "array",
+      "description": "Use every active seed of these providers."
+     },
+     "seedIds": {
+      "type": "array",
+      "description": ""
+     },
+     "providers": {
+      "type": "array",
+      "description": ""
+     },
+     "webhookUrl": {
+      "type": "string",
+      "description": "Receives the finished test. Also saved as the key's default webhook."
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/api/ipt/test",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "testType",
+     "senderEmail",
+     "providerIds",
+     "seedIds",
+     "providers",
+     "webhookUrl"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.create_warmup_custom_engagement",
+   "name": "Create a custom engagement rule",
+   "description": "Sets the address to rule `-1` (Custom) and starts a 7-day cooldown before it can be updated. `click_pct` must also be at most `important_pct` \u00d7 1.75.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/api/v1/warmup/custom-engagement",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.delete_file",
+   "name": "Delete a validation job's file",
+   "description": "Only a job whose status is `Complete` can be deleted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/deletefile",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.delete_filter",
+   "name": "Delete a filter rule",
+   "description": "Delete a filter rule",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/filters/delete",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.delete_inbox_placement_test",
+   "name": "Delete a finished test",
+   "description": "Deletes a finished test; a running test cannot be deleted (400). The docs show a 200 JSON answer, other sources a 204 with no body, so accept both.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "test_id": {
+      "type": "string",
+      "description": "The test's `id` from the create answer."
+     }
+    },
+    "required": [
+     "test_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://{region}/api/ipt/test/{test_id}",
+    "path": [
+     "test_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.delete_warmup_custom_engagement",
+   "name": "Delete a custom engagement rule",
+   "description": "Removes the custom rule and falls back to a standard rule. The parameters go in a JSON body, even on DELETE; in the query string they give 422.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "c_from": {
+      "type": "string",
+      "description": ""
+     },
+     "engagement_rule_id": {
+      "type": "integer",
+      "description": "The standard rule to fall back to."
+     }
+    },
+    "required": [
+     "c_from",
+     "engagement_rule_id"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://{region}/api/v1/warmup/custom-engagement",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "c_from",
+     "engagement_rule_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.delete_warmup_sending_account",
+   "name": "Delete a sending account",
+   "description": "Removes the account and its history. Cannot be undone.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": "A registered from-address."
+     }
+    },
+    "required": [
+     "from_address"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://{region}/api/v1/warmup/sending-accounts",
+    "path": [],
+    "query": [
+     "from_address"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.domain_search_delete_file",
+   "name": "Delete a domain search job's file",
+   "description": "Only a job whose status is `Complete` can be deleted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/domain-search/deletefile",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.domain_search_file_status",
+   "name": "Get a domain search job's status",
+   "description": "Get a domain search job's status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/domain-search/filestatus",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.domain_search_get_file",
+   "name": "Download a domain search job's results",
+   "description": "Download a domain search job's results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/domain-search/getfile",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.domain_search_s3_file",
+   "name": "Run domain search on a file in your s3 bucket",
+   "description": "Run domain search on a file in your S3 bucket",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/domainSearchS3file",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.domain_search_send_file",
+   "name": "Upload a file for domain search",
+   "description": "Starts a bulk domain search job. Each successful result uses 20 credits or one subscription query. This endpoint takes no `return_url`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "A CSV or TXT file."
+     },
+     "domain_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "has_header_row": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "domain_column",
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/domain-search/sendfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "domain_column",
+     "has_header_row"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.domain_search_sftp_file",
+   "name": "Run domain search on a file on your sftp server",
+   "description": "Run domain search on a file on your SFTP server",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/domainSearchSFTPfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.download_warmup_seeds",
+   "name": "Download seed addresses as csv",
+   "description": "A `warmup_seeds.csv` attachment with the columns `seed,provider`. Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/seeds/download",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.download_warmup_statistics",
+   "name": "Download an account's statistics as csv",
+   "description": "Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "c_from": {
+      "type": "string",
+      "description": "A registered from-address."
+     }
+    },
+    "required": [
+     "c_from"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/statistics/download",
+    "path": [],
+    "query": [
+     "c_from"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.email_finder_delete_file",
+   "name": "Delete an email finder job's file",
+   "description": "Only a job whose status is `Complete` can be deleted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/email-finder/deletefile",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.email_finder_file_status",
+   "name": "Get an email finder job's status",
+   "description": "Get an email finder job's status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/email-finder/filestatus",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.email_finder_get_file",
+   "name": "Download an email finder job's results",
+   "description": "Download an email finder job's results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/email-finder/getfile",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.email_finder_s3_file",
+   "name": "Run the email finder on a file in your s3 bucket",
+   "description": "Run the email finder on a file in your S3 bucket",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/emailFinderS3file",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.email_finder_send_file",
+   "name": "Upload a file for the email finder",
+   "description": "Starts a bulk email finder job. Give `domain_column` and either `first_name_column` or `full_name_column`. Each search that finds a valid format uses 20 credits or one subscription query. This endpoint takes no `return_url`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "A CSV or TXT file."
+     },
+     "domain_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "first_name_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "middle_name_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "last_name_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "full_name_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "has_header_row": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "domain_column",
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/email-finder/sendfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "domain_column",
+     "first_name_column",
+     "middle_name_column",
+     "last_name_column",
+     "full_name_column",
+     "has_header_row"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.email_finder_sftp_file",
+   "name": "Run the email finder on a file on your sftp server",
+   "description": "Run the email finder on a file on your SFTP server",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/emailFinderSFTPfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.export_s3_file",
+   "name": "Export a validated or scored file to s3",
+   "description": "Export a validated or scored file to S3",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/exportS3file",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.export_sftp_file",
+   "name": "Export a validated or scored file to sftp",
+   "description": "Export a validated or scored file to SFTP",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/exportSFTPfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.file_status",
+   "name": "Get a validation job's status",
+   "description": "Get a validation job's status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/filestatus",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_activity",
+   "name": "Get activity data",
+   "description": "Whether the address has been seen active, and how recently.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "The email address."
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/activity",
+    "path": [],
+    "query": [
+     "email"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_activity_post",
+   "name": "Get activity data (form post)",
+   "description": "Same as `GET /v2/activity`, with the parameters in a form body.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/activity",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_api_usage",
+   "name": "Get api usage",
+   "description": "Counts of validation results by status and sub-status for a date range.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "start_date": {
+      "type": "string",
+      "description": ""
+     },
+     "end_date": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "end_date",
+     "start_date"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/getapiusage",
+    "path": [],
+    "query": [
+     "start_date",
+     "end_date"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_api_usage_post",
+   "name": "Get api usage (form post)",
+   "description": "Same as `GET /v2/getapiusage`, with the parameters in a form body.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/getapiusage",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_credits",
+   "name": "Get credit balance",
+   "description": "Returns the account's remaining credits. An invalid key is answered with HTTP 200 and `Credits` of `-1`.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/getcredits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_credits_post",
+   "name": "Get credit balance (form post)",
+   "description": "Same as `GET /v2/getcredits`, with the key in a form body.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/getcredits",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_file",
+   "name": "Download a validation job's results",
+   "description": "Returns the results file (CSV content). An error comes back as JSON instead, often with HTTP 200, so check the content type before saving the body.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     },
+     "activity_data": {
+      "type": "boolean",
+      "description": "Append activity data columns to the results."
+     },
+     "download_type": {
+      "type": "string",
+      "description": "Which results to download when catch-all phase 2 ran. `phase_2` and `combined` need `file_phase_2_status` of `Complete`.",
+      "enum": [
+       "phase_1",
+       "phase_2",
+       "combined"
+      ]
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/getfile",
+    "path": [],
+    "query": [
+     "file_id",
+     "activity_data",
+     "download_type"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_inbox_placement_test",
+   "name": "Get a test and its results",
+   "description": "Get a test and its results",
+   "input": {
+    "type": "object",
+    "properties": {
+     "test_id": {
+      "type": "string",
+      "description": "The test's `id` from the create answer."
+     }
+    },
+    "required": [
+     "test_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/ipt/test/{test_id}",
+    "path": [
+     "test_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_inbox_placement_webhook",
+   "name": "Get the webhook url",
+   "description": "One webhook URL per API key; `\"\"` when none is set.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/ipt/webhook",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_custom_engagement",
+   "name": "Get a custom engagement rule",
+   "description": "Includes `can_update` and `remaining_seconds` of the 7-day cooldown.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "c_from": {
+      "type": "string",
+      "description": "The from-address (URL-encode the `@`)."
+     }
+    },
+    "required": [
+     "c_from"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/custom-engagement/{c_from}",
+    "path": [
+     "c_from"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_emails_per_day",
+   "name": "Get the daily volume",
+   "description": "Get the daily volume",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/emails-per-day",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_from_address_statistics",
+   "name": "Get statistics for a from address",
+   "description": "Get statistics for a from-address",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": "A registered from-address."
+     }
+    },
+    "required": [
+     "from_address"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/from-address-statistics",
+    "path": [],
+    "query": [
+     "from_address"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_progress_today",
+   "name": "Get today's warmup progress",
+   "description": "Get today's warmup progress",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/progress-today",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_seed_count",
+   "name": "Count seed addresses",
+   "description": "Count seed addresses",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/seed-count",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_sending_account",
+   "name": "Get a sending account",
+   "description": "One account, with its status, engagement rule, onboarding model and dates. Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": "A registered from-address."
+     }
+    },
+    "required": [
+     "from_address"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/sending-account",
+    "path": [],
+    "query": [
+     "from_address"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_sent_today",
+   "name": "Get messages sent today",
+   "description": "Get messages sent today",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/sent-today",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_statistics",
+   "name": "Get an account's statistics",
+   "description": "An address with no history returns zeros or empty lists. Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": "A registered from-address."
+     }
+    },
+    "required": [
+     "from_address"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/statistics",
+    "path": [],
+    "query": [
+     "from_address"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_statistics_detailed",
+   "name": "Get an account's detailed statistics",
+   "description": "Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "c_from": {
+      "type": "string",
+      "description": "A registered from-address."
+     }
+    },
+    "required": [
+     "c_from"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/statistics-detailed",
+    "path": [],
+    "query": [
+     "c_from"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.get_warmup_statistics_per_day",
+   "name": "Get an account's statistics per day",
+   "description": "Both dates are `YYYY-MM-DD`. Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": "A registered from-address."
+     },
+     "start_date": {
+      "type": "string",
+      "description": ""
+     },
+     "end_date": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "end_date",
+     "from_address",
+     "start_date"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/statistics-per-day",
+    "path": [],
+    "query": [
+     "from_address",
+     "start_date",
+     "end_date"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.guess_format",
+   "name": "Find an email address or a domain's formats",
+   "description": "Give `domain` or `company_name` (one of them). With a name (`first_name`, and optionally `middle_name` and `last_name`) this is the **Email Finder**; without one it is **Domain Search**, which returns the domain's address formats. A successful search uses one subscription query or 20 credits; an `undetermined` result costs nothing. An invalid key is answered with HTTP 200 and a `Message`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "The email domain. Give this or `company_name`."
+     },
+     "company_name": {
+      "type": "string",
+      "description": "The company name. Give this or `domain`."
+     },
+     "first_name": {
+      "type": "string",
+      "description": "First name (Email Finder)."
+     },
+     "middle_name": {
+      "type": "string",
+      "description": "Middle name (Email Finder)."
+     },
+     "last_name": {
+      "type": "string",
+      "description": "Last name (Email Finder)."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/guessformat",
+    "path": [],
+    "query": [
+     "domain",
+     "company_name",
+     "first_name",
+     "middle_name",
+     "last_name"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.guess_format_post",
+   "name": "Find an email address or a domain's formats (form post)",
+   "description": "Same as `GET /v2/guessformat`, with the parameters in a form body.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/guessformat",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_evaluator_result",
+   "name": "Get a list evaluation",
+   "description": "`status` is `processing` (with `progress` from 0 to 100) until it is `finished`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/listevaluator/{file_id}/",
+    "path": [
+     "file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_evaluator_send_file",
+   "name": "Upload a list for evaluation",
+   "description": "Estimates a list's quality from a sample. Free; needs at least 100 addresses. 200 requests with a bad key within an hour block the key for an hour. Poll the result with `GET /v2/listevaluator/{file_id}/`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "A CSV or TXT file."
+     },
+     "email_address_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     }
+    },
+    "required": [
+     "email_address_column",
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/listevaluator/",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "email_address_column"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_filters",
+   "name": "List filter rules",
+   "description": "Answers with a JSON array, not an object; an error comes back as an object.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/filters/list",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_filters_post",
+   "name": "List filter rules (form post)",
+   "description": "Same as `GET /v2/filters/list`, with the key in a form body.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/filters/list",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_inbox_placement_providers",
+   "name": "List seed providers",
+   "description": "Mailbox providers and gateways (Mimecast, Proofpoint) with their seeds.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/ipt/providers",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_inbox_placement_test_types",
+   "name": "List test types",
+   "description": "The supported test types, how to send each, and the default: `1` Email, `2` Unique ID, `3` Auto Alias (default).",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/ipt/test-types",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_inbox_placement_tests",
+   "name": "List inbox placement tests",
+   "description": "Lists the key's tests, newest first. Note the mixed spelling of the query parameters: the API silently ignores `pageSize` and `created_after`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "running",
+       "finished"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "description": ""
+     },
+     "page_size": {
+      "type": "integer",
+      "description": ""
+     },
+     "createdAfter": {
+      "type": "string",
+      "description": "ISO 8601 date or date-time."
+     },
+     "createdBefore": {
+      "type": "string",
+      "description": "ISO 8601 date or date-time."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/ipt/tests",
+    "path": [],
+    "query": [
+     "status",
+     "page",
+     "page_size",
+     "createdAfter",
+     "createdBefore"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_s3_files",
+   "name": "List files in your s3 bucket",
+   "description": "List files in your S3 bucket",
+   "input": {
+    "type": "object",
+    "properties": {
+     "bucket": {
+      "type": "string",
+      "description": "The input bucket. Defaults to the bucket in your account settings."
+     },
+     "search": {
+      "type": "string",
+      "description": "Filter by file name."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/listS3files",
+    "path": [],
+    "query": [
+     "bucket",
+     "search"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_warmup_engagement_rules",
+   "name": "List engagement rules",
+   "description": "The rule catalogue: `-1` Custom (set automatically), `0` Default, `1` Slow Pace, `2` Repair, `3` Boost, `4` Protect. A cheap way to check that a Warmup key works.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/engagement-rules",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_warmup_from_addresses",
+   "name": "List registered from addresses",
+   "description": "List registered from-addresses",
+   "input": {
+    "type": "object",
+    "properties": {
+     "search_from": {
+      "type": "string",
+      "description": "Filter. Only letters, digits and `. - _ @ +` are allowed; anything else gives 400."
+     },
+     "offset": {
+      "type": "integer",
+      "description": ""
+     },
+     "limit": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/from-addresses",
+    "path": [],
+    "query": [
+     "search_from",
+     "offset",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_warmup_seeds",
+   "name": "List seed addresses",
+   "description": "A JSON array. Rate limited.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/seeds",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.list_warmup_sending_accounts",
+   "name": "List sending accounts",
+   "description": "The team's sending accounts with their status and totals. Rate limited (100 requests per 60 seconds per IP). Some sources show `{accounts, statistics}`; a team with no accounts gets `[]`.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/api/v1/warmup/sending-accounts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.score_email",
+   "name": "Get an ai score",
+   "description": "AI quality score for one address.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "The email address."
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/scoring",
+    "path": [],
+    "query": [
+     "email"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.score_email_post",
+   "name": "Get an ai score (form post)",
+   "description": "Same as `GET /v2/scoring`, with the parameters in a form body.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/scoring",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.score_s3_file",
+   "name": "Ai score a file in your s3 bucket",
+   "description": "AI-score a file in your S3 bucket",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/scoreS3file",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.score_sftp_file",
+   "name": "Ai score a file on your sftp server",
+   "description": "AI-score a file on your SFTP server",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/scoreSFTPfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.scoring_delete_file",
+   "name": "Delete an ai scoring job's file",
+   "description": "Only a job whose status is `Complete` can be deleted.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/scoring/deletefile",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.scoring_file_status",
+   "name": "Get an ai scoring job's status",
+   "description": "Get an AI scoring job's status",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/scoring/filestatus",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.scoring_get_file",
+   "name": "Download an ai scoring job's results",
+   "description": "Returns the results file (CSV content). An error comes back as JSON instead.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": "The `file_id` returned when the file was sent."
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/scoring/getfile",
+    "path": [],
+    "query": [
+     "file_id"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.scoring_send_file",
+   "name": "Upload a file for ai scoring",
+   "description": "Starts a bulk AI scoring job. Follow it with `/v2/scoring/filestatus`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "A CSV or TXT file."
+     },
+     "email_address_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "has_header_row": {
+      "type": "boolean",
+      "description": ""
+     },
+     "remove_duplicate": {
+      "type": "boolean",
+      "description": "Remove duplicate rows. If more than 50% are removed, the request is rejected with 400."
+     },
+     "return_url": {
+      "type": "string",
+      "description": "Called when the job completes."
+     }
+    },
+    "required": [
+     "email_address_column",
+     "file",
+     "has_header_row"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/scoring/sendfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "email_address_column",
+     "has_header_row",
+     "remove_duplicate",
+     "return_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.send_evaluated_file",
+   "name": "Validate an evaluated list",
+   "description": "Starts a full bulk validation of a list you evaluated, by its list evaluator `file_id` (not a new upload). The answer's `file_id` is a new bulk validation job: follow it with `/v2/filestatus` and `/v2/getfile`. For a short while after it is accepted, that job may answer \"File cannot be found\".",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "file_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/send-evaluated-file/",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.send_file",
+   "name": "Upload a file for validation",
+   "description": "Starts a bulk validation job. There is no limit on file size or number of addresses. Follow the job with `/v2/filestatus`, then download it with `/v2/getfile`. With `return_url`, ZeroBounce also POSTs to that URL when the job completes.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "A CSV or TXT file."
+     },
+     "email_address_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "first_name_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "last_name_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "gender_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "ip_address_column": {
+      "type": "integer",
+      "description": "Column number, starting at 1."
+     },
+     "has_header_row": {
+      "type": "boolean",
+      "description": ""
+     },
+     "remove_duplicate": {
+      "type": "boolean",
+      "description": "Remove duplicate rows. If more than 50% are removed, the request is rejected with 400."
+     },
+     "allow_phase_2": {
+      "type": "boolean",
+      "description": "With Verify+ and more than 5 catch-all addresses, run the phase 2 catch-all check."
+     },
+     "return_url": {
+      "type": "string",
+      "description": "Called when the job completes."
+     }
+    },
+    "required": [
+     "email_address_column",
+     "file"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/sendfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "file",
+     "email_address_column",
+     "first_name_column",
+     "last_name_column",
+     "gender_column",
+     "ip_address_column",
+     "has_header_row",
+     "remove_duplicate",
+     "allow_phase_2",
+     "return_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.set_inbox_placement_webhook",
+   "name": "Set the webhook url",
+   "description": "Sets the URL that receives a finished test (the same body as `GET /api/ipt/test/{test_id}`). It cannot be cleared through the API; use the dashboard.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "webhookUrl": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://{region}/api/ipt/webhook",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "webhookUrl"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.set_warmup_engagement_rule",
+   "name": "Set a standard engagement rule",
+   "description": "Set a standard engagement rule",
+   "input": {
+    "type": "object",
+    "properties": {
+     "c_from": {
+      "type": "string",
+      "description": "A registered from-address."
+     },
+     "rule_id": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "c_from",
+     "rule_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://{region}/api/v1/warmup/engagement-rule",
+    "path": [],
+    "query": [
+     "c_from"
+    ],
+    "header": [],
+    "body": [
+     "rule_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.test_warmup_smtp_configuration",
+   "name": "Test smtp settings",
+   "description": "Sends a test message through the given SMTP server to a fixed ZeroBounce recipient. Nothing is stored. A failed SMTP login currently answers 500.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "from_address": {
+      "type": "string",
+      "description": ""
+     },
+     "username": {
+      "type": "string",
+      "description": ""
+     },
+     "password": {
+      "type": "string",
+      "description": ""
+     },
+     "server": {
+      "type": "string",
+      "description": "SMTP host."
+     },
+     "port": {
+      "type": "integer",
+      "description": ""
+     }
+    },
+    "required": [
+     "from_address",
+     "password",
+     "port",
+     "server",
+     "username"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/api/v1/warmup/test-smtp-configuration",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "from_address",
+     "username",
+     "password",
+     "server",
+     "port"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.update_warmup_custom_engagement",
+   "name": "Update a custom engagement rule",
+   "description": "Allowed once the 7-day cooldown has passed; before that the answer is 429.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://{region}/api/v1/warmup/custom-engagement",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.update_warmup_sending_account",
+   "name": "Update a sending account",
+   "description": "Changes the engagement rule and status. `auto_enable` must be sent; `true` is accepted only when `status_id` is 4 (Paused) or 5 (Disabled).",
+   "input": {
+    "type": "object",
+    "properties": {
+     "team_id": {
+      "type": "integer",
+      "description": "Ignored; the key's team is used. Any integer works."
+     },
+     "from_address": {
+      "type": "string",
+      "description": ""
+     },
+     "engagement_rule_id": {
+      "type": "integer",
+      "description": ""
+     },
+     "status_id": {
+      "type": "integer",
+      "description": "Account status; `4` is Paused and `5` Disabled."
+     },
+     "auto_enable": {
+      "type": "boolean",
+      "description": "Must be sent. `true` only with `status_id` 4 or 5."
+     }
+    },
+    "required": [
+     "auto_enable",
+     "engagement_rule_id",
+     "from_address",
+     "status_id"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://{region}/api/v1/warmup/sending-accounts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "team_id",
+     "from_address",
+     "engagement_rule_id",
+     "status_id",
+     "auto_enable"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.validate",
+   "name": "Validate an email address",
+   "description": "Validates one address. Usually answers in 1 to 5 seconds, at most about 30 (see `timeout`). An `unknown` result uses no credit. Sandbox addresses such as `valid@example.com` use no credit.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "The email address."
+     },
+     "ip_address": {
+      "type": "string",
+      "description": "The IP address the email signed up from. May be blank or left out."
+     },
+     "timeout": {
+      "type": "integer",
+      "description": "Seconds to wait (3 to 60, default 30). When it runs out the result is `unknown` / `timeout_exceeded`."
+     },
+     "activity_data": {
+      "type": "boolean",
+      "description": "Add `active_in_days` and `active_first_seen`."
+     },
+     "verify_plus": {
+      "type": "boolean",
+      "description": "Use Verify+ for this request (overrides the account setting)."
+     },
+     "domain_info": {
+      "type": "boolean",
+      "description": "Add website and WHOIS fields (`domain_website_exists`, `domain_registrant_company_name`, `domain_detected_services`)."
+     },
+     "await": {
+      "type": "boolean",
+      "description": "Only with `domain_info=true`. Waits for the domain checks to finish, which can add up to about 30 seconds. Keep the HTTP timeout at 60 seconds or more."
+     },
+     "greylist_processing": {
+      "type": "boolean",
+      "description": "Re-process greylisted results. Call again after about 30 minutes to pick up the result, or give `callback_url`."
+     },
+     "callback_url": {
+      "type": "string",
+      "description": "Webhook that receives the greylist result. Use with `greylist_processing=true`."
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://{region}/v2/validate",
+    "path": [],
+    "query": [
+     "email",
+     "ip_address",
+     "timeout",
+     "activity_data",
+     "verify_plus",
+     "domain_info",
+     "await",
+     "greylist_processing",
+     "callback_url"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.validate_batch",
+   "name": "Validate up to 200 addresses",
+   "description": "Validates up to 200 addresses in one request; it can take up to 70 seconds. For more, use the bulk file endpoints. Unknown results use no credit. An account-level failure (such as an invalid key or no credits) comes back as HTTP 200 with an empty `email_batch` and one `errors` entry whose `email_address` is `\"all\"`.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email_batch": {
+      "type": "array",
+      "description": ""
+     },
+     "timeout": {
+      "type": "string",
+      "description": "Seconds, 10 to 120. The docs ask for a string such as `\"30\"` and say a number is answered with the account-level \"Invalid API Key\" error; a number was accepted when this spec was checked (November 2026). Send a string to be safe."
+     },
+     "activity_data": {
+      "type": "boolean",
+      "description": ""
+     },
+     "verify_plus": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": [
+     "email_batch"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/validatebatch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email_batch",
+     "timeout",
+     "activity_data",
+     "verify_plus"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.validate_post",
+   "name": "Validate an email address (form post)",
+   "description": "Same as `GET /v2/validate`, with the parameters in a form body. Prefer this form: the key and the address stay out of URLs and logs.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": ""
+     },
+     "ip_address": {
+      "type": "string",
+      "description": ""
+     },
+     "timeout": {
+      "type": "integer",
+      "description": ""
+     },
+     "activity_data": {
+      "type": "boolean",
+      "description": ""
+     },
+     "verify_plus": {
+      "type": "boolean",
+      "description": ""
+     },
+     "domain_info": {
+      "type": "boolean",
+      "description": ""
+     },
+     "await": {
+      "type": "boolean",
+      "description": "Only with `domain_info=true`. Waits for the domain checks, which can add up to about 30 seconds."
+     },
+     "greylist_processing": {
+      "type": "boolean",
+      "description": ""
+     },
+     "callback_url": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/v2/validate",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "email",
+     "ip_address",
+     "timeout",
+     "activity_data",
+     "verify_plus",
+     "domain_info",
+     "await",
+     "greylist_processing",
+     "callback_url"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.validate_s3_file",
+   "name": "Validate a file in your s3 bucket",
+   "description": "Validate a file in your S3 bucket",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/validateS3file",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "zerobounce.validate_sftp_file",
+   "name": "Validate a file on your sftp server",
+   "description": "Validate a file on your SFTP server",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://{region}/validateSFTPfile",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

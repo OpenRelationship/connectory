@@ -1,0 +1,408 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "motherduck-mcp",
+ "source": "https://docs.motherduck.com/openapi.json",
+ "operations": [
+  {
+   "slug": "motherduck-mcp.dashboards_create_embed_session",
+   "name": "Create a dive embed session for a service account",
+   "description": "Creates an embed session for the specified Dive using a service account. The username must be a service account username, not a user account.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "dive_id": {
+      "type": "string",
+      "description": ""
+     },
+     "username": {
+      "type": "string",
+      "description": "service account username within the organization to mint the embed session for; the service account must be able to read the Dive"
+     },
+     "session_name": {
+      "type": "string",
+      "description": "optional name used to reuse the same read-scaling session across embed requests; ignored when `context` has a `name`"
+     },
+     "required_resources": {
+      "type": "array",
+      "description": "Override the Dive's declared required resources for this embed session. When supplied, the Dive renders against this list in place of its source-declared REQUIRED_DATABASES."
+     },
+     "initial_state": {
+      "type": "object",
+      "description": "Seeds the embedded Dive's initial UI state. Each key is read by the corresponding `useDiveState` call inside the Dive."
+     },
+     "version": {
+      "type": "integer",
+      "description": "optional Dive version to use for the embed session"
+     },
+     "context": {
+      "type": "object",
+      "description": "Key/value context the embed session's token carries, read by secure-view policies through session_context(key). Keys may contain letters, digits, '_' and '.', and are lowercased. At most 64 keys, and 4096 bytes of keys and values in total. The key `name` sets the session name in place of session_name and session_hint, and the token's requests are routed by it; it must be 1 to 64 characters of A-Z,"
+     }
+    },
+    "required": [
+     "dive_id",
+     "username"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.motherduck.com/v1/dives/{dive_id}/embed-session",
+    "path": [
+     "dive_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "username",
+     "session_name",
+     "required_resources",
+     "initial_state",
+     "version",
+     "context"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.ducklings_get_active_accounts",
+   "name": "Get active accounts",
+   "description": "Get the active accounts in an organization, along with each account's running Ducklings (those in active or cooldown status). Requires 'Admin' role.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.motherduck.com/v1/active_accounts",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.ducklings_get_duckling_config_for_user",
+   "name": "Get user duckling configuration",
+   "description": "Gets Duckling (instance) configuration for a service account or user account. You can get your own configuration with your own token. Other accounts require the corresponding permission, which the Admin and Builder preset roles include for service accounts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "user within the organization"
+     }
+    },
+    "required": [
+     "username"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.motherduck.com/v1/users/{username}/instances",
+    "path": [
+     "username"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.ducklings_set_duckling_config_for_user",
+   "name": "Set user duckling configuration",
+   "description": "Sets Duckling (instance) configuration for a service account or user account. You can set your own configuration with your own token. Other accounts require the corresponding permission, which the Admin and Builder preset roles include for service accounts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "user within the organization"
+     },
+     "config": {
+      "type": "object",
+      "description": ""
+     }
+    },
+    "required": [
+     "config",
+     "username"
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "https://api.motherduck.com/v1/users/{username}/instances",
+    "path": [
+     "username"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "config"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.tokens_create_short_lived",
+   "name": "Create a short lived token",
+   "description": "Mints a short-lived token for the calling user. `token_type` is required and `read_scaling` is the only supported value. The token expires after a day. When an access token is behind the credential, the token expires no later than that access token and deleting the access token revokes it. The optional `context` is read by secure-view policies through session_context(key); keys are lowercased.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "token_type": {
+      "type": "string",
+      "description": "Type of the token. Required; only read_scaling is supported",
+      "enum": [
+       "read_scaling"
+      ]
+     },
+     "context": {
+      "type": "object",
+      "description": "Key/value context the token carries, read by secure-view policies through session_context(key). Keys may contain letters, digits, '_' and '.', and are lowercased. At most 64 keys, and 4096 bytes of keys and values in total. The key `name` sets the token's session name, and the token's requests are routed by it; it must be 1 to 64 characters of A-Z, a-z, 0-9, '.', '_' and '-', starting with a lette"
+     }
+    },
+    "required": [
+     "token_type"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.motherduck.com/v1/tokens/short-lived",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "token_type",
+     "context"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.users_create_service_account",
+   "name": "Create service account",
+   "description": "Creates a service account with a 'Member' role. This endpoint does not create user accounts.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "username must be unique in an organization"
+     },
+     "description": {
+      "type": "string",
+      "description": "free-form notes on the service account's purpose"
+     }
+    },
+    "required": [
+     "username"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.motherduck.com/v1/users",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "username",
+     "description"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.users_create_token",
+   "name": "Create an access token for a user",
+   "description": "Creates an access token for a service account or for your own user account. Requires an Admin token when creating service account tokens.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "user within the organization"
+     },
+     "ttl": {
+      "type": "number",
+      "description": "token expiration in seconds"
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "description": {
+      "type": "string",
+      "description": "free-form notes on the token's purpose"
+     },
+     "token_type": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "read_write",
+       "read_scaling"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "username"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://api.motherduck.com/v1/users/{username}/tokens",
+    "path": [
+     "username"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "ttl",
+     "name",
+     "description",
+     "token_type"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.users_delete",
+   "name": "Delete a user",
+   "description": "Permanently delete a user and all of their data. THIS CANNOT BE UNDONE",
+   "input": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "user within the organization to delete"
+     }
+    },
+    "required": [
+     "username"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.motherduck.com/v1/users/{username}",
+    "path": [
+     "username"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.users_delete_token",
+   "name": "Invalidate a user access token",
+   "description": "Invalidates an access token for a service account or user account. Use the token ID, not the token secret.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "token_id": {
+      "type": "string",
+      "description": ""
+     },
+     "username": {
+      "type": "string",
+      "description": "user within the organization"
+     }
+    },
+    "required": [
+     "token_id",
+     "username"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://api.motherduck.com/v1/users/{username}/tokens/{token_id}",
+    "path": [
+     "token_id",
+     "username"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.users_list",
+   "name": "List users in the caller's organization",
+   "description": "Lists users in the authenticated user's organization, ordered by username. Requires the 'member_management.view_all_members' privilege. Results are paginated: pass the returned next_page_token as page_token to fetch the next page (page_token takes precedence over offset). next_page_token is null on the last page.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": ""
+     },
+     "offset": {
+      "type": "integer",
+      "description": ""
+     },
+     "page_token": {
+      "type": "string",
+      "description": ""
+     },
+     "is_service_account": {
+      "type": "boolean",
+      "description": ""
+     },
+     "is_deprovisioned": {
+      "type": "boolean",
+      "description": ""
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.motherduck.com/v1/users",
+    "path": [],
+    "query": [
+     "limit",
+     "offset",
+     "page_token",
+     "is_service_account",
+     "is_deprovisioned"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "motherduck-mcp.users_list_tokens",
+   "name": "List a user's access tokens",
+   "description": "Lists access token metadata for a service account or user account. Token secrets are not returned.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "username": {
+      "type": "string",
+      "description": "user within the organization"
+     }
+    },
+    "required": [
+     "username"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://api.motherduck.com/v1/users/{username}/tokens",
+    "path": [
+     "username"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  }
+ ]
+}

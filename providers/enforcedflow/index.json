@@ -1,0 +1,798 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "enforcedflow",
+ "source": "https://docs.enforcedflow.com/api/openapi.json",
+ "operations": [
+  {
+   "slug": "enforcedflow.add_lead_note",
+   "name": "Add a note",
+   "description": "Adds a note to an open or archived lead as the member who made the key, with the files sent with it, if any. The account owner's and an admin's keys reach any lead in the account. An agent's key reaches their own leads. Any other lead is not found, and nothing is written. The note becomes the lead's newest note. The lead's last activity becomes the note's time in whole seconds. The note appears be",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "body": {
+      "type": "string",
+      "description": "The note's text, exactly as given: at most 10,000 characters, not only whitespace, no null character (U+0000)."
+     },
+     "files": {
+      "type": "array",
+      "description": "The uploads to attach with the note, 0 to 20, each once: attached in this order. Leave it out, or send `[]`, for a note of text alone."
+     }
+    },
+    "required": [
+     "body",
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/notes",
+    "path": [
+     "lead_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "body",
+     "files"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.add_lead_todo",
+   "name": "Add a to do",
+   "description": "Adds a to-do of your own to an open or archived lead, open and assigned to you. Takes any member's key. The account owner and admins can add one to any lead in the account; an agent, to their own leads. Give its text, when it is due (the day, the time or `null` for the whole day, and the IANA time zone they are in; the zone is required) and, for a repeating to-do, its rule, an RFC 5545 RRULE value",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "body": {
+      "type": "string",
+      "description": "The to-do's text, exactly as given: at most 10,000 characters, not only whitespace, no null character (U+0000)."
+     },
+     "due": {
+      "type": "object",
+      "description": "When it is due, all three keys given: for a repeating to-do, when its first occurrence is."
+     },
+     "rule": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "How it repeats: an RFC 5545 RRULE value, such as `FREQ=WEEKLY;BYDAY=MO`, any case, `RRULE:` allowed; answered in one canonical form. Omit it, or `null`, for a one-off."
+     }
+    },
+    "required": [
+     "body",
+     "due",
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/todos",
+    "path": [
+     "lead_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "body",
+     "due",
+     "rule"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.archive_lead",
+   "name": "Archive a lead",
+   "description": "Archives a lead you work, as the Leads page does: the lead leaves your open leads and keeps everything, its notes included. Unarchive a lead brings it back. Takes any member's key. The account owner's and an admin's archive any lead of the account; an agent's archives only their own leads. Any other lead is not found. It takes no input: a body's keys are ignored. Side effects: when the lead's stat",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     }
+    },
+    "required": [
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/archive",
+    "path": [
+     "lead_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.archive_lead_todo",
+   "name": "Archive a to do",
+   "description": "Archives one of your own to-dos on an open or archived lead, for good: it leaves your to-do lists, its reminder is cleared and nothing brings it back; the lead keeps its history. Takes any member's key. The account owner and admins can archive their to-dos on any lead in the account; an agent, on their own leads. Nobody archives another member's to-dos. A to-do whose due can no longer be worked ou",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "todo_id": {
+      "type": "string",
+      "description": "The to-do's id: a to-do's `id` from List a lead's to-dos."
+     }
+    },
+    "required": [
+     "lead_id",
+     "todo_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/todos/{todo_id}/archive",
+    "path": [
+     "lead_id",
+     "todo_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.attach_lead_files",
+   "name": "Attach files to a lead",
+   "description": "Attaches uploaded files onto a lead itself, on no note, by the `file_id` each upload link returned: first Request upload links, PUT each file to its `upload_url`, then attach the uploads here, within 23 hours of their PUT. To attach them with a note instead, send them in the note's `files` with Add a note. Takes any member's key. The account owner's and an admin's keys reach any lead in the accoun",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "files": {
+      "type": "array",
+      "description": "The uploads to attach, 1 to 20, each once: attached in this order."
+     }
+    },
+    "required": [
+     "files",
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/files",
+    "path": [
+     "lead_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "files"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.complete_lead_todo",
+   "name": "Complete a to do",
+   "description": "Ticks off one of your own to-dos on an open or archived lead. Takes any member's key. The account owner and admins can tick off their to-dos on any lead in the account; an agent, on their own leads. Nobody ticks off another member's to-dos. A one-off is ticked whole: it is `done`, and its reminder is cleared. A repeating to-do is ticked one occurrence at a time: send its `occurrence`, the current ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "todo_id": {
+      "type": "string",
+      "description": "The to-do's id: a to-do's `id` from List a lead's to-dos."
+     },
+     "occurrence": {
+      "type": "string",
+      "description": "A repeating to-do's current occurrence, exactly as List a lead's to-dos answers it now: `YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM` for a to-do with a time. Omit it, or `null`, for a one-off."
+     }
+    },
+    "required": [
+     "lead_id",
+     "todo_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/todos/{todo_id}/complete",
+    "path": [
+     "lead_id",
+     "todo_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "occurrence"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.get_lead",
+   "name": "Get a lead",
+   "description": "One lead you work, open or archived, as the Leads page opens it: its name, everything it sent, its status, who it was routed to, and its fields, as the Leads page shows them under Lead fields. A field's value takes its type's shape; skip a field whose type you don't know, as types may be added. Takes any member's key. The account owner's and an admin's open any lead of the account; an agent's open",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     }
+    },
+    "required": [
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}",
+    "path": [
+     "lead_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.get_lead_file",
+   "name": "Get a lead's file",
+   "description": "One file on a lead, on the lead itself or on one of its notes, with a link to download its bytes. Takes any member's key. The account owner's and an admin's keys reach any lead in the account. An agent's key reaches their own leads. Any other lead is not found, and so is a file not on this lead, or removed more than 7 days ago. `download_url` is a bearer link for GETs of the bytes for 1 hour, unti",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "lead_file_id": {
+      "type": "string",
+      "description": "The file's id: a file's `id` from List a lead's files, or from a note's `files` on List a lead's activity."
+     }
+    },
+    "required": [
+     "lead_file_id",
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/files/{lead_file_id}",
+    "path": [
+     "lead_id",
+     "lead_file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.get_me",
+   "name": "Get the key's member",
+   "description": "The name and email of the member whose key this is. Use it to check a key works. What the key may do depends on its member's role: see Keys and roles. Takes any member's key. No side effects.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/me",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.list_lead_activity",
+   "name": "List a lead's activity",
+   "description": "Reads the notes and status changes on an open or archived lead. Takes any member's key. The account owner and admins can read any lead in the account. An agent can read only their own leads. For `type: note`, `data` is `{body}` with the full text, and `files` holds the files sent with the note, in the order sent: a removed one within its 7 days with its `removed_at`, none removed longer ago. For `",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many entries the page holds, from 1 to 100. Omit for 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `next_cursor` for the same lead. Omit for the first page."
+     }
+    },
+    "required": [
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/activities",
+    "path": [
+     "lead_id"
+    ],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.list_lead_files",
+   "name": "List a lead's files",
+   "description": "Lists the files on a lead itself, open or archived: the files added on no note. A note's files come with the note, in its `files` on List a lead's activity. Takes any member's key. The account owner's and an admin's keys reach any lead in the account. An agent's key reaches their own leads. Any other lead is not found. Each file is its `id`, the `file_id` its upload link returned, its `filename`, ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many files the page holds, from 1 to 100. Omit for 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `next_cursor` for the same lead. Omit for the first page."
+     }
+    },
+    "required": [
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/files",
+    "path": [
+     "lead_id"
+    ],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.list_lead_todos",
+   "name": "List a lead's to dos",
+   "description": "Reads your own to-dos on an open or archived lead, each with where it stands now. Takes any member's key. The account owner and admins can read their to-dos on any lead in the account; an agent, on their own leads. Nobody reads another member's to-dos. Archived to-dos are left out. `state` is worked out at the read, in the to-do\u2019s own time zone: a one-off is `due_today`, `overdue`, `upcoming` or `",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many to-dos the page holds, from 1 to 100. Omit for 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `next_cursor` for the same lead. Omit for the first page."
+     }
+    },
+    "required": [
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/todos",
+    "path": [
+     "lead_id"
+    ],
+    "query": [
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.list_leads",
+   "name": "List leads",
+   "description": "The leads you work, as the Leads page lists them, a page at a time: open or archived, sorted by when each arrived or by its last activity, narrowed by a routing group, an agent or a search of their details. Takes any member's key. The account owner's and an admin's list every lead of the account; an agent's lists only their own leads. `group_id` and `agent_id` are only for the account owner and ad",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Which leads: `open`, or `archived`. A page holds one status.",
+      "enum": [
+       "open",
+       "archived"
+      ]
+     },
+     "sort": {
+      "type": "string",
+      "description": "What the leads are sorted by: `received`, when each arrived; `last_activity`, the later of its arrival and its newest note.",
+      "enum": [
+       "received",
+       "last_activity"
+      ]
+     },
+     "direction": {
+      "type": "string",
+      "description": "Which way: `desc`, newest first; `asc`, oldest first.",
+      "enum": [
+       "desc",
+       "asc"
+      ]
+     },
+     "group_id": {
+      "type": "string",
+      "description": "Only the leads this routing group routed: its id from List routing groups or a lead's `group.id`. Only for the account owner and admins."
+     },
+     "agent_id": {
+      "type": "string",
+      "description": "Only the leads this agent took: a lead's `agent.id`. Only for the account owner and admins."
+     },
+     "search": {
+      "type": "string",
+      "description": "Only the leads whose details hold the start of a word for every word given, letter case and accents ignored; at most 200 characters. It reads the details, not the name. Blank narrows nothing."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many leads the page holds, from 1 to 100; none for 100."
+     },
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `next_cursor`, sent with the same status, sort, direction, filters and search; none for the first page."
+     }
+    },
+    "required": [
+     "direction",
+     "sort",
+     "status"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/leads",
+    "path": [],
+    "query": [
+     "status",
+     "sort",
+     "direction",
+     "group_id",
+     "agent_id",
+     "search",
+     "limit",
+     "cursor"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.list_routing_groups",
+   "name": "List routing groups",
+   "description": "Your routing groups, by id and name, a page at a time. Use it to let someone pick a group to route leads to. Takes a key the account owner or an admin made. No side effects.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "cursor": {
+      "type": "string",
+      "description": "The previous page's `next_cursor`; none for the first page."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many groups the page holds, from 1 to 100; none for 100."
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://app.enforcedflow.com/api/v2/routing-groups",
+    "path": [],
+    "query": [
+     "cursor",
+     "limit"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.remove_lead_file",
+   "name": "Remove a lead's file",
+   "description": "Removes a file from a lead, on the lead itself or on one of its notes, as the Leads page does. The file stays listed with its `removed_at` for 7 days, while Restore a lead's file can bring it back; then it leaves the lists and its bytes are deleted. Takes any member's key. The account owner's and an admin's keys reach any lead in the account. An agent's key reaches their own leads, and any file on",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "lead_file_id": {
+      "type": "string",
+      "description": "The file's id: a file's `id` from List a lead's files, or from a note's `files` on List a lead's activity."
+     }
+    },
+    "required": [
+     "lead_file_id",
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/files/{lead_file_id}/remove",
+    "path": [
+     "lead_id",
+     "lead_file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.reopen_lead_todo",
+   "name": "Reopen a to do",
+   "description": "Unticks one of your own to-dos on an open or archived lead. Takes any member's key. The account owner and admins can reopen their to-dos on any lead in the account; an agent, on their own leads. Nobody reopens another member's to-dos. A one-off done is `open` again, and its reminder comes due at its time unless that has passed. A repeating to-do's ticked occurrence is unticked: send its `occurrenc",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "todo_id": {
+      "type": "string",
+      "description": "The to-do's id: a to-do's `id` from List a lead's to-dos."
+     },
+     "occurrence": {
+      "type": "string",
+      "description": "A repeating to-do's current occurrence, exactly as List a lead's to-dos answers it now: `YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM` for a to-do with a time. Omit it, or `null`, for a one-off."
+     }
+    },
+    "required": [
+     "lead_id",
+     "todo_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/todos/{todo_id}/reopen",
+    "path": [
+     "lead_id",
+     "todo_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "occurrence"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.request_lead_upload_links",
+   "name": "Request upload links",
+   "description": "Issues a link to upload each file to, so a file of up to 500 MB reaches a lead without passing through the API: ask for the links, PUT each file to its `upload_url`, then attach the uploads by their `file_id`s, within 23 hours of their PUT: onto the lead with Attach files to a lead (`POST /api/v2/leads/{lead_id}/files`), or with a new note, in its `files`, with Add a note (`POST /api/v2/leads/{lea",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "files": {
+      "type": "array",
+      "description": "The files to upload, 1 to 20: one link is issued for each, in order."
+     }
+    },
+    "required": [
+     "files",
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/upload-links",
+    "path": [
+     "lead_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "files"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.restore_lead_file",
+   "name": "Restore a lead's file",
+   "description": "Brings back a file removed from a lead in the last 7 days, as the Leads page does: the file is on the lead again, on the lead itself or on its note, as it was. Takes any member's key. The account owner's and an admin's keys reach any lead in the account. An agent's key reaches their own leads, and any file on them. Any other lead is not found, and so is a file not on this lead. It takes no input: ",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "lead_file_id": {
+      "type": "string",
+      "description": "The file's id: a file's `id` from List a lead's files, or from a note's `files` on List a lead's activity."
+     }
+    },
+    "required": [
+     "lead_file_id",
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/files/{lead_file_id}/restore",
+    "path": [
+     "lead_id",
+     "lead_file_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.route_lead",
+   "name": "Route lead",
+   "description": "Sends one lead to a routing group. EnforcedFlow picks an agent and answers with who it picked, so your next step can use them. Takes a key the account owner or an admin made. When the group has fields that match agents to a lead (Multi-Select, AI Select or US Territory), EnforcedFlow reads the lead information automatically and picks an agent whose values match it. When the group has no such field",
+   "input": {
+    "type": "object",
+    "properties": {
+     "routing_group_id": {
+      "type": "string",
+      "description": "The routing group to route the lead to: its id from List routing groups."
+     },
+     "lead_information": {
+      "type": "string",
+      "description": "The lead's details, free text in any format: at most 10,000 characters, not only whitespace, no null character (U+0000). Sent back exactly as given."
+     }
+    },
+    "required": [
+     "lead_information",
+     "routing_group_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/routing-groups/{routing_group_id}/route-lead",
+    "path": [
+     "routing_group_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "lead_information"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.unarchive_lead",
+   "name": "Unarchive a lead",
+   "description": "Brings back a lead you work that was archived, as the Leads page does: the lead is among your open leads again, with everything it had. Takes any member's key. The account owner's and an admin's bring back any lead of the account; an agent's brings back only their own leads. Any other lead is not found. It takes no input: a body's keys are ignored. Side effects: when the lead's status changes, one",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     }
+    },
+    "required": [
+     "lead_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/unarchive",
+    "path": [
+     "lead_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "enforcedflow.update_lead_todo",
+   "name": "Edit a to do",
+   "description": "Changes one of your own to-dos on an open or archived lead: its text, its due or how it repeats. Takes any member's key. The account owner and admins can edit their to-dos on any lead in the account; an agent, on their own leads. Nobody edits another member's to-dos. Send any of `body`, `due` and `rule`; a part left out stays as it is. A `due` is given whole, its day, its time (`null` for the whol",
+   "input": {
+    "type": "object",
+    "properties": {
+     "lead_id": {
+      "type": "string",
+      "description": "The lead's id: a lead's `id` from List leads."
+     },
+     "todo_id": {
+      "type": "string",
+      "description": "The to-do's id: a to-do's `id` from List a lead's to-dos."
+     },
+     "body": {
+      "type": "string",
+      "description": "The to-do's new text: at most 10,000 characters, not only whitespace, no null character (U+0000). Omit it to keep the text."
+     },
+     "due": {
+      "type": "object",
+      "description": "When it is now due, all three keys given, replacing the due whole: for a repeating to-do, when its first occurrence is. Omit it to keep the due."
+     },
+     "rule": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "How it now repeats: an RFC 5545 RRULE value, such as `FREQ=WEEKLY;BYDAY=MO`, any case, `RRULE:` allowed; answered in one canonical form. `null` stops it repeating; omit it to keep the rule."
+     }
+    },
+    "required": [
+     "lead_id",
+     "todo_id"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://app.enforcedflow.com/api/v2/leads/{lead_id}/todos/{todo_id}",
+    "path": [
+     "lead_id",
+     "todo_id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "body",
+     "due",
+     "rule"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

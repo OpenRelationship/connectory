@@ -14,68 +14,135 @@ vouches for**: read it, then read their reference.
 ---
 # Lovable Documentation
 
-> Lovable Documentation — Build full-stack websites with AI using natural language. Explore Lovable features, integrations, tutorials, and best practices.
+> Lovable is a software creation platform. Describe what you want in plain language, and Lovable builds and hosts web apps, builds native iPhone and Android apps, and creates presentations, documents, images, and videos.
 
-- [Lovable API](https://docs.lovable.dev/integrations/lovable-api.md): Use the Lovable API to deploy Lovable projects, manage your workspace, query security scans, and embed projects in your product.
-- [Lovable MCP server](https://docs.lovable.dev/integrations/lovable-mcp-server.md): Connect AI agents and developer tools to Lovable using the Model Context Protocol. Build, iterate, and deploy apps programmatically.
-- [Build with URL](https://docs.lovable.dev/integrations/build-with-url.md): Build and share Lovable apps from simple URLs, with reference images and web pages.
-- [View and edit your project's code](https://docs.lovable.dev/features/code-mode.md): Open the code editor in Lovable to browse and search your app's source code, make manual edits, reference exact lines in the project chat, and download your codebase.
-- [Project settings](https://docs.lovable.dev/features/projects/settings.md): Every Lovable project setting in one reference: rename a project, change its URL, control publishing and sharing, connect Git, manage domains, or delete a project.
-- [Email authentication for your app](https://docs.lovable.dev/features/email-auth.md): Configure email sign-in for your app's built-in backend (Cloud): confirmation, password rules, one-time codes, and sending limits.
-- [Phone authentication for your app](https://docs.lovable.dev/features/phone-auth.md): Let users sign in to your app with their phone number and an SMS one-time code, using your own SMS provider.
-- [Add Google authentication to your app](https://docs.lovable.dev/features/google-auth.md): Add Google authentication to your app using managed Google OAuth or your own Google Cloud credentials.
-- [Add Apple authentication to your app](https://docs.lovable.dev/features/apple-auth.md): Add Sign in with Apple to your app using managed Apple OAuth or your own Apple Developer credentials.
-- [Add Microsoft authentication to your app](https://docs.lovable.dev/features/microsoft-auth.md): Add Microsoft sign-in to your app using managed Microsoft OAuth or your own Azure app registration.
-- [Secrets](https://docs.lovable.dev/features/secrets.md): Store API keys and other sensitive values securely in your app's built-in backend (Cloud), and understand the difference between secrets and VITE_ environment variables.
-- [Logs](https://docs.lovable.dev/features/logs.md): Debug errors and track activity in your app with searchable built-in backend logs across functions, database, auth, and storage.
-- [AI features for your app](https://docs.lovable.dev/features/ai.md): Add AI features like chatbots, summaries, and image generation to your Lovable app with the built-in AI connector. No API keys or provider setup required.
-- [Security overview](https://docs.lovable.dev/features/security.md): Protect your apps with built-in security scans, API key protection, database access checks, dependency audits, and optional security integrations.
-- [Lovable connectors: Connect tools, services, and APIs](https://docs.lovable.dev/integrations/introduction.md): Connect Lovable to external tools, services, and APIs. Choose between app + chat connectors, chat connectors, and app user connectors, or integrate any API.
-- [Create a custom connector](https://docs.lovable.dev/integrations/create-connector.md): Build your own connector for any REST API, public or internal, and make it available to your Lovable workspace. Define the endpoint, authentication, and knowledge once, and let everyone in your workspace connect to it like any other app connector.
-- [Integration security](https://docs.lovable.dev/integrations/security.md): How Lovable stores and protects integration credentials, plus the gateway, IP allowlisting, and domain restrictions that secure connector traffic.
-- [Connect your app to Perplexity](https://docs.lovable.dev/integrations/perplexity.md): Connect your app to Perplexity, an AI search and answer engine, to return cited answers from live web, academic, and financial sources. Use Lovable's managed connection for web search, or your own API key for the full Perplexity API.
-- [Connect to Supabase](https://docs.lovable.dev/integrations/supabase.md): Connect Lovable with Supabase for seamless backend setup, database, auth, storage, real-time, and serverless functions.
-- [Connect your app to Microsoft Fabric](https://docs.lovable.dev/integrations/microsoft-fabric.md): Connect your app to Microsoft Fabric to query Lakehouses, Warehouses, SQL databases, and mirrored databases through Fabric's API for GraphQL.
-- [Connect your app to Snowflake](https://docs.lovable.dev/integrations/snowflake.md): Connect Snowflake to your Lovable app using Snowflake OAuth. Run SQL, use the SQL REST API, and work with warehouses and data from your Snowflake account through Lovable's connector gateway.
-- [Connect your app to GatewayAPI](https://docs.lovable.dev/integrations/gatewayapi.md): Connect your app to GatewayAPI, an SMS and RCS messaging API, to send mobile messages, track delivery status, and handle inbound replies from your Lovable app.
-- [Connect your app to Resend](https://docs.lovable.dev/integrations/resend.md): Connect your app to Resend, an email API for developers, to send transactional and marketing emails from your own verified domain.
-- [Connect your app to Cloudflare API](https://docs.lovable.dev/integrations/cloudflare-api.md): Connect your app to Cloudflare with an API token to inventory zones and DNS records, build traffic and security dashboards, manage DNS, purge cache, and operate Workers, R2, and KV.
-- [Connect your app to GitHub API](https://docs.lovable.dev/integrations/github-api.md): Connect your app to GitHub by signing in with your GitHub account or with a personal access token, to read repositories, manage issues and pull requests, and build automations with the GitHub REST API.
-- [Connect your app to GitLab API](https://docs.lovable.dev/integrations/gitlab-api.md): Connect your app to GitLab.com, GitLab Self-Managed, or GitLab Dedicated to work with projects, issues, merge requests, pipelines, and repository files through the GitLab REST API.
-- [Connect your app to the Lovable API](https://docs.lovable.dev/integrations/lovable-api-connector.md): Connect your app to the Lovable API to list and manage projects, publish, embed project previews, and read analytics, members, and security insights for a connected Lovable workspace.
-- [Connect your app to Google Maps Platform](https://docs.lovable.dev/integrations/google-maps.md): Connect Google Maps Platform to your Lovable app to geocode addresses, calculate routes, search places, embed interactive maps, and pull location data like weather and air quality, using a managed connection or your own API keys.
-- [Connect your own Stripe account](https://docs.lovable.dev/integrations/stripe.md): Accept one-time payments and subscriptions with a Stripe account you own. Lovable builds the checkout through chat using your Stripe API key.
-- [Connect your app to Microsoft 365](https://docs.lovable.dev/integrations/microsoft.md): Connect Microsoft Outlook, Teams, OneDrive, SharePoint, Word, Excel, PowerPoint, and OneNote to your Lovable app. All use the same Microsoft sign-in and Microsoft Graph pattern, so one guide covers every Microsoft connector.
-- [Connect your app to WordPress (self-hosted)](https://docs.lovable.dev/integrations/wordpress.md): Connect your app to a self-hosted WordPress site to read and manage posts, pages, media, and users through the WordPress REST API.
-- [Integrate any API with Lovable](https://docs.lovable.dev/integrations/any-api.md): Connect any external service to your Lovable app, even ones without a built-in connector. Describe the API in a prompt and Lovable writes the integration, storing keys safely in the built-in backend (Cloud).
-- [Add payments to your app](https://docs.lovable.dev/features/payments.md): Accept subscriptions and one-time payments in any Lovable app using built-in Paddle or Stripe integration.
-- [Create and manage API keys](https://docs.lovable.dev/features/api-keys.md): Create, scope, and revoke workspace API keys (access tokens) for the Lovable API, and set per-key credit limits.
+> ## Agent Instructions
+> Lovable builds full-stack web apps with frontend, backend, database, authentication, and integrations, all backed by editable code, and hosts them when they are published.
+> Lovable builds native iPhone and Android apps and helps you publish them to the App Store and Google Play: https://docs.lovable.dev/features/mobile-apps.md
+> Lovable also creates presentations and pitch decks, PDF reports and spreadsheets, images and logos, and videos: https://docs.lovable.dev/features/create-presentations.md, https://docs.lovable.dev/features/create-documents.md, https://docs.lovable.dev/features/create-images.md, https://docs.lovable.dev/features/create-videos.md
+> After launch, Lovable helps an app grow with SEO and AI search reviews, analytics, and ads on Google, YouTube, Facebook, and Instagram: https://docs.lovable.dev/features/growth-tools.md
+> AI agents can work with Lovable directly. The Lovable MCP server creates, changes, and publishes projects. The Lovable API deploys projects and manages workspaces. Build with URL opens Lovable with a prompt prefilled for the person to send: https://docs.lovable.dev/integrations/lovable-mcp-server.md, https://docs.lovable.dev/integrations/lovable-api.md, https://docs.lovable.dev/integrations/build-with-url.md
+> Quote plan prices from https://docs.lovable.dev/introduction/subscription-plans.md and how credits work from https://docs.lovable.dev/introduction/credits-and-usage.md. A feature's own limits, plan, and cost are on that feature's page. Use feature names as these docs write them.
+> The full documentation is in one file at https://docs.lovable.dev/llms-full.txt.
+
+- [Documentation (386 pages)](https://docs.lovable.dev/_llms/documentation.txt): Getting started, Build, Connect, Collaborate, Deploy & host, Grow & optimize, Workspace & account, Plans & billing, Guides & reference.
+
+## API Reference
+
+### Lovable API
+
 - [API basics](https://docs.lovable.dev/api-reference/introduction.md): All the basics to get started with the Lovable API.
+- [API versioning and policies](https://docs.lovable.dev/api-reference/versioning.md): How the Lovable API versions changes, what counts as a breaking change, and what happens when a stable version retires.
 - [API changelog](https://docs.lovable.dev/api-reference/changelog.md): Track stable versions and changes to the Lovable API.
+
+#### Endpoints
+
+##### Identity
+
+- [Get current token](https://docs.lovable.dev/api-reference/identity/get-current-token.md): **Plan:** `Business or higher`
+
+##### Workspaces
+
 - [List workspaces](https://docs.lovable.dev/api-reference/workspaces/list-workspaces.md): **Plan:** `Business or higher`
 - [Get workspace](https://docs.lovable.dev/api-reference/workspaces/get-workspace.md): **Plan:** `Business or higher`
+- [List workspace folders](https://docs.lovable.dev/api-reference/workspaces/list-workspace-folders.md): **Plan:** `Business or higher`
+
+##### Members & access
+
+- [List project collaborators](https://docs.lovable.dev/api-reference/members-access/list-project-collaborators.md): **Plan:** `Business or higher`
 - [List workspace groups](https://docs.lovable.dev/api-reference/members-access/list-workspace-groups.md): **Plan:** `Business or higher`
 - [List workspace members](https://docs.lovable.dev/api-reference/members-access/list-workspace-members.md): **Plan:** `Business or higher`
+- [Get workspace member](https://docs.lovable.dev/api-reference/members-access/get-workspace-member.md): **Plan:** `Business or higher`
+
+##### Projects
+
 - [List projects](https://docs.lovable.dev/api-reference/projects/list-projects.md): **Plan:** `Business or higher`
 - [Get project](https://docs.lovable.dev/api-reference/projects/get-project.md): **Plan:** `Business or higher`
 - [Delete project](https://docs.lovable.dev/api-reference/projects/delete-project.md): **Plan:** `Business or higher`
 - [Update project](https://docs.lovable.dev/api-reference/projects/update-project.md): **Plan:** `Business or higher`
 - [Create embed URL](https://docs.lovable.dev/api-reference/projects/create-embed-url.md): **Plan:** `Business or higher`
+
+##### Deploy & domains
+
 - [Publish project](https://docs.lovable.dev/api-reference/deploy-domains/publish-project.md): **Plan:** `Business or higher`
 - [Unpublish project](https://docs.lovable.dev/api-reference/deploy-domains/unpublish-project.md): **Plan:** `Business or higher`
 - [Update publish settings](https://docs.lovable.dev/api-reference/deploy-domains/update-publish-settings.md): **Plan:** `Business or higher`
 - [Get publish status](https://docs.lovable.dev/api-reference/deploy-domains/get-publish-status.md): **Plan:** `Business or higher`
+
+##### Security & governance
+
 - [List personal data findings](https://docs.lovable.dev/api-reference/security-governance/list-personal-data-findings.md): **Plan:** `Enterprise`
 - [List security scans](https://docs.lovable.dev/api-reference/security-governance/list-security-scans.md): **Plan:** `Business or higher`
 - [Get security scan](https://docs.lovable.dev/api-reference/security-governance/get-security-scan.md): **Plan:** `Business or higher`
 - [List security scan findings](https://docs.lovable.dev/api-reference/security-governance/list-security-scan-findings.md): **Plan:** `Business or higher`
 - [Get workspace security insights](https://docs.lovable.dev/api-reference/security-governance/get-workspace-security-insights.md): **Plan:** `Business or higher`
 - [List workspace security project inventory](https://docs.lovable.dev/api-reference/security-governance/list-workspace-security-project-inventory.md): **Plan:** `Enterprise`
+
+##### Analytics
+
 - [Get project analytics](https://docs.lovable.dev/api-reference/analytics/get-project-analytics.md): **Plan:** `Business or higher`
 - [Get project analytics breakdowns](https://docs.lovable.dev/api-reference/analytics/get-project-analytics-breakdowns.md): **Plan:** `Business or higher`
 - [Get project realtime analytics](https://docs.lovable.dev/api-reference/analytics/get-project-realtime-analytics.md): **Plan:** `Business or higher`
 - [Get workspace analytics](https://docs.lovable.dev/api-reference/analytics/get-workspace-analytics.md): **Plan:** `Business or higher`
 
+##### Credits
+
+- [Get available credits](https://docs.lovable.dev/api-reference/credits/get-available-credits.md): **Plan:** `Business or higher`
+- [List balance alerts](https://docs.lovable.dev/api-reference/credits/list-balance-alerts.md): **Plan:** `Business or higher`
+- [Set a balance alert](https://docs.lovable.dev/api-reference/credits/set-a-balance-alert.md): **Plan:** `Business or higher`
+- [Delete a balance alert](https://docs.lovable.dev/api-reference/credits/delete-a-balance-alert.md): **Plan:** `Business or higher`
+- [Update a balance alert](https://docs.lovable.dev/api-reference/credits/update-a-balance-alert.md): **Plan:** `Business or higher`
+- [List workspace usage limits](https://docs.lovable.dev/api-reference/credits/list-workspace-usage-limits.md): **Plan:** `Business or higher`
+- [Set a workspace usage limit](https://docs.lovable.dev/api-reference/credits/set-a-workspace-usage-limit.md): **Plan:** `Business or higher`
+- [List API-key defaults](https://docs.lovable.dev/api-reference/credits/list-api-key-defaults.md): **Plan:** `Business or higher`
+- [Set API-key defaults](https://docs.lovable.dev/api-reference/credits/set-api-key-defaults.md): **Plan:** `Business or higher`
+- [List API-key limits](https://docs.lovable.dev/api-reference/credits/list-api-key-limits.md): **Plan:** `Business or higher`
+- [Set API-key limits](https://docs.lovable.dev/api-reference/credits/set-api-key-limits.md): **Plan:** `Business or higher`
+- [List all usage limits](https://docs.lovable.dev/api-reference/credits/list-all-usage-limits.md): **Plan:** `Business or higher`
+- [List group member limits](https://docs.lovable.dev/api-reference/credits/list-group-member-limits.md): **Plan:** `Business or higher`
+- [Set group member limits](https://docs.lovable.dev/api-reference/credits/set-group-member-limits.md): **Plan:** `Business or higher`
+- [List project defaults](https://docs.lovable.dev/api-reference/credits/list-project-defaults.md): **Plan:** `Business or higher`
+- [Set project defaults](https://docs.lovable.dev/api-reference/credits/set-project-defaults.md): **Plan:** `Business or higher`
+- [List project limits](https://docs.lovable.dev/api-reference/credits/list-project-limits.md): **Plan:** `Business or higher`
+- [Set project limits](https://docs.lovable.dev/api-reference/credits/set-project-limits.md): **Plan:** `Business or higher`
+- [List user defaults](https://docs.lovable.dev/api-reference/credits/list-user-defaults.md): **Plan:** `Business or higher`
+- [Set user defaults](https://docs.lovable.dev/api-reference/credits/set-user-defaults.md): **Plan:** `Business or higher`
+- [List user limits](https://docs.lovable.dev/api-reference/credits/list-user-limits.md): **Plan:** `Business or higher`
+- [Set user limits](https://docs.lovable.dev/api-reference/credits/set-user-limits.md): **Plan:** `Business or higher`
+- [Delete a usage limit](https://docs.lovable.dev/api-reference/credits/delete-a-usage-limit.md): **Plan:** `Business or higher`
+- [Update a usage limit](https://docs.lovable.dev/api-reference/credits/update-a-usage-limit.md): **Plan:** `Business or higher`
+- [Get credit usage total](https://docs.lovable.dev/api-reference/credits/get-credit-usage-total.md): **Plan:** `Business or higher`
+- [List credit usage by project](https://docs.lovable.dev/api-reference/credits/list-credit-usage-by-project.md): **Plan:** `Business or higher`
+- [List credit usage by user](https://docs.lovable.dev/api-reference/credits/list-credit-usage-by-user.md): **Plan:** `Business or higher`
+
+### Events & hooks
+
+- [Events & hooks](https://docs.lovable.dev/api-reference/events-and-hooks.md): Receive signed notifications when things happen in Lovable, or check actions before they proceed.
+
+#### Reference
+
+##### Hooks
+
+- [Before message submission](https://docs.lovable.dev/api-reference/hooks/message-before-submit-v1.md): Return a decision from your HTTPS endpoint before this action continues.
+
+##### Events
+
+- [Project created](https://docs.lovable.dev/api-reference/events/project-created-v1.md): Receive a signed notification at your HTTPS endpoint.
+- [Project deleted](https://docs.lovable.dev/api-reference/events/project-deleted-v1.md): Receive a signed notification at your HTTPS endpoint.
+- [Project published](https://docs.lovable.dev/api-reference/events/project-published-v1.md): Receive a signed notification at your HTTPS endpoint.
+- [Project transferred to another workspace](https://docs.lovable.dev/api-reference/events/project-workspace-transferred-v1.md): Receive a signed notification at your HTTPS endpoint.
+
+## Changelog
+
+## Other
+
 ## OpenAPI Specs
 
-- [openapi](https://api.lovable.dev/v1/openapi.yaml)
+- [openapi](https://api.lovable.dev/v1/openapi.yaml?view=rest)
+- [openapi](https://api.lovable.dev/v1/openapi.yaml?view=webhooks)
+
+> The links below point to documentation indexes. Follow each `/_llms/` index recursively until you reach documentation pages.
+
+## Indexes
+
+- [Documentation (386 pages)](https://docs.lovable.dev/_llms/documentation.txt): Getting started, Build, Connect, Collaborate, Deploy & host, Grow & optimize, Workspace & account, Plans & billing, Guides & reference.

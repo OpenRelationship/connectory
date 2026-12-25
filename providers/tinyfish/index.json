@@ -1,0 +1,1196 @@
+{
+ "_": "GENERATED \u2014 what an authoring tool needs to FIND an operation. The calling table is the .lua beside it.",
+ "provider": "tinyfish",
+ "source": "https://tinyfish.ai/openapi.json",
+ "operations": [
+  {
+   "slug": "tinyfish.batch_cancel_runs",
+   "name": "Cancel multiple runs by ids",
+   "description": "Cancel multiple runs by their IDs in a single request. Returns per-run results including cancelled runs, already-terminal runs, runs the caller may view but not cancel, and not-found IDs. Maximum 100 IDs per request. Idempotent: calling twice returns consistent results.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "run_ids": {
+      "type": "array",
+      "description": "Array of run IDs (1-100)"
+     }
+    },
+    "required": [
+     "run_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/runs/batch/cancel",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "run_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.batch_get_runs",
+   "name": "Get multiple runs by ids",
+   "description": "Retrieve multiple runs by their IDs in a single request. Returns found runs and lists any IDs that were not found or not owned. Maximum 100 IDs per request. A workflow key reads only records its team's workflow keys made, never its creator's own.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "run_ids": {
+      "type": "array",
+      "description": "Array of run IDs (1-100)"
+     }
+    },
+    "required": [
+     "run_ids"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/runs/batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "run_ids"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.cancel_browser_context_profile_setup_session",
+   "name": "Cancel a profile setup session",
+   "description": "Cancels a running Browser Context Profile setup session and discards unsaved setup state. Requires the session_id returned by setup-session.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     },
+     "session_id": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "profileId",
+     "session_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}/setup-session/cancel",
+    "path": [
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "session_id"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.cancel_run_by_id",
+   "name": "Cancel run by id",
+   "description": "Cancel a run by ID. Only runs created via `/v1/automation/run-async` or `/v1/automation/run-sse` can be cancelled. Runs created via the synchronous `/v1/automation/run` endpoint cannot be cancelled.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Run ID"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/runs/{id}/cancel",
+    "path": [
+     "id"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.connect_vault",
+   "name": "Connect a vault provider",
+   "description": "Connect a supported password manager and immediately sync display-safe credential metadata.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "provider": {
+      "type": "string",
+      "description": "Vault provider identifier.",
+      "enum": [
+       "1password",
+       "bitwarden"
+      ]
+     },
+     "clientId": {
+      "type": "string",
+      "description": "Bitwarden client ID. Required when provider is bitwarden."
+     },
+     "clientSecret": {
+      "type": "string",
+      "description": "Bitwarden client secret. Required when provider is bitwarden."
+     },
+     "masterPassword": {
+      "type": "string",
+      "description": "Bitwarden master password. Required when provider is bitwarden."
+     },
+     "serverUrl": {
+      "type": "string",
+      "description": "Optional self-hosted Bitwarden server URL."
+     }
+    },
+    "required": [
+     "provider"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/vault/connections",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "provider",
+     "clientId",
+     "clientSecret",
+     "masterPassword",
+     "serverUrl"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.create_browser_context_profile",
+   "name": "Create a browser context profile",
+   "description": "Create a Browser Context Profile",
+   "input": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "set_as_default": {
+      "type": "boolean",
+      "description": ""
+     },
+     "proxy_country_code": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/profiles",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "set_as_default",
+     "proxy_country_code"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.create_browser_context_profile_setup_session",
+   "name": "Create a profile setup session",
+   "description": "Starts a temporary setup browser for a Browser Context Profile. The response returns session_id, cdp_url, base_url, timeout_seconds, and expires_at. Connect your Playwright, Puppeteer, or CDP client to cdp_url, log in, then save the setup session with session_id. Unsaved setup state is discarded if the session is cancelled or times out.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     },
+     "url": {
+      "type": "string",
+      "description": "Target URL the browser session will navigate to on startup. Bare domains (e.g. tinyfish.ai) are automatically prefixed with https://. If omitted, the browser starts at about:blank."
+     },
+     "timeout_seconds": {
+      "type": "integer",
+      "description": "Inactivity timeout in seconds (5\u201386400). If omitted, null, or greater than your plan maximum, the plan maximum is used."
+     }
+    },
+    "required": [
+     "profileId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}/setup-session",
+    "path": [
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "timeout_seconds"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.delete_browser_context_profile",
+   "name": "Delete a browser context profile",
+   "description": "Delete a Browser Context Profile",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     }
+    },
+    "required": [
+     "profileId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}",
+    "path": [
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.delete_browser_context_profile_domain",
+   "name": "Delete a saved profile domain",
+   "description": "Delete a saved profile domain",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     },
+     "domain": {
+      "type": "string",
+      "description": "Domain to remove from the Browser Context Profile"
+     }
+    },
+    "required": [
+     "domain",
+     "profileId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}/domains/{domain}",
+    "path": [
+     "profileId",
+     "domain"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.disconnect_vault",
+   "name": "Disconnect a vault provider",
+   "description": "Disconnect a vault provider and remove its stored enabled items.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "connectionId": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "connectionId"
+    ]
+   },
+   "request": {
+    "method": "DELETE",
+    "url": "https://agent.tinyfish.ai/v1/vault/connections/{connectionId}",
+    "path": [
+     "connectionId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.get_browser_context_profile",
+   "name": "Get a browser context profile",
+   "description": "Get a Browser Context Profile",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     }
+    },
+    "required": [
+     "profileId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}",
+    "path": [
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.get_run_by_id",
+   "name": "Get run by id",
+   "description": "Get detailed information about a specific automation run by its ID. A workflow key reads only records its team's workflow keys made, never its creator's own.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Run ID"
+     },
+     "screenshots": {
+      "type": "string",
+      "description": "Screenshot delivery mode. url: absolute URLs to screenshot images. base64: inline data URIs. none: omit screenshots. Defaults to url.",
+      "enum": [
+       "base64",
+       "url",
+       "none"
+      ]
+     },
+     "html": {
+      "type": "string",
+      "description": "HTML snapshot delivery mode. url: absolute URLs to HTML snapshot pages (only non-null when capture_config.html was enabled). none: omit HTML URLs. Defaults to url.",
+      "enum": [
+       "url",
+       "none"
+      ]
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/runs/{id}",
+    "path": [
+     "id"
+    ],
+    "query": [
+     "screenshots",
+     "html"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.get_step_html",
+   "name": "Get step html snapshot",
+   "description": "Serve the full-page HTML snapshot captured at a specific step via API key. Returns raw HTML. Only available when the run was started with capture_config.html: true. A workflow key reads only records its team's workflow keys made, never its creator's own.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Run ID"
+     },
+     "stepId": {
+      "type": "string",
+      "description": "Step ID (event ID)"
+     }
+    },
+    "required": [
+     "id",
+     "stepId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/runs/{id}/steps/{stepId}/html",
+    "path": [
+     "id",
+     "stepId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.get_step_screenshot",
+   "name": "Get step screenshot",
+   "description": "Serve the JPEG screenshot captured at a specific step via API key. Returns binary image data. Note: screenshots=url on GET /v1/runs/{id} returns browser-accessible URLs at /runs/{id}/steps/{stepId}/screenshot (session auth). A workflow key reads only records its team's workflow keys made, never its creator's own.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Run ID"
+     },
+     "stepId": {
+      "type": "string",
+      "description": "Step ID (event ID)"
+     }
+    },
+    "required": [
+     "id",
+     "stepId"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/runs/{id}/steps/{stepId}/screenshot",
+    "path": [
+     "id",
+     "stepId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.get_usage_totals",
+   "name": "Get usage totals",
+   "description": "How many searches or fetches you made: units of one product per UTC day or per API key. product, start_date and end_date are required; the range is up to 31 days, from 2026-10-01. Counts billed units only (failed calls are not counted), including Monitor runs. Recent units can take a few seconds to appear.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "search",
+       "fetch"
+      ]
+     },
+     "start_date": {
+      "type": "string",
+      "description": "First UTC day, inclusive; 2026-10-01 or later"
+     },
+     "end_date": {
+      "type": "string",
+      "description": "UTC day after the last, at most 31 days after start_date"
+     },
+     "owner": {
+      "type": "string",
+      "description": "Whose records: me (default for a personal key) or team, made by the team's workflow keys (the only choice for a workflow key)",
+      "enum": [
+       "me",
+       "team"
+      ]
+     },
+     "group_by": {
+      "type": "string",
+      "description": "",
+      "enum": [
+       "day",
+       "key"
+      ]
+     }
+    },
+    "required": [
+     "end_date",
+     "product",
+     "start_date"
+    ]
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/usage",
+    "path": [],
+    "query": [
+     "product",
+     "start_date",
+     "end_date",
+     "owner",
+     "group_by"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.get_wallet",
+   "name": "Get wallet",
+   "description": "Get the caller's wallet: current balance, auto-reload configuration, per-product contract rates, and any in-flight top-up.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/wallet",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.list_browser_context_profiles",
+   "name": "List browser context profiles",
+   "description": "List Browser Context Profiles",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/profiles",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.list_runs",
+   "name": "List and search runs",
+   "description": "List automation runs with optional filtering by status, goal text, and date range. Returns paginated results with total count. Default sort order is newest first. A workflow key reads only records its team's workflow keys made, never its creator's own.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Filter by run status",
+      "enum": [
+       "PENDING",
+       "RUNNING",
+       "COMPLETED",
+       "FAILED",
+       "CANCELLED"
+      ]
+     },
+     "goal": {
+      "type": "string",
+      "description": "Filter runs by goal text (case-insensitive partial match)"
+     },
+     "created_after": {
+      "type": "string",
+      "description": "Filter runs created after this ISO 8601 timestamp"
+     },
+     "created_before": {
+      "type": "string",
+      "description": "Filter runs created before this ISO 8601 timestamp"
+     },
+     "sort_direction": {
+      "type": "string",
+      "description": "Sort order by created_at",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "cursor": {
+      "type": "string",
+      "description": "Cursor for pagination (from previous response)"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of results to return (1-100)"
+     },
+     "owner": {
+      "type": "string",
+      "description": "Whose records: me (default for a personal key) or team, made by the team's workflow keys (the only choice for a workflow key)",
+      "enum": [
+       "me",
+       "team"
+      ]
+     }
+    },
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/runs",
+    "path": [],
+    "query": [
+     "status",
+     "goal",
+     "created_after",
+     "created_before",
+     "sort_direction",
+     "cursor",
+     "limit",
+     "owner"
+    ],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.list_vault_connections",
+   "name": "List vault connections",
+   "description": "List all connected vault providers for the authenticated user.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/vault/connections",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.list_vault_items",
+   "name": "List vault items",
+   "description": "List all vault items currently available from connected providers.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "GET",
+    "url": "https://agent.tinyfish.ai/v1/vault/items",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.run",
+   "name": "Run browser automation synchronously",
+   "description": "Execute a browser automation task synchronously and wait for completion. Returns the final result once the automation finishes (success or failure). Use this endpoint when you need the complete result in a single response. Note: Runs created via this endpoint cannot be cancelled. If you need cancellation support, use `/v1/automation/run-async` or `/v1/automation/run-sse` instead.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Target website URL to automate"
+     },
+     "goal": {
+      "type": "string",
+      "description": "Natural language description of what to accomplish on the website"
+     },
+     "browser_profile": {
+      "type": "string",
+      "description": "Browser profile for execution. LITE uses standard browser, STEALTH uses anti-detection browser.",
+      "enum": [
+       "lite",
+       "stealth"
+      ]
+     },
+     "api_integration": {
+      "type": "string",
+      "description": "Name of the integration making this API call (e.g., \"dify\", \"zapier\", \"n8n\"). Used for analytics."
+     },
+     "agent_config": {
+      "type": "object",
+      "description": "Agent behavior configuration"
+     },
+     "capture_config": {
+      "type": "object",
+      "description": "Configure which data to capture during the run."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "HTTPS URL to receive webhook notifications for run lifecycle events. Must use HTTPS."
+     },
+     "use_vault": {
+      "type": "boolean",
+      "description": "Opt-in to vault credentials for this run. When true, enabled vault items are included. Defaults to false."
+     },
+     "use_profile": {
+      "type": "boolean",
+      "description": "Opt-in to the default Browser Context Profile if Browser Context Profiles are enabled; legacy callers are silently ignored when the profiles feature is disabled. Returns 400 when enabled but no default profile is set."
+     },
+     "profile_id": {
+      "type": "string",
+      "description": "Browser Context Profile ID to use when use_profile is true."
+     },
+     "credential_item_ids": {
+      "type": "array",
+      "description": "Scope vault credentials to specific credential URIs. Requires use_vault to be true. If omitted with use_vault: true, all enabled items are used."
+     },
+     "proxy_config": {
+      "type": "object",
+      "description": "Proxy configuration"
+     },
+     "output_schema": {
+      "type": "object",
+      "description": "Optional provider-supported structured-output schema subset for the run result. Unsupported fields are rejected before the request is accepted."
+     }
+    },
+    "required": [
+     "goal",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/automation/run",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "goal",
+     "browser_profile",
+     "api_integration",
+     "agent_config",
+     "capture_config",
+     "webhook_url",
+     "use_vault",
+     "use_profile",
+     "profile_id",
+     "credential_item_ids",
+     "proxy_config",
+     "output_schema"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.run_async",
+   "name": "Start automation asynchronously",
+   "description": "Creates and enqueues an automation run, returning the run_id immediately without waiting for completion. Use this for long-running automations where you want to poll for results separately.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Target website URL to automate"
+     },
+     "goal": {
+      "type": "string",
+      "description": "Natural language description of what to accomplish on the website"
+     },
+     "browser_profile": {
+      "type": "string",
+      "description": "Browser profile for execution. LITE uses standard browser, STEALTH uses anti-detection browser.",
+      "enum": [
+       "lite",
+       "stealth"
+      ]
+     },
+     "api_integration": {
+      "type": "string",
+      "description": "Name of the integration making this API call (e.g., \"dify\", \"zapier\", \"n8n\"). Used for analytics."
+     },
+     "agent_config": {
+      "type": "object",
+      "description": "Agent behavior configuration"
+     },
+     "capture_config": {
+      "type": "object",
+      "description": "Configure which data to capture during the run."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "HTTPS URL to receive webhook notifications for run lifecycle events. Must use HTTPS."
+     },
+     "use_vault": {
+      "type": "boolean",
+      "description": "Opt-in to vault credentials for this run. When true, enabled vault items are included. Defaults to false."
+     },
+     "use_profile": {
+      "type": "boolean",
+      "description": "Opt-in to the default Browser Context Profile if Browser Context Profiles are enabled; legacy callers are silently ignored when the profiles feature is disabled. Returns 400 when enabled but no default profile is set."
+     },
+     "profile_id": {
+      "type": "string",
+      "description": "Browser Context Profile ID to use when use_profile is true."
+     },
+     "credential_item_ids": {
+      "type": "array",
+      "description": "Scope vault credentials to specific credential URIs. Requires use_vault to be true. If omitted with use_vault: true, all enabled items are used."
+     },
+     "proxy_config": {
+      "type": "object",
+      "description": "Proxy configuration"
+     },
+     "output_schema": {
+      "type": "object",
+      "description": "Optional provider-supported structured-output schema subset for the run result. Unsupported fields are rejected before the request is accepted."
+     }
+    },
+    "required": [
+     "goal",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/automation/run-async",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "goal",
+     "browser_profile",
+     "api_integration",
+     "agent_config",
+     "capture_config",
+     "webhook_url",
+     "use_vault",
+     "use_profile",
+     "profile_id",
+     "credential_item_ids",
+     "proxy_config",
+     "output_schema"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.run_batch",
+   "name": "Start multiple automations asynchronously",
+   "description": "Creates and enqueues multiple automation runs in a single request, returning run_ids immediately without waiting for completion. Maximum 100 runs per request. **Atomic creation:** Run creation is all-or-nothing. Either all runs are created successfully, or none are (returns error). **Idempotency:** This endpoint does not currently support idempotency keys. Retrying a failed request may create dupl",
+   "input": {
+    "type": "object",
+    "properties": {
+     "runs": {
+      "type": "array",
+      "description": "Array of run configurations (1-100)"
+     },
+     "profile_id": {
+      "type": "string",
+      "description": "Browser Context Profile ID to use when use_profile is true."
+     },
+     "output_schema": {
+      "type": "object",
+      "description": "Optional provider-supported structured-output schema subset applied to every run in the batch. Unsupported fields are rejected before the request is accepted."
+     }
+    },
+    "required": [
+     "runs"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/automation/run-batch",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "runs",
+     "profile_id",
+     "output_schema"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.run_sse",
+   "name": "Run browser automation with sse streaming",
+   "description": "Execute a browser automation task with Server-Sent Events (SSE) streaming. Returns a real-time event stream with automation progress, browser streaming URL, and final results.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Target website URL to automate"
+     },
+     "goal": {
+      "type": "string",
+      "description": "Natural language description of what to accomplish on the website"
+     },
+     "browser_profile": {
+      "type": "string",
+      "description": "Browser profile for execution. LITE uses standard browser, STEALTH uses anti-detection browser.",
+      "enum": [
+       "lite",
+       "stealth"
+      ]
+     },
+     "api_integration": {
+      "type": "string",
+      "description": "Name of the integration making this API call (e.g., \"dify\", \"zapier\", \"n8n\"). Used for analytics."
+     },
+     "agent_config": {
+      "type": "object",
+      "description": "Agent behavior configuration"
+     },
+     "capture_config": {
+      "type": "object",
+      "description": "Configure which data to capture during the run."
+     },
+     "webhook_url": {
+      "type": "string",
+      "description": "HTTPS URL to receive webhook notifications for run lifecycle events. Must use HTTPS."
+     },
+     "use_vault": {
+      "type": "boolean",
+      "description": "Opt-in to vault credentials for this run. When true, enabled vault items are included. Defaults to false."
+     },
+     "use_profile": {
+      "type": "boolean",
+      "description": "Opt-in to the default Browser Context Profile if Browser Context Profiles are enabled; legacy callers are silently ignored when the profiles feature is disabled. Returns 400 when enabled but no default profile is set."
+     },
+     "profile_id": {
+      "type": "string",
+      "description": "Browser Context Profile ID to use when use_profile is true."
+     },
+     "credential_item_ids": {
+      "type": "array",
+      "description": "Scope vault credentials to specific credential URIs. Requires use_vault to be true. If omitted with use_vault: true, all enabled items are used."
+     },
+     "proxy_config": {
+      "type": "object",
+      "description": "Proxy configuration"
+     },
+     "output_schema": {
+      "type": "object",
+      "description": "Optional provider-supported structured-output schema subset for the run result. Unsupported fields are rejected before the request is accepted."
+     }
+    },
+    "required": [
+     "goal",
+     "url"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/automation/run-sse",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "url",
+     "goal",
+     "browser_profile",
+     "api_integration",
+     "agent_config",
+     "capture_config",
+     "webhook_url",
+     "use_vault",
+     "use_profile",
+     "profile_id",
+     "credential_item_ids",
+     "proxy_config",
+     "output_schema"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.save_browser_context_profile_setup_session",
+   "name": "Save a profile setup session",
+   "description": "Captures cookies, local storage, and session storage from a running setup session into the Browser Context Profile. Requires the session_id returned by setup-session.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     },
+     "session_id": {
+      "type": "string",
+      "description": ""
+     },
+     "signed_in_sites": {
+      "type": "array",
+      "description": "Sites the user says they signed into during this setup, as hosts or URLs. Each is recorded as signed in only if this save wrote cookies for it; for sites TinyFish can check, its sign-in cookie must be saved too. Ignored when sign-in tracking is not enabled for the account."
+     }
+    },
+    "required": [
+     "profileId",
+     "session_id"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}/save",
+    "path": [
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "session_id",
+     "signed_in_sites"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.sync_vault_items",
+   "name": "Sync vault items",
+   "description": "Sync items from connected providers and return merged item state plus sync counters.",
+   "input": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/vault/items/sync",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.top_up_wallet",
+   "name": "Top up wallet (agent paid)",
+   "description": "Add money to the wallet, paid by the calling agent over the Machine Payments Protocol (MPP). The first call answers 402 with a payment challenge in WWW-Authenticate; retry with a Payment-Authorization credential to settle the charge and credit the wallet.",
+   "input": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "string",
+      "description": "Amount to add in USD, from 10.00 to 500.00. Charged over MPP once the agent presents a payment credential."
+     }
+    },
+    "required": [
+     "amount"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/wallet/top-up",
+    "path": [],
+    "query": [],
+    "header": [],
+    "body": [
+     "amount"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.update_browser_context_profile",
+   "name": "Update a browser context profile",
+   "description": "Update a Browser Context Profile",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     },
+     "name": {
+      "type": "string",
+      "description": ""
+     },
+     "set_as_default": {
+      "type": "boolean",
+      "description": ""
+     },
+     "proxy_country_code": {
+      "type": "string",
+      "description": ""
+     }
+    },
+    "required": [
+     "profileId"
+    ]
+   },
+   "request": {
+    "method": "PATCH",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}",
+    "path": [
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "name",
+     "set_as_default",
+     "proxy_country_code"
+    ],
+    "body_format": "json"
+   }
+  },
+  {
+   "slug": "tinyfish.upload_browser_context_profile_state",
+   "name": "Upload browser context profile state",
+   "description": "Upload Browser Context Profile state",
+   "input": {
+    "type": "object",
+    "properties": {
+     "profileId": {
+      "type": "string",
+      "description": "Browser Context Profile ID"
+     },
+     "cookies": {
+      "type": "array",
+      "description": ""
+     },
+     "localStorage": {
+      "type": "array",
+      "description": ""
+     },
+     "sessionStorage": {
+      "type": "array",
+      "description": ""
+     }
+    },
+    "required": [
+     "cookies",
+     "profileId"
+    ]
+   },
+   "request": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/profiles/{profileId}/upload",
+    "path": [
+     "profileId"
+    ],
+    "query": [],
+    "header": [],
+    "body": [
+     "cookies",
+     "localStorage",
+     "sessionStorage"
+    ],
+    "body_format": "json"
+   }
+  }
+ ]
+}

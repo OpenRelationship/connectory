@@ -23,7 +23,7 @@ Create an API client in **Roam Administration > Developer** to get your credenti
 
 ```bash
 curl -H "Authorization: Bearer YOUR_API_KEY" \
-  -H "Roam-Version: 2026-08-25" \
+  -H "Roam-Version: 2026-12-11" \
   https://api.ro.am/v1/token.info
 ```
 
@@ -58,6 +58,7 @@ curl -H "Authorization: Bearer YOUR_API_KEY" \
 - [Sender Profiles](https://developer.ro.am/docs/guides/sender-profiles.md)
 - [Unfurling Links](https://developer.ro.am/docs/guides/unfurling-links.md)
 - [User Activity](https://developer.ro.am/docs/guides/user-activity.md)
+- [User Status Bubble](https://developer.ro.am/docs/guides/user-status-bubble.md)
 - [User Status](https://developer.ro.am/docs/guides/user-status.md)
 
 ## Pre-built Integrations
@@ -136,6 +137,7 @@ Base URL: `https://api.ro.am/v1`. Prefer this surface for new integrations. Succ
 - [API Overview](https://developer.ro.am/docs/api/index.md): API
 ### Chat
 - [List chats](https://developer.ro.am/docs/api/chat-list.md): GET /chat.list
+- [Get chat info](https://developer.ro.am/docs/api/chat-info.md): GET /chat.info
 - [Send a message](https://developer.ro.am/docs/api/chat-post.md): POST /chat.post
 - [Send a message (Legacy)](https://developer.ro.am/docs/api/chat-send-message.md): POST /chat.sendMessage
 - [Post an ephemeral message](https://developer.ro.am/docs/api/chat-post-ephemeral.md): POST /chat.postEphemeral
@@ -147,6 +149,11 @@ Base URL: `https://api.ro.am/v1`. Prefer this surface for new integrations. Succ
 - [Update a message](https://developer.ro.am/docs/api/chat-update.md): POST /chat.update
 - [Delete a message](https://developer.ro.am/docs/api/chat-delete.md): POST /chat.delete
 - [Send a typing indicator](https://developer.ro.am/docs/api/chat-typing.md): POST /chat.typing
+- [Set a personal bot's mention name](https://developer.ro.am/docs/api/mention-handle-set.md): POST /mention.handle.set
+- [Mark chat read](https://developer.ro.am/docs/api/chat-mark-read.md): POST /chat.markRead
+- [Mark chat unread](https://developer.ro.am/docs/api/chat-mark-unread.md): POST /chat.markUnread
+- [Subscribe to thread](https://developer.ro.am/docs/api/chat-thread-subscribe.md): POST /chat.thread.subscribe
+- [Unsubscribe from thread](https://developer.ro.am/docs/api/chat-thread-unsubscribe.md): POST /chat.thread.unsubscribe
 - [Get chat messages](https://developer.ro.am/docs/api/chat-history.md): GET /chat.history
 - [Search chat messages](https://developer.ro.am/docs/api/chat-search.md): POST /chat.search
 - [Resolve a chat link](https://developer.ro.am/docs/api/chat-link-resolve.md): POST /chat.link.resolve
@@ -156,6 +163,9 @@ Base URL: `https://api.ro.am/v1`. Prefer this surface for new integrations. Succ
 - [Remove reaction from message](https://developer.ro.am/docs/api/reaction-remove.md): POST /reaction.remove
 - [List reactions on a message](https://developer.ro.am/docs/api/reaction-list.md): GET /reaction.list
 - [Create a file upload](https://developer.ro.am/docs/api/asset-create.md): POST /asset.create
+- [List workspace emoji](https://developer.ro.am/docs/api/emoji-list.md): GET /emoji.list
+- [Create workspace emoji](https://developer.ro.am/docs/api/emoji-create.md): POST /emoji.create
+- [Delete workspace emoji](https://developer.ro.am/docs/api/emoji-delete.md): POST /emoji.delete
 - [Upload an item](https://developer.ro.am/docs/api/item-upload.md): POST /item.upload
 - [Post story](https://developer.ro.am/docs/api/story-post.md): POST /story.post
 ### Users
@@ -163,11 +173,17 @@ Base URL: `https://api.ro.am/v1`. Prefer this surface for new integrations. Succ
 - [Get user info](https://developer.ro.am/docs/api/user-info.md): GET /user.info
 - [Set a user's Will Return / Out of Roam](https://developer.ro.am/docs/api/user-status-set.md): POST /user.status.set
 - [Clear a user's Will Return / Out of Roam](https://developer.ro.am/docs/api/user-status-clear.md): POST /user.status.clear
+- [Set a user's status bubble](https://developer.ro.am/docs/api/user-status-bubble-set.md): POST /user.statusBubble.set
+- [Get a user's status bubble](https://developer.ro.am/docs/api/user-status-bubble-get.md): GET /user.statusBubble.get
+- [Clear a user's status bubble](https://developer.ro.am/docs/api/user-status-bubble-clear.md): POST /user.statusBubble.clear
 - [Set a user's external activity](https://developer.ro.am/docs/api/user-activity-set.md): POST /user.activity.set
 - [Clear a user's external activity](https://developer.ro.am/docs/api/user-activity-clear.md): POST /user.activity.clear
 - [List a user's external activities](https://developer.ro.am/docs/api/user-activity-list.md): GET /user.activity.list
 - [User Audit Log](https://developer.ro.am/docs/api/userauditlog-list.md): GET /userauditlog.list
 - [Export message events](https://developer.ro.am/docs/api/messageevent-export.md): POST /messageevent.export
+### W!N Points
+- [Send W!N Points](https://developer.ro.am/docs/api/points-send.md): POST /points.send
+- [Get My W!N Points Summary](https://developer.ro.am/docs/api/points-summary.md): GET /points.summary
 ### Meetings
 - [List conversations](https://developer.ro.am/docs/api/conversation-list.md): GET /conversation.list
 - [List meetings](https://developer.ro.am/docs/api/meeting-list.md): GET /meeting.list
@@ -177,6 +193,7 @@ Base URL: `https://api.ro.am/v1`. Prefer this surface for new integrations. Succ
 - [Get meeting transcript](https://developer.ro.am/docs/api/meeting-transcript.md): GET /meeting.transcript
 - [Search meetings](https://developer.ro.am/docs/api/meeting-search.md): GET /meeting.search
 - [Prompt about a meeting](https://developer.ro.am/docs/api/meeting-prompt.md): POST /meeting.prompt
+- [Reply to a meeting prompt](https://developer.ro.am/docs/api/meeting-prompt-reply.md): POST /meeting.prompt.reply
 - [Get a shareable meeting link](https://developer.ro.am/docs/api/meeting-share-link.md): POST /meeting.shareLink
 - [Create a meeting link](https://developer.ro.am/docs/api/meeting-link-create.md): POST /meeting.link.create
 - [Get a meeting link](https://developer.ro.am/docs/api/meeting-link-info.md): POST /meeting.link.info
@@ -189,6 +206,22 @@ Base URL: `https://api.ro.am/v1`. Prefer this surface for new integrations. Succ
 - [List magicasts](https://developer.ro.am/docs/api/magicast-list.md): GET /magicast.list
 - [Get magicast info](https://developer.ro.am/docs/api/magicast-info.md): GET /magicast.info
 - [Get a shareable Magicast link](https://developer.ro.am/docs/api/magicast-share-link.md): POST /magicast.shareLink
+### Folders
+- [List folders](https://developer.ro.am/docs/api/folder-list.md): GET /folder.list
+- [Get folder info](https://developer.ro.am/docs/api/folder-info.md): GET /folder.info
+- [List folder contents](https://developer.ro.am/docs/api/folder-contents.md): GET /folder.contents
+- [List folder members](https://developer.ro.am/docs/api/folder-members.md): GET /folder.members
+- [Create a folder](https://developer.ro.am/docs/api/folder-create.md): POST /folder.create
+- [Rename a folder](https://developer.ro.am/docs/api/folder-rename.md): POST /folder.rename
+- [Delete a folder](https://developer.ro.am/docs/api/folder-delete.md): POST /folder.delete
+- [File meetings and Magicasts into a folder](https://developer.ro.am/docs/api/folder-add-contents.md): POST /folder.addContents
+- [Remove meetings and Magicasts from a folder](https://developer.ro.am/docs/api/folder-remove-contents.md): POST /folder.removeContents
+- [Add folder members or change their roles](https://developer.ro.am/docs/api/folder-add-members.md): POST /folder.addMembers
+- [Remove folder members](https://developer.ro.am/docs/api/folder-remove-members.md): POST /folder.removeMembers
+### Ticker
+- [List ticker posts](https://developer.ro.am/docs/api/ticker-list.md): GET /ticker.list
+- [Post to the ticker](https://developer.ro.am/docs/api/ticker-post.md): POST /ticker.post
+- [Delete a ticker post](https://developer.ro.am/docs/api/ticker-delete.md): POST /ticker.delete
 ### Groups
 - [List groups](https://developer.ro.am/docs/api/group-list.md): GET /group.list
 - [List groups (Legacy)](https://developer.ro.am/docs/api/groups-list.md): GET /groups.list
@@ -226,6 +259,7 @@ Subscribe with **dot** event names (e.g. `chat.message`). Colon names (`chat:mes
 - [lobby.booked](https://developer.ro.am/docs/webhooks/lobby-booked.md): Lobby booking created
 - [magicast.created](https://developer.ro.am/docs/webhooks/magicast-created.md): Magicast created
 - [meeting.ended](https://developer.ro.am/docs/webhooks/meeting-ended.md): Meeting ended
+- [meeting.prompted](https://developer.ro.am/docs/webhooks/meeting-prompted.md): Question for the person's assistant
 - [meeting.started](https://developer.ro.am/docs/webhooks/meeting-started.md): Meeting started
 - [onair.event.canceled](https://developer.ro.am/docs/webhooks/onair-event-canceled.md): On-Air event canceled
 - [onair.event.created](https://developer.ro.am/docs/webhooks/onair-event-created.md): On-Air event created
@@ -354,7 +388,7 @@ When helping users with the Roam API:
 2. Use the `.md` URLs above to fetch detailed endpoint documentation
 3. OpenAPI specs contain complete request/response schemas
 4. All APIs require Bearer token authentication (API Key, OAuth, or PAT)
-5. Pin shapes with `Roam-Version` (current default `2026-08-25`; see [API Versioning](https://developer.ro.am/docs/guides/api-versioning.md)); webhook payloads are versioned at subscribe time
+5. Pin shapes with `Roam-Version` (current default `2026-12-11`; see [API Versioning](https://developer.ro.am/docs/guides/api-versioning.md)); webhook payloads are versioned at subscribe time
 6. v1 webhook bodies use the envelope — route on `type`, read the payload from `data`, de-dupe on `eventId`
 7. Chat post endpoint is `chat.post` (not `chat.sendMessage`); list groups is `group.list` (not `groups.list`); meeting events are `meeting.ended` (not `transcript:saved`)
 8. For OAuth apps, guide users to Roam Administration > Developer; PATs are under User Settings > Developer
